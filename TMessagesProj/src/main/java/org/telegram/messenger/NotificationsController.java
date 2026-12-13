@@ -5814,7 +5814,7 @@ public class NotificationsController extends BaseController implements Notificat
                     .setContentIntent(contentIntent)
                     .extend(wearableExtender)
                     .setSortKey(String.valueOf(Long.MAX_VALUE - date))
-                    .setOnlyAlertOnce(isSilent || dialogId != lastDialogId || topicId != lastTopicId)
+                    .setOnlyAlertOnce(isSilent || ExteraConfig.getAlertsOnce() || dialogId != lastDialogId || topicId != lastTopicId)
                     .setCategory(NotificationCompat.CATEGORY_MESSAGE);
 
             if (Build.VERSION.SDK_INT < 31)
@@ -5916,7 +5916,7 @@ public class NotificationsController extends BaseController implements Notificat
                 if (useSummaryNotification) {
                     boolean alertForThisDialog = !isSilent && (dialogKey.story ? chatType == TYPE_STORIES : chatType != TYPE_STORIES && dialogId == lastDialogId && topicId == lastTopicId);
                     builder.setGroupAlertBehavior(alertForThisDialog ? NotificationCompat.GROUP_ALERT_CHILDREN : NotificationCompat.GROUP_ALERT_SUMMARY);
-                    builder.setOnlyAlertOnce(!alertForThisDialog);
+                    builder.setOnlyAlertOnce(!alertForThisDialog || ExteraConfig.getAlertsOnce());
                     builder.setChannelId(validateChannelIdForDialog(dialogId, topicId, dialogKey.story, lastMessageObject, chat != null ? chat.id : 0, chat == null ? dialogId : 0, isChannel, name));
                 } else {
                     setNotificationChannel(mainNotification, builder, useSummaryNotification);
