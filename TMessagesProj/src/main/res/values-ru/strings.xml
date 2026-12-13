@@ -264,6 +264,7 @@
     <string name="RemindDayAt">\'Отправить\' d MMM \'в\' HH:mm</string>
     <string name="RemindDayYearAt">\'Напомнить\' d MMM yyyy \'в\' HH:mm</string>
 <string name="Nocta">Nocta</string>
+<string name="NoctaRestartNotice">Если что-то не работает или не появилось — например, не подключается обход РФ или нет вкладки GitHub — убейте процесс Nocta (свайп из недавних или «Остановить» в настройках приложения) и откройте заново. Настройки Nocta применяются при запуске процесса.</string>
     <string name="GhostMode">Невидимка</string>
     <string name="GhostModeInfo">Отметки о прочтении, набор текста и статус «в сети» не отправляются на серверы Telegram. Пока включено, ты выглядишь офлайн.</string>
     <string name="RuMode">Работать в РФ</string>
