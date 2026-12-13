@@ -23,4 +23,11 @@
     <color name="mGreen500">#4CAF50</color>  
     <color name="mGreen800">#2E7D32</color>   
     <color name="ic_nocta_background">#0B1020</color>
+    <color name="ic_nocta_midnight">#0A0E1A</color>
+    <color name="ic_nocta_violet">#1A1030</color>
+    <color name="ic_nocta_indigo">#131A3A</color>
+    <color name="ic_nocta_obsidian">#101014</color>
+    <color name="ic_nocta_teal">#0C1F1F</color>
+    <color name="ic_nocta_ember">#2A1013</color>
+    <color name="ic_nocta_silver">#20242E</color>
 </resources>
