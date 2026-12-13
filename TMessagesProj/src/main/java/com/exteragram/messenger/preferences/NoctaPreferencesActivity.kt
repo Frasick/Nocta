@@ -49,6 +49,7 @@ class NoctaPreferencesActivity : BasePreferencesActivity() {
 
     override fun fillItems(items: ArrayList<UItem>, adapter: UniversalAdapter) {
         items.add(UItem.asHeader(getString(R.string.Nocta)))
+        items.add(UItem.asShadow(getString(R.string.NoctaRestartNotice)))
 
         items.add(uCheck(NoctaItem.GHOST_MODE, getString(R.string.GhostMode), ghostMode, linkAlias = "ghostMode"))
         items.add(UItem.asShadow(getString(R.string.GhostModeInfo)))
