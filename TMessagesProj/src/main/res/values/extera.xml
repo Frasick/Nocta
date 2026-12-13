@@ -13,7 +13,7 @@
 
 <resources>
     <string name="exteraAppName" translatable="false">Nocta</string>
-    <string name="Preferences">exteraGram Preferences</string>
+    <string name="Preferences">Nocta</string>
 
     <!-- Main Menu -->
     <string name="Links">Links</string>
