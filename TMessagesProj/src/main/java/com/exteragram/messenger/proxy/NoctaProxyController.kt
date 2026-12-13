@@ -62,6 +62,9 @@ object NoctaProxyController {
     private const val REPLENISH_MS = 10 * 60_000L
     private const val LOW_POOL = 4
 
+    /** Shortest wait between two pool runs: a dead pool must recover on its own within a minute. */
+    private const val RETRY_MS = 45_000L
+
     /** Same backend the mtproxy.bar site itself uses. */
     private const val PUBLIC_URL = "https://proxy-public.llimonix.dev/v1/public-proxies"
     private const val SPONSOR_URL = "https://proxy-sponsor.llimonix.dev/v1/site-proxies"
@@ -85,6 +88,7 @@ object NoctaProxyController {
     private var failSince = 0L
     private var lastHealth = 0L
     private var lastFetch = 0L
+    private var lastAttempt = 0L
 
     fun autoSetup() {
         ensureStarted()
@@ -332,17 +336,18 @@ object NoctaProxyController {
             return
         }
         val now = SystemClock.elapsedRealtime()
-        if (!force && now - lastFetch < REPLENISH_MS) {
+        if (!force && now - lastAttempt < RETRY_MS) {
             return
         }
+        lastAttempt = now
         busy = true
-        lastFetch = now
         try {
             val candidates = collect()
             if (candidates.isEmpty()) {
-                log("no candidates")
+                log("no candidates, will retry")
                 return
             }
+            lastFetch = now
             log("checking " + candidates.size)
             verify(candidates)
         } catch (t: Throwable) {
@@ -435,6 +440,10 @@ object NoctaProxyController {
                             failSince = 0L
                             log("no traffic, switching")
                             dropCurrent()
+                            val best = bestOurs()
+                            if (best != null) {
+                                applyProxy(best)
+                            }
                         }
                     }
                     if (now - lastHealth >= HEALTH_MS) {
@@ -443,7 +452,16 @@ object NoctaProxyController {
                             healthCheck()
                         }
                     }
-                    if (aliveCount() < LOW_POOL || now - lastFetch >= REPLENISH_MS) {
+                    val alive = aliveCount()
+                    if (!SharedConfig.isProxyEnabled() && alive > 0) {
+                        // something turned the proxy off behind our back, put it back
+                        val best = bestOurs()
+                        if (best != null) {
+                            log("proxy was off, turning it back on")
+                            applyProxy(best)
+                        }
+                    }
+                    if (alive < LOW_POOL || now - lastFetch >= REPLENISH_MS) {
                         Utilities.globalQueue.postRunnable { refresh(false) }
                     }
                 } else {
@@ -454,6 +472,20 @@ object NoctaProxyController {
             }
             handler.postDelayed(this, 2000)
         }
+    }
+
+    /** Best verified proxy we own, or null when the pool is empty. */
+    private fun bestOurs(): SharedConfig.ProxyInfo? {
+        val controller = ProxyController.getInstance()
+        var best: SharedConfig.ProxyInfo? = null
+        for (info in controller.getProxyList()) {
+            if (NAME == controller.getName(info) && info.available) {
+                if (best == null || info.ping < best.ping) {
+                    best = info
+                }
+            }
+        }
+        return best
     }
 
     private fun aliveCount(): Int {
@@ -510,7 +542,8 @@ object NoctaProxyController {
         } else {
             log("pool empty, refilling")
             controller.saveProxyList()
-            autoSetup()
+            lastAttempt = 0L
+            Utilities.globalQueue.postRunnable { refresh(true) }
         }
     }
 
