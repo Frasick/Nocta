@@ -43,6 +43,7 @@ import com.exteragram.messenger.debug.FreezeMonitor;
 import com.exteragram.messenger.debug.HeapMonitor;
 import com.exteragram.messenger.debug.LoadMonitor;
 import com.exteragram.messenger.icons.IconManager;
+import com.exteragram.messenger.proxy.NoctaProxyController;
 import com.exteragram.messenger.plugins.utils.NativeCrashHandler;
 import com.exteragram.messenger.plugins.PluginsController;
 import com.exteragram.messenger.security.SensitiveRequestConfirmation;
@@ -420,6 +421,7 @@ public class ApplicationLoader extends Application implements Provider {
         AppIconController.fixLauncherIconIfNeeded();
         ProxyRotationController.init();
         ProxyPingController.init();
+        NoctaProxyController.INSTANCE.autoSetup();
 
         // extera debug
         HeapMonitor.init();
