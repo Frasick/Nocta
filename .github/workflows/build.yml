@@ -56,6 +56,9 @@ jobs:
         with:
           packages: platform-tools
 
+      - name: Install icon toolchain
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq librsvg2-bin webp
+
       - name: Install SDK packages
         run: |
           yes | sdkmanager --licenses > /dev/null 2>&1 || true
@@ -83,6 +86,9 @@ jobs:
           printf 'APP_ID=%s\nAPP_HASH=%s\nSIGNING_KEY_STORE_PASSWORD=%s\nSIGNING_KEY_ALIAS=%s\nSIGNING_KEY_PASSWORD=%s\nMAPS_V2_API=\n' \
             "$APP_ID" "$APP_HASH" "$KS_PASS" "$KS_ALIAS" "$KS_PASS" >> local.properties
           cat local.properties | sed -e 's/=.*/=***/'
+
+      - name: Generate icon resources
+        run: ./gradlew --no-daemon :TMessagesProj:generateAppIcons
 
       - name: Build
         run: ./gradlew --no-daemon assembleFull${ABI^}Release --stacktrace
