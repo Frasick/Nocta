@@ -11688,4 +11688,6 @@
         <string name="NoctaDeveloper">For developers</string>
     <string name="NoctaLogs">Write logs</string>
     <string name="NoctaLogsInfo">Writes a detailed log into the app folder. Turn it off when you are done.</string>
+    <string name="NoctaSoundOnce">One sound per chat</string>
+    <string name="NoctaSoundOnceInfo">If someone sends several messages in a row, only the first one makes a sound.</string>
 </resources>
