@@ -107,6 +107,11 @@ jobs:
             | sed -e 's/^[[:space:]]*//' -e '/^$/d' | awk '!seen[$0]++' | head -n 15 \
             | while IFS= read -r line; do echo "::error title=Gradle::${line}"; done
 
+      - name: Rename apk
+        run: |
+          APK=$(find . -path '*/build/outputs/apk/*' -name '*.apk' | head -n 1)
+          echo "apk: $APK"
+          cp "$APK" "Nocta-${{ github.run_number }}-arm64.apk"
       - name: Publish release
         if: success()
         uses: softprops/action-gh-release@v2
@@ -115,7 +120,7 @@ jobs:
           name: Nocta build ${{ github.run_number }}
           body: 'Nocta arm64 build from commit ${{ github.sha }}'
           prerelease: true
-          files: '**/build/outputs/apk/**/*.apk'
+          files: 'Nocta-*-arm64.apk'
       - name: Upload APK
         if: always()
         uses: actions/upload-artifact@v4
