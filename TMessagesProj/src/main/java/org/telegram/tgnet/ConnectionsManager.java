@@ -21,6 +21,7 @@ import androidx.media3.exoplayer.upstream.DefaultBandwidthMeter;
 
 import com.exteragram.messenger.feed.FeedRequestNormalizer;
 import com.exteragram.messenger.security.SensitivePaymentForms;
+import com.exteragram.messenger.NoctaGhost;
 import com.exteragram.messenger.plugins.hooks.PluginsHooks;
 import com.exteragram.messenger.plugins.PluginsController;
 import com.google.android.gms.tasks.Task;
@@ -475,6 +476,20 @@ public class ConnectionsManager extends BaseController {
         }
         try {
             String requestName = object.getClass().getSimpleName();
+
+            if (NoctaGhost.shouldBlock(requestName)) {
+                if (BuildVars.LOGS_ENABLED) {
+                    FileLog.d("Nocta ghost: blocked " + requestName);
+                }
+                Utilities.stageQueue.postRunnable(() -> {
+                    if (onComplete != null) {
+                        onComplete.run(null, null);
+                    } else if (onCompleteTimestamp != null) {
+                        onCompleteTimestamp.run(null, null, 0);
+                    }
+                });
+                return;
+            }
 
             TLObject modifiedRequest = hooks.executePreRequestHook(requestName, currentAccount, object);
             if (modifiedRequest == null) {
