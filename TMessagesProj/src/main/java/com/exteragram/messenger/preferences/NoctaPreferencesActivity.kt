@@ -13,6 +13,7 @@ package com.exteragram.messenger.preferences
 import android.view.View
 import com.exteragram.messenger.*
 import com.exteragram.messenger.proxy.NoctaProxyController
+import org.telegram.messenger.LocaleController.getString
 import org.telegram.messenger.R
 import org.telegram.ui.Components.UItem
 import org.telegram.ui.Components.UniversalAdapter
