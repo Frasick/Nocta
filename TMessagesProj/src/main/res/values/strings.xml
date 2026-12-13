@@ -11683,4 +11683,6 @@
 <string name="Nocta">Nocta</string>
     <string name="GhostMode">Ghost mode</string>
     <string name="GhostModeInfo">Read receipts, typing indicators and online status are not sent to Telegram servers. You appear offline while this is on.</string>
+    <string name="RuMode">Work in Russia</string>
+    <string name="RuModeInfo">Keeps a pool of public MTProto proxies, checks them, connects to the fastest one and drops the ones that stopped answering. Note: a public proxy operator can see your IP address and connection metadata, but not your messages.</string>
     </resources>
