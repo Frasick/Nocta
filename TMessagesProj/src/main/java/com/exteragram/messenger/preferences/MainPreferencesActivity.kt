@@ -50,6 +50,7 @@ class MainPreferencesActivity : BasePreferencesActivity(), NotificationCenter.No
         APPEARANCE_CATEGORY,
         CHATS_CATEGORY,
         PLUGINS_CATEGORY,
+        NOCTA_CATEGORY,
         OTHER_CATEGORY,
         CHANNEL,
         FORUM,
@@ -92,6 +93,7 @@ class MainPreferencesActivity : BasePreferencesActivity(), NotificationCenter.No
         items.add(uButton(PreferenceItem.APPEARANCE_CATEGORY, getString(R.string.Appearance), R.drawable.msg_theme, linkAlias = "appearance"))
         items.add(uButton(PreferenceItem.CHATS_CATEGORY, getString(R.string.SearchAllChatsShort), R.drawable.msg_discussion, linkAlias = "chats"))
         items.addIf(PluginsController.isPluginEngineSupported(), uButton(PreferenceItem.PLUGINS_CATEGORY, getString(R.string.Plugins), R.drawable.msg_plugins, linkAlias = "plugins"))
+        items.add(uButton(PreferenceItem.NOCTA_CATEGORY, getString(R.string.Nocta), R.drawable.msg_fave, linkAlias = "nocta"))
         items.add(uButton(PreferenceItem.OTHER_CATEGORY, getString(R.string.LocalOther), R.drawable.msg_fave, linkAlias = "other"))
         items.add(UItem.asShadow())
 
@@ -121,6 +123,7 @@ class MainPreferencesActivity : BasePreferencesActivity(), NotificationCenter.No
             PreferenceItem.APPEARANCE_CATEGORY -> presentFragment(AppearancePreferencesActivity())
             PreferenceItem.CHATS_CATEGORY -> presentFragment(ChatsPreferencesActivity())
             PreferenceItem.PLUGINS_CATEGORY -> presentFragment(PluginsActivity())
+            PreferenceItem.NOCTA_CATEGORY -> presentFragment(NoctaPreferencesActivity())
             PreferenceItem.OTHER_CATEGORY -> presentFragment(OtherPreferencesActivity())
             PreferenceItem.CHANNEL -> messagesController.openByUserName(CHANNEL_USERNAME, this, 1)
             PreferenceItem.FORUM -> messagesController.openByUserName(FORUM_USERNAME, this, 1)
