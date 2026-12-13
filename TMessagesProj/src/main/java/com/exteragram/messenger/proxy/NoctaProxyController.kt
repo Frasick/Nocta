@@ -12,6 +12,7 @@ package com.exteragram.messenger.proxy
 
 import com.exteragram.messenger.ruMode
 import com.exteragram.messenger.utils.network.ExteraHttpClient
+import okhttp3.Dns
 import okhttp3.Request
 import org.telegram.messenger.AndroidUtilities
 import org.telegram.messenger.ApplicationLoader
@@ -24,6 +25,8 @@ import org.telegram.messenger.Utilities
 import org.telegram.tgnet.ConnectionsManager
 import org.telegram.tgnet.RequestTimeDelegate
 import org.telegram.utils.proxy.ProxySettings
+import java.net.InetAddress
+import java.net.UnknownHostException
 import java.util.concurrent.atomic.AtomicBoolean
 import java.util.concurrent.atomic.AtomicInteger
 import android.os.Handler
@@ -46,15 +49,63 @@ object NoctaProxyController {
     private const val CHECK_TIMEOUT_MS = 12_000L
 
     private val FEEDS = arrayOf(
+        // freshest list: ~900 checked proxies, refreshed every hour
+        "https://raw.githubusercontent.com/tgmtproxy/telegram-mtproto-proxy-list/main/proxies.txt",
         "https://raw.githubusercontent.com/0xRadikal/Free-Telegram-Proxy/main/top50.txt",
         "https://mtpro.xyz/api/?type=mtproto",
-        "https://raw.githubusercontent.com/hookzof/socks5_list/master/tg/mtproto.json",
-        "https://raw.githubusercontent.com/tgmtproxy/telegram-mtproto-proxy-list/main/proxies.txt"
+        // t.me resolves in the same places Telegram itself works
+        "https://t.me/s/MTProtoProxyList",
+        "https://t.me/s/mtproxyfree"
     )
 
     private val LINK = Regex("""[?&]server=([^&\s]+)[^\s]*?[?&]port=(\d+)[^\s]*?[?&]secret=([A-Za-z0-9_\-+/=]+)""")
     private val JSON_ENTRY = Regex(""""host"\s*:\s*"([^"]+)"\s*,\s*"port"\s*:\s*(\d+)\s*,\s*"secret"\s*:\s*"([^"]+)"""")
     private val TRIPLE = Regex("""(?m)^\s*([A-Za-z0-9.\-]+)\s*:\s*(\d{1,5})\s*:\s*([A-Za-z0-9_\-+/=]{16,})\s*$""")
+
+    /**
+     * Some carriers and providers kill DNS for GitHub, so the feeds cannot be resolved at all.
+     * Fall back to DNS-over-HTTPS asked from a bare IP, which needs no resolver at all.
+     */
+    private val feedClient by lazy {
+        ExteraHttpClient.client.newBuilder()
+            .dns(object : Dns {
+                override fun lookup(hostname: String): List<InetAddress> {
+                    try {
+                        return Dns.SYSTEM.lookup(hostname)
+                    } catch (e: UnknownHostException) {
+                        val ip = dohLookup(hostname) ?: throw e
+                        return listOf(InetAddress.getByName(ip))
+                    }
+                }
+            })
+            .build()
+    }
+
+    private fun dohLookup(hostname: String): String? {
+        val endpoints = arrayOf(
+            "https://1.1.1.1/dns-query?type=A&name=",
+            "https://8.8.8.8/resolve?type=A&name="
+        )
+        for (endpoint in endpoints) {
+            try {
+                val request = Request.Builder()
+                    .url(endpoint + hostname)
+                    .header("Accept", "application/dns-json")
+                    .header("User-Agent", "Nocta")
+                    .build()
+                ExteraHttpClient.client.newCall(request).execute().use { response ->
+                    val body = if (response.isSuccessful) response.body?.string() else null
+                    val ip = body?.let { Regex(""""(\d{1,3}(?:\.\d{1,3}){3})"""").find(it)?.groupValues?.get(1) }
+                    if (!ip.isNullOrEmpty()) {
+                        return ip
+                    }
+                }
+            } catch (t: Throwable) {
+                FileLog.e(t)
+            }
+        }
+        return null
+    }
 
     @Volatile
     private var busy = false
@@ -88,7 +139,7 @@ object NoctaProxyController {
         for (url in FEEDS) {
             val body = try {
                 val request = Request.Builder().url(url).header("User-Agent", "Nocta").build()
-                ExteraHttpClient.client.newCall(request).execute().use { response ->
+                feedClient.newCall(request).execute().use { response ->
                     if (response.isSuccessful) response.body?.string() else null
                 }
             } catch (t: Throwable) {
@@ -96,7 +147,7 @@ object NoctaProxyController {
                 null
             }
             if (!body.isNullOrEmpty()) {
-                builder.append('\n').append(body)
+                builder.append('\n').append(decode(body))
             }
         }
         val text = builder.toString()
@@ -144,7 +195,23 @@ object NoctaProxyController {
         for (match in TRIPLE.findAll(text)) {
             take(match.groupValues[1], match.groupValues[2], match.groupValues[3])
         }
-        return result
+        // pick a different slice of the list on every run instead of the same dead head
+        result.shuffle()
+        return result.take(MAX_CANDIDATES)
+    }
+
+    /** tg:// links come percent-encoded from t.me pages. */
+    private fun decode(text: String): String {
+        if (!text.contains('%') && !text.contains("&amp;")) {
+            return text
+        }
+        return text
+            .replace("&amp;", "&")
+            .replace("%3A", ":").replace("%3a", ":")
+            .replace("%2F", "/").replace("%2f", "/")
+            .replace("%3F", "?").replace("%3f", "?")
+            .replace("%3D", "=").replace("%3d", "=")
+            .replace("%26", "&")
     }
 
     private fun check(candidates: List<SharedConfig.ProxyInfo>) {
