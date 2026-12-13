@@ -41,7 +41,7 @@ class NoctaPreferencesActivity : BasePreferencesActivity() {
         items.add(UItem.asShadow(getString(R.string.RuModeInfo)))
 
         items.add(UItem.asHeader(getString(R.string.NoctaDeveloper)))
-        items.add(uCheck(NoctaItem.LOGS, getString(R.string.NoctaLogs), ExteraConfig.getLogging(), linkAlias = "noctaLogs"))
+        items.add(uCheck(NoctaItem.LOGS, getString(R.string.NoctaLogs), getLogging(), linkAlias = "noctaLogs"))
         items.add(UItem.asShadow(getString(R.string.NoctaLogsInfo)))
     }
 
@@ -56,7 +56,7 @@ class NoctaPreferencesActivity : BasePreferencesActivity() {
                 ruMode = it
                 if (it) NoctaProxyController.autoSetup()
             }
-            NoctaItem.LOGS -> toggleBooleanSettingAndRefresh(item) { ExteraConfig.setLogging(it) }
+            NoctaItem.LOGS -> toggleBooleanSettingAndRefresh(item) { setLogging(it) }
         }
     }
 }
