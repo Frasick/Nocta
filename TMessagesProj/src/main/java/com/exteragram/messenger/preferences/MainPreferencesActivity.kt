@@ -88,7 +88,7 @@ class MainPreferencesActivity : BasePreferencesActivity(), NotificationCenter.No
     override fun fillItems(items: ArrayList<UItem>, adapter: UniversalAdapter) {
         items.add(UItem.asCustomShadow(headerSettingsCell, 198).setId(PreferenceItem.HEADER_CELL.id))
 
-        items.add(uButton(PreferenceItem.NOCTA_CATEGORY, getString(R.string.Nocta), R.drawable.menu_night_mode_24, linkAlias = "nocta"))
+        items.add(uButton(PreferenceItem.NOCTA_CATEGORY, getString(R.string.Nocta), R.drawable.ic_nocta_row, linkAlias = "nocta"))
         items.add(UItem.asShadow())
         items.add(UItem.asHeader(getString(R.string.Categories)))
         items.add(uButton(PreferenceItem.GENERAL_CATEGORY, getString(R.string.General), R.drawable.msg_media, linkAlias = "general"))
