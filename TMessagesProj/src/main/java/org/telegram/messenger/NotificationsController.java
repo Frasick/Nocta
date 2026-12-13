@@ -4988,6 +4988,26 @@ public class NotificationsController extends BaseController implements Notificat
         return AppUtils.getNotificationColor();
     }
 
+    /** Chats that already pinged in the last seconds, so a repeat does not sound again. */
+    private static final android.util.LongSparseArray<Long> noctaAlertTimes = new android.util.LongSparseArray<>();
+    private static final long NOCTA_ALERT_WINDOW = 15000;
+
+    private static long noctaAlertKey(long dialogId, long topicId) {
+        return dialogId ^ (topicId * 31L);
+    }
+
+    private boolean noctaAlertedRecently(long dialogId, long topicId) {
+        final Long time = noctaAlertTimes.get(noctaAlertKey(dialogId, topicId));
+        return time != null && System.currentTimeMillis() - time < NOCTA_ALERT_WINDOW;
+    }
+
+    private void noctaRememberAlert(long dialogId, long topicId) {
+        if (noctaAlertTimes.size() > 64) {
+            noctaAlertTimes.clear();
+        }
+        noctaAlertTimes.put(noctaAlertKey(dialogId, topicId), System.currentTimeMillis());
+    }
+
     private boolean noctaHasActiveNotification(int id) {
         if (Build.VERSION.SDK_INT < 23) {
             return false;
@@ -5832,10 +5852,20 @@ public class NotificationsController extends BaseController implements Notificat
                     .setOnlyAlertOnce(isSilent || ExteraConfig.getAlertsOnce() || dialogId != lastDialogId || topicId != lastTopicId)
                     .setCategory(NotificationCompat.CATEGORY_MESSAGE);
 
-        if (ExteraConfig.getAlertsOnce() && !isSilent && noctaHasActiveNotification(internalId)) {
-            builder.setSilent(true);
-            builder.setOnlyAlertOnce(true);
-        }
+            if (ExteraConfig.getAlertsOnce() && !isSilent) {
+                if (noctaHasActiveNotification(internalId) || noctaAlertedRecently(dialogId, topicId)) {
+                    builder.setSilent(true);
+                    builder.setOnlyAlertOnce(true);
+                    if (BuildVars.LOGS_ENABLED) {
+                        FileLog.d("Nocta notifications: " + dialogId + " stays quiet");
+                    }
+                } else {
+                    noctaRememberAlert(dialogId, topicId);
+                    if (BuildVars.LOGS_ENABLED) {
+                        FileLog.d("Nocta notifications: " + dialogId + " pings once");
+                    }
+                }
+            }
 
             if (Build.VERSION.SDK_INT < 31)
                 builder.setColor(getNotificationColor());
