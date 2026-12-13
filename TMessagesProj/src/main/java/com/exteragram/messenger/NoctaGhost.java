@@ -40,7 +40,16 @@ public final class NoctaGhost {
         return requestName.endsWith("setTyping") || requestName.endsWith("setEncryptedTyping");
     }
 
-    public static boolean blockRead(String requestName) {
+    /** Read receipts that expect messages.affectedMessages as the reply. */
+    public static boolean readNeedsAffected(String requestName) {
+        if (requestName == null || !enabled() || requestName.contains("channels_")) {
+            return false;
+        }
+        return requestName.endsWith("readHistory") || requestName.endsWith("readMessageContents");
+    }
+
+    /** Read receipts whose callers ignore the answer: drop them silently, no wrong type can leak. */
+    public static boolean readSilent(String requestName) {
         if (requestName == null || !enabled()) {
             return false;
         }
