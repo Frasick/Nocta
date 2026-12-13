@@ -11662,6 +11662,13 @@ public class ProfileActivity extends BaseFragment implements NotificationCenter.
                 infoEndRow = rowCount - 1;
                 infoSectionRow = rowCount++;
 
+                if (user != null && user.id == getUserConfig().getClientUserId()
+                        && ExteraConfig.getShowGithubContributions() && !TextUtils.isEmpty(ExteraConfig.getGithubUsername())
+                        && githubRow < 0) {
+                    githubRow = rowCount++;
+                    githubSectionRow = rowCount++;
+                }
+
                 if (user != null && user.linked_community_id != 0) {
                     linkedCommunityRow = rowCount++;
                     linkedCommunityDividerRow = rowCount++;
