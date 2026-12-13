@@ -88,8 +88,8 @@ jobs:
             -alias "$KS_ALIAS" -keyalg RSA -keysize 2048 -validity 10000 \
             -dname "CN=Nocta, O=Nocta, C=RU"
           printf 'APP_ID=%s\nAPP_HASH=%s\nSIGNING_KEY_STORE_PASSWORD=%s\nSIGNING_KEY_ALIAS=%s\nSIGNING_KEY_PASSWORD=%s\nMAPS_V2_API=\n' \
-            "$APP_ID" "$APP_HASH" "$KS_PASS" "$KS_ALIAS" "$KS_PASS" >> local.properties
-          cat local.properties | sed -e 's/=.*/=***/'
+            "$APP_ID" "$APP_HASH" "$KS_PASS" "$KS_ALIAS" "$KS_PASS" >> API_KEYS
+          cat API_KEYS | sed -e 's/=.*/=***/'
 
       - name: Generate icon resources
         run: ./gradlew --no-daemon :TMessagesProj:generateAppIcons
