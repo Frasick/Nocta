@@ -2422,14 +2422,6 @@ public class SharedMediaLayout extends FrameLayout implements Theme.Colorable, N
             };
             updateGiftsPaddingTop();
 
-            if (dialog_id == UserConfig.getInstance(profileActivity.getCurrentAccount()).getClientUserId()
-                    && ExteraConfig.getShowGithubContributions()
-                    && !TextUtils.isEmpty(ExteraConfig.getGithubUsername())) {
-                noctaGithubPage = new GithubContributionsPage(context);
-                updateNoctaGithubPaddingTop();
-                FileLog.d("Nocta github: page created for " + ExteraConfig.getGithubUsername());
-            }
-
             boolean isSelfStories = dialog_id == UserConfig.getInstance(profileActivity.getCurrentAccount()).getClientUserId();
             var existingCollections = getStoriesController().getStoryAlbumsList(dialog_id, false);
             boolean hasCollections = existingCollections != null && !existingCollections.collections.isEmpty();
@@ -3561,6 +3553,17 @@ public class SharedMediaLayout extends FrameLayout implements Theme.Colorable, N
             mediaPages[a].listView.setAnimateEmptyView(true, RecyclerListView.EMPTY_VIEW_ANIMATION_TYPE_ALPHA);
 
             mediaPages[a].scrollHelper = new RecyclerAnimationScrollHelper(mediaPages[a].listView, mediaPages[a].layoutManager);
+        }
+
+        if (dialog_id == UserConfig.getInstance(profileActivity.getCurrentAccount()).getClientUserId()
+                && ExteraConfig.getShowGithubContributions()
+                && !TextUtils.isEmpty(ExteraConfig.getGithubUsername())) {
+            // Nocta: the contributions tab of your own profile
+            noctaGithubPage = new GithubContributionsPage(context);
+            updateNoctaGithubPaddingTop();
+            if (BuildVars.LOGS_ENABLED) {
+                FileLog.d("Nocta github: page for " + ExteraConfig.getGithubUsername());
+            }
         }
 
         if (storiesContainer != null) {
