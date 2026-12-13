@@ -24,6 +24,7 @@ class NoctaPreferencesActivity : BasePreferencesActivity() {
     enum class NoctaItem {
         GHOST_MODE,
         RU_MODE,
+        SOUND_ONCE,
         LOGS;
 
         val id: Int = ordinal + 1
@@ -39,6 +40,9 @@ class NoctaPreferencesActivity : BasePreferencesActivity() {
 
         items.add(uCheck(NoctaItem.RU_MODE, getString(R.string.RuMode), ruMode, linkAlias = "ruMode"))
         items.add(UItem.asShadow(getString(R.string.RuModeInfo)))
+
+        items.add(uCheck(NoctaItem.SOUND_ONCE, getString(R.string.NoctaSoundOnce), alertsOnce, linkAlias = "noctaSoundOnce"))
+        items.add(UItem.asShadow(getString(R.string.NoctaSoundOnceInfo)))
 
         items.add(UItem.asHeader(getString(R.string.NoctaDeveloper)))
         items.add(uCheck(NoctaItem.LOGS, getString(R.string.NoctaLogs), getLogging(), linkAlias = "noctaLogs"))
@@ -56,6 +60,7 @@ class NoctaPreferencesActivity : BasePreferencesActivity() {
                 ruMode = it
                 if (it) NoctaProxyController.autoSetup()
             }
+            NoctaItem.SOUND_ONCE -> toggleBooleanSettingAndRefresh(item) { alertsOnce = it }
             NoctaItem.LOGS -> toggleBooleanSettingAndRefresh(item) { setLogging(it) }
         }
     }
