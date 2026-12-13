@@ -266,4 +266,6 @@
 <string name="Nocta">Nocta</string>
     <string name="GhostMode">Невидимка</string>
     <string name="GhostModeInfo">Отметки о прочтении, набор текста и статус «в сети» не отправляются на серверы Telegram. Пока включено, ты выглядишь офлайн.</string>
+    <string name="RuMode">Работать в РФ</string>
+    <string name="RuModeInfo">Держит пул публичных MTProto-прокси, проверяет их, подключается к самому быстрому и удаляет те, что перестали отвечать. Важно: владелец публичного прокси видит твой IP и метаданные соединения, но не переписку.</string>
     </resources>
