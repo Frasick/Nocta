@@ -23,6 +23,7 @@ import org.telegram.messenger.AndroidUtilities
 import org.telegram.messenger.ApplicationLoader
 import org.telegram.messenger.FileLog
 import org.telegram.messenger.MessagesController
+import org.telegram.messenger.NotificationCenter
 import org.telegram.messenger.SharedConfig
 import org.telegram.messenger.UserConfig
 import org.telegram.messenger.Utilities
@@ -69,6 +70,8 @@ object NoctaProxyController {
         "https://raw.githubusercontent.com/tgmtproxy/telegram-mtproto-proxy-list/main/proxies.txt",
         "https://raw.githubusercontent.com/0xRadikal/Free-Telegram-Proxy/main/top50.txt"
     )
+
+    private val IPV4 = Regex("""^\d{1,3}(?:\.\d{1,3}){3}$""")
 
     private val LINK = Regex("""[?&]server=([^&\s]+)[^\s]*?[?&]port=(\d+)[^\s]*?[?&]secret=([A-Za-z0-9_\-+/=]+)""")
     private val JSON_ENTRY = Regex(""""host"\s*:\s*"([^"]+)"\s*,\s*"port"\s*:\s*(\d+)\s*,\s*"secret"\s*:\s*"([^"]+)"""")
@@ -205,12 +208,25 @@ object NoctaProxyController {
             }
         }
 
-        for (url in arrayOf(PUBLIC_URL, SPONSOR_URL)) {
-            val body = httpGet(url) ?: continue
-            val plain = decrypt(body)
+        // the front page list marks every entry online / unstable / offline, keep only online
+        val sponsorBody = httpGet(SPONSOR_URL)
+        if (sponsorBody != null) {
+            val plain = decrypt(sponsorBody)
             if (plain != null) {
-                parseJson(plain, add)
-                log("source " + url.substringAfter("/v1/") + " -> " + result.size)
+                parseJson(plain, true, add)
+                log("mtproxy.bar online -> " + result.size)
+            }
+        }
+
+        // extra seeds; the site does not publish a status for these, so they are verified by us
+        if (result.size < CHECK_BATCH) {
+            val publicBody = httpGet(PUBLIC_URL)
+            if (publicBody != null) {
+                val plain = decrypt(publicBody)
+                if (plain != null) {
+                    parseJson(plain, false, add)
+                    log("mtproxy.bar public -> " + result.size)
+                }
             }
         }
 
@@ -245,12 +261,21 @@ object NoctaProxyController {
         }
     }
 
-    private fun parseJson(text: String, add: (String, String, String) -> Unit) {
+    private fun parseJson(text: String, onlineOnly: Boolean, add: (String, String, String) -> Unit) {
         try {
             val array = JSONArray(text)
             for (i in 0 until array.length()) {
                 val item = array.optJSONObject(i) ?: continue
-                add(item.optString("host"), item.optString("port"), item.optString("secret"))
+                if (onlineOnly) {
+                    val status = item.optString("status")
+                    if (status.isNotEmpty() && !"online".equals(status, ignoreCase = true)) {
+                        continue
+                    }
+                }
+                val host = item.optString("host").ifEmpty { item.optString("server") }
+                val port = item.optInt("port", 0)
+                val portText = if (port > 0) port.toString() else item.optString("port")
+                add(host, portText, item.optString("secret"))
             }
         } catch (t: Throwable) {
             FileLog.e(t)
@@ -314,7 +339,9 @@ object NoctaProxyController {
         val controller = ProxyController.getInstance()
         val tracked = ArrayList<SharedConfig.ProxyInfo>()
         for (candidate in candidates) {
-            tracked.add(controller.addProxy(candidate))
+            val stored = controller.addProxy(candidate)
+            controller.setName(stored, NAME)
+            tracked.add(stored)
         }
         val pending = AtomicInteger(tracked.size)
         val done = AtomicBoolean(false)
@@ -477,6 +504,8 @@ object NoctaProxyController {
             info.settings.toSharedPreferences(editor)
             editor.apply()
             ProxyController.getInstance().setCurrentProxy(info)
+            NotificationCenter.getGlobalInstance().postNotificationName(NotificationCenter.proxySettingsChanged)
+            NotificationCenter.getGlobalInstance().postNotificationName(NotificationCenter.proxyChangedByRotation)
             ConnectionsManager.setProxySettings(true, info.settings)
             SharedConfig.proxyRotationEnabled = false
             AndroidUtilities.runOnUIThread {
