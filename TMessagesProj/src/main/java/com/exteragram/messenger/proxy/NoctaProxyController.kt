@@ -148,7 +148,6 @@ object NoctaProxyController {
                         return ip
                     }
                 }
-                }
             } catch (t: Throwable) {
                 FileLog.e(t)
             }
