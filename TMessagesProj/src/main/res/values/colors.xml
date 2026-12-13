@@ -22,4 +22,5 @@
     <color name="mGreen200">#A5D6A7</color>  
     <color name="mGreen500">#4CAF50</color>  
     <color name="mGreen800">#2E7D32</color>   
+    <color name="ic_nocta_background">#0B1020</color>
 </resources>
