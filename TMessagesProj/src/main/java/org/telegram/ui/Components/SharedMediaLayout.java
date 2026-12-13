@@ -4723,7 +4723,7 @@ public class SharedMediaLayout extends FrameLayout implements Theme.Colorable, N
             if (lastVisiblePosition + 1 >= profileActivity.getMessagesController().getSavedMessagesController().getLoadedCount()) {
                 profileActivity.getMessagesController().getSavedMessagesController().loadDialogs(false);
             }
-        } else if (mediaPage.selectedType != TAB_RECOMMENDED_CHANNELS && mediaPage.selectedType != TAB_SAVED_MESSAGES && mediaPage.selectedType != TAB_BOT_PREVIEWS && mediaPage.selectedType != TAB_GIFTS) {
+        } else if (mediaPage.selectedType != TAB_RECOMMENDED_CHANNELS && mediaPage.selectedType != TAB_SAVED_MESSAGES && mediaPage.selectedType != TAB_BOT_PREVIEWS && mediaPage.selectedType != TAB_GIFTS && mediaPage.selectedType != TAB_NOCTA_GITHUB) {
             final int threshold;
             if (mediaPage.selectedType == 0) {
                 threshold = 3;
@@ -4794,6 +4794,9 @@ public class SharedMediaLayout extends FrameLayout implements Theme.Colorable, N
     }
 
     private void loadFromStart(int selectedType) {
+        if (selectedType < 0 || selectedType >= sharedMediaData.length) {
+            return;
+        }
         int type;
         if (selectedType == 0) {
             type = MEDIA_PHOTOVIDEO;
@@ -7454,6 +7457,8 @@ public class SharedMediaLayout extends FrameLayout implements Theme.Colorable, N
             } else if (mediaPages[a].selectedType == TAB_BOT_PREVIEWS) {
 
             } else if (mediaPages[a].selectedType == TAB_GIFTS) {
+
+            } else if (mediaPages[a].selectedType == TAB_NOCTA_GITHUB) {
 
             } else {
                 int type = mediaPages[a].selectedType;
