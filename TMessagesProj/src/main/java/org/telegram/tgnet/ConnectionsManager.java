@@ -477,17 +477,21 @@ public class ConnectionsManager extends BaseController {
         try {
             String requestName = object.getClass().getSimpleName();
 
-            if (NoctaGhost.shouldBlock(requestName)) {
+            if (NoctaGhost.blockTyping(requestName)) {
                 if (BuildVars.LOGS_ENABLED) {
-                    FileLog.d("Nocta ghost: blocked " + requestName);
+                    FileLog.d("Nocta ghost: typing dropped " + requestName);
                 }
-                Utilities.stageQueue.postRunnable(() -> {
-                    if (onComplete != null) {
-                        onComplete.run(null, null);
-                    } else if (onCompleteTimestamp != null) {
-                        onCompleteTimestamp.run(null, null, 0);
-                    }
-                });
+                return;
+            }
+            NoctaGhost.rewriteOffline(object);
+            if (NoctaGhost.blockRead(requestName)) {
+                if (BuildVars.LOGS_ENABLED) {
+                    FileLog.d("Nocta ghost: read faked " + requestName);
+                }
+                final TLRPC.TL_messages_affectedMessages fakeAffected = NoctaGhost.fakeAffected();
+                if (onComplete != null) {
+                    Utilities.stageQueue.postRunnable(() -> onComplete.run(fakeAffected, null));
+                }
                 return;
             }
 
