@@ -70,8 +70,8 @@ jobs:
 
       - name: Configure signing and keys
         env:
-          S_APP_ID: ${{ secrets.APP_ID }}
-          S_APP_HASH: ${{ secrets.APP_HASH }}
+          S_APP_ID: ${{ vars.APP_ID || secrets.APP_ID }}
+          S_APP_HASH: ${{ vars.APP_HASH || secrets.APP_HASH }}
           S_KS_PASS: ${{ secrets.KEYSTORE_PASSWORD }}
           S_KS_ALIAS: ${{ secrets.KEYSTORE_ALIAS }}
         run: |
