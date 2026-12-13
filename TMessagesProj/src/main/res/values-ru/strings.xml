@@ -287,4 +287,17 @@
     <string name="NoctaSearchHistoryCount">%1$s запросов</string>
     <string name="NoctaSearchHistoryClear">Стереть историю</string>
     <string name="NoctaSearchHistoryCopied">Скопировано</string>
+    <string name="NoctaClearReactions">Удалить мои реакции</string>
+    <string name="NoctaClearReactionsInfo">Nocta пройдёт по этому чату и снимет поставленные вами реакции. В любой момент можно остановить.</string>
+    <string name="NoctaClearReactionsSpeed">Скорость</string>
+    <string name="NoctaClearReactions500">Последние 500 сообщений</string>
+    <string name="NoctaClearReactions2000">Последние 2000 сообщений</string>
+    <string name="NoctaClearReactionsAll">Вся история</string>
+    <string name="NoctaClearReactionsSlow">Медленно</string>
+    <string name="NoctaClearReactionsNormal">Обычно</string>
+    <string name="NoctaClearReactionsFast">Быстро</string>
+    <string name="NoctaClearReactionsScanning">Проверяем</string>
+    <string name="NoctaClearReactionsClearing">Снимаем</string>
+    <string name="NoctaClearReactionsDone">Реакции сняты</string>
+    <string name="NoctaClearReactionsNothing">Ничего не найдено</string>
 </resources>
