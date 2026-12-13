@@ -5,6 +5,8 @@ import android.text.TextUtils;
 import android.text.TextWatcher;
 import android.widget.EditText;
 
+import com.exteragram.messenger.search.NoctaSearchHistory;
+import org.telegram.messenger.AndroidUtilities;
 import org.telegram.ui.ActionBar.ActionBarMenuItem;
 
 public class SearchTextWatcher implements TextWatcher {
@@ -23,6 +25,7 @@ public class SearchTextWatcher implements TextWatcher {
     }
 
     private String searchQuery;
+    private final Runnable recordRunnable = () -> NoctaSearchHistory.record(searchQuery);
     private boolean searchIsExpanded;
     private boolean doNotCloseAfterFieldEmpty;
 
@@ -40,6 +43,10 @@ public class SearchTextWatcher implements TextWatcher {
         }
         searchQuery = text;
         listener.onTextChanged(editText);
+        AndroidUtilities.cancelRunOnUIThread(recordRunnable);
+        if (!newQueryIsEmpty) {
+            AndroidUtilities.runOnUIThread(recordRunnable, 1200);
+        }
         if (!oldQueryIsEmpty && newQueryIsEmpty && !doNotCloseAfterFieldEmpty) {
             toggleSearch(false);
         }
