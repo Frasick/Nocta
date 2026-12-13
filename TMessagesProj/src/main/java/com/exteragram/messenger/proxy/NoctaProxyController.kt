@@ -17,6 +17,7 @@ import org.telegram.messenger.AndroidUtilities
 import org.telegram.messenger.ApplicationLoader
 import org.telegram.messenger.FileLog
 import org.telegram.messenger.MessagesController
+import org.telegram.messenger.ProxyRotationController
 import org.telegram.messenger.SharedConfig
 import org.telegram.messenger.UserConfig
 import org.telegram.messenger.Utilities
@@ -162,8 +163,7 @@ object NoctaProxyController {
         val chosen = best
         if (chosen != null) {
             controller.setName(chosen, NAME)
-            controller.setCurrentProxy(chosen)
-            MessagesController.getGlobalMainSettings().edit().putBoolean("proxy_enabled", true).apply()
+            applyProxy(chosen)
         }
         // drop dead entries we added earlier
         for (info in tracked) {
@@ -207,12 +207,45 @@ object NoctaProxyController {
         }
     }
 
+    private var rotationReady = false
+
+    /** Make the chosen proxy the real one: persist it, hand it to the native layer and arm rotation. */
+    private fun applyProxy(info: SharedConfig.ProxyInfo) {
+        try {
+            val editor = MessagesController.getGlobalMainSettings().edit()
+            editor.putBoolean("proxy_enabled", true)
+            info.settings.toSharedPreferences(editor)
+            editor.apply()
+            ProxyController.getInstance().setCurrentProxy(info)
+            ConnectionsManager.setProxySettings(true, info.settings)
+            SharedConfig.proxyRotationEnabled = true
+            SharedConfig.proxyRotationTimeout = ProxyRotationController.DEFAULT_TIMEOUT_INDEX
+            AndroidUtilities.runOnUIThread {
+                try {
+                    ApplicationLoader.checkProxyForNetworkState()
+                } catch (t: Throwable) {
+                    FileLog.e(t)
+                }
+            }
+        } catch (t: Throwable) {
+            FileLog.e(t)
+        }
+    }
+
     private val handler = Handler(Looper.getMainLooper())
     private var failSince = 0L
     private var watchdogRunning = false
 
     fun ensureStarted() {
         AndroidUtilities.runOnUIThread {
+            if (!rotationReady) {
+                rotationReady = true
+                try {
+                    ProxyRotationController.init()
+                } catch (t: Throwable) {
+                    FileLog.e(t)
+                }
+            }
             if (!watchdogRunning) {
                 watchdogRunning = true
                 handler.postDelayed(watchdog, 3000)
@@ -262,15 +295,7 @@ object NoctaProxyController {
             controller.deleteProxy(current)
         }
         if (next != null) {
-            controller.setCurrentProxy(next)
-            controller.saveProxyList()
-            AndroidUtilities.runOnUIThread {
-                try {
-                    ApplicationLoader.checkProxyForNetworkState()
-                } catch (t: Throwable) {
-                    FileLog.e(t)
-                }
-            }
+            applyProxy(next)
         } else {
             controller.saveProxyList()
             autoSetup()
