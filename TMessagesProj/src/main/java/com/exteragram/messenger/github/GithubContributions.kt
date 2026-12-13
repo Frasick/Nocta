@@ -163,7 +163,7 @@ object GithubContributions {
         val levels = ArrayList<Int>()
         for (chunk in html.split("<td")) {
             val date = Regex("data-date=\"([^\"]+)\"").find(chunk)?.groupValues?.get(1) ?: continue
-            val level = Regex("data-level=\"(\d)\"").find(chunk)?.groupValues?.get(1)?.toIntOrNull() ?: continue
+            val level = Regex("data-level=\"(\\d)\"").find(chunk)?.groupValues?.get(1)?.toIntOrNull() ?: continue
             dates.add(date)
             levels.add(level)
         }
