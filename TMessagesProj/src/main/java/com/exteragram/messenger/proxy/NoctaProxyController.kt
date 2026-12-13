@@ -143,16 +143,34 @@ object NoctaProxyController {
                     .build()
                 ExteraHttpClient.client.newCall(request).execute().use { response ->
                     val body = if (response.isSuccessful) response.body?.string() else null
-                    val ip = body?.let { Regex(""""(\d{1,3}(?:\.\d{1,3}){3})"""").find(it)?.groupValues?.get(1) }
+                    val ip = body?.let { pickAddress(it) }
                     if (!ip.isNullOrEmpty()) {
                         return ip
                     }
+                }
                 }
             } catch (t: Throwable) {
                 FileLog.e(t)
             }
         }
         return null
+    }
+
+    /** Pull the first A record out of a DNS-over-HTTPS answer. */
+    private fun pickAddress(json: String): String? {
+        return try {
+            val answers = org.json.JSONObject(json).optJSONArray("Answer") ?: return null
+            for (i in 0 until answers.length()) {
+                val item = answers.optJSONObject(i) ?: continue
+                val data = item.optString("data")
+                if (item.optInt("type", 1) == 1 && IPV4.matches(data)) {
+                    return data
+                }
+            }
+            null
+        } catch (t: Throwable) {
+            null
+        }
     }
 
     private fun httpGet(url: String): String? {
