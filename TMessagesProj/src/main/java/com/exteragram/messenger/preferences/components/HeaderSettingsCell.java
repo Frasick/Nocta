@@ -60,13 +60,13 @@ public class HeaderSettingsCell extends LinearLayout implements CustomPreference
         setOrientation(VERTICAL);
         setGravity(Gravity.CENTER);
 
-        Drawable arrow = ContextCompat.getDrawable(context, R.drawable.ic_foreground).mutate();
+        Drawable arrow = ContextCompat.getDrawable(context, R.drawable.ic_nocta_foreground).mutate();
         Theme.ThemeInfo theme = Theme.getActiveTheme();
-        int color = ContextCompat.getColor(context, R.color.ic_background);
+        int color = ContextCompat.getColor(context, R.color.ic_nocta_background);
 
         if (theme.isMonet() && Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
             color = MonetUtils.getColor(theme.isDark() ? "a2_800" : "a1_100");
-            arrow = ContextCompat.getDrawable(context, R.drawable.ic_foreground_solid).mutate();
+            arrow = ContextCompat.getDrawable(context, R.drawable.ic_nocta_foreground).mutate();
             arrow.setColorFilter(new PorterDuffColorFilter(MonetUtils.getColor(theme.isDark() ? "a1_200" : "a1_700"), PorterDuff.Mode.MULTIPLY));
         }
 
