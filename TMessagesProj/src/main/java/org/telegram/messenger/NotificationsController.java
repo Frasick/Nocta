@@ -4988,6 +4988,21 @@ public class NotificationsController extends BaseController implements Notificat
         return AppUtils.getNotificationColor();
     }
 
+    private boolean noctaHasActiveNotification(int id) {
+        if (Build.VERSION.SDK_INT < 23) {
+            return false;
+        }
+        try {
+            for (android.service.notification.StatusBarNotification item : notificationManager.getActiveNotifications()) {
+                if (item.getId() == id) {
+                    return true;
+                }
+            }
+        } catch (Throwable ignore) {
+        }
+        return false;
+    }
+
     private boolean isSilentMessage(MessageObject messageObject) {
         return messageObject.messageOwner.silent || messageObject.isReactionPush;
     }
@@ -5816,6 +5831,11 @@ public class NotificationsController extends BaseController implements Notificat
                     .setSortKey(String.valueOf(Long.MAX_VALUE - date))
                     .setOnlyAlertOnce(isSilent || ExteraConfig.getAlertsOnce() || dialogId != lastDialogId || topicId != lastTopicId)
                     .setCategory(NotificationCompat.CATEGORY_MESSAGE);
+
+        if (ExteraConfig.getAlertsOnce() && !isSilent && noctaHasActiveNotification(internalId)) {
+            builder.setSilent(true);
+            builder.setOnlyAlertOnce(true);
+        }
 
             if (Build.VERSION.SDK_INT < 31)
                 builder.setColor(getNotificationColor());
