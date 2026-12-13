@@ -62,7 +62,11 @@ jobs:
       - name: Install SDK packages
         run: |
           yes | sdkmanager --licenses > /dev/null 2>&1 || true
-          sdkmanager "platforms;android-37" "build-tools;36.0.0" "ndk;29.0.14206865"
+          yes | sdkmanager --licenses --channel=3 > /dev/null 2>&1 || true
+          for pkg in "platform-tools" "platforms;android-37" "build-tools;36.0.0" "ndk;29.0.14206865"; do
+            echo "--- installing $pkg"
+            sdkmanager --channel=3 "$pkg" 2>&1 | tail -3 || echo "::warning::could not install $pkg, Gradle will try"
+          done
 
       - name: Configure signing and keys
         env:
