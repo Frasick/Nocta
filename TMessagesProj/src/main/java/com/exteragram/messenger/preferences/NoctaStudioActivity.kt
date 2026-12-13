@@ -99,12 +99,16 @@ class NoctaStudioActivity : BasePreferencesActivity() {
         }
     }
 
+    private fun setBubbleRadius(value: Int) {
+        SharedConfig.bubbleRadius = value
+        SharedConfig.getPreferences().edit().putInt("bubbleRadius", value).apply()
+    }
+
     private fun applyBubbleRadius(value: Int) {
         if (SharedConfig.bubbleRadius == value) {
             return
         }
-        SharedConfig.bubbleRadius = value
-        SharedConfig.saveConfig()
+        setBubbleRadius(value)
         listView.adapter?.update(true)
     }
 
@@ -212,8 +216,7 @@ class NoctaStudioActivity : BasePreferencesActivity() {
 
     private fun applyPreset(preset: JSONObject?) {
         if (preset == null) return
-        SharedConfig.bubbleRadius = preset.optInt("radius", SharedConfig.bubbleRadius)
-        SharedConfig.saveConfig()
+        setBubbleRadius(preset.optInt("radius", SharedConfig.bubbleRadius))
         removeMessageTail = preset.optBoolean("tail", removeMessageTail)
         avatarCorners = preset.optDouble("corners", avatarCorners.toDouble()).toFloat()
         listView.adapter?.update(true)
