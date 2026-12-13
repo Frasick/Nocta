@@ -97,6 +97,7 @@ import androidx.recyclerview.widget.RecyclerView;
 import androidx.viewpager.widget.ViewPager;
 
 import com.exteragram.messenger.AvatarCornerType;
+import com.exteragram.messenger.search.NoctaSearchHistory;
 import com.exteragram.messenger.ExteraConfig;
 import com.exteragram.messenger.export.ui.ExportPanelCell;
 import com.exteragram.messenger.export.ui.ExportUiHelper;
@@ -3596,6 +3597,7 @@ public class DialogsActivity extends BaseFragment implements NotificationCenter.
                 }
                 if (searchViewPager != null) {
                     searchViewPager.onTextChanged(text);
+            NoctaSearchHistory.record(text == null ? "" : text.toString());
                 }
             }
 
