@@ -273,4 +273,11 @@
     <string name="NoctaLogsInfo">Пишет подробный лог в папку приложения. Выключи, когда закончишь.</string>
     <string name="NoctaSoundOnce">Один звук на чат</string>
     <string name="NoctaSoundOnceInfo">Если в чат приходит несколько сообщений подряд, звук играет только для первого.</string>
+    <string name="NoctaGithub">Контрибуции GitHub</string>
+    <string name="NoctaGithubInfo">Показывает график ваших контрибуций на GitHub в вашем профиле. Введите ник и включите переключатель.</string>
+    <string name="NoctaGithubUsername">Ник на GitHub</string>
+    <string name="NoctaGithubNotSet">не задан</string>
+    <string name="NoctaGithubRefresh">Обновить</string>
+    <string name="NoctaGithubEmpty">Пока нет данных. Нажмите «Обновить».</string>
+    <string name="NoctaGithubYear">%1$s контрибуций за год</string>
 </resources>
