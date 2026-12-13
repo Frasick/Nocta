@@ -134,6 +134,7 @@ import androidx.viewpager.widget.PagerAdapter;
 import androidx.viewpager.widget.ViewPager;
 
 import com.exteragram.messenger.ExteraConfig;
+import com.exteragram.messenger.reactions.NoctaReactionsUi;
 import com.exteragram.messenger.export.ui.ExportActivity;
 import com.exteragram.messenger.player.PlayerLauncher;
 import com.exteragram.messenger.player.mini.MiniPlayerUiHelper;
@@ -1953,6 +1954,7 @@ public class ChatActivity extends BaseFragment implements
 
     private final static int chat_menu_topic_create = 73;
     private final static int chat_menu_topics_panel = 75;
+    private final static int clear_reactions = 77;
 
     private final static int permissions = 90;
     private final static int administrators = 91;
@@ -4289,7 +4291,9 @@ public class ChatActivity extends BaseFragment implements
                         return;
                     }
                     showDialog(AlertsCreator.createTTLAlert(getParentActivity(), currentEncryptedChat, themeDelegate).create());
-                } else if (id == clear_history || id == delete_chat || id == auto_delete_timer) {
+                } else if (id == clear_reactions) {
+            NoctaReactionsUi.show(this);
+        } else if (id == clear_history || id == delete_chat || id == auto_delete_timer) {
                     if (getParentActivity() == null) {
                         return;
                     }
@@ -4884,6 +4888,8 @@ public class ChatActivity extends BaseFragment implements
             if (!isTopic && !ChatObject.isMonoForum(currentChat)) {
                 clearHistoryItem = headerItem.lazilyAddSubItem(clear_history, R.drawable.msg_clear,
                     LocaleController.getString(UserObject.isBotForum(currentUser) ? R.string.ClearAllHistory : R.string.ClearHistory));
+                headerItem.lazilyAddSubItem(clear_reactions, R.drawable.msg_delete,
+                    LocaleController.getString(R.string.NoctaClearReactions));
             }
             boolean addedSettings = false;
             if (!isTopic) {
