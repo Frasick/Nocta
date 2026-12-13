@@ -265,6 +265,22 @@
     <string name="RemindDayYearAt">\'Напомнить\' d MMM yyyy \'в\' HH:mm</string>
 <string name="Nocta">Nocta</string>
 <string name="NoctaRestartNotice">Если что-то не работает или не появилось — например, не подключается обход РФ или нет вкладки GitHub — убейте процесс Nocta (свайп из недавних или «Остановить» в настройках приложения) и откройте заново. Настройки Nocta применяются при запуске процесса.</string>
+    <string name="NoctaStudio">Студия Nocta</string>
+    <string name="NoctaStudioInfo">Пузыри, пресеты, а дальше — шрифты и эффекты.</string>
+    <string name="NoctaStudioBubbles">Пузыри сообщений</string>
+    <string name="NoctaBubbleRadius">Скругление</string>
+    <string name="NoctaBubbleRadiusInfo">Насколько круглые сообщения. Действует сразу во всех чатах.</string>
+    <string name="NoctaBubbleTail">Хвостик у пузыря</string>
+    <string name="NoctaBubbleTailInfo">Указатель сбоку у последнего сообщения в группе.</string>
+    <string name="NoctaPresets">Пресеты</string>
+    <string name="NoctaPresetSave">Сохранить текущий вид</string>
+    <string name="NoctaPresetName">Название пресета</string>
+    <string name="NoctaPresetInfo">Пресет запоминает форму пузырей и скругление аватарок, чтобы переключаться между любимыми видами одним нажатием.</string>
+    <string name="NoctaPresetEmpty">пресетов пока нет</string>
+    <string name="NoctaPresetSaved">Пресет сохранён</string>
+    <string name="NoctaPresetApplied">Пресет применён</string>
+    <string name="NoctaPresetClearAll">Удалить все</string>
+
     <string name="GhostMode">Невидимка</string>
     <string name="GhostModeInfo">Отметки о прочтении, набор текста и статус «в сети» не отправляются на серверы Telegram. Пока включено, ты выглядишь офлайн.</string>
     <string name="RuMode">Работать в РФ</string>
