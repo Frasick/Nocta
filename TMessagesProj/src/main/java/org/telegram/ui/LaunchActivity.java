@@ -92,6 +92,7 @@ import androidx.core.graphics.ColorUtils;
 import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
 
+import com.exteragram.messenger.NoctaGhost;
 import com.exteragram.messenger.proxy.NoctaProxyController;
 import com.exteragram.messenger.messageexport.ChatScreenshotExportBridge;
 import com.exteragram.messenger.ExteraConfig;
@@ -497,6 +498,7 @@ public class LaunchActivity extends BasePermissionsActivity implements INavigati
         ApplicationLoader.postInitApplication();
         IconManager.INSTANCE.awaitInitialization();
         NoctaProxyController.INSTANCE.ensureStarted();
+        NoctaGhost.pushOffline();
         AndroidUtilities.checkDisplaySize(this, getResources().getConfiguration());
         currentAccount = UserConfig.selectedAccount;
         if (!DialogsActivity.dialogsLoaded[currentAccount]) {
