@@ -162,8 +162,8 @@ object GithubContributions {
         val dates = ArrayList<String>()
         val levels = ArrayList<Int>()
         for (chunk in html.split("<td")) {
-            val date = Regex("""data-date="([^"]+)"""").find(chunk)?.groupValues?.get(1) ?: continue
-            val level = Regex("""data-level="(d)"""").find(chunk)?.groupValues?.get(1)?.toIntOrNull() ?: continue
+            val date = Regex("data-date=\"([^\"]+)\"").find(chunk)?.groupValues?.get(1) ?: continue
+            val level = Regex("data-level=\"(\d)\"").find(chunk)?.groupValues?.get(1)?.toIntOrNull() ?: continue
             dates.add(date)
             levels.add(level)
         }
@@ -224,7 +224,10 @@ object GithubContributions {
                     .build()
                 ExteraHttpClient.client.newCall(request).execute().use { response ->
                     val body = if (response.isSuccessful) response.body?.string() else null
-                    val answers = body?.let { org.json.JSONObject(it).optJSONArray("Answer") } ?: continue
+                    val answers = body?.let { org.json.JSONObject(it).optJSONArray("Answer") }
+                    if (answers == null) {
+                        return@use
+                    }
                     for (i in 0 until answers.length()) {
                         val item = answers.optJSONObject(i) ?: continue
                         val data = item.optString("data")
