@@ -24,6 +24,9 @@ import org.telegram.tgnet.ConnectionsManager
 import org.telegram.tgnet.RequestTimeDelegate
 import org.telegram.utils.proxy.ProxySettings
 import java.util.concurrent.atomic.AtomicInteger
+import android.os.Handler
+import android.os.Looper
+import android.os.SystemClock
 
 /**
  * Keeps a small pool of live MTProto proxies fetched from public feeds.
@@ -37,6 +40,7 @@ object NoctaProxyController {
     private const val NAME = "Nocta"
     private const val MAX_KEEP = 6
     private const val MAX_CANDIDATES = 8
+    private const val STALL_MS = 10_000L
 
     private val FEEDS = arrayOf(
         "https://raw.githubusercontent.com/0xRadikal/Free-Telegram-Proxy/main/top50.txt",
@@ -53,6 +57,7 @@ object NoctaProxyController {
             return
         }
         busy = true
+        ensureStarted()
         Utilities.globalQueue.postRunnable {
             try {
                 val feed = fetchFeed()
@@ -199,6 +204,76 @@ object NoctaProxyController {
                     FileLog.e(t)
                 }
             }
+        }
+    }
+
+    private val handler = Handler(Looper.getMainLooper())
+    private var failSince = 0L
+    private var watchdogRunning = false
+
+    fun ensureStarted() {
+        AndroidUtilities.runOnUIThread {
+            if (!watchdogRunning) {
+                watchdogRunning = true
+                handler.postDelayed(watchdog, 3000)
+            }
+        }
+    }
+
+    private val watchdog = object : Runnable {
+        override fun run() {
+            try {
+                if (ruMode) {
+                    val state = ConnectionsManager.getInstance(UserConfig.selectedAccount).connectionState
+                    if (state == ConnectionsManager.ConnectionStateConnected) {
+                        failSince = 0L
+                    } else {
+                        val now = SystemClock.elapsedRealtime()
+                        if (failSince == 0L) {
+                            failSince = now
+                        } else if (now - failSince >= STALL_MS) {
+                            failSince = 0L
+                            rotate()
+                        }
+                    }
+                } else {
+                    failSince = 0L
+                }
+            } catch (t: Throwable) {
+                FileLog.e(t)
+            }
+            handler.postDelayed(this, 3000)
+        }
+    }
+
+    /** No connection for [STALL_MS]: drop the current proxy and try the next one. */
+    private fun rotate() {
+        val controller = ProxyController.getInstance()
+        val current = controller.getCurrentProxy()
+        val pool = ArrayList<SharedConfig.ProxyInfo>()
+        for (info in controller.getProxyList()) {
+            if (NAME == controller.getName(info)) {
+                pool.add(info)
+            }
+        }
+        pool.sortBy { if (it.available) it.ping else Long.MAX_VALUE }
+        val next = pool.firstOrNull { it !== current && it.available }
+        if (current != null && NAME == controller.getName(current)) {
+            controller.deleteProxy(current)
+        }
+        if (next != null) {
+            controller.setCurrentProxy(next)
+            controller.saveProxyList()
+            AndroidUtilities.runOnUIThread {
+                try {
+                    ApplicationLoader.checkProxyForNetworkState()
+                } catch (t: Throwable) {
+                    FileLog.e(t)
+                }
+            }
+        } else {
+            controller.saveProxyList()
+            autoSetup()
         }
     }
 }
