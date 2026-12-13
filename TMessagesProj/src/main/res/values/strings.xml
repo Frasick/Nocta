@@ -11704,4 +11704,17 @@
     <string name="NoctaSearchHistoryCount">%1$s queries</string>
     <string name="NoctaSearchHistoryClear">Clear history</string>
     <string name="NoctaSearchHistoryCopied">Copied</string>
+    <string name="NoctaClearReactions">Remove my reactions</string>
+    <string name="NoctaClearReactionsInfo">Nocta walks through this chat and takes away the reactions you put. You can stop it at any moment.</string>
+    <string name="NoctaClearReactionsSpeed">Speed</string>
+    <string name="NoctaClearReactions500">Last 500 messages</string>
+    <string name="NoctaClearReactions2000">Last 2000 messages</string>
+    <string name="NoctaClearReactionsAll">Whole history</string>
+    <string name="NoctaClearReactionsSlow">Slow</string>
+    <string name="NoctaClearReactionsNormal">Normal</string>
+    <string name="NoctaClearReactionsFast">Fast</string>
+    <string name="NoctaClearReactionsScanning">Scanning</string>
+    <string name="NoctaClearReactionsClearing">Removing</string>
+    <string name="NoctaClearReactionsDone">Reactions removed</string>
+    <string name="NoctaClearReactionsNothing">Nothing found</string>
 </resources>
