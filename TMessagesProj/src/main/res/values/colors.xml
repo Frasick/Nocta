@@ -30,4 +30,6 @@
     <color name="ic_nocta_teal">#0C1F1F</color>
     <color name="ic_nocta_ember">#2A1013</color>
     <color name="ic_nocta_silver">#20242E</color>
+    <color name="ic_nocta_sapphire">#08172B</color>
+    <color name="ic_nocta_ash">#17181C</color>
 </resources>
