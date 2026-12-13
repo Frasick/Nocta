@@ -11681,6 +11681,7 @@
     <string name="FpnvConsentSimSlotValue">SIM %1$d</string>
     <string name="FpnvConsentPhoneNumber">Phone Number</string>
 <string name="Nocta">Nocta</string>
+<string name="NoctaRestartNotice">If something does not work or does not appear — for example, the RU bypass does not connect, or the GitHub tab is missing — kill the Nocta process (swipe it out of recents or press Stop in the app settings) and open it again. Nocta settings apply when the process starts.</string>
     <string name="GhostMode">Ghost mode</string>
     <string name="GhostModeInfo">Read receipts, typing indicators and online status are not sent to Telegram servers. You appear offline while this is on.</string>
     <string name="RuMode">Work in Russia</string>
