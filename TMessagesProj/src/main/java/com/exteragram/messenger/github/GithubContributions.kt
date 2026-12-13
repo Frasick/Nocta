@@ -170,7 +170,7 @@ object GithubContributions {
         if (dates.isEmpty()) {
             return null
         }
-        val total = Regex("""([d,]+)s+contributions? in the last year""").find(html)
+        val total = Regex("([0-9,]+)\\s+contributions? in the last year").find(html)
             ?.groupValues?.get(1)?.replace(",", "")?.toIntOrNull() ?: 0
         return Snapshot(name, total, align(dates, levels), System.currentTimeMillis())
     }
