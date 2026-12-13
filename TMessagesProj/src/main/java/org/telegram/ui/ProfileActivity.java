@@ -2347,6 +2347,15 @@ public class ProfileActivity extends BaseFragment implements NotificationCenter.
         openCommonChats = arguments.getBoolean("open_common", false);
         initialStoryAlbum = arguments.getInt("open_story_album_id", -1);
         hasMainTabs = arguments.getBoolean("hasMainTabs", false);
+        githubData = GithubContributions.INSTANCE.cached();
+        if (ExteraConfig.getShowGithubContributions() && !TextUtils.isEmpty(ExteraConfig.getGithubUsername())) {
+            GithubContributions.INSTANCE.refresh(ExteraConfig.getGithubUsername(), false, snapshot -> AndroidUtilities.runOnUIThread(() -> {
+                githubData = snapshot;
+                if (getParentActivity() != null && listAdapter != null) {
+                    updateListAnimated(false);
+                }
+            }));
+        }
         if (false && !expandPhoto) {
             expandPhoto = arguments.getBoolean("expandPhoto", false);
             if (expandPhoto) {
