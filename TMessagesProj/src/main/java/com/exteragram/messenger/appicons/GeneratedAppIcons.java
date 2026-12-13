@@ -30,6 +30,12 @@ public final class GeneratedAppIcons {
             AppIcon.of("silver", "com.exteragram.messenger.NoctaSilverIcon", "always", 0, "Серебро", 0, null, 0, "Nocta", null, R.color.ic_nocta_silver, true, R.drawable.ic_nocta_eclipse, R.drawable.ic_nocta_eclipse),
             AppIcon.of("sapphire", "com.exteragram.messenger.NoctaSapphireIcon", "always", 0, "Сапфир", 0, null, 0, "Nocta", null, R.color.ic_nocta_sapphire, true, R.drawable.ic_nocta_orbit, R.drawable.ic_nocta_orbit),
             AppIcon.of("ash", "com.exteragram.messenger.NoctaAshIcon", "always", 0, "Пепел", 0, null, 0, "Nocta", null, R.color.ic_nocta_ash, true, R.drawable.ic_nocta_half, R.drawable.ic_nocta_half),
+            AppIcon.of("dusk", "com.exteragram.messenger.NoctaDuskIcon", "always", 0, "Сумерки", 0, null, 0, "Nocta", null, R.color.ic_nocta_dusk, true, R.drawable.ic_nocta_planet, R.drawable.ic_nocta_planet),
+            AppIcon.of("frost", "com.exteragram.messenger.NoctaFrostIcon", "always", 0, "Иней", 0, null, 0, "Nocta", null, R.color.ic_nocta_frost, true, R.drawable.ic_nocta_shooting, R.drawable.ic_nocta_shooting),
+            AppIcon.of("plum", "com.exteragram.messenger.NoctaPlumIcon", "always", 0, "Слива", 0, null, 0, "Nocta", null, R.color.ic_nocta_plum, true, R.drawable.ic_nocta_phases, R.drawable.ic_nocta_phases),
+            AppIcon.of("jade", "com.exteragram.messenger.NoctaJadeIcon", "always", 0, "Нефрит", 0, null, 0, "Nocta", null, R.color.ic_nocta_jade, true, R.drawable.ic_nocta_galaxy, R.drawable.ic_nocta_galaxy),
+            AppIcon.of("sand", "com.exteragram.messenger.NoctaSandIcon", "always", 0, "Песок", 0, null, 0, "Nocta", null, R.color.ic_nocta_sand, true, R.drawable.ic_nocta_clouds, R.drawable.ic_nocta_clouds),
+            AppIcon.of("ruby", "com.exteragram.messenger.NoctaRubyIcon", "always", 0, "Рубин", 0, null, 0, "Nocta", null, R.color.ic_nocta_ruby, true, R.drawable.ic_nocta_nova, R.drawable.ic_nocta_nova),
             AppIcon.of("editor", "com.exteragram.messenger.EditorIcon", "always", R.string.AppIconEditor, null, R.string.AppIconEditorInfo, null, 0, "exteraGram", null, R.mipmap.ic_launcher_editor_background, false, R.mipmap.ic_launcher_editor_foreground, R.drawable.ic_monochrome)
         };
     }
