@@ -11,6 +11,7 @@
 package com.exteragram.messenger.reactions;
 
 import org.telegram.messenger.AndroidUtilities;
+import org.telegram.messenger.FileLog;
 import org.telegram.messenger.MessagesController;
 import org.telegram.tgnet.ConnectionsManager;
 import org.telegram.tgnet.TLRPC;
@@ -54,6 +55,7 @@ public class NoctaReactionsCleaner {
     }
 
     public void start() {
+        FileLog.d("Nocta reactions: start dialog=" + dialogId + " target=" + target + " delay=" + delay);
         requestPage();
     }
 
@@ -76,6 +78,7 @@ public class NoctaReactionsCleaner {
                 return;
             }
             if (error != null || !(response instanceof TLRPC.messages_Messages)) {
+                FileLog.d("Nocta reactions: history failed error=" + (error == null ? "none" : error.text));
                 finish(false);
                 return;
             }
@@ -95,6 +98,7 @@ public class NoctaReactionsCleaner {
                     break;
                 }
             }
+            FileLog.d("Nocta reactions: page size=" + size + " scanned=" + scanned + " found=" + ids.size());
             report(false);
             boolean more = size >= PAGE && (target <= 0 || scanned < target);
             if (more) {
@@ -128,6 +132,8 @@ public class NoctaReactionsCleaner {
         ConnectionsManager.getInstance(account).sendRequest(req, (response, error) -> {
             if (error == null) {
                 cleared++;
+            } else {
+                FileLog.d("Nocta reactions: clear failed msg=" + req.msg_id + " error=" + error.text);
             }
             if (response instanceof TLRPC.Updates) {
                 MessagesController.getInstance(account).processUpdates((TLRPC.Updates) response, false);
@@ -143,7 +149,7 @@ public class NoctaReactionsCleaner {
         }
         for (int i = 0; i < message.reactions.results.size(); i++) {
             TLRPC.ReactionCount count = message.reactions.results.get(i);
-            if (count instanceof TLRPC.TL_reactionCount && ((TLRPC.TL_reactionCount) count).chosen_order != 0) {
+            if (count.chosen || count instanceof TLRPC.TL_reactionCount && ((TLRPC.TL_reactionCount) count).chosen_order != 0) {
                 return true;
             }
         }
