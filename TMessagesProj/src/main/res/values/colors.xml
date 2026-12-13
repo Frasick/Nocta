@@ -32,4 +32,10 @@
     <color name="ic_nocta_silver">#20242E</color>
     <color name="ic_nocta_sapphire">#08172B</color>
     <color name="ic_nocta_ash">#17181C</color>
+    <color name="ic_nocta_dusk">#141225</color>
+    <color name="ic_nocta_frost">#16212B</color>
+    <color name="ic_nocta_plum">#221027</color>
+    <color name="ic_nocta_jade">#0B2018</color>
+    <color name="ic_nocta_sand">#241E14</color>
+    <color name="ic_nocta_ruby">#2A0C14</color>
 </resources>
