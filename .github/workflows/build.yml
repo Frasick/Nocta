@@ -14,6 +14,8 @@ concurrency:
 jobs:
   build:
     runs-on: ubuntu-latest
+    permissions:
+      contents: write
     timeout-minutes: 350
     env:
       ABI: ${{ github.event.inputs.abi || 'arm64' }}
@@ -105,6 +107,15 @@ jobs:
             | sed -e 's/^[[:space:]]*//' -e '/^$/d' | awk '!seen[$0]++' | head -n 15 \
             | while IFS= read -r line; do echo "::error title=Gradle::${line}"; done
 
+      - name: Publish release
+        if: success()
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: nocta-${{ github.run_number }}
+          name: Nocta build ${{ github.run_number }}
+          body: 'Nocta arm64 build from commit ${{ github.sha }}'
+          prerelease: true
+          files: '**/build/outputs/apk/**/*.apk'
       - name: Upload APK
         if: always()
         uses: actions/upload-artifact@v4
