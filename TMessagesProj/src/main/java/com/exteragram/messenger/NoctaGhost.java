@@ -8,55 +8,76 @@
 
 package com.exteragram.messenger;
 
-import org.telegram.messenger.AndroidUtilities;
 import org.telegram.messenger.UserConfig;
 import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
 import org.telegram.tgnet.tl.TL_account;
 
 /**
- * Ghost mode, request level.
+ * Ghost mode, done the way AyuGram does it.
  *
- * Every outgoing request goes through ConnectionsManager.sendRequestInternal, so blocking it there
- * catches all the paths an app can take to tell Telegram that someone is alive: status updates,
- * typing, and read receipts. The old per-call checks in MessagesController missed a few of them.
+ * Instead of dropping packets (which makes the client retry or leaves it half-broken),
+ * we intercept them in ConnectionsManager.sendRequestInternal:
+ *  - typing packets are dropped entirely;
+ *  - account.updateStatus is rewritten to offline = true, so the server never sees us online;
+ *  - read receipts are answered with a fake affectedMessages reply, so the UI keeps working
+ *    and nothing reaches Telegram.
  */
 public final class NoctaGhost {
-
-    private static volatile boolean offlineAllowed;
 
     private NoctaGhost() {
     }
 
-    public static boolean shouldBlock(String requestName) {
-        if (requestName == null || !ExteraConfig.getGhostMode()) {
+    public static boolean enabled() {
+        return ExteraConfig.getGhostMode();
+    }
+
+    public static boolean blockTyping(String requestName) {
+        if (requestName == null || !enabled()) {
             return false;
         }
-        if (requestName.endsWith("updateStatus")) {
-            if (offlineAllowed) {
-                offlineAllowed = false;
-                return false;
-            }
-            return true;
+        return requestName.endsWith("setTyping") || requestName.endsWith("setEncryptedTyping");
+    }
+
+    public static boolean blockRead(String requestName) {
+        if (requestName == null || !enabled()) {
+            return false;
         }
-        return requestName.endsWith("setTyping")
-                || requestName.endsWith("setEncryptedTyping")
-                || requestName.endsWith("readHistory")
-                || requestName.endsWith("readMessageContents")
+        return requestName.endsWith("readHistory")
+                || requestName.endsWith("readEncryptedHistory")
                 || requestName.endsWith("readDiscussion")
+                || requestName.endsWith("readMessageContents")
                 || requestName.endsWith("readMentions");
     }
 
-    /** Tell the server we are offline right now, then block status updates again. */
-    public static void pushOffline() {
-        if (!ExteraConfig.getGhostMode()) {
+    /** Turn every "I am online" packet into "I am offline". */
+    public static void rewriteOffline(TLObject object) {
+        if (!enabled() || object == null) {
             return;
         }
-        final int account = UserConfig.selectedAccount;
-        offlineAllowed = true;
+        if (object instanceof TL_account.updateStatus) {
+            ((TL_account.updateStatus) object).offline = true;
+        }
+    }
+
+    /** Stand-in answer for a swallowed read receipt. */
+    public static TLRPC.TL_messages_affectedMessages fakeAffected() {
+        TLRPC.TL_messages_affectedMessages result = new TLRPC.TL_messages_affectedMessages();
+        result.pts = -1;
+        result.pts_count = 0;
+        return result;
+    }
+
+    /** Tell the server we are offline right now. */
+    public static void pushOffline() {
+        if (!enabled()) {
+            return;
+        }
+        int account = UserConfig.selectedAccount;
         TL_account.updateStatus req = new TL_account.updateStatus();
         req.offline = true;
         ConnectionsManager.getInstance(account).sendRequest(req, (response, error) -> {
         });
-        AndroidUtilities.runOnUIThread(() -> offlineAllowed = false, 3000);
     }
 }
