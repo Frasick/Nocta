@@ -17,11 +17,13 @@ import android.widget.LinearLayout
 import com.exteragram.messenger.*
 import com.exteragram.messenger.github.GithubContributions
 import com.exteragram.messenger.proxy.NoctaProxyController
+import com.exteragram.messenger.search.NoctaSearchHistory
 import org.telegram.messenger.AndroidUtilities
 import org.telegram.messenger.LocaleController.getString
 import org.telegram.messenger.R
 import org.telegram.ui.ActionBar.AlertDialog
 import org.telegram.ui.ActionBar.Theme
+import org.telegram.ui.Components.BulletinFactory
 import org.telegram.ui.Components.EditTextBoldCursor
 import org.telegram.ui.Components.LayoutHelper
 import org.telegram.ui.Components.UItem
@@ -34,9 +36,11 @@ class NoctaPreferencesActivity : BasePreferencesActivity() {
         GHOST_MODE,
         RU_MODE,
         SOUND_ONCE,
-        LOGS,
         GITHUB_USERNAME,
-        GITHUB_SHOW;
+        GITHUB_SHOW,
+        SEARCH_HISTORY,
+        SEARCH_HISTORY_REMEMBER,
+        LOGS;
 
         val id: Int = ordinal + 1
     }
@@ -67,6 +71,26 @@ class NoctaPreferencesActivity : BasePreferencesActivity() {
         items.add(uCheck(NoctaItem.GITHUB_SHOW, getString(R.string.NoctaGithub), showGithubContributions, linkAlias = "noctaGithub"))
         items.add(UItem.asShadow(getString(R.string.NoctaGithubInfo)))
 
+        val queries = NoctaSearchHistory.list().size
+        items.add(UItem.asHeader(getString(R.string.NoctaSearchHistory)))
+        items.add(
+            uButton(
+                NoctaItem.SEARCH_HISTORY,
+                getString(R.string.NoctaSearchHistory),
+                value = if (queries > 0) getString(R.string.NoctaSearchHistoryCount, queries) else getString(R.string.NoctaSearchHistoryEmpty),
+                linkAlias = "noctaSearchHistory"
+            )
+        )
+        items.add(
+            uCheck(
+                NoctaItem.SEARCH_HISTORY_REMEMBER,
+                getString(R.string.NoctaSearchHistoryRemember),
+                searchHistory,
+                linkAlias = "noctaSearchHistoryRemember"
+            )
+        )
+        items.add(UItem.asShadow(getString(R.string.NoctaSearchHistoryInfo)))
+
         items.add(UItem.asHeader(getString(R.string.NoctaDeveloper)))
         items.add(uCheck(NoctaItem.LOGS, getString(R.string.NoctaLogs), getLogging(), linkAlias = "noctaLogs"))
         items.add(UItem.asShadow(getString(R.string.NoctaLogsInfo)))
@@ -84,7 +108,6 @@ class NoctaPreferencesActivity : BasePreferencesActivity() {
                 if (it) NoctaProxyController.autoSetup()
             }
             NoctaItem.SOUND_ONCE -> toggleBooleanSettingAndRefresh(item) { alertsOnce = it }
-            NoctaItem.LOGS -> toggleBooleanSettingAndRefresh(item) { setLogging(it) }
             NoctaItem.GITHUB_USERNAME -> showGithubUsernameDialog()
             NoctaItem.GITHUB_SHOW -> toggleBooleanSettingAndRefresh(item) {
                 showGithubContributions = it
@@ -92,7 +115,38 @@ class NoctaPreferencesActivity : BasePreferencesActivity() {
                     GithubContributions.refresh(githubUsername, true) { }
                 }
             }
+            NoctaItem.SEARCH_HISTORY -> showSearchHistoryDialog()
+            NoctaItem.SEARCH_HISTORY_REMEMBER -> toggleBooleanSettingAndRefresh(item) { searchHistory = it }
+            NoctaItem.LOGS -> toggleBooleanSettingAndRefresh(item) { setLogging(it) }
         }
+    }
+
+    private fun showSearchHistoryDialog() {
+        val currentContext = context ?: return
+        val queries = ArrayList(NoctaSearchHistory.list())
+        if (queries.isEmpty()) {
+            BulletinFactory.of(this)
+                .createSimpleBulletin(getString(R.string.NoctaSearchHistoryEmpty), getString(R.string.NoctaSearchHistoryInfo))
+                .show()
+            return
+        }
+        val builder = AlertDialog.Builder(currentContext, resourceProvider)
+        builder.setTitle(getString(R.string.NoctaSearchHistory))
+        builder.setItems(queries.toTypedArray()) { dialog, which ->
+            val query = queries[which]
+            AndroidUtilities.addToClipboard(query)
+            BulletinFactory.of(this)
+                .createSimpleBulletin(getString(R.string.NoctaSearchHistoryCopied), query)
+                .show()
+            dialog.dismiss()
+        }
+        builder.setPositiveButton(getString(R.string.NoctaSearchHistoryClear)) { dialog, _ ->
+            NoctaSearchHistory.clear()
+            listView.adapter?.update(true)
+            dialog.dismiss()
+        }
+        builder.setNegativeButton(getString(R.string.Cancel), null)
+        showDialog(builder.create())
     }
 
     private fun showGithubUsernameDialog() {
@@ -121,7 +175,7 @@ class NoctaPreferencesActivity : BasePreferencesActivity() {
             orientation = LinearLayout.VERTICAL
             addView(editText, LayoutHelper.createLinear(
                 LayoutHelper.MATCH_PARENT, LayoutHelper.WRAP_CONTENT,
-                24f, 0f, 24f, 10f
+                24f, 8f, 24f, 4f
             ))
         }
 
@@ -136,7 +190,7 @@ class NoctaPreferencesActivity : BasePreferencesActivity() {
                 if (value.isNotEmpty() && showGithubContributions) {
                     GithubContributions.refresh(value, true) { }
                 }
-                listView.adapter.update(true)
+                listView.adapter?.update(true)
                 dialogInterface.dismiss()
             }
             setNegativeButton(getString(R.string.Cancel)) { dialogInterface, _ -> dialogInterface.dismiss() }
