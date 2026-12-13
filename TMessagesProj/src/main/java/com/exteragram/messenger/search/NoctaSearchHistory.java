@@ -13,6 +13,7 @@ package com.exteragram.messenger.search;
 import android.content.SharedPreferences;
 
 import org.json.JSONArray;
+import org.telegram.messenger.AndroidUtilities;
 import org.telegram.messenger.ApplicationLoader;
 import org.telegram.messenger.FileLog;
 
@@ -30,6 +31,23 @@ public class NoctaSearchHistory {
     private static final String KEY = "queries";
 
     private static ArrayList<String> cache;
+    private static String pendingQuery;
+    private static final Runnable DELAYED = () -> {
+        String value = pendingQuery;
+        pendingQuery = null;
+        if (value != null) {
+            record(value);
+        }
+    };
+
+    /** Records once the person stops typing, so prefixes are not kept. */
+    public static void recordDelayed(String query) {
+        pendingQuery = query == null ? "" : query.trim();
+        AndroidUtilities.cancelRunOnUIThread(DELAYED);
+        if (!pendingQuery.isEmpty()) {
+            AndroidUtilities.runOnUIThread(DELAYED, 1500);
+        }
+    }
 
     private static SharedPreferences prefs() {
         return ApplicationLoader.applicationContext.getSharedPreferences(PREFS, 0);
@@ -73,6 +91,7 @@ public class NoctaSearchHistory {
             items.remove(items.size() - 1);
         }
         save();
+        org.telegram.messenger.FileLog.d("Nocta search history: saved \"" + value + "\", total " + items.size());
     }
 
     public static synchronized void remove(String query) {
