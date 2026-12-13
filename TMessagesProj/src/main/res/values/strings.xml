@@ -11697,4 +11697,11 @@
     <string name="NoctaGithubRefresh">Refresh</string>
     <string name="NoctaGithubEmpty">No data yet. Tap Refresh.</string>
     <string name="NoctaGithubYear">%1$s contributions in the last year</string>
+    <string name="NoctaSearchHistory">Search history</string>
+    <string name="NoctaSearchHistoryInfo">Nocta keeps the queries you type into search fields, across all chats, and shows the last ones here. Tap a query to copy it.</string>
+    <string name="NoctaSearchHistoryRemember">Remember queries</string>
+    <string name="NoctaSearchHistoryEmpty">nothing yet</string>
+    <string name="NoctaSearchHistoryCount">%1$d queries</string>
+    <string name="NoctaSearchHistoryClear">Clear history</string>
+    <string name="NoctaSearchHistoryCopied">Copied</string>
 </resources>
