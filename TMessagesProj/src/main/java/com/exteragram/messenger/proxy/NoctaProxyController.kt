@@ -10,15 +10,19 @@
 
 package com.exteragram.messenger.proxy
 
+import android.os.Handler
+import android.os.Looper
+import android.os.SystemClock
+import android.util.Base64
 import com.exteragram.messenger.ruMode
 import com.exteragram.messenger.utils.network.ExteraHttpClient
 import okhttp3.Dns
 import okhttp3.Request
+import org.json.JSONArray
 import org.telegram.messenger.AndroidUtilities
 import org.telegram.messenger.ApplicationLoader
 import org.telegram.messenger.FileLog
 import org.telegram.messenger.MessagesController
-import org.telegram.messenger.ProxyRotationController
 import org.telegram.messenger.SharedConfig
 import org.telegram.messenger.UserConfig
 import org.telegram.messenger.Utilities
@@ -27,45 +31,85 @@ import org.telegram.tgnet.RequestTimeDelegate
 import org.telegram.utils.proxy.ProxySettings
 import java.net.InetAddress
 import java.net.UnknownHostException
+import java.security.MessageDigest
 import java.util.concurrent.atomic.AtomicBoolean
 import java.util.concurrent.atomic.AtomicInteger
-import android.os.Handler
-import android.os.Looper
-import android.os.SystemClock
+import javax.crypto.Cipher
+import javax.crypto.spec.GCMParameterSpec
+import javax.crypto.spec.SecretKeySpec
 
 /**
- * Keeps a small pool of live MTProto proxies fetched from public feeds.
+ * Keeps a pool of verified MTProto proxies.
  *
- * Every run: download feed, take a handful of fresh candidates, ask Telegram itself to
- * handshake each one (ConnectionsManager.checkProxy), keep the fastest, delete the ones
- * we added earlier that no longer answer, and switch the client over to it.
+ * Only proxies that actually answered a handshake from this device are kept, so the pool never
+ * contains a dead entry. When the current proxy stops carrying traffic it is dropped at once and
+ * the next verified one takes its place; the pool is topped up in the background.
  */
 object NoctaProxyController {
 
     private const val NAME = "Nocta"
-    private const val MAX_KEEP = 8
-    private const val MAX_CANDIDATES = 24
-    private const val STALL_MS = 10_000L
-    private const val CHECK_TIMEOUT_MS = 12_000L
 
-    private val FEEDS = arrayOf(
-        // freshest list: ~900 checked proxies, refreshed every hour
+    /** How many verified proxies we try to keep around. */
+    private const val POOL_TARGET = 20
+
+    /** How many candidates one run tests. */
+    private const val CHECK_BATCH = 40
+
+    private const val CHECK_TIMEOUT_MS = 15_000L
+    private const val FAIL_SWITCH_MS = 8_000L
+    private const val HEALTH_MS = 30_000L
+    private const val REPLENISH_MS = 10 * 60_000L
+    private const val LOW_POOL = 4
+
+    /** Same backend the mtproxy.bar site itself uses. */
+    private const val PUBLIC_URL = "https://proxy-public.llimonix.dev/v1/public-proxies"
+    private const val SPONSOR_URL = "https://proxy-sponsor.llimonix.dev/v1/site-proxies"
+
+    private val PLAIN_FEEDS = arrayOf(
         "https://raw.githubusercontent.com/tgmtproxy/telegram-mtproto-proxy-list/main/proxies.txt",
-        "https://raw.githubusercontent.com/0xRadikal/Free-Telegram-Proxy/main/top50.txt",
-        "https://mtpro.xyz/api/?type=mtproto",
-        // t.me resolves in the same places Telegram itself works
-        "https://t.me/s/MTProtoProxyList",
-        "https://t.me/s/mtproxyfree"
+        "https://raw.githubusercontent.com/0xRadikal/Free-Telegram-Proxy/main/top50.txt"
     )
 
     private val LINK = Regex("""[?&]server=([^&\s]+)[^\s]*?[?&]port=(\d+)[^\s]*?[?&]secret=([A-Za-z0-9_\-+/=]+)""")
     private val JSON_ENTRY = Regex(""""host"\s*:\s*"([^"]+)"\s*,\s*"port"\s*:\s*(\d+)\s*,\s*"secret"\s*:\s*"([^"]+)"""")
     private val TRIPLE = Regex("""(?m)^\s*([A-Za-z0-9.\-]+)\s*:\s*(\d{1,5})\s*:\s*([A-Za-z0-9_\-+/=]{16,})\s*$""")
 
-    /**
-     * Some carriers and providers kill DNS for GitHub, so the feeds cannot be resolved at all.
-     * Fall back to DNS-over-HTTPS asked from a bare IP, which needs no resolver at all.
-     */
+    @Volatile
+    private var busy = false
+
+    private val handler = Handler(Looper.getMainLooper())
+    private var started = false
+    private var failSince = 0L
+    private var lastHealth = 0L
+    private var lastFetch = 0L
+
+    fun autoSetup() {
+        ensureStarted()
+        if (!ruMode) {
+            return
+        }
+        Utilities.globalQueue.postRunnable { refresh(true) }
+    }
+
+    fun ensureStarted() {
+        AndroidUtilities.runOnUIThread {
+            if (started) {
+                return@runOnUIThread
+            }
+            started = true
+            handler.postDelayed(watchdog, 2000)
+            if (ruMode) {
+                Utilities.globalQueue.postRunnable { refresh(false) }
+            }
+        }
+    }
+
+    private fun log(message: String) {
+        FileLog.d("Nocta proxy: " + message)
+    }
+
+    // ---------------------------------------------------------------- fetching
+
     private val feedClient by lazy {
         ExteraHttpClient.client.newBuilder()
             .dns(object : Dns {
@@ -81,6 +125,7 @@ object NoctaProxyController {
             .build()
     }
 
+    /** Ask a resolver by bare IP: works even when the carrier kills DNS for these hosts. */
     private fun dohLookup(hostname: String): String? {
         val endpoints = arrayOf(
             "https://1.1.1.1/dns-query?type=A&name=",
@@ -107,100 +152,124 @@ object NoctaProxyController {
         return null
     }
 
-    @Volatile
-    private var busy = false
-
-    fun autoSetup() {
-        if (!ruMode || busy) {
-            return
-        }
-        busy = true
-        ensureStarted()
-        Utilities.globalQueue.postRunnable {
-            try {
-                val feed = fetchFeed()
-                if (feed != null) {
-                    val candidates = parse(feed)
-                    if (candidates.isNotEmpty()) {
-                        check(candidates)
-                    }
-                }
-            } catch (t: Throwable) {
-                FileLog.e(t)
-            } finally {
-                busy = false
+    private fun httpGet(url: String): String? {
+        return try {
+            val request = Request.Builder().url(url).header("User-Agent", "Nocta").build()
+            feedClient.newCall(request).execute().use { response ->
+                if (response.isSuccessful) response.body?.string() else null
             }
+        } catch (t: Throwable) {
+            FileLog.e(t)
+            null
         }
     }
 
-    /** Pull every feed we know and glue the bodies together: one live proxy out of many sources is enough. */
-    private fun fetchFeed(): String? {
-        val builder = StringBuilder()
-        for (url in FEEDS) {
-            val body = try {
-                val request = Request.Builder().url(url).header("User-Agent", "Nocta").build()
-                feedClient.newCall(request).execute().use { response ->
-                    if (response.isSuccessful) response.body?.string() else null
-                }
-            } catch (t: Throwable) {
-                FileLog.e(t)
-                null
+    /** mtproxy.bar serves its lists AES-GCM encrypted, keyed by a constant in the page script. */
+    private fun decrypt(body: String): String? {
+        return try {
+            val root = org.json.JSONObject(body)
+            if (!root.has("iv") || !root.has("ct")) {
+                return null
             }
-            if (!body.isNullOrEmpty()) {
-                builder.append('\n').append(decode(body))
-            }
+            val iv = Base64.decode(root.getString("iv"), Base64.DEFAULT)
+            val ct = Base64.decode(root.getString("ct"), Base64.DEFAULT)
+            val cipher = Cipher.getInstance("AES/GCM/NoPadding")
+            cipher.init(Cipher.DECRYPT_MODE, SecretKeySpec(keyBytes(), "AES"), GCMParameterSpec(128, iv))
+            String(cipher.doFinal(ct), Charsets.UTF_8)
+        } catch (t: Throwable) {
+            FileLog.e(t)
+            null
         }
-        val text = builder.toString()
-        if (text.contains("secret") || text.contains(":") && text.contains("tg://")) {
-            return text
-        }
-        return if (text.length > 40) text else null
     }
 
-    private fun parse(text: String): List<SharedConfig.ProxyInfo> {
+    private fun keyBytes(): ByteArray {
+        val salt = byteArrayOf(0x6d, 0x74, 0x39, 0x31, 0x7a, 0x78, 0x71)
+        val scrambled = "DFdGw0dEcpgEbCFd4a7hxS2lDjfz2iT+f5Lo5YQFZOc="
+        val raw = Base64.decode(scrambled, Base64.DEFAULT)
+        val digest = MessageDigest.getInstance("SHA-256").digest(salt)
+        return ByteArray(raw.size) { (raw[it].toInt() xor digest[it].toInt()).toByte() }
+    }
+
+    private fun collect(): List<SharedConfig.ProxyInfo> {
         val result = ArrayList<SharedConfig.ProxyInfo>()
         val seen = HashSet<String>()
-
-        fun take(host: String, portText: String, secret: String) {
-            if (result.size >= MAX_CANDIDATES) {
-                return
-            }
-            val port = portText.toIntOrNull() ?: return
-            if (host.isEmpty() || port <= 0 || port > 65535 || secret.length < 16) {
-                return
-            }
-            val key = "$host:$port:$secret"
-            if (!seen.add(key)) {
-                return
-            }
-            try {
-                val settings = ProxySettings.builder()
-                    .setType(ProxySettings.Type.MTPROTO)
-                    .setAddress(host)
-                    .setPort(port)
-                    .setSecret(secret)
-                    .build()
-                result.add(SharedConfig.ProxyInfo(settings))
-            } catch (t: Throwable) {
-                FileLog.e(t)
+        val add: (String, String, String) -> Unit = { host, portText, secret ->
+            if (result.size < CHECK_BATCH && usable(host, portText, secret)) {
+                val key = host + ":" + portText + ":" + secret
+                if (seen.add(key)) {
+                    val info = build(host, portText.toInt(), secret)
+                    if (info != null) {
+                        result.add(info)
+                    }
+                }
             }
         }
 
-        for (match in LINK.findAll(text)) {
-            take(match.groupValues[1], match.groupValues[2], match.groupValues[3])
+        for (url in arrayOf(PUBLIC_URL, SPONSOR_URL)) {
+            val body = httpGet(url) ?: continue
+            val plain = decrypt(body)
+            if (plain != null) {
+                parseJson(plain, add)
+                log("source " + url.substringAfter("/v1/") + " -> " + result.size)
+            }
         }
-        for (match in JSON_ENTRY.findAll(text)) {
-            take(match.groupValues[1], match.groupValues[2], match.groupValues[3])
+
+        if (result.size < CHECK_BATCH) {
+            for (url in PLAIN_FEEDS) {
+                val body = httpGet(url) ?: continue
+                parseText(decode(body), add)
+            }
         }
-        for (match in TRIPLE.findAll(text)) {
-            take(match.groupValues[1], match.groupValues[2], match.groupValues[3])
-        }
-        // pick a different slice of the list on every run instead of the same dead head
+
         result.shuffle()
-        return result.take(MAX_CANDIDATES)
+        return result.take(CHECK_BATCH)
     }
 
-    /** tg:// links come percent-encoded from t.me pages. */
+    private fun usable(host: String, portText: String, secret: String): Boolean {
+        val port = portText.toIntOrNull() ?: return false
+        return host.isNotEmpty() && port > 0 && port <= 65535 && secret.length >= 16
+    }
+
+    private fun build(host: String, port: Int, secret: String): SharedConfig.ProxyInfo? {
+        return try {
+            val settings = ProxySettings.builder()
+                .setType(ProxySettings.Type.MTPROTO)
+                .setAddress(host)
+                .setPort(port)
+                .setSecret(secret)
+                .build()
+            SharedConfig.ProxyInfo(settings)
+        } catch (t: Throwable) {
+            FileLog.e(t)
+            null
+        }
+    }
+
+    private fun parseJson(text: String, add: (String, String, String) -> Unit) {
+        try {
+            val array = JSONArray(text)
+            for (i in 0 until array.length()) {
+                val item = array.optJSONObject(i) ?: continue
+                add(item.optString("host"), item.optString("port"), item.optString("secret"))
+            }
+        } catch (t: Throwable) {
+            FileLog.e(t)
+        }
+    }
+
+    private fun parseText(text: String, add: (String, String, String) -> Unit) {
+        for (match in LINK.findAll(text)) {
+            add(match.groupValues[1], match.groupValues[2], match.groupValues[3])
+        }
+        for (match in JSON_ENTRY.findAll(text)) {
+            add(match.groupValues[1], match.groupValues[2], match.groupValues[3])
+        }
+        for (match in TRIPLE.findAll(text)) {
+            add(match.groupValues[1], match.groupValues[2], match.groupValues[3])
+        }
+    }
+
+    /** tg:// links come percent-encoded from web pages. */
     private fun decode(text: String): String {
         if (!text.contains('%') && !text.contains("&amp;")) {
             return text
@@ -214,22 +283,47 @@ object NoctaProxyController {
             .replace("%26", "&")
     }
 
-    private fun check(candidates: List<SharedConfig.ProxyInfo>) {
+    // ---------------------------------------------------------------- checking
+
+    private fun refresh(force: Boolean) {
+        if (busy) {
+            return
+        }
+        val now = SystemClock.elapsedRealtime()
+        if (!force && now - lastFetch < REPLENISH_MS) {
+            return
+        }
+        busy = true
+        lastFetch = now
+        try {
+            val candidates = collect()
+            if (candidates.isEmpty()) {
+                log("no candidates")
+                return
+            }
+            log("checking " + candidates.size)
+            verify(candidates)
+        } catch (t: Throwable) {
+            FileLog.e(t)
+        } finally {
+            busy = false
+        }
+    }
+
+    private fun verify(candidates: List<SharedConfig.ProxyInfo>) {
         val controller = ProxyController.getInstance()
         val tracked = ArrayList<SharedConfig.ProxyInfo>()
         for (candidate in candidates) {
             tracked.add(controller.addProxy(candidate))
         }
         val pending = AtomicInteger(tracked.size)
-        val best = arrayOfNulls<SharedConfig.ProxyInfo>(1)
-        val account = UserConfig.selectedAccount
         val done = AtomicBoolean(false)
+        val account = UserConfig.selectedAccount
         val complete = Runnable {
             if (done.compareAndSet(false, true)) {
-                finish(best[0], tracked)
+                settle()
             }
         }
-        // dead proxies never answer at all: do not wait for them forever
         handler.postDelayed(complete, CHECK_TIMEOUT_MS)
         for (info in tracked) {
             val delegate = RequestTimeDelegate { time ->
@@ -240,10 +334,7 @@ object NoctaProxyController {
                     } else {
                         info.available = true
                         info.ping = time
-                        val current = best[0]
-                        if (current == null || time < current.ping) {
-                            best[0] = info
-                        }
+                        info.availableCheckTime = SystemClock.elapsedRealtime()
                     }
                     if (pending.decrementAndGet() == 0) {
                         complete.run()
@@ -254,58 +345,131 @@ object NoctaProxyController {
         }
     }
 
-    private fun finish(best: SharedConfig.ProxyInfo?, tracked: List<SharedConfig.ProxyInfo>) {
+    /** Drop everything dead, trim the pool, make sure a verified proxy is in use. */
+    private fun settle() {
         val controller = ProxyController.getInstance()
-        val chosen = best
-        if (chosen != null) {
-            controller.setName(chosen, NAME)
-            applyProxy(chosen)
-        }
-        // drop dead entries we added earlier
-        for (info in tracked) {
-            if (info !== chosen && !info.available) {
-                controller.deleteProxy(info)
-            }
-        }
-        // keep the pool small: ours, alive, best first
-        val ours = ArrayList<SharedConfig.ProxyInfo>()
+        val alive = ArrayList<SharedConfig.ProxyInfo>()
         for (info in controller.getProxyList()) {
-            if (NAME == controller.getName(info)) {
-                ours.add(info)
-            }
-        }
-        ours.sortBy { it.ping }
-        var kept = 0
-        for (info in ours) {
-            if (info === chosen || info.available) {
-                kept++
-            }
-        }
-        var extra = 0
-        for (info in ours) {
-            if (info === chosen) {
+            if (NAME != controller.getName(info)) {
                 continue
             }
-            extra++
-            if (extra > MAX_KEEP || !info.available) {
+            if (info.available) {
+                alive.add(info)
+            } else {
                 controller.deleteProxy(info)
             }
         }
-        controller.saveProxyList()
+        alive.sortBy { it.ping }
+        while (alive.size > POOL_TARGET) {
+            controller.deleteProxy(alive.removeAt(alive.size - 1))
+        }
+
+        val current = controller.getCurrentProxy()
+        val currentIsOurs = current != null && NAME == controller.getName(current)
+        val chosen = if (currentIsOurs && current!!.available) current else alive.firstOrNull()
         if (chosen != null) {
-            AndroidUtilities.runOnUIThread {
-                try {
-                    ApplicationLoader.checkProxyForNetworkState()
-                } catch (t: Throwable) {
-                    FileLog.e(t)
+            applyProxy(chosen)
+        }
+        controller.saveProxyList()
+        log("pool=" + alive.size + " current=" + (chosen?.settings?.address ?: "none"))
+    }
+
+    // ---------------------------------------------------------------- watchdog
+
+    private val watchdog = object : Runnable {
+        override fun run() {
+            try {
+                if (ruMode) {
+                    val now = SystemClock.elapsedRealtime()
+                    val connected = ConnectionsManager.getInstance(UserConfig.selectedAccount).connectionState == ConnectionsManager.ConnectionStateConnected
+                    if (connected) {
+                        failSince = 0L
+                    } else {
+                        if (failSince == 0L) {
+                            failSince = now
+                        } else if (now - failSince >= FAIL_SWITCH_MS) {
+                            failSince = 0L
+                            log("no traffic, switching")
+                            dropCurrent()
+                        }
+                    }
+                    if (now - lastHealth >= HEALTH_MS) {
+                        lastHealth = now
+                        if (connected) {
+                            healthCheck()
+                        }
+                    }
+                    if (aliveCount() < LOW_POOL || now - lastFetch >= REPLENISH_MS) {
+                        Utilities.globalQueue.postRunnable { refresh(false) }
+                    }
+                } else {
+                    failSince = 0L
                 }
+            } catch (t: Throwable) {
+                FileLog.e(t)
             }
+            handler.postDelayed(this, 2000)
         }
     }
 
-    private var rotationReady = false
+    private fun aliveCount(): Int {
+        val controller = ProxyController.getInstance()
+        var count = 0
+        for (info in controller.getProxyList()) {
+            if (NAME == controller.getName(info) && info.available) {
+                count++
+            }
+        }
+        return count
+    }
 
-    /** Make the chosen proxy the real one: persist it, hand it to the native layer and arm rotation. */
+    private fun healthCheck() {
+        val controller = ProxyController.getInstance()
+        val current = controller.getCurrentProxy() ?: return
+        if (NAME != controller.getName(current)) {
+            return
+        }
+        val delegate = RequestTimeDelegate { time ->
+            AndroidUtilities.runOnUIThread {
+                if (time == -1L) {
+                    log("current proxy is dead")
+                    current.available = false
+                    dropCurrent()
+                } else {
+                    current.available = true
+                    current.ping = time
+                }
+            }
+        }
+        ConnectionsManager.getInstance(UserConfig.selectedAccount).checkProxy(current.settings, delegate)
+    }
+
+    private fun dropCurrent() {
+        val controller = ProxyController.getInstance()
+        val current = controller.getCurrentProxy() ?: return
+        if (NAME != controller.getName(current)) {
+            return
+        }
+        current.available = false
+        controller.deleteProxy(current)
+        var next: SharedConfig.ProxyInfo? = null
+        for (info in controller.getProxyList()) {
+            if (NAME == controller.getName(info) && info.available) {
+                if (next == null || info.ping < next.ping) {
+                    next = info
+                }
+            }
+        }
+        if (next != null) {
+            applyProxy(next)
+            controller.saveProxyList()
+        } else {
+            log("pool empty, refilling")
+            controller.saveProxyList()
+            autoSetup()
+        }
+    }
+
     private fun applyProxy(info: SharedConfig.ProxyInfo) {
         try {
             val editor = MessagesController.getGlobalMainSettings().edit()
@@ -314,8 +478,7 @@ object NoctaProxyController {
             editor.apply()
             ProxyController.getInstance().setCurrentProxy(info)
             ConnectionsManager.setProxySettings(true, info.settings)
-            SharedConfig.proxyRotationEnabled = true
-            SharedConfig.proxyRotationTimeout = ProxyRotationController.DEFAULT_TIMEOUT_INDEX
+            SharedConfig.proxyRotationEnabled = false
             AndroidUtilities.runOnUIThread {
                 try {
                     ApplicationLoader.checkProxyForNetworkState()
@@ -325,76 +488,6 @@ object NoctaProxyController {
             }
         } catch (t: Throwable) {
             FileLog.e(t)
-        }
-    }
-
-    private val handler = Handler(Looper.getMainLooper())
-    private var failSince = 0L
-    private var watchdogRunning = false
-
-    fun ensureStarted() {
-        AndroidUtilities.runOnUIThread {
-            if (!rotationReady) {
-                rotationReady = true
-                try {
-                    ProxyRotationController.init()
-                } catch (t: Throwable) {
-                    FileLog.e(t)
-                }
-            }
-            if (!watchdogRunning) {
-                watchdogRunning = true
-                handler.postDelayed(watchdog, 3000)
-            }
-        }
-    }
-
-    private val watchdog = object : Runnable {
-        override fun run() {
-            try {
-                if (ruMode) {
-                    val state = ConnectionsManager.getInstance(UserConfig.selectedAccount).connectionState
-                    if (state == ConnectionsManager.ConnectionStateConnected) {
-                        failSince = 0L
-                    } else {
-                        val now = SystemClock.elapsedRealtime()
-                        if (failSince == 0L) {
-                            failSince = now
-                        } else if (now - failSince >= STALL_MS) {
-                            failSince = 0L
-                            rotate()
-                        }
-                    }
-                } else {
-                    failSince = 0L
-                }
-            } catch (t: Throwable) {
-                FileLog.e(t)
-            }
-            handler.postDelayed(this, 3000)
-        }
-    }
-
-    /** No connection for [STALL_MS]: drop the current proxy and try the next one. */
-    private fun rotate() {
-        val controller = ProxyController.getInstance()
-        val current = controller.getCurrentProxy()
-        val pool = ArrayList<SharedConfig.ProxyInfo>()
-        for (info in controller.getProxyList()) {
-            if (NAME == controller.getName(info)) {
-                pool.add(info)
-            }
-        }
-        pool.sortBy { if (it.available) it.ping else Long.MAX_VALUE }
-        val next = pool.firstOrNull { it !== current && it.available }
-        if (current != null && NAME == controller.getName(current)) {
-            controller.deleteProxy(current)
-        }
-        if (next != null) {
-            applyProxy(next)
-        } else {
-            controller.saveProxyList()
-            autoSetup()
         }
     }
 }
