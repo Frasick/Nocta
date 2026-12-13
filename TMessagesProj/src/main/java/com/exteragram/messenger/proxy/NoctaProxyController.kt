@@ -24,6 +24,7 @@ import org.telegram.messenger.Utilities
 import org.telegram.tgnet.ConnectionsManager
 import org.telegram.tgnet.RequestTimeDelegate
 import org.telegram.utils.proxy.ProxySettings
+import java.util.concurrent.atomic.AtomicBoolean
 import java.util.concurrent.atomic.AtomicInteger
 import android.os.Handler
 import android.os.Looper
@@ -39,16 +40,21 @@ import android.os.SystemClock
 object NoctaProxyController {
 
     private const val NAME = "Nocta"
-    private const val MAX_KEEP = 6
-    private const val MAX_CANDIDATES = 8
+    private const val MAX_KEEP = 8
+    private const val MAX_CANDIDATES = 24
     private const val STALL_MS = 10_000L
+    private const val CHECK_TIMEOUT_MS = 12_000L
 
     private val FEEDS = arrayOf(
         "https://raw.githubusercontent.com/0xRadikal/Free-Telegram-Proxy/main/top50.txt",
+        "https://mtpro.xyz/api/?type=mtproto",
+        "https://raw.githubusercontent.com/hookzof/socks5_list/master/tg/mtproto.json",
         "https://raw.githubusercontent.com/tgmtproxy/telegram-mtproto-proxy-list/main/proxies.txt"
     )
 
-    private val LINK = Regex("""(?:server|host)=([^&\s]+)[^\s]*?[?&]port=(\d+)[^\s]*?secret=([0-9a-fA-F]+)""")
+    private val LINK = Regex("""[?&]server=([^&\s]+)[^\s]*?[?&]port=(\d+)[^\s]*?[?&]secret=([A-Za-z0-9_\-+/=]+)""")
+    private val JSON_ENTRY = Regex(""""host"\s*:\s*"([^"]+)"\s*,\s*"port"\s*:\s*(\d+)\s*,\s*"secret"\s*:\s*"([^"]+)"""")
+    private val TRIPLE = Regex("""(?m)^\s*([A-Za-z0-9.\-]+)\s*:\s*(\d{1,5})\s*:\s*([A-Za-z0-9_\-+/=]{16,})\s*$""")
 
     @Volatile
     private var busy = false
@@ -76,7 +82,9 @@ object NoctaProxyController {
         }
     }
 
+    /** Pull every feed we know and glue the bodies together: one live proxy out of many sources is enough. */
     private fun fetchFeed(): String? {
+        val builder = StringBuilder()
         for (url in FEEDS) {
             val body = try {
                 val request = Request.Builder().url(url).header("User-Agent", "Nocta").build()
@@ -87,26 +95,32 @@ object NoctaProxyController {
                 FileLog.e(t)
                 null
             }
-            if (body != null && body.contains("secret=")) {
-                return body
+            if (!body.isNullOrEmpty()) {
+                builder.append('\n').append(body)
             }
         }
-        return null
+        val text = builder.toString()
+        if (text.contains("secret") || text.contains(":") && text.contains("tg://")) {
+            return text
+        }
+        return if (text.length > 40) text else null
     }
 
     private fun parse(text: String): List<SharedConfig.ProxyInfo> {
         val result = ArrayList<SharedConfig.ProxyInfo>()
         val seen = HashSet<String>()
-        for (match in LINK.findAll(text)) {
-            val host = match.groupValues[1]
-            val port = match.groupValues[2].toIntOrNull() ?: continue
-            val secret = match.groupValues[3]
-            if (host.isEmpty() || port <= 0 || port > 65535 || secret.length < 16) {
-                continue
+
+        fun take(host: String, portText: String, secret: String) {
+            if (result.size >= MAX_CANDIDATES) {
+                return
             }
-            val key = listOf(host, port.toString(), secret).joinToString(":")
+            val port = portText.toIntOrNull() ?: return
+            if (host.isEmpty() || port <= 0 || port > 65535 || secret.length < 16) {
+                return
+            }
+            val key = "$host:$port:$secret"
             if (!seen.add(key)) {
-                continue
+                return
             }
             try {
                 val settings = ProxySettings.builder()
@@ -119,9 +133,16 @@ object NoctaProxyController {
             } catch (t: Throwable) {
                 FileLog.e(t)
             }
-            if (result.size >= MAX_CANDIDATES) {
-                break
-            }
+        }
+
+        for (match in LINK.findAll(text)) {
+            take(match.groupValues[1], match.groupValues[2], match.groupValues[3])
+        }
+        for (match in JSON_ENTRY.findAll(text)) {
+            take(match.groupValues[1], match.groupValues[2], match.groupValues[3])
+        }
+        for (match in TRIPLE.findAll(text)) {
+            take(match.groupValues[1], match.groupValues[2], match.groupValues[3])
         }
         return result
     }
@@ -135,6 +156,14 @@ object NoctaProxyController {
         val pending = AtomicInteger(tracked.size)
         val best = arrayOfNulls<SharedConfig.ProxyInfo>(1)
         val account = UserConfig.selectedAccount
+        val done = AtomicBoolean(false)
+        val complete = Runnable {
+            if (done.compareAndSet(false, true)) {
+                finish(best[0], tracked)
+            }
+        }
+        // dead proxies never answer at all: do not wait for them forever
+        handler.postDelayed(complete, CHECK_TIMEOUT_MS)
         for (info in tracked) {
             val delegate = RequestTimeDelegate { time ->
                 AndroidUtilities.runOnUIThread {
@@ -150,7 +179,7 @@ object NoctaProxyController {
                         }
                     }
                     if (pending.decrementAndGet() == 0) {
-                        finish(best[0], tracked)
+                        complete.run()
                     }
                 }
             }
