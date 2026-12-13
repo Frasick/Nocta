@@ -40,7 +40,8 @@ class NoctaPreferencesActivity : BasePreferencesActivity() {
         GITHUB_SHOW,
         SEARCH_HISTORY,
         SEARCH_HISTORY_REMEMBER,
-        LOGS;
+        LOGS,
+        STUDIO;
 
         val id: Int = ordinal + 1
     }
@@ -50,6 +51,8 @@ class NoctaPreferencesActivity : BasePreferencesActivity() {
     override fun fillItems(items: ArrayList<UItem>, adapter: UniversalAdapter) {
         items.add(UItem.asHeader(getString(R.string.Nocta)))
         items.add(UItem.asShadow(getString(R.string.NoctaRestartNotice)))
+        items.add(uButton(NoctaItem.STUDIO, getString(R.string.NoctaStudio), R.drawable.msg_theme, linkAlias = "noctaStudio"))
+        items.add(UItem.asShadow(getString(R.string.NoctaStudioInfo)))
 
         items.add(uCheck(NoctaItem.GHOST_MODE, getString(R.string.GhostMode), ghostMode, linkAlias = "ghostMode"))
         items.add(UItem.asShadow(getString(R.string.GhostModeInfo)))
@@ -119,6 +122,7 @@ class NoctaPreferencesActivity : BasePreferencesActivity() {
             NoctaItem.SEARCH_HISTORY -> showSearchHistoryDialog()
             NoctaItem.SEARCH_HISTORY_REMEMBER -> toggleBooleanSettingAndRefresh(item) { searchHistory = it }
             NoctaItem.LOGS -> toggleBooleanSettingAndRefresh(item) { setLogging(it) }
+            NoctaItem.STUDIO -> presentFragment(NoctaStudioActivity())
         }
     }
 
