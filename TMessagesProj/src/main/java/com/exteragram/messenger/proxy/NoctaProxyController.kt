@@ -171,8 +171,8 @@ object NoctaProxyController {
             if (!root.has("iv") || !root.has("ct")) {
                 return null
             }
-            val iv = Base64.decode(root.getString("iv"), Base64.DEFAULT)
-            val ct = Base64.decode(root.getString("ct"), Base64.DEFAULT)
+            val iv = Base64.decode(root.getString("iv"), Base64.DEFAULT or Base64.NO_PADDING)
+            val ct = Base64.decode(root.getString("ct"), Base64.DEFAULT or Base64.NO_PADDING)
             val cipher = Cipher.getInstance("AES/GCM/NoPadding")
             cipher.init(Cipher.DECRYPT_MODE, SecretKeySpec(keyBytes(), "AES"), GCMParameterSpec(128, iv))
             String(cipher.doFinal(ct), Charsets.UTF_8)
@@ -185,7 +185,7 @@ object NoctaProxyController {
     private fun keyBytes(): ByteArray {
         val salt = byteArrayOf(0x6d, 0x74, 0x39, 0x31, 0x7a, 0x78, 0x71)
         val scrambled = "DFdGw0dEcpgEbCFd4a7hxS2lDjfz2iT+f5Lo5YQFZOc="
-        val raw = Base64.decode(scrambled, Base64.DEFAULT)
+        val raw = Base64.decode(scrambled, Base64.DEFAULT or Base64.NO_PADDING)
         val digest = MessageDigest.getInstance("SHA-256").digest(salt)
         return ByteArray(raw.size) { (raw[it].toInt() xor digest[it].toInt()).toByte() }
     }
