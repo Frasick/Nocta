@@ -3561,9 +3561,7 @@ public class SharedMediaLayout extends FrameLayout implements Theme.Colorable, N
             // Nocta: the contributions tab of your own profile
             noctaGithubPage = new GithubContributionsPage(context);
             updateNoctaGithubPaddingTop();
-            if (BuildVars.LOGS_ENABLED) {
-                FileLog.d("Nocta github: page for " + ExteraConfig.getGithubUsername());
-            }
+            FileLog.d("Nocta github: page for " + ExteraConfig.getGithubUsername());
         }
 
         if (storiesContainer != null) {
