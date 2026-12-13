@@ -12,6 +12,7 @@ package com.exteragram.messenger.preferences
 
 import android.view.View
 import com.exteragram.messenger.*
+import com.exteragram.messenger.proxy.NoctaProxyController
 import org.telegram.messenger.R
 import org.telegram.ui.Components.UItem
 import org.telegram.ui.Components.UniversalAdapter
@@ -20,7 +21,8 @@ import java.util.ArrayList
 class NoctaPreferencesActivity : BasePreferencesActivity() {
 
     enum class NoctaItem {
-        GHOST_MODE;
+        GHOST_MODE,
+        RU_MODE;
 
         val id: Int = ordinal + 1
     }
@@ -31,12 +33,20 @@ class NoctaPreferencesActivity : BasePreferencesActivity() {
         items.add(UItem.asHeader(getString(R.string.Nocta)))
         items.add(uCheck(NoctaItem.GHOST_MODE, getString(R.string.GhostMode), ghostMode, linkAlias = "ghostMode"))
         items.add(UItem.asShadow(getString(R.string.GhostModeInfo)))
+
+        items.add(UItem.asHeader(getString(R.string.RuMode)))
+        items.add(uCheck(NoctaItem.RU_MODE, getString(R.string.RuMode), ruMode, linkAlias = "ruMode"))
+        items.add(UItem.asShadow(getString(R.string.RuModeInfo)))
     }
 
     override fun onClick(item: UItem, view: View, position: Int, x: Float, y: Float) {
         if (item.id <= 0 || item.id > NoctaItem.entries.size) return
         when (NoctaItem.entries[item.id - 1]) {
             NoctaItem.GHOST_MODE -> toggleBooleanSettingAndRefresh(item) { ghostMode = it }
+            NoctaItem.RU_MODE -> toggleBooleanSettingAndRefresh(item) {
+                ruMode = it
+                if (it) NoctaProxyController.autoSetup()
+            }
         }
     }
 }
