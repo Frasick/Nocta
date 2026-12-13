@@ -60,13 +60,11 @@ class NoctaStudioActivity : BasePreferencesActivity() {
             uButton(
                 StudioItem.RADIUS,
                 getString(R.string.NoctaBubbleRadius),
-                R.drawable.msg_theme,
                 value = SharedConfig.bubbleRadius.toString() + " dp",
                 linkAlias = "noctaBubbleRadius"
             )
         )
         items.add(UItem.asShadow(getString(R.string.NoctaBubbleRadiusInfo)))
-
         items.add(
             uCheck(
                 StudioItem.TAIL,
@@ -79,12 +77,11 @@ class NoctaStudioActivity : BasePreferencesActivity() {
 
         val presets = readPresets()
         items.add(UItem.asHeader(getString(R.string.NoctaPresets)))
-        items.add(uButton(StudioItem.SAVE_PRESET, getString(R.string.NoctaPresetSave), R.drawable.msg_save, linkAlias = "noctaPresetSave"))
+        items.add(uButton(StudioItem.SAVE_PRESET, getString(R.string.NoctaPresetSave), linkAlias = "noctaPresetSave"))
         items.add(
             uButton(
                 StudioItem.PRESETS,
                 getString(R.string.NoctaPresets),
-                R.drawable.menu_feature_effect,
                 value = if (presets > 0) presets.toString() else getString(R.string.NoctaPresetEmpty),
                 linkAlias = "noctaPresets"
             )
@@ -108,21 +105,21 @@ class NoctaStudioActivity : BasePreferencesActivity() {
         }
         SharedConfig.bubbleRadius = value
         SharedConfig.saveConfig()
-        listView?.adapter?.update(true)
+        listView.adapter?.update(true)
     }
 
     private fun showRadiusDialog() {
         val currentContext = context ?: return
         val values = intArrayOf(0, 4, 8, 12, 17, 20, 24, 28)
         val labels = Array(values.size) { values[it].toString() + " dp" }
-        val preview = BubblePreview(currentContext)
+        val preview = BubblePreview(currentContext, resourceProvider)
         val container = FrameLayout(currentContext)
         container.addView(preview, LayoutHelper.createFrame(LayoutHelper.MATCH_PARENT, 118))
 
         val builder = AlertDialog.Builder(currentContext, resourceProvider)
         builder.setTitle(getString(R.string.NoctaBubbleRadius))
         builder.setView(container)
-        builder.setSingleChoiceItems(labels, values.indexOf(SharedConfig.bubbleRadius).coerceAtLeast(0)) { dialog, which ->
+        builder.setItems(labels) { dialog, which ->
             applyBubbleRadius(values[which])
             dialog.dismiss()
         }
@@ -193,7 +190,7 @@ class NoctaStudioActivity : BasePreferencesActivity() {
         }
         builder.setNegativeButton(getString(R.string.NoctaPresetClearAll)) { dialog, _ ->
             writePresets(JSONArray())
-            listView?.adapter?.update(true)
+            listView.adapter?.update(true)
             dialog.dismiss()
         }
         builder.setPositiveButton(getString(R.string.Cancel), null)
@@ -209,7 +206,7 @@ class NoctaStudioActivity : BasePreferencesActivity() {
         preset.put("corners", avatarCorners.toDouble())
         array.put(preset)
         writePresets(array)
-        listView?.adapter?.update(true)
+        listView.adapter?.update(true)
         BulletinFactory.of(this).createSimpleBulletin(getString(R.string.NoctaPresetSaved), preset.optString("name")).show()
     }
 
@@ -219,7 +216,7 @@ class NoctaStudioActivity : BasePreferencesActivity() {
         SharedConfig.saveConfig()
         removeMessageTail = preset.optBoolean("tail", removeMessageTail)
         avatarCorners = preset.optDouble("corners", avatarCorners.toDouble()).toFloat()
-        listView?.adapter?.update(true)
+        listView.adapter?.update(true)
         BulletinFactory.of(this).createSimpleBulletin(getString(R.string.NoctaPresetApplied), preset.optString("name")).show()
     }
 
@@ -242,7 +239,7 @@ class NoctaStudioActivity : BasePreferencesActivity() {
     }
 
     /** Two sample bubbles, so the number in the dialog means something. */
-    private class BubblePreview(context: Context) : View(context) {
+    private class BubblePreview(context: Context, private val provider: Theme.ResourcesProvider?) : View(context) {
 
         private val paint = Paint(Paint.ANTI_ALIAS_FLAG)
         private val rect = RectF()
@@ -255,7 +252,7 @@ class NoctaStudioActivity : BasePreferencesActivity() {
             val side = AndroidUtilities.dpf2(18f)
             val top = AndroidUtilities.dpf2(14f)
 
-            paint.color = Theme.getColor(Theme.key_chat_inBubble, resourceProvider)
+            paint.color = Theme.getColor(Theme.key_chat_inBubble, provider)
             val inLeft = side
             val inRight = side + (measuredWidth - side * 2) * 0.62f
             rect.set(inLeft, top, inRight, top + bubbleHeight)
@@ -269,7 +266,7 @@ class NoctaStudioActivity : BasePreferencesActivity() {
                 canvas.drawPath(tailPath, paint)
             }
 
-            paint.color = Theme.getColor(Theme.key_chat_outBubble, resourceProvider)
+            paint.color = Theme.getColor(Theme.key_chat_outBubble, provider)
             val outTop = top + bubbleHeight + gap
             val outRight = measuredWidth - side
             val outLeft = outRight - (measuredWidth - side * 2) * 0.52f
