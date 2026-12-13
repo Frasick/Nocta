@@ -95,7 +95,17 @@ jobs:
           cat API_KEYS | sed -e 's/=.*/=***/'
 
       - name: Build
-        run: ./gradlew --no-daemon assembleFull${ABI^}Release --stacktrace
+        run: |
+          set -o pipefail
+          ./gradlew --no-daemon assembleFull${ABI^}Release --stacktrace 2>&1 | tee /tmp/build.log
+
+      - name: Report errors
+        if: failure()
+        run: |
+          [ -f /tmp/build.log ] || exit 0
+          grep -E 'e: file:|error:|What went wrong|FAILURE:|> Task .* FAILED' /tmp/build.log \
+            | sed -e 's/^[[:space:]]*//' -e '/^$/d' | awk '!seen[$0]++' | head -n 15 \
+            | while IFS= read -r line; do echo "::error title=Gradle::${line}"; done
 
       - name: Upload APK
         if: always()
