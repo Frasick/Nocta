@@ -11690,4 +11690,11 @@
     <string name="NoctaLogsInfo">Writes a detailed log into the app folder. Turn it off when you are done.</string>
     <string name="NoctaSoundOnce">One sound per chat</string>
     <string name="NoctaSoundOnceInfo">If someone sends several messages in a row, only the first one makes a sound.</string>
+    <string name="NoctaGithub">GitHub contributions</string>
+    <string name="NoctaGithubInfo">Shows your GitHub contribution graph in your own profile. Enter the nickname and turn the switch on.</string>
+    <string name="NoctaGithubUsername">GitHub username</string>
+    <string name="NoctaGithubNotSet">not set</string>
+    <string name="NoctaGithubRefresh">Refresh</string>
+    <string name="NoctaGithubEmpty">No data yet. Tap Refresh.</string>
+    <string name="NoctaGithubYear">%1$s contributions in the last year</string>
 </resources>
