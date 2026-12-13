@@ -1,0 +1,42 @@
+/*
+
+ This is the source of Nocta, a fork of exteraGram for Android.
+
+ Based on exteraGram, Copyright @exteraGram, 2022-2026.
+ Licensed under the GNU GPL v. 3 or later, with the additional terms
+ in ADDITIONAL_TERMS.md at the root of the repository.
+
+*/
+
+package com.exteragram.messenger.preferences
+
+import android.view.View
+import com.exteragram.messenger.*
+import org.telegram.messenger.R
+import org.telegram.ui.Components.UItem
+import org.telegram.ui.Components.UniversalAdapter
+import java.util.ArrayList
+
+class NoctaPreferencesActivity : BasePreferencesActivity() {
+
+    enum class NoctaItem {
+        GHOST_MODE;
+
+        val id: Int = ordinal + 1
+    }
+
+    override fun getTitle(): String = getString(R.string.Nocta)
+
+    override fun fillItems(items: ArrayList<UItem>, adapter: UniversalAdapter) {
+        items.add(UItem.asHeader(getString(R.string.Nocta)))
+        items.add(uCheck(NoctaItem.GHOST_MODE, getString(R.string.GhostMode), ghostMode, linkAlias = "ghostMode"))
+        items.add(UItem.asShadow(getString(R.string.GhostModeInfo)))
+    }
+
+    override fun onClick(item: UItem, view: View, position: Int, x: Float, y: Float) {
+        if (item.id <= 0 || item.id > NoctaItem.entries.size) return
+        when (NoctaItem.entries[item.id - 1]) {
+            NoctaItem.GHOST_MODE -> toggleBooleanSettingAndRefresh(item) { ghostMode = it }
+        }
+    }
+}
