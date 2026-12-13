@@ -76,7 +76,9 @@ import androidx.recyclerview.widget.ItemTouchHelper;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
+import com.exteragram.messenger.ExteraConfig;
 import com.exteragram.messenger.ExteraFileHandler;
+import com.exteragram.messenger.github.GithubContributionsPage;
 import com.exteragram.messenger.profilecolor.ProfileColorTheme;
 import com.exteragram.messenger.utils.chats.ForwardContext;
 import com.exteragram.messenger.utils.AppUtils;
@@ -210,6 +212,8 @@ public class SharedMediaLayout extends FrameLayout implements Theme.Colorable, N
     public static final int TAB_BOT_PREVIEWS = 13;
     public static final int TAB_GIFTS = 14;
     public static final int TAB_POLL = 15;
+    /** Nocta: the GitHub contributions page, the first tab of your own profile. */
+    public static final int TAB_NOCTA_GITHUB = 16;
     private static final int TAB_STORIES_ALBUM_PREFIX = 0x00010000;
     private static final int TAB_STORIES_ALBUM_MASK = 0x0000FFFF;
 
@@ -767,6 +771,7 @@ public class SharedMediaLayout extends FrameLayout implements Theme.Colorable, N
     private BotPreviewsEditContainer botPreviewsContainer;
     public ProfileGiftsContainer giftsContainer;
     public ProfileStoriesCollectionTabs storiesContainer;
+    public GithubContributionsPage noctaGithubPage;
     private ChatUsersAdapter chatUsersAdapter;
     private ItemTouchHelper storiesReorder;
     private StoriesAdapter storiesAdapter;
@@ -2417,6 +2422,14 @@ public class SharedMediaLayout extends FrameLayout implements Theme.Colorable, N
             };
             updateGiftsPaddingTop();
 
+            if (dialog_id == UserConfig.getInstance(profileActivity.getCurrentAccount()).getClientUserId()
+                    && ExteraConfig.getShowGithubContributions()
+                    && !TextUtils.isEmpty(ExteraConfig.getGithubUsername())) {
+                noctaGithubPage = new GithubContributionsPage(context);
+                updateNoctaGithubPaddingTop();
+                FileLog.d("Nocta github: page created for " + ExteraConfig.getGithubUsername());
+            }
+
             boolean isSelfStories = dialog_id == UserConfig.getInstance(profileActivity.getCurrentAccount()).getClientUserId();
             var existingCollections = getStoriesController().getStoryAlbumsList(dialog_id, false);
             boolean hasCollections = existingCollections != null && !existingCollections.collections.isEmpty();
@@ -3590,6 +3603,9 @@ public class SharedMediaLayout extends FrameLayout implements Theme.Colorable, N
 
                 if (giftsContainer != null) {
                     updateGiftsPaddingTop();
+                }
+                if (noctaGithubPage != null) {
+                    updateNoctaGithubPaddingTop();
                 }
                 if (mediaPages != null) {
                     for (MediaPage page : mediaPages) {
@@ -7004,6 +7020,10 @@ public class SharedMediaLayout extends FrameLayout implements Theme.Colorable, N
                     tabs.add(0, tab);
                 }
             }
+            if (noctaGithubPage != null) {
+                // Nocta: your contributions are the first tab, before the posts
+                tabs.add(0, new Pair<>(TAB_NOCTA_GITHUB, (CharSequence) getString(R.string.NoctaGithub)));
+            }
             if (!tabs.isEmpty()) {
                 firstTab = tabs.get(0).first;
             }
@@ -7334,6 +7354,17 @@ public class SharedMediaLayout extends FrameLayout implements Theme.Colorable, N
                     mediaPages[a].addView(giftsContainer);
                     mediaPages[a].emptyView.setVisibility(View.INVISIBLE);
                 }
+            } else if (mediaPages[a].selectedType == TAB_NOCTA_GITHUB) {
+                if (currentAdapter != null) {
+                    recycleAdapter(currentAdapter);
+                    mediaPages[a].listView.setAdapter(null);
+                }
+                if (noctaGithubPage != null && noctaGithubPage.getParent() != mediaPages[a]) {
+                    AndroidUtilities.removeFromParent(noctaGithubPage);
+                    mediaPages[a].addView(noctaGithubPage, LayoutHelper.createFrame(LayoutHelper.MATCH_PARENT, LayoutHelper.MATCH_PARENT));
+                    mediaPages[a].emptyView.setVisibility(View.INVISIBLE);
+                }
+                updateNoctaGithubPaddingTop();
             }
             updateProgressViewLayout(mediaPages[a]);
             if (sections) {
@@ -7360,7 +7391,10 @@ public class SharedMediaLayout extends FrameLayout implements Theme.Colorable, N
             if (giftsContainer != null && mediaPages[a].selectedType != TAB_GIFTS && giftsContainer.getParent() == mediaPages[a]) {
                 mediaPages[a].removeView(giftsContainer);
             }
-            if (mediaPages[a].selectedType == TAB_PHOTOVIDEO || mediaPages[a].selectedType == TAB_SAVED_DIALOGS || isAnyStoryPageType(mediaPages[a].selectedType)|| mediaPages[a].selectedType == TAB_VOICE || mediaPages[a].selectedType == TAB_GIF || mediaPages[a].selectedType == TAB_COMMON_GROUPS || mediaPages[a].selectedType == TAB_GROUPUSERS && !delegate.canSearchMembers() || mediaPages[a].selectedType == TAB_RECOMMENDED_CHANNELS || mediaPages[a].selectedType == TAB_BOT_PREVIEWS || mediaPages[a].selectedType == TAB_GIFTS) {
+            if (noctaGithubPage != null && mediaPages[a].selectedType != TAB_NOCTA_GITHUB && noctaGithubPage.getParent() == mediaPages[a]) {
+                mediaPages[a].removeView(noctaGithubPage);
+            }
+            if (mediaPages[a].selectedType == TAB_PHOTOVIDEO || mediaPages[a].selectedType == TAB_SAVED_DIALOGS || isAnyStoryPageType(mediaPages[a].selectedType)|| mediaPages[a].selectedType == TAB_VOICE || mediaPages[a].selectedType == TAB_GIF || mediaPages[a].selectedType == TAB_COMMON_GROUPS || mediaPages[a].selectedType == TAB_GROUPUSERS && !delegate.canSearchMembers() || mediaPages[a].selectedType == TAB_RECOMMENDED_CHANNELS || mediaPages[a].selectedType == TAB_BOT_PREVIEWS || mediaPages[a].selectedType == TAB_GIFTS || mediaPages[a].selectedType == TAB_NOCTA_GITHUB) {
                 if (animated) {
                     searchItemState = 2;
                 } else {
@@ -11954,6 +11988,9 @@ public class SharedMediaLayout extends FrameLayout implements Theme.Colorable, N
             giftsContainer.setOverscan(overscanTop, overscanBottom);
             updateGiftsPaddingTop();
         }
+        if (noctaGithubPage != null) {
+            updateNoctaGithubPaddingTop();
+        }
         for (MediaPage page : mediaPages) {
             if (page == null) {
                 continue;
@@ -12116,6 +12153,12 @@ public class SharedMediaLayout extends FrameLayout implements Theme.Colorable, N
             page.setClipToOutline(false);
             page.setBackground(null);
             page.setWallpaper(null);
+        }
+    }
+
+    private void updateNoctaGithubPaddingTop() {
+        if (noctaGithubPage != null) {
+            noctaGithubPage.setTopInset(pagesTabsTop + dp(48) + (topPanelLayout != null ? (int) topPanelLayout.getAnimatedHeightWithPadding(dp(7)) : 0));
         }
     }
 
