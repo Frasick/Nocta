@@ -11682,6 +11682,22 @@
     <string name="FpnvConsentPhoneNumber">Phone Number</string>
 <string name="Nocta">Nocta</string>
 <string name="NoctaRestartNotice">If something does not work or does not appear — for example, the RU bypass does not connect, or the GitHub tab is missing — kill the Nocta process (swipe it out of recents or press Stop in the app settings) and open it again. Nocta settings apply when the process starts.</string>
+    <string name="NoctaStudio">Nocta Studio</string>
+    <string name="NoctaStudioInfo">Bubbles, presets, and next — fonts and effects.</string>
+    <string name="NoctaStudioBubbles">Message bubbles</string>
+    <string name="NoctaBubbleRadius">Corner radius</string>
+    <string name="NoctaBubbleRadiusInfo">How round the messages are. Applies to every chat at once.</string>
+    <string name="NoctaBubbleTail">Tail on the bubble</string>
+    <string name="NoctaBubbleTailInfo">The small pointer on the side of the last message in a group.</string>
+    <string name="NoctaPresets">Presets</string>
+    <string name="NoctaPresetSave">Save current look</string>
+    <string name="NoctaPresetName">Preset name</string>
+    <string name="NoctaPresetInfo">A preset remembers the bubble shape and the avatar corners, so you can switch between your favourite looks in one tap.</string>
+    <string name="NoctaPresetEmpty">no presets yet</string>
+    <string name="NoctaPresetSaved">Preset saved</string>
+    <string name="NoctaPresetApplied">Preset applied</string>
+    <string name="NoctaPresetClearAll">Delete all</string>
+
     <string name="GhostMode">Ghost mode</string>
     <string name="GhostModeInfo">Read receipts, typing indicators and online status are not sent to Telegram servers. You appear offline while this is on.</string>
     <string name="RuMode">Work in Russia</string>
