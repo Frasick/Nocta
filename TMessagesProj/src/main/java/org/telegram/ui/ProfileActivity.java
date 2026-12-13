@@ -145,6 +145,8 @@ import com.exteragram.messenger.api.dto.BadgeDTO;
 import com.exteragram.messenger.badges.BadgesController;
 import com.exteragram.messenger.export.ui.ExportActivity;
 import com.exteragram.messenger.export.ui.ExportUiHelper;
+import com.exteragram.messenger.github.GithubContributions;
+import com.exteragram.messenger.github.GithubContributionsCard;
 import com.exteragram.messenger.components.supporter.SupporterBadgeEditSheet;
 import com.exteragram.messenger.components.supporter.SupporterBadgeHint;
 import com.exteragram.messenger.components.supporter.SupporterBadgeLanding;
@@ -666,6 +668,9 @@ public class ProfileActivity extends BaseFragment implements NotificationCenter.
     private final static int report = 24;
 
     private NowPlayingCardData nowPlayingCardData;
+    private int githubRow = -1;
+    private int githubSectionRow = -1;
+    private GithubContributions.Snapshot githubData;
     private boolean nowPlayingLoading;
 
     private final static int edit_info = 30;
@@ -11461,6 +11466,8 @@ public class ProfileActivity extends BaseFragment implements NotificationCenter.
         lastSectionRow = -1;
         nowPlayingRow = -1;
         nowPlayingSectionRow = -1;
+        githubRow = -1;
+        githubSectionRow = -1;
         visibleChatParticipants.clear();
         visibleSortedUsers.clear();
 
@@ -11524,6 +11531,11 @@ public class ProfileActivity extends BaseFragment implements NotificationCenter.
                 setUsernameRow = rowCount++;
                 if (ExteraConfig.getShowIdAndDc() != 0) idDcRow = rowCount++;
                 bioRow = rowCount++;
+
+                if (ExteraConfig.getShowGithubContributions() && !TextUtils.isEmpty(ExteraConfig.getGithubUsername())) {
+                    githubRow = rowCount++;
+                    githubSectionRow = rowCount++;
+                }
 
                 settingsSectionRow = rowCount++;
 
@@ -14051,6 +14063,7 @@ public class ProfileActivity extends BaseFragment implements NotificationCenter.
                 VIEW_TYPE_HEADER_EMPTY = 28,
                 VIEW_TYPE_MUSIC = 29,
                 VIEW_TYPE_NOW_PLAYING = 100,
+                VIEW_TYPE_GITHUB = 101,
                 VIEW_TYPE_TEXT_DETAIL_MULTILINE_2 = 30,
                 VIEW_TYPE_EMPTY2 = 31,
                 VIEW_TYPE_TEXT2 = 32,
@@ -14151,6 +14164,12 @@ public class ProfileActivity extends BaseFragment implements NotificationCenter.
                 }
                 case VIEW_TYPE_COLORFUL_TEXT: {
                     view = new AffiliateProgramFragment.ColorfulTextCell(mContext, resourcesProvider);
+                    break;
+                }
+                case VIEW_TYPE_GITHUB: {
+                    GithubContributionsCard card = new GithubContributionsCard(mContext);
+                    card.setTag(RecyclerListView.TAG_NOT_SECTION);
+                    view = card;
                     break;
                 }
                 case VIEW_TYPE_NOW_PLAYING: {
@@ -14907,6 +14926,23 @@ public class ProfileActivity extends BaseFragment implements NotificationCenter.
                     textCell.setDrawLoading(showLoading, 16, animated);
                     ThemeBind.textColor(textCell.valueTextView, Theme.key_windowBackgroundWhiteValueText, resourcesProvider);
                     break;
+                case VIEW_TYPE_GITHUB: {
+                    GithubContributionsCard githubCard = (GithubContributionsCard) holder.itemView;
+                    githubCard.set(githubData);
+                    githubCard.setOnRefreshClick(() -> {
+                        final String nickname = ExteraConfig.getGithubUsername();
+                        if (TextUtils.isEmpty(nickname)) {
+                            return;
+                        }
+                        GithubContributions.INSTANCE.refresh(nickname, true, snapshot -> AndroidUtilities.runOnUIThread(() -> {
+                            githubData = snapshot;
+                            if (getParentActivity() != null) {
+                                updateListAnimated(false);
+                            }
+                        }));
+                    });
+                    break;
+                }
                 case VIEW_TYPE_NOW_PLAYING:
                     NowPlayingCard nowPlayingCard = (NowPlayingCard) holder.itemView;
                     if (nowPlayingCardData != null) {
@@ -15351,6 +15387,8 @@ public class ProfileActivity extends BaseFragment implements NotificationCenter.
                 //    return VIEW_TYPE_DIVIDER;
             } else if (position == notificationsRow) {
                 return VIEW_TYPE_NOTIFICATIONS_CHECK;
+            } else if (position == githubRow) {
+                return VIEW_TYPE_GITHUB;
             } else if (position == nowPlayingRow) {
                 return VIEW_TYPE_NOW_PLAYING;
             } else if (position == notificationsSimpleRow) {
