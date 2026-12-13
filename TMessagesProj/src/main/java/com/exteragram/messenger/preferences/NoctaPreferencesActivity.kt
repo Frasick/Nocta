@@ -77,7 +77,7 @@ class NoctaPreferencesActivity : BasePreferencesActivity() {
             uButton(
                 NoctaItem.SEARCH_HISTORY,
                 getString(R.string.NoctaSearchHistory),
-                value = if (queries > 0) getString(R.string.NoctaSearchHistoryCount, queries) else getString(R.string.NoctaSearchHistoryEmpty),
+                value = if (queries > 0) getString(R.string.NoctaSearchHistoryCount, queries.toString()) else getString(R.string.NoctaSearchHistoryEmpty),
                 linkAlias = "noctaSearchHistory"
             )
         )
