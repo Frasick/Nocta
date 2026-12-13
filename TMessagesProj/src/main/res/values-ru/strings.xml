@@ -263,4 +263,7 @@
     <string name="RemindTodayAt">\'Отправить сегодня в\' HH:mm</string>
     <string name="RemindDayAt">\'Отправить\' d MMM \'в\' HH:mm</string>
     <string name="RemindDayYearAt">\'Напомнить\' d MMM yyyy \'в\' HH:mm</string>
-</resources>
+<string name="Nocta">Nocta</string>
+    <string name="GhostMode">Невидимка</string>
+    <string name="GhostModeInfo">Отметки о прочтении, набор текста и статус «в сети» не отправляются на серверы Telegram. Пока включено, ты выглядишь офлайн.</string>
+    </resources>
