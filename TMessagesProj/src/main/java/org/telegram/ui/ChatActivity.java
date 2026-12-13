@@ -4292,7 +4292,7 @@ public class ChatActivity extends BaseFragment implements
                     }
                     showDialog(AlertsCreator.createTTLAlert(getParentActivity(), currentEncryptedChat, themeDelegate).create());
                 } else if (id == clear_reactions) {
-            NoctaReactionsUi.show(this);
+            NoctaReactionsUi.show(ChatActivity.this);
         } else if (id == clear_history || id == delete_chat || id == auto_delete_timer) {
                     if (getParentActivity() == null) {
                         return;
