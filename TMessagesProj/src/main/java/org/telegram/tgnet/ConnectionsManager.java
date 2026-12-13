@@ -484,13 +484,19 @@ public class ConnectionsManager extends BaseController {
                 return;
             }
             NoctaGhost.rewriteOffline(object);
-            if (NoctaGhost.blockRead(requestName)) {
+            if (NoctaGhost.readNeedsAffected(requestName)) {
                 if (BuildVars.LOGS_ENABLED) {
                     FileLog.d("Nocta ghost: read faked " + requestName);
                 }
                 final TLRPC.TL_messages_affectedMessages fakeAffected = NoctaGhost.fakeAffected();
                 if (onComplete != null) {
                     Utilities.stageQueue.postRunnable(() -> onComplete.run(fakeAffected, null));
+                }
+                return;
+            }
+            if (NoctaGhost.readSilent(requestName)) {
+                if (BuildVars.LOGS_ENABLED) {
+                    FileLog.d("Nocta ghost: read dropped " + requestName);
                 }
                 return;
             }
