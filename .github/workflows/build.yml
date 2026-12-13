@@ -1,0 +1,102 @@
+name: Build
+
+on:
+  workflow_dispatch:
+    inputs:
+      abi:
+        description: 'ABI flavour: arm64, arm, x64, afat'
+        default: 'arm64'
+  push:
+    branches: [ main ]
+    paths:
+      - '.github/workflows/build.yml'
+
+concurrency:
+  group: build-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    env:
+      ABI: ${{ github.event.inputs.abi || 'arm64' }}
+      BUILD_PYTHON: python3.11
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          submodules: recursive
+          fetch-depth: 1
+
+      - name: Free disk space
+        uses: jlumbroso/free-disk-space@main
+        with:
+          tool-cache: true
+          android: false
+          dotnet: true
+          haskell: true
+          large-packages: true
+          docker-images: true
+          swap-storage: true
+
+      - name: Set up JDK 21
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+
+      - name: Set up Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Set up Android SDK
+        uses: android-actions/setup-android@v3
+
+      - name: Install SDK packages
+        run: |
+          yes | sdkmanager --licenses > /dev/null 2>&1 || true
+          sdkmanager "platform-tools" "platforms;android-37" "build-tools;36.0.0" "ndk;29.0.14206865"
+
+      - name: Configure signing and keys
+        env:
+          S_APP_ID: ${{ secrets.APP_ID }}
+          S_APP_HASH: ${{ secrets.APP_HASH }}
+          S_KS_PASS: ${{ secrets.KEYSTORE_PASSWORD }}
+          S_KS_ALIAS: ${{ secrets.KEYSTORE_ALIAS }}
+        run: |
+          KS_PASS="${S_KS_PASS:-ci-nocta-pass}"
+          KS_ALIAS="${S_KS_ALIAS:-nocta}"
+          APP_ID="${S_APP_ID:-1}"
+          APP_HASH="${S_APP_HASH:-0123456789abcdef0123456789abcdef}"
+          mkdir -p TMessagesProj/config
+          rm -f TMessagesProj/config/exteraGram.jks
+          keytool -genkeypair -v \
+            -keystore TMessagesProj/config/exteraGram.jks \
+            -storetype PKCS12 \
+            -storepass "$KS_PASS" -keypass "$KS_PASS" \
+            -alias "$KS_ALIAS" -keyalg RSA -keysize 2048 -validity 10000 \
+            -dname "CN=Nocta, O=Nocta, C=RU"
+          printf 'APP_ID=%s\nAPP_HASH=%s\nSIGNING_KEY_STORE_PASSWORD=%s\nSIGNING_KEY_ALIAS=%s\nSIGNING_KEY_PASSWORD=%s\nMAPS_V2_API=\n' \
+            "$APP_ID" "$APP_HASH" "$KS_PASS" "$KS_ALIAS" "$KS_PASS" >> local.properties
+          cat local.properties | sed -e 's/=.*/=***/'
+
+      - name: Build
+        run: ./gradlew --no-daemon assembleFull${ABI^}Release --stacktrace
+
+      - name: Upload APK
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: apk-${{ env.ABI }}
+          path: '**/build/outputs/apk/release/*.apk'
+          if-no-files-found: warn
+
+      - name: Upload keystore
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: keystore
+          path: TMessagesProj/config/exteraGram.jks
+          if-no-files-found: warn
