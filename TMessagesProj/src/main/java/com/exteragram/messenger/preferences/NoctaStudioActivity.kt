@@ -223,7 +223,7 @@ class NoctaStudioActivity : BasePreferencesActivity() {
         val labels = Array(values.size) { values[it].toString() + " dp" }
         val preview = BubblePreview(currentContext, resourceProvider)
         val container = FrameLayout(currentContext)
-        container.addView(preview, LayoutHelper.createFrame(LayoutHelper.MATCH_PARENT, 118))
+        container.addView(preview, LayoutHelper.createFrame(LayoutHelper.MATCH_PARENT, 118f))
 
         val builder = AlertDialog.Builder(currentContext, resourceProvider)
         builder.setTitle(getString(R.string.NoctaBubbleRadius))
@@ -283,7 +283,7 @@ class NoctaStudioActivity : BasePreferencesActivity() {
         val currentContext = context ?: return
         val array = presetsArray()
         if (array.length() == 0) {
-            BulletinFactory.of(this).createSimpleBulletin(getString(R.string.NoctaPresetEmpty)).show()
+            BulletinFactory.of(this).createSimpleBulletin(R.raw.info, getString(R.string.NoctaPresetEmpty)).show()
             return
         }
         val names = Array(array.length()) { i ->
