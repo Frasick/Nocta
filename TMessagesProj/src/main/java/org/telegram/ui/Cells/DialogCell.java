@@ -151,6 +151,8 @@ import java.util.Stack;
 
 import com.exteragram.messenger.AvatarCornerType;
 import com.exteragram.messenger.ExteraConfig;
+import com.exteragram.messenger.nocta.NoctaMarks;
+import com.exteragram.messenger.nocta.NoctaRanks;
 import com.exteragram.messenger.badges.BadgesController;
 import com.exteragram.messenger.utils.text.LocaleUtils;
 
@@ -4423,6 +4425,17 @@ public class DialogCell extends BaseCell implements StoriesListPlaceProvider.Ava
                 SpoilerEffect.layoutDrawMaybe(nameLayout, canvas);
                 AnimatedEmojiSpan.drawAnimatedEmojis(canvas, nameLayout, animatedEmojiStackName, -.075f, null, 0, 0, 0, 1f, getAdaptiveEmojiColorFilter(0, nameLayout.getPaint().getColor()));
                 canvas.restore();
+                if (nameLayout != null) {
+                    final int noctaRank = NoctaMarks.rankOfDialog(getDialogId());
+                    if (noctaRank != NoctaRanks.RANK_NONE) {
+                        final float noctaNameEnd = nameLeft + nameLayoutTranslateX
+                                + Math.min(nameLayout.getLineWidth(0), nameLayout.getWidth());
+                        final float noctaBadgeX = noctaNameEnd + dp(5);
+                        if (noctaBadgeX + dp(14) < nameLeft + nameWidth) {
+                            NoctaMarks.drawBadge(canvas, noctaBadgeX, nameTop + nameLayout.getHeight() / 2f, noctaRank, 1f);
+                        }
+                    }
+                }
                 if (nameLayoutEllipsizeByGradient && !nameLayoutFits) {
                     canvas.save();
                     if (nameLayoutEllipsizeLeft) {

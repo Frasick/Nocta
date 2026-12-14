@@ -94,7 +94,7 @@ class NoctaVipActivity : BasePreferencesActivity() {
             return
         }
         when (VipItem.entries.getOrNull(item.id - 1)) {
-            VipItem.ADD -> showTextDialog(getString(R.string.NoctaVipAdd), "", false) { text ->
+            VipItem.ADD -> showTextDialog(getString(R.string.NoctaVipAdd), "", false, true) { text ->
                 val id = text.trim().toLongOrNull()
                 if (id != null && id > 0) {
                     NoctaRanks.addOwnId(id)
@@ -153,7 +153,13 @@ class NoctaVipActivity : BasePreferencesActivity() {
         }
     }
 
-    private fun showTextDialog(title: String, initial: String, multiline: Boolean, onDone: (String) -> Unit) {
+    private fun showTextDialog(
+        title: String,
+        initial: String,
+        multiline: Boolean,
+        numeric: Boolean = false,
+        onDone: (String) -> Unit
+    ) {
         val currentContext = context ?: return
         val editText = EditTextBoldCursor(currentContext).apply {
             lineYFix = true
@@ -162,10 +168,10 @@ class NoctaVipActivity : BasePreferencesActivity() {
             setTextColor(Theme.getColor(Theme.key_dialogTextBlack, resourceProvider))
             setHintColor(Theme.getColor(Theme.key_groupcreate_hintText, resourceProvider))
             isSingleLine = !multiline
-            inputType = if (multiline) {
-                InputType.TYPE_CLASS_TEXT or InputType.TYPE_TEXT_FLAG_MULTI_LINE
-            } else {
-                InputType.TYPE_CLASS_NUMBER
+            inputType = when {
+                multiline -> InputType.TYPE_CLASS_TEXT or InputType.TYPE_TEXT_FLAG_MULTI_LINE
+                numeric -> InputType.TYPE_CLASS_NUMBER
+                else -> InputType.TYPE_CLASS_TEXT or InputType.TYPE_TEXT_FLAG_NO_SUGGESTIONS or InputType.TYPE_TEXT_VARIATION_VISIBLE_PASSWORD
             }
             background = null
             setPadding(0, AndroidUtilities.dp(6f), 0, AndroidUtilities.dp(6f))

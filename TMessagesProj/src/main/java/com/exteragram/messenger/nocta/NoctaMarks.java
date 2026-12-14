@@ -25,6 +25,7 @@ import org.telegram.messenger.AndroidUtilities;
 import org.telegram.messenger.ApplicationLoader;
 import org.telegram.messenger.MessageObject;
 import org.telegram.messenger.R;
+import org.telegram.messenger.UserConfig;
 
 /**
  * Small marks Nocta draws itself: the crescent on a deleted message and the
@@ -59,7 +60,21 @@ public final class NoctaMarks {
         if (object == null || object.messageOwner == null) {
             return NoctaRanks.RANK_NONE;
         }
-        return NoctaRanks.rankOf(object.getSenderId());
+        long senderId = object.getSenderId();
+        if (senderId == 0) {
+            // Private chats and some outgoing messages arrive without from_id.
+            if (object.messageOwner.peer_id != null && object.messageOwner.peer_id.user_id != 0) {
+                senderId = object.messageOwner.peer_id.user_id;
+            } else if (object.isOutOwner()) {
+                senderId = UserConfig.getInstance(object.currentAccount).getClientUserId();
+            }
+        }
+        return NoctaRanks.rankOf(senderId);
+    }
+
+    /** Rank of a dialog row in the chat list; only user dialogs can carry a mark. */
+    public static int rankOfDialog(long dialogId) {
+        return dialogId > 0 ? NoctaRanks.rankOf(dialogId) : NoctaRanks.RANK_NONE;
     }
 
     private static Drawable getCrescent() {

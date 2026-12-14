@@ -104,6 +104,7 @@ import androidx.core.math.MathUtils;
 import com.exteragram.messenger.DividerStyle;
 import com.exteragram.messenger.ExteraConfig;
 import com.exteragram.messenger.nocta.NoctaMarks;
+import com.exteragram.messenger.nocta.NoctaRanks;
 import com.exteragram.messenger.api.dto.BadgeDTO;
 import com.exteragram.messenger.badges.BadgesController;
 import com.exteragram.messenger.components.BlendedReplyFileText;
@@ -21201,10 +21202,11 @@ public class ChatMessageCell extends BaseCell implements SeekBar.SeekBarDelegate
 
             if (nameLayout != null) {
                 final int noctaRank = NoctaMarks.rankFor(currentMessageObject);
-                if (noctaRank != 0) {
-                    final float noctaBadgeX = nx + nameWidth + dp(4);
-                    if (noctaBadgeX + dp(18) < end) {
-                        NoctaMarks.drawBadge(canvas, noctaBadgeX, nameY + nameLayout.getHeight() / 2f, noctaRank, nameContentAlpha * alpha);
+                if (noctaRank != NoctaRanks.RANK_NONE) {
+                    final float noctaTextWidth = Math.min(nameLayout.getLineWidth(0), nameLayout.getWidth());
+                    final float noctaBadgeX = nx + noctaTextWidth + dp(5);
+                    if (noctaBadgeX + dp(15) <= getMeasuredWidth()) {
+                        NoctaMarks.drawBadge(canvas, noctaBadgeX, ny + nameLayout.getHeight() / 2f, noctaRank, nameContentAlpha * alpha);
                     }
                 }
             }

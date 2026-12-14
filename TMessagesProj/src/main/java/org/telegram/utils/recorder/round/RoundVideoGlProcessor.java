@@ -14,6 +14,8 @@ import android.view.Surface;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 
+import com.exteragram.messenger.nocta.NoctaRoundEffectsGlSurface;
+
 import java.util.concurrent.CountDownLatch;
 
 final class RoundVideoGlProcessor {
@@ -756,6 +758,8 @@ final class RoundVideoGlProcessor {
                     outputWidth,
                     outputHeight
             );
+
+            NoctaRoundEffectsGlSurface.composite(outputWidth, outputHeight);
 
             if (measureGpu) {
                 GLES20.glFinish();

@@ -17,8 +17,10 @@ import android.graphics.Matrix;
 import android.graphics.Outline;
 import android.graphics.Paint;
 import android.graphics.RectF;
+import android.graphics.drawable.GradientDrawable;
 import android.os.SystemClock;
 import android.view.Gravity;
+import android.view.HapticFeedbackConstants;
 import android.view.KeyEvent;
 import android.view.MotionEvent;
 import android.view.TextureView;
@@ -29,11 +31,14 @@ import android.view.animation.DecelerateInterpolator;
 import android.widget.FrameLayout;
 import android.widget.ImageView;
 import android.widget.LinearLayout;
+import android.widget.TextView;
 
 import androidx.annotation.NonNull;
 
 import com.exteragram.messenger.camera.InstantCameraZoomSlider;
 import com.exteragram.messenger.camera.RoundVideoUiHelper;
+import com.exteragram.messenger.nocta.NoctaRoundEffects;
+import com.exteragram.messenger.nocta.NoctaRoundMusic;
 
 import org.telegram.messenger.AndroidUtilities;
 import org.telegram.messenger.ApplicationLoader;
@@ -84,6 +89,8 @@ public final class InstantCameraView2 extends InstantCameraViewBase {
     private final FlashViews.ImageViewInvertable switchCameraButton;
     private final FlashViews.ImageViewInvertable flashButton;
     private final ImageView muteImageView;
+    private final View noctaEffectsView;
+    private final LinearLayout noctaEffectsBar;
     private final FlashViews flashViews;
     private final InstantCameraZoomSlider zoomSlider;
     private final int[] screenPosition = new int[2];
@@ -241,6 +248,29 @@ public final class InstantCameraView2 extends InstantCameraViewBase {
                 Gravity.FILL
         ));
 
+        noctaEffectsView = new View(context) {
+            private final android.graphics.Path noctaClip = new android.graphics.Path();
+
+            @Override
+            protected void onDraw(Canvas canvas) {
+                if (!NoctaRoundEffects.isActive()) {
+                    return;
+                }
+                final int save = canvas.save();
+                noctaClip.reset();
+                noctaClip.addCircle(getWidth() / 2f, getHeight() / 2f, getWidth() / 2f, android.graphics.Path.Direction.CW);
+                canvas.clipPath(noctaClip);
+                NoctaRoundEffects.draw(canvas, getWidth());
+                canvas.restoreToCount(save);
+                postInvalidateOnAnimation();
+            }
+        };
+        addView(noctaEffectsView, new LayoutParams(
+                AndroidUtilities.roundPlayingMessageSize,
+                AndroidUtilities.roundPlayingMessageSize,
+                Gravity.CENTER
+        ));
+
         buttonsLayout = new LinearLayout(context);
         buttonsLayout.setOrientation(LinearLayout.HORIZONTAL);
         buttonsLayout.setPadding(dp(6), dp(6), dp(6), dp(6));
@@ -253,6 +283,30 @@ public final class InstantCameraView2 extends InstantCameraViewBase {
                 0,
                 0
         ));
+
+        noctaEffectsBar = new LinearLayout(context);
+        noctaEffectsBar.setOrientation(LinearLayout.HORIZONTAL);
+        noctaEffectsBar.setGravity(Gravity.CENTER);
+        noctaEffectsBar.setPadding(dp(4), dp(4), dp(4), dp(4));
+        final GradientDrawable noctaBarBackground = new GradientDrawable();
+        noctaBarBackground.setColor(0x66000000);
+        noctaBarBackground.setCornerRadius(dp(22));
+        noctaEffectsBar.setBackground(noctaBarBackground);
+        addView(noctaEffectsBar, LayoutHelper.createFrame(
+                LayoutHelper.WRAP_CONTENT,
+                44,
+                Gravity.CENTER_HORIZONTAL | Gravity.BOTTOM,
+                0,
+                0,
+                0,
+                8
+        ));
+        noctaAddEffectButton("💥", R.string.NoctaEffectBurst, NoctaRoundEffects.BURST);
+        noctaAddEffectButton("🎉", R.string.NoctaEffectConfetti, NoctaRoundEffects.CONFETTI);
+        noctaAddEffectButton("❤️", R.string.NoctaEffectHearts, NoctaRoundEffects.HEARTS);
+        noctaAddEffectButton("🔥", R.string.NoctaEffectFire, NoctaRoundEffects.FIRE);
+        noctaAddEffectButton("✨", R.string.NoctaEffectStars, NoctaRoundEffects.STARS);
+        noctaAddMusicButton();
 
         switchCameraButton = new FlashViews.ImageViewInvertable(context);
         switchCameraButton.setScaleType(ImageView.ScaleType.CENTER);
@@ -414,6 +468,7 @@ public final class InstantCameraView2 extends InstantCameraViewBase {
             upload = null;
         }
         setScreenFlashEnabled(false);
+        NoctaRoundMusic.stop();
         MediaController.getInstance().requestRecordAudioFocus(false);
         startHeavyOperations();
     }
@@ -1123,6 +1178,38 @@ public final class InstantCameraView2 extends InstantCameraViewBase {
             }
             flashButton.setImageDrawable(flashOnDrawable);
         }
+    }
+
+    private void noctaAddEffectButton(String emoji, int descriptionRes, final int kind) {
+        final TextView button = new TextView(getContext());
+        button.setText(emoji);
+        button.setTextSize(19);
+        button.setGravity(Gravity.CENTER);
+        button.setContentDescription(LocaleController.getString(descriptionRes));
+        button.setOnClickListener(v -> {
+            NoctaRoundEffects.trigger(kind);
+            if (noctaEffectsView != null) {
+                noctaEffectsView.postInvalidateOnAnimation();
+            }
+            try {
+                v.performHapticFeedback(
+                        HapticFeedbackConstants.KEYBOARD_TAP,
+                        HapticFeedbackConstants.FLAG_IGNORE_GLOBAL_SETTING
+                );
+            } catch (Throwable ignore) {
+            }
+        });
+        noctaEffectsBar.addView(button, LayoutHelper.createLinear(38, 38));
+    }
+
+    private void noctaAddMusicButton() {
+        final TextView button = new TextView(getContext());
+        button.setText("🎵");
+        button.setTextSize(19);
+        button.setGravity(Gravity.CENTER);
+        button.setContentDescription(LocaleController.getString(R.string.NoctaMusicTitle));
+        button.setOnClickListener(v -> NoctaRoundMusic.pick(delegate.getParentActivity(), resourcesProvider));
+        noctaEffectsBar.addView(button, LayoutHelper.createLinear(38, 38));
     }
 
     private void updateButtons() {
