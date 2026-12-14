@@ -134,6 +134,7 @@ import androidx.viewpager.widget.PagerAdapter;
 import androidx.viewpager.widget.ViewPager;
 
 import com.exteragram.messenger.ExteraConfig;
+import org.telegram.messenger.NoctaDeletedStore;
 import com.exteragram.messenger.search.NoctaSearchHistory;
 import com.exteragram.messenger.reactions.NoctaReactionsUi;
 import com.exteragram.messenger.export.ui.ExportActivity;
