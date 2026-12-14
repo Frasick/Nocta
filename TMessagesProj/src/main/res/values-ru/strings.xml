@@ -388,8 +388,8 @@
     <string name="NoctaDonateInfo">Донат полностью по желанию, Nocta остаётся бесплатной для всех. Звёзды уходят автору напрямую, платёж проводит сам Telegram.</string>
     <string name="NoctaDonateAuthor">Поддержать автора</string>
     <string name="NoctaDonateRow">%1$s звёзд</string>
-    <string name="NoctaLogsExport">Экспорт логов</string>
-    <string name="NoctaLogsExportDone">Сохранено в %1$s</string>
-    <string name="NoctaLogsExportFail">Не удалось сохранить логи</string>
-    <string name="NoctaLogsExportOff">Сначала включите логи</string>
+    <string name="NoctaSoundpad">Саундпад</string>
+    <string name="NoctaSoundpadEnable">Саундпад для голосовых</string>
+    <string name="NoctaSoundpadFolder">Открыть папку звуков</string>
+    <string name="NoctaSoundpadInfo">Кидай любые аудиофайлы в Download/Nocta/Soundpad. Во время записи голосового появляется панель: выбираешь звук и его слышит только собеседник. Долгое нажатие — зациклить, нижняя строка — плеер с паузой и прокруткой.</string>
 </resources>

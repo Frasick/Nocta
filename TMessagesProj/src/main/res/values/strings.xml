@@ -11805,8 +11805,8 @@
     <string name="NoctaDonateInfo">A donation is entirely optional, Nocta stays free for everyone. The stars go straight to the author and the payment itself is handled by Telegram.</string>
     <string name="NoctaDonateAuthor">Support the author</string>
     <string name="NoctaDonateRow">%1$s stars</string>
-    <string name="NoctaLogsExport">Export logs</string>
-    <string name="NoctaLogsExportDone">Saved to %1$s</string>
-    <string name="NoctaLogsExportFail">Could not save the logs</string>
-    <string name="NoctaLogsExportOff">Turn the logs on first</string>
+    <string name="NoctaSoundpad">Soundpad</string>
+    <string name="NoctaSoundpadEnable">Soundpad for voice messages</string>
+    <string name="NoctaSoundpadFolder">Open sounds folder</string>
+    <string name="NoctaSoundpadInfo">Drop any audio files into Download/Nocta/Soundpad. While you record a voice message a panel shows up: pick a sound and only the other side hears it. Long press a sound to loop it, the row below is a player with pause and seek.</string>
 </resources>

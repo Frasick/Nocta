@@ -99,6 +99,8 @@ import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.tgnet.tl.TL_stories;
 import org.telegram.utils.recorder.audio.AudioRecordingSession;
+import com.exteragram.messenger.nocta.NoctaSoundpad;
+import com.exteragram.messenger.nocta.NoctaSoundpadUi;
 import org.telegram.utils.settings.SharedSettings;
 import org.telegram.ui.ActionBar.AlertDialog;
 import org.telegram.ui.ActionBar.BaseFragment;
@@ -1238,6 +1240,13 @@ public class MediaController implements AudioManager.OnAudioFocusChangeListener,
                 int len = audioRecorder.read(buffer, buffer.capacity());
                 if (len > 0) {
                     buffer.limit(len);
+                    if (NoctaSoundpad.isMixNeeded()) {
+                        try {
+                            NoctaSoundpad.mix(buffer, len);
+                        } catch (Throwable t) {
+                            FileLog.e(t);
+                        }
+                    }
                     double sum = 0;
                     try {
                         long newSamplesCount = samplesCount + len / 2;
@@ -4734,6 +4743,10 @@ public class MediaController implements AudioManager.OnAudioFocusChangeListener,
     }
 
     public static boolean shouldUseAudioRecorderV2(int account) {
+        if (NoctaSoundpad.isMixNeeded()) {
+            // the soundpad mixes into the raw PCM stream, which the v2 recorder never exposes
+            return false;
+        }
         return SharedSettings.audioRecorderV2Enabled.isSet() ?
             SharedSettings.audioRecorderV2Enabled.get() :
             !MessagesController.getInstance(account).config.audioRecorderV2Disabled.get();
@@ -5541,6 +5554,9 @@ public class MediaController implements AudioManager.OnAudioFocusChangeListener,
                 fileBuffer.rewind();
 
                 audioRecorder.startRecording();
+                if (NoctaSoundpad.isMixNeeded()) {
+                    NoctaSoundpadUi.INSTANCE.show();
+                }
             } catch (Exception e) {
                 FileLog.e(e);
                 recordingAudio = null;
@@ -5739,6 +5755,8 @@ public class MediaController implements AudioManager.OnAudioFocusChangeListener,
     }
 
     public void stopRecording(final int send, boolean notify, int scheduleDate, boolean once, long payStars) {
+        NoctaSoundpad.INSTANCE.stop();
+        NoctaSoundpadUi.INSTANCE.hide();
         if (audioRecorderV2Active) {
             stopRecordingV2(send, notify, scheduleDate, once, payStars);
             return;

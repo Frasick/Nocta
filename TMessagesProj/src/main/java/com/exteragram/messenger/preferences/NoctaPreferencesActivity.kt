@@ -11,6 +11,7 @@
 package com.exteragram.messenger.preferences
 
 import android.content.Intent
+import android.os.Build
 import android.net.Uri
 import android.text.InputType
 import android.util.TypedValue
@@ -19,6 +20,7 @@ import android.widget.LinearLayout
 import com.exteragram.messenger.*
 import com.exteragram.messenger.github.GithubContributions
 import com.exteragram.messenger.nocta.NoctaLogExport
+import com.exteragram.messenger.nocta.NoctaSoundpad
 import com.exteragram.messenger.nocta.NoctaRanks
 import com.exteragram.messenger.proxy.NoctaProxyController
 import com.exteragram.messenger.search.NoctaSearchHistory
@@ -46,6 +48,8 @@ class NoctaPreferencesActivity : BasePreferencesActivity() {
         GITHUB_SHOW,
         SEARCH_HISTORY,
         SEARCH_HISTORY_REMEMBER,
+        SOUNDPAD,
+        SOUNDPAD_FOLDER,
         LOGS,
         LOGS_EXPORT,
         STUDIO,
@@ -123,6 +127,11 @@ class NoctaPreferencesActivity : BasePreferencesActivity() {
         items.add(UItem.asShadow(getString(R.string.NoctaSearchHistoryInfo)))
 
 
+        items.add(UItem.asHeader(getString(R.string.NoctaSoundpad)))
+        items.add(uCheck(NoctaItem.SOUNDPAD, getString(R.string.NoctaSoundpadEnable), soundpad, linkAlias = "noctaSoundpad"))
+        items.add(uButton(NoctaItem.SOUNDPAD_FOLDER, getString(R.string.NoctaSoundpadFolder), linkAlias = "noctaSoundpadFolder"))
+        items.add(UItem.asShadow(getString(R.string.NoctaSoundpadInfo)))
+
         items.add(UItem.asHeader(getString(R.string.NoctaDeveloper)))
         items.add(uCheck(NoctaItem.LOGS, getString(R.string.NoctaLogs), getLogging(), linkAlias = "noctaLogs"))
         items.add(uButton(NoctaItem.LOGS_EXPORT, getString(R.string.NoctaLogsExport), linkAlias = "noctaLogsExport"))
@@ -161,6 +170,16 @@ class NoctaPreferencesActivity : BasePreferencesActivity() {
             }
             NoctaItem.SEARCH_HISTORY -> showSearchHistoryDialog()
             NoctaItem.SEARCH_HISTORY_REMEMBER -> toggleBooleanSettingAndRefresh(item) { searchHistory = it }
+            NoctaItem.SOUNDPAD -> toggleBooleanSettingAndRefresh(item) {
+                soundpad = it
+                if (it) {
+                    NoctaSoundpad.ensureFolder()
+                    requestSoundpadPermission()
+                } else {
+                    NoctaSoundpad.stop()
+                }
+            }
+            NoctaItem.SOUNDPAD_FOLDER -> openSoundpadFolder()
             NoctaItem.LOGS -> toggleBooleanSettingAndRefresh(item) { setLogging(it) }
             NoctaItem.LOGS_EXPORT -> exportLogs()
             NoctaItem.STUDIO -> presentFragment(NoctaStudioActivity())
@@ -168,6 +187,34 @@ class NoctaPreferencesActivity : BasePreferencesActivity() {
             NoctaItem.DONATE_100 -> openDonateLink(DONATE_100)
             NoctaItem.DONATE_500 -> openDonateLink(DONATE_500)
             NoctaItem.DONATE_1000 -> openDonateLink(DONATE_1000)
+        }
+    }
+
+    private fun requestSoundpadPermission() {
+        val activity = parentActivity ?: return
+        val permission = if (Build.VERSION.SDK_INT >= 33) {
+            android.Manifest.permission.READ_MEDIA_AUDIO
+        } else {
+            android.Manifest.permission.READ_EXTERNAL_STORAGE
+        }
+        if (activity.checkSelfPermission(permission) != android.content.pm.PackageManager.PERMISSION_GRANTED) {
+            activity.requestPermissions(arrayOf(permission), 1102)
+        }
+    }
+
+    private fun openSoundpadFolder() {
+        val currentContext = context ?: return
+        val dir = NoctaSoundpad.ensureFolder()
+        try {
+            val intent = Intent(Intent.ACTION_VIEW).apply {
+                setDataAndType(Uri.parse(dir.absolutePath), "resource/folder")
+                addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+            }
+            currentContext.startActivity(intent)
+        } catch (t: Throwable) {
+            BulletinFactory.of(this)
+                .createSimpleBulletin(R.raw.info, "Папка: " + dir.absolutePath)
+                .show()
         }
     }
 
