@@ -205,6 +205,36 @@
       "title": "Nocta",
       "author": "exteraGram",
       "authorName": "Nocta"
+    },
+    {
+      "id": "nova",
+      "title": "Nocta Nova",
+      "author": "exteraGram",
+      "authorName": "Nocta"
+    },
+    {
+      "id": "eclipse",
+      "title": "Nocta Eclipse",
+      "author": "exteraGram",
+      "authorName": "Nocta"
+    },
+    {
+      "id": "comet",
+      "title": "Nocta Comet",
+      "author": "exteraGram",
+      "authorName": "Nocta"
+    },
+    {
+      "id": "galaxy",
+      "title": "Nocta Galaxy",
+      "author": "exteraGram",
+      "authorName": "Nocta"
+    },
+    {
+      "id": "phases",
+      "title": "Nocta Phases",
+      "author": "exteraGram",
+      "authorName": "Nocta"
     }
   ]
 }
