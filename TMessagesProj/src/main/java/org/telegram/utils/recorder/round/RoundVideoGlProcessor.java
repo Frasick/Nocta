@@ -498,7 +498,7 @@ final class RoundVideoGlProcessor {
     }
 
     private void initializeGl() {
-        NoctaRoundEffectsGlSurface.reset();
+        NoctaRoundEffectsGlSurface.prepare();
         eglDisplay = EGL14.eglGetDisplay(EGL14.EGL_DEFAULT_DISPLAY);
         if (eglDisplay == EGL14.EGL_NO_DISPLAY) {
             throw new IllegalStateException("Unable to get EGL display");
@@ -760,7 +760,7 @@ final class RoundVideoGlProcessor {
                     outputHeight
             );
 
-            NoctaRoundEffectsGlSurface.composite(outputWidth, outputHeight);
+            NoctaRoundEffectsGlSurface.draw(outputWidth, outputHeight);
 
             if (measureGpu) {
                 GLES20.glFinish();
@@ -1067,6 +1067,7 @@ final class RoundVideoGlProcessor {
     }
 
     private void releaseGl() {
+        NoctaRoundEffectsGlSurface.release();
         long elapsedNs = glStartedNs == 0 ? 0 : System.nanoTime() - glStartedNs;
         diagnostics.log("GL summary: inputFrames=" + inputFrames
                 + ", inputFps=" + frameRate(inputFrames, elapsedNs)
