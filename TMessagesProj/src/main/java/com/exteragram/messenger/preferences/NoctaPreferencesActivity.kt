@@ -126,10 +126,10 @@ class NoctaPreferencesActivity : BasePreferencesActivity() {
         items.add(UItem.asShadow(getString(R.string.NoctaLogsInfo)))
 
         items.add(UItem.asHeader(getString(R.string.NoctaDonateAuthor)))
-        items.add(uButton(NoctaItem.DONATE_50, getString(R.string.NoctaDonateRow, "50"), linkAlias = "noctaDonate50"))
-        items.add(uButton(NoctaItem.DONATE_100, getString(R.string.NoctaDonateRow, "100"), linkAlias = "noctaDonate100"))
-        items.add(uButton(NoctaItem.DONATE_500, getString(R.string.NoctaDonateRow, "500"), linkAlias = "noctaDonate500"))
-        items.add(uButton(NoctaItem.DONATE_1000, getString(R.string.NoctaDonateRow, "1000"), linkAlias = "noctaDonate1000"))
+        items.add(uButton(NoctaItem.DONATE_50, String.format(getString(R.string.NoctaDonateRow), "50"), linkAlias = "noctaDonate50"))
+        items.add(uButton(NoctaItem.DONATE_100, String.format(getString(R.string.NoctaDonateRow), "100"), linkAlias = "noctaDonate100"))
+        items.add(uButton(NoctaItem.DONATE_500, String.format(getString(R.string.NoctaDonateRow), "500"), linkAlias = "noctaDonate500"))
+        items.add(uButton(NoctaItem.DONATE_1000, String.format(getString(R.string.NoctaDonateRow), "1000"), linkAlias = "noctaDonate1000"))
         items.add(UItem.asShadow(getString(R.string.NoctaDonateInfo)))
     }
 
