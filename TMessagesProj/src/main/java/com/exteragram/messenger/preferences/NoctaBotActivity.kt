@@ -18,7 +18,6 @@ import android.widget.LinearLayout
 import android.widget.ScrollView
 import android.widget.TextView
 import com.exteragram.messenger.bot.NoctaBot
-import com.exteragram.messenger.botEmailUnused
 import com.exteragram.messenger.botAutoStart
 import com.exteragram.messenger.botMode
 import com.exteragram.messenger.botPrompt
