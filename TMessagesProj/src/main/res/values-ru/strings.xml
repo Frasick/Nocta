@@ -386,4 +386,6 @@
     <string name="NoctaDonateValue">Звёзды Telegram</string>
     <string name="NoctaDonatePick">Сколько звёзд</string>
     <string name="NoctaDonateInfo">Донат полностью по желанию, Nocta остаётся бесплатной для всех. Звёзды уходят автору напрямую, платёж проводит сам Telegram.</string>
+    <string name="NoctaDonateAuthor">Поддержать автора</string>
+    <string name="NoctaDonateRow">%1$s звёзд</string>
 </resources>

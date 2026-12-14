@@ -11803,4 +11803,6 @@
     <string name="NoctaDonateValue">Telegram Stars</string>
     <string name="NoctaDonatePick">How many stars</string>
     <string name="NoctaDonateInfo">A donation is entirely optional, Nocta stays free for everyone. The stars go straight to the author and the payment itself is handled by Telegram.</string>
+    <string name="NoctaDonateAuthor">Support the author</string>
+    <string name="NoctaDonateRow">%1$s stars</string>
 </resources>
