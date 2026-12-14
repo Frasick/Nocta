@@ -16,6 +16,7 @@ package com.exteragram.messenger.preferences.components
 
 import android.annotation.SuppressLint
 import android.content.Context
+import android.graphics.drawable.Drawable
 import android.graphics.Canvas
 import android.text.TextUtils
 import android.util.TypedValue
@@ -68,6 +69,7 @@ class CommunityCardCell(
         scaleType = ImageView.ScaleType.CENTER
     }
     private var needDivider = false
+    private var isCommunity = false
 
     init {
         val rtl = LocaleController.isRTL
@@ -101,13 +103,14 @@ class CommunityCardCell(
         updateColors()
     }
 
-    fun set(chat: TLRPC.Chat?, title: CharSequence?, subtitle: CharSequence?, divider: Boolean) {
+    fun set(avatar: Any?, title: CharSequence?, subtitle: CharSequence?, divider: Boolean) {
         titleView.text = title
         subtitleView.text = subtitle
-        if (chat != null) {
-            avatarView.setForUserOrChat(chat, AvatarDrawable(chat))
-        } else {
-            avatarView.setImageDrawable(AvatarDrawable().apply { setInfo(0L, title?.toString(), null) })
+        isCommunity = avatar is TLRPC.Chat
+        when (avatar) {
+            is TLRPC.Chat -> avatarView.setForUserOrChat(avatar, AvatarDrawable(avatar))
+            is Drawable -> avatarView.setImageDrawable(avatar)
+            else -> avatarView.setImageDrawable(AvatarDrawable().apply { setInfo(0L, title?.toString(), null) })
         }
         if (needDivider != divider) {
             needDivider = divider
@@ -120,7 +123,7 @@ class CommunityCardCell(
     }
 
     override fun dispatchDraw(canvas: Canvas) {
-        Theme.dialogs_communityCardsDrawable?.let {
+        if (isCommunity) Theme.dialogs_communityCardsDrawable?.let {
             DrawableUtils.drawCommunityCardDrawable(
                 canvas, it,
                 avatarView.left + avatarView.width / 2f,
@@ -164,7 +167,7 @@ class CommunityCardCell(
             adapter: UniversalAdapter?,
             listView: UniversalRecyclerView?,
         ) {
-            (view as CommunityCardCell).set(item.`object` as? TLRPC.Chat, item.text, item.subtext, divider)
+            (view as CommunityCardCell).set(item.`object`, item.text, item.subtext, divider)
         }
 
         override fun equals(a: UItem, b: UItem): Boolean = a.id == b.id
@@ -178,12 +181,12 @@ class CommunityCardCell(
             }
 
             @JvmStatic
-            fun of(id: Int, chat: TLRPC.Chat?, title: CharSequence, subtitle: CharSequence?): UItem =
+            fun of(id: Int, avatar: Any?, title: CharSequence, subtitle: CharSequence?): UItem =
                 UItem.ofFactory(Factory::class.java).apply {
                     this.id = id
                     text = title
                     subtext = subtitle
-                    `object` = chat
+                    `object` = avatar
                 }
         }
     }
