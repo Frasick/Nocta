@@ -12446,6 +12446,21 @@ public class ProfileActivity extends BaseFragment implements NotificationCenter.
                 nameTextView.setRightDrawable(rightDrawable1);
                 nameTextView.setRightDrawable2(rightDrawable2);
 
+                final int noctaRank = com.exteragram.messenger.nocta.NoctaMarks.rankOfDialog(user.id);
+                if (noctaRank != com.exteragram.messenger.nocta.NoctaRanks.RANK_NONE) {
+                    final android.graphics.drawable.Drawable noctaRankDrawable =
+                            com.exteragram.messenger.nocta.NoctaMarks.getRankDrawable(noctaRank);
+                    if (noctaRankDrawable != null) {
+                        nameTextView.setRightDrawableOnClick(null);
+                        nameTextView.setRightDrawable2OnClick(null);
+                        if (rightDrawable1 == null) {
+                            nameTextView.setRightDrawable(noctaRankDrawable);
+                        } else {
+                            nameTextView.setRightDrawable2(noctaRankDrawable);
+                        }
+                    }
+                }
+
                 rightIconIsStatus = hasStatus;
                 rightIconIsPremium = !hasStatus && isPremium && badge == null;
 

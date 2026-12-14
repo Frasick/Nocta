@@ -4431,7 +4431,7 @@ public class DialogCell extends BaseCell implements StoriesListPlaceProvider.Ava
                         final float noctaNameEnd = nameLeft + nameLayoutTranslateX
                                 + Math.min(nameLayout.getLineWidth(0), nameLayout.getWidth());
                         final float noctaBadgeX = noctaNameEnd + dp(5);
-                        if (noctaBadgeX + dp(14) < nameLeft + nameWidth) {
+                        if (noctaBadgeX + NoctaMarks.badgeWidth(noctaRank) < nameLeft + nameWidth) {
                             NoctaMarks.drawBadge(canvas, noctaBadgeX, nameTop + nameLayout.getHeight() / 2f, noctaRank, 1f);
                         }
                     }

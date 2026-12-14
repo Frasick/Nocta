@@ -21205,7 +21205,7 @@ public class ChatMessageCell extends BaseCell implements SeekBar.SeekBarDelegate
                 if (noctaRank != NoctaRanks.RANK_NONE) {
                     final float noctaTextWidth = Math.min(nameLayout.getLineWidth(0), nameLayout.getWidth());
                     final float noctaBadgeX = nx + noctaTextWidth + dp(5);
-                    if (noctaBadgeX + dp(15) <= getMeasuredWidth()) {
+                    if (noctaBadgeX + NoctaMarks.badgeWidth(noctaRank) <= getMeasuredWidth()) {
                         NoctaMarks.drawBadge(canvas, noctaBadgeX, ny + nameLayout.getHeight() / 2f, noctaRank, nameContentAlpha * alpha);
                     }
                 }
