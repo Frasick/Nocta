@@ -62,6 +62,12 @@ object NoctaProxyController {
     private const val REPLENISH_MS = 10 * 60_000L
     private const val LOW_POOL = 4
 
+    /**
+     * The pool never shrinks below this, even when every check fails: a network blip must not
+     * wipe it, otherwise there is nothing left to connect to when the connection comes back.
+     */
+    private const val MIN_KEEP = 2
+
     /** Shortest wait between two pool runs: a dead pool must recover on its own within a minute. */
     private const val RETRY_MS = 45_000L
 
@@ -85,6 +91,7 @@ object NoctaProxyController {
 
     private val handler = Handler(Looper.getMainLooper())
     private var started = false
+    private var wasOnline = true
     private var failSince = 0L
     private var lastHealth = 0L
     private var lastFetch = 0L
@@ -108,6 +115,15 @@ object NoctaProxyController {
             if (ruMode) {
                 Utilities.globalQueue.postRunnable { refresh(false) }
             }
+        }
+    }
+
+    /** True when the device itself has a network; proxy checks mean nothing without one. */
+    private fun online(): Boolean {
+        return try {
+            ApplicationLoader.isNetworkOnline()
+        } catch (t: Throwable) {
+            true
         }
     }
 
@@ -398,6 +414,7 @@ object NoctaProxyController {
     private fun settle() {
         val controller = ProxyController.getInstance()
         val alive = ArrayList<SharedConfig.ProxyInfo>()
+        val dead = ArrayList<SharedConfig.ProxyInfo>()
         for (info in controller.getProxyList()) {
             if (NAME != controller.getName(info)) {
                 continue
@@ -405,7 +422,7 @@ object NoctaProxyController {
             if (info.available) {
                 alive.add(info)
             } else {
-                controller.deleteProxy(info)
+                dead.add(info)
             }
         }
         alive.sortBy { it.ping }
@@ -413,14 +430,28 @@ object NoctaProxyController {
             controller.deleteProxy(alive.removeAt(alive.size - 1))
         }
 
+        // Keep the freshest failures in the list instead of deleting them: they are the fastest
+        // thing to retry once the connection is back, and a blip must not empty the pool.
+        dead.sortByDescending { it.availableCheckTime }
+        val park = (MIN_KEEP - alive.size).coerceAtLeast(0)
+        dead.forEachIndexed { index, info ->
+            if (index >= park) {
+                controller.deleteProxy(info)
+            }
+        }
+
         val current = controller.getCurrentProxy()
         val currentIsOurs = current != null && NAME == controller.getName(current)
-        val chosen = if (currentIsOurs && current!!.available) current else alive.firstOrNull()
+        var chosen = if (currentIsOurs && current!!.available) current else alive.firstOrNull()
+        if (chosen == null && (current == null || currentIsOurs) && dead.isNotEmpty()) {
+            // nothing verified right now: still try the freshest parked entry instead of giving up
+            chosen = dead.first()
+        }
         if (chosen != null) {
             applyProxy(chosen)
         }
         controller.saveProxyList()
-        log("pool=" + alive.size + " current=" + (chosen?.settings?.address ?: "none"))
+        log("pool=" + alive.size + " parked=" + minOf(park, dead.size) + " current=" + (chosen?.settings?.address ?: "none"))
     }
 
     // ---------------------------------------------------------------- watchdog
@@ -430,42 +461,60 @@ object NoctaProxyController {
             try {
                 if (ruMode) {
                     val now = SystemClock.elapsedRealtime()
-                    val connected = ConnectionsManager.getInstance(UserConfig.selectedAccount).connectionState == ConnectionsManager.ConnectionStateConnected
-                    if (connected) {
+                    val online = online()
+                    if (!online) {
+                        // Offline: the phone has no network, so every proxy would look dead.
+                        // Never judge or delete anything here, just wait for the connection.
                         failSince = 0L
+                        if (wasOnline) {
+                            log("network lost, keeping the pool")
+                        }
                     } else {
-                        if (failSince == 0L) {
-                            failSince = now
-                        } else if (now - failSince >= FAIL_SWITCH_MS) {
+                        val connected = ConnectionsManager.getInstance(UserConfig.selectedAccount).connectionState == ConnectionsManager.ConnectionStateConnected
+                        if (connected) {
                             failSince = 0L
-                            log("no traffic, switching")
-                            dropCurrent()
+                        } else {
+                            if (failSince == 0L) {
+                                failSince = now
+                            } else if (now - failSince >= FAIL_SWITCH_MS) {
+                                failSince = 0L
+                                log("no traffic, switching")
+                                dropCurrent()
+                                val best = bestOurs()
+                                if (best != null) {
+                                    applyProxy(best)
+                                }
+                            }
+                        }
+                        if (now - lastHealth >= HEALTH_MS) {
+                            lastHealth = now
+                            if (connected) {
+                                healthCheck()
+                            }
+                        }
+                        val alive = aliveCount()
+                        if (!SharedConfig.isProxyEnabled() && alive > 0) {
+                            // something turned the proxy off behind our back, put it back
                             val best = bestOurs()
                             if (best != null) {
+                                log("proxy was off, turning it back on")
                                 applyProxy(best)
                             }
                         }
-                    }
-                    if (now - lastHealth >= HEALTH_MS) {
-                        lastHealth = now
-                        if (connected) {
-                            healthCheck()
+                        if (alive < LOW_POOL || now - lastFetch >= REPLENISH_MS) {
+                            Utilities.globalQueue.postRunnable { refresh(false) }
+                        }
+                        if (!wasOnline) {
+                            // the connection is back: refill and re-check without an app restart
+                            log("network back, reloading the pool")
+                            lastAttempt = 0L
+                            Utilities.globalQueue.postRunnable { refresh(true) }
                         }
                     }
-                    val alive = aliveCount()
-                    if (!SharedConfig.isProxyEnabled() && alive > 0) {
-                        // something turned the proxy off behind our back, put it back
-                        val best = bestOurs()
-                        if (best != null) {
-                            log("proxy was off, turning it back on")
-                            applyProxy(best)
-                        }
-                    }
-                    if (alive < LOW_POOL || now - lastFetch >= REPLENISH_MS) {
-                        Utilities.globalQueue.postRunnable { refresh(false) }
-                    }
+                    wasOnline = online
                 } else {
                     failSince = 0L
+                    wasOnline = online()
                 }
             } catch (t: Throwable) {
                 FileLog.e(t)
@@ -500,6 +549,9 @@ object NoctaProxyController {
     }
 
     private fun healthCheck() {
+        if (!online()) {
+            return
+        }
         val controller = ProxyController.getInstance()
         val current = controller.getCurrentProxy() ?: return
         if (NAME != controller.getName(current)) {
@@ -527,7 +579,13 @@ object NoctaProxyController {
             return
         }
         current.available = false
-        controller.deleteProxy(current)
+        // A failed check is not a reason to throw the proxy away when the pool is already thin:
+        // keep it parked, it may well work again in a minute.
+        if (aliveCount() >= MIN_KEEP) {
+            controller.deleteProxy(current)
+        } else {
+            log("thin pool, parked " + current.settings.address + " instead of deleting")
+        }
         var next: SharedConfig.ProxyInfo? = null
         for (info in controller.getProxyList()) {
             if (NAME == controller.getName(info) && info.available) {
