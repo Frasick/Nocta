@@ -29,9 +29,12 @@ import org.json.JSONArray
 import org.json.JSONObject
 import org.telegram.messenger.AndroidUtilities
 import org.telegram.messenger.ApplicationLoader
+import org.telegram.messenger.MessagesController
+import org.telegram.messenger.NotificationCenter
 import org.telegram.messenger.LocaleController.getString
 import org.telegram.messenger.R
 import org.telegram.messenger.SharedConfig
+import org.telegram.messenger.UserConfig
 import org.telegram.ui.ActionBar.AlertDialog
 import org.telegram.ui.ActionBar.Theme
 import org.telegram.ui.Components.BulletinFactory
@@ -114,7 +117,10 @@ class NoctaStudioActivity : BasePreferencesActivity() {
         if (item.id <= 0 || item.id > StudioItem.entries.size) return
         when (StudioItem.entries[item.id - 1]) {
             StudioItem.RADIUS -> showRadiusDialog()
-            StudioItem.TAIL -> toggleBooleanSettingAndRefresh(item) { removeMessageTail = !it }
+            StudioItem.TAIL -> {
+                toggleBooleanSettingAndRefresh(item) { removeMessageTail = !it }
+                refreshChats()
+            }
             StudioItem.SAVE_PRESET -> showPresetNameDialog()
             StudioItem.PRESETS -> showPresetsDialog()
             StudioItem.FONT -> pickFont()
@@ -206,7 +212,18 @@ class NoctaStudioActivity : BasePreferencesActivity() {
 
     private fun setBubbleRadius(value: Int) {
         SharedConfig.bubbleRadius = value
-        SharedConfig.getPreferences().edit().putInt("bubbleRadius", value).apply()
+        // Telegram reads this one at start from mainconfig; SharedConfig.getPreferences() is another file
+        MessagesController.getGlobalMainSettings().edit().putInt("bubbleRadius", value).apply()
+    }
+
+    /** Open chats keep the bubble they drew with, so ask every account to repaint. */
+    private fun refreshChats() {
+        for (account in 0 until UserConfig.MAX_ACCOUNT_COUNT) {
+            if (UserConfig.getInstance(account).isClientActivated) {
+                NotificationCenter.getInstance(account).postNotificationName(NotificationCenter.reloadInterface)
+            }
+        }
+        listView.adapter?.update(true)
     }
 
     private fun applyBubbleRadius(value: Int) {
@@ -214,7 +231,7 @@ class NoctaStudioActivity : BasePreferencesActivity() {
             return
         }
         setBubbleRadius(value)
-        listView.adapter?.update(true)
+        refreshChats()
     }
 
     private fun showRadiusDialog() {
@@ -324,7 +341,7 @@ class NoctaStudioActivity : BasePreferencesActivity() {
         setBubbleRadius(preset.optInt("radius", SharedConfig.bubbleRadius))
         removeMessageTail = preset.optBoolean("tail", removeMessageTail)
         avatarCorners = preset.optDouble("corners", avatarCorners.toDouble()).toFloat()
-        listView.adapter?.update(true)
+        refreshChats()
         BulletinFactory.of(this).createSimpleBulletin(getString(R.string.NoctaPresetApplied), preset.optString("name")).show()
     }
 
