@@ -11716,6 +11716,11 @@
     <string name="NoctaLogsInfo">Writes a detailed log into the app folder. Turn it off when you are done.</string>
     <string name="NoctaSoundOnce">One sound per chat</string>
     <string name="NoctaSoundOnceInfo">If someone sends several messages in a row, only the first one makes a sound.</string>
+    <string name="NoctaDeletedMessages">Deleted messages</string>
+    <string name="NoctaDeletedMessagesInfo">Messages other people delete stay in the chat struck through. They are saved on this device, so they are still here after a restart and without internet. The button below wipes them.</string>
+    <string name="NoctaDeletedClear">Clear deleted messages</string>
+    <string name="NoctaDeletedClearConfirm">Delete every saved deleted message from this device? This cannot be undone.</string>
+    <string name="NoctaDeletedCleared">Deleted messages cleared</string>
     <string name="NoctaGithub">GitHub contributions</string>
     <string name="NoctaGithubInfo">Shows your GitHub contribution graph in your own profile. Enter the nickname and turn the switch on.</string>
     <string name="NoctaGithubUsername">GitHub username</string>
