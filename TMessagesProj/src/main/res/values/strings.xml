@@ -11805,4 +11805,8 @@
     <string name="NoctaDonateInfo">A donation is entirely optional, Nocta stays free for everyone. The stars go straight to the author and the payment itself is handled by Telegram.</string>
     <string name="NoctaDonateAuthor">Support the author</string>
     <string name="NoctaDonateRow">%1$s stars</string>
+    <string name="NoctaLogsExport">Export logs</string>
+    <string name="NoctaLogsExportDone">Saved to %1$s</string>
+    <string name="NoctaLogsExportFail">Could not save the logs</string>
+    <string name="NoctaLogsExportOff">Turn the logs on first</string>
 </resources>

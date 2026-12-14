@@ -613,7 +613,13 @@ fun getLogging(): Boolean = systemConfigPrefs().getBoolean("logsEnabled", false)
 fun setLogging(enabled: Boolean) {
     BuildVars.LOGS_ENABLED = enabled
     systemConfigPrefs().edit { putBoolean("logsEnabled", enabled) }
-    if (!enabled) FileLog.cleanupLogs()
+    if (enabled) {
+        // start writing right away instead of waiting for the first error or an app restart
+        FileLog.ensureInitied()
+        FileLog.d("Nocta: logging enabled, dir=" + org.telegram.messenger.AndroidUtilities.getLogsDir())
+    } else {
+        FileLog.cleanupLogs()
+    }
 }
 
 fun getCurrentLangName(): String = TranslatorUtils.getTargetLanguageTitle()

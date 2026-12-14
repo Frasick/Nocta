@@ -18,6 +18,7 @@ import android.view.View
 import android.widget.LinearLayout
 import com.exteragram.messenger.*
 import com.exteragram.messenger.github.GithubContributions
+import com.exteragram.messenger.nocta.NoctaLogExport
 import com.exteragram.messenger.nocta.NoctaRanks
 import com.exteragram.messenger.proxy.NoctaProxyController
 import com.exteragram.messenger.search.NoctaSearchHistory
@@ -46,6 +47,7 @@ class NoctaPreferencesActivity : BasePreferencesActivity() {
         SEARCH_HISTORY,
         SEARCH_HISTORY_REMEMBER,
         LOGS,
+        LOGS_EXPORT,
         STUDIO,
         SHOW_DELETED_MESSAGES,
         CLEAR_DELETED_MESSAGES,
@@ -123,6 +125,7 @@ class NoctaPreferencesActivity : BasePreferencesActivity() {
 
         items.add(UItem.asHeader(getString(R.string.NoctaDeveloper)))
         items.add(uCheck(NoctaItem.LOGS, getString(R.string.NoctaLogs), getLogging(), linkAlias = "noctaLogs"))
+        items.add(uButton(NoctaItem.LOGS_EXPORT, getString(R.string.NoctaLogsExport), linkAlias = "noctaLogsExport"))
         items.add(UItem.asShadow(getString(R.string.NoctaLogsInfo)))
 
         items.add(UItem.asHeader(getString(R.string.NoctaDonateAuthor)))
@@ -159,11 +162,28 @@ class NoctaPreferencesActivity : BasePreferencesActivity() {
             NoctaItem.SEARCH_HISTORY -> showSearchHistoryDialog()
             NoctaItem.SEARCH_HISTORY_REMEMBER -> toggleBooleanSettingAndRefresh(item) { searchHistory = it }
             NoctaItem.LOGS -> toggleBooleanSettingAndRefresh(item) { setLogging(it) }
+            NoctaItem.LOGS_EXPORT -> exportLogs()
             NoctaItem.STUDIO -> presentFragment(NoctaStudioActivity())
             NoctaItem.DONATE_50 -> openDonateLink(DONATE_50)
             NoctaItem.DONATE_100 -> openDonateLink(DONATE_100)
             NoctaItem.DONATE_500 -> openDonateLink(DONATE_500)
             NoctaItem.DONATE_1000 -> openDonateLink(DONATE_1000)
+        }
+    }
+
+    private fun exportLogs() {
+        val currentContext = context ?: return
+        if (!getLogging()) {
+            BulletinFactory.of(this).createSimpleBulletin(R.raw.info, getString(R.string.NoctaLogsExportOff)).show()
+            return
+        }
+        val path = NoctaLogExport.export(currentContext)
+        if (path != null) {
+            BulletinFactory.of(this)
+                .createSimpleBulletin(R.raw.info, String.format(getString(R.string.NoctaLogsExportDone), path))
+                .show()
+        } else {
+            BulletinFactory.of(this).createSimpleBulletin(R.raw.info, getString(R.string.NoctaLogsExportFail)).show()
         }
     }
 
