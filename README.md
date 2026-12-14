@@ -2,10 +2,10 @@
 
 **ОБХОД ОГРАНИЧЕНИЙ РФ** — и ещё десятки функций в одном Telegram-клиенте.
 
-[![Сборка](https://github.com/Frasick/exteraGram/actions/workflows/build.yml/badge.svg?branch=main)](https://github.com/Frasick/exteraGram/actions/workflows/build.yml)
-[![Релиз](https://img.shields.io/github/v/release/Frasick/exteraGram?label=release&color=7E6BFF)](https://github.com/Frasick/exteraGram/releases/latest)
+[![Сборка](https://github.com/Frasick/Nocta/actions/workflows/build.yml/badge.svg?branch=main)](https://github.com/Frasick/Nocta/actions/workflows/build.yml)
+[![Релиз](https://img.shields.io/github/v/release/Frasick/Nocta?label=release&color=7E6BFF)](https://github.com/Frasick/Nocta/releases/latest)
 
-### ⬇️ [Скачать последнюю сборку](https://github.com/Frasick/exteraGram/releases/latest)
+### ⬇️ [Скачать последнюю сборку](https://github.com/Frasick/Nocta/releases/latest)
 
 arm64 · ~88 МБ · Android 8.0+
 
@@ -41,7 +41,7 @@ arm64 · ~88 МБ · Android 8.0+
 
 ## 📦 Установка
 
-1. Скачай APK из [последнего релиза](https://github.com/Frasick/exteraGram/releases/latest) — сборка arm64.
+1. Скачай APK из [последнего релиза](https://github.com/Frasick/Nocta/releases/latest) — сборка arm64.
 2. Открой файл и разреши установку из этого источника.
 3. Войди в аккаунт.
 
@@ -93,7 +93,7 @@ APK подписан приватным ключом, поэтому новые 
 
 ### 📦 Install
 
-1. Download the APK from the [latest release](https://github.com/Frasick/exteraGram/releases/latest) — arm64 build.
+1. Download the APK from the [latest release](https://github.com/Frasick/Nocta/releases/latest) — arm64 build.
 2. Open the file and allow installing from this source.
 3. Sign in.
 
