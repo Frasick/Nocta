@@ -280,10 +280,10 @@ class NoctaPreferencesActivity : BasePreferencesActivity() {
         editText.requestFocus()
     }
     private companion object {
-        private val DONATE_50 = "https://t.me/" + "tgQ5viRf-UhZGAAAbFNeS4t0Pq8"
-        private val DONATE_100 = "https://t.me/" + "KpNN_SRf-UhaGAAAYwAk9G3MWjM"
-        private val DONATE_500 = "https://t.me/" + "MSMkMyRf-UhcGAAAES_4cqOr8d4"
-        private val DONATE_1000 = "https://t.me/" + "0Jcr-iRf-UhdGAAAHzM3fDsnvgM"
+        private val DONATE_50 = "https://t.me/\$" + "tgQ5viRf-UhZGAAAbFNeS4t0Pq8"
+        private val DONATE_100 = "https://t.me/\$" + "KpNN_SRf-UhaGAAAYwAk9G3MWjM"
+        private val DONATE_500 = "https://t.me/\$" + "MSMkMyRf-UhcGAAAES_4cqOr8d4"
+        private val DONATE_1000 = "https://t.me/\$" + "0Jcr-iRf-UhdGAAAHzM3fDsnvgM"
     }
 
 }
