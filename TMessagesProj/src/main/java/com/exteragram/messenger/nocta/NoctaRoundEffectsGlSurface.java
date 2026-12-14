@@ -201,9 +201,15 @@ public final class NoctaRoundEffectsGlSurface {
 
             GLES20.glDrawArrays(GLES20.GL_TRIANGLES, 0, vertexCount);
 
-            GLES20.glDisableVertexAttribArray(positionHandle);
-            GLES20.glDisableVertexAttribArray(texCoordHandle);
-            GLES20.glDisableVertexAttribArray(colorHandle);
+            // RoundVideoOverlayRenderer enables the attribute arrays 0 and 1 once,
+            // when it builds its programs, and its own draws only call
+            // glVertexAttribPointer. Leaving those arrays disabled here would make
+            // every following camera frame render as garbage, so they are put back.
+            if (colorHandle > 1) {
+                GLES20.glDisableVertexAttribArray(colorHandle);
+            }
+            GLES20.glEnableVertexAttribArray(0);
+            GLES20.glEnableVertexAttribArray(1);
             GLES20.glBindTexture(GLES20.GL_TEXTURE_2D, 0);
             GLES20.glUseProgram(0);
             GLES20.glDisable(GLES20.GL_BLEND);

@@ -91,6 +91,7 @@ public final class InstantCameraView2 extends InstantCameraViewBase {
     private final ImageView muteImageView;
     private final View noctaEffectsView;
     private final LinearLayout noctaEffectsBar;
+    private final TextView noctaEffectsToggle;
     private final FlashViews flashViews;
     private final InstantCameraZoomSlider zoomSlider;
     private final int[] screenPosition = new int[2];
@@ -307,6 +308,27 @@ public final class InstantCameraView2 extends InstantCameraViewBase {
         noctaAddEffectButton("🔥", R.string.NoctaEffectFire, NoctaRoundEffects.FIRE);
         noctaAddEffectButton("✨", R.string.NoctaEffectStars, NoctaRoundEffects.STARS);
         noctaAddMusicButton();
+
+        noctaEffectsToggle = new TextView(context);
+        noctaEffectsToggle.setText("✨");
+        noctaEffectsToggle.setTextSize(19);
+        noctaEffectsToggle.setGravity(Gravity.CENTER);
+        noctaEffectsToggle.setContentDescription("Nocta effects");
+        final GradientDrawable noctaToggleBackground = new GradientDrawable();
+        noctaToggleBackground.setColor(0x66000000);
+        noctaToggleBackground.setCornerRadius(dp(22));
+        noctaEffectsToggle.setBackground(noctaToggleBackground);
+        noctaEffectsToggle.setOnClickListener(v -> noctaSetEffectsExpanded(true));
+        addView(noctaEffectsToggle, LayoutHelper.createFrame(
+                44,
+                44,
+                Gravity.CENTER_HORIZONTAL | Gravity.BOTTOM,
+                0,
+                0,
+                0,
+                8
+        ));
+        noctaEffectsBar.setVisibility(GONE);
 
         switchCameraButton = new FlashViews.ImageViewInvertable(context);
         switchCameraButton.setScaleType(ImageView.ScaleType.CENTER);
@@ -1180,6 +1202,15 @@ public final class InstantCameraView2 extends InstantCameraViewBase {
         }
     }
 
+    private void noctaSetEffectsExpanded(boolean expanded) {
+        if (noctaEffectsBar != null) {
+            noctaEffectsBar.setVisibility(expanded ? VISIBLE : GONE);
+        }
+        if (noctaEffectsToggle != null) {
+            noctaEffectsToggle.setVisibility(expanded ? GONE : VISIBLE);
+        }
+    }
+
     private void noctaAddEffectButton(String emoji, int descriptionRes, final int kind) {
         final TextView button = new TextView(getContext());
         button.setText(emoji);
@@ -1188,6 +1219,7 @@ public final class InstantCameraView2 extends InstantCameraViewBase {
         button.setContentDescription(LocaleController.getString(descriptionRes));
         button.setOnClickListener(v -> {
             NoctaRoundEffects.trigger(kind);
+            noctaSetEffectsExpanded(false);
             if (noctaEffectsView != null) {
                 noctaEffectsView.postInvalidateOnAnimation();
             }

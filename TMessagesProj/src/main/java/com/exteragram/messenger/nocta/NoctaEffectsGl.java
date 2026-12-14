@@ -79,8 +79,14 @@ public final class NoctaEffectsGl {
 
             GLES20.glDrawArrays(GLES20.GL_TRIANGLE_STRIP, 0, 4);
 
-            GLES20.glDisableVertexAttribArray(positionHandle);
-            GLES20.glDisableVertexAttribArray(textureHandle);
+            if (positionHandle > 1) {
+                GLES20.glDisableVertexAttribArray(positionHandle);
+            }
+            if (textureHandle > 1) {
+                GLES20.glDisableVertexAttribArray(textureHandle);
+            }
+            GLES20.glEnableVertexAttribArray(0);
+            GLES20.glEnableVertexAttribArray(1);
             GLES20.glBindTexture(GLES20.GL_TEXTURE_2D, 0);
             GLES20.glUseProgram(0);
         } catch (Throwable e) {
