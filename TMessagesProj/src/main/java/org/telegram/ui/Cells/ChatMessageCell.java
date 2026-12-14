@@ -18932,7 +18932,7 @@ public class ChatMessageCell extends BaseCell implements SeekBar.SeekBarDelegate
         drawInternal(canvas);
         if (noctaLayer != Integer.MIN_VALUE) {
             canvas.restoreToCount(noctaLayer);
-            NoctaMarks.drawDeletedMark(canvas, getBackgroundDrawableRight(), getMeasuredHeight(), 210);
+            NoctaMarks.drawDeletedMark(canvas, getBackgroundDrawableRight(), getBackgroundDrawableBottom(), 210);
         }
     }
     public void drawInternal(Canvas canvas) {
