@@ -103,6 +103,7 @@ import androidx.core.math.MathUtils;
 
 import com.exteragram.messenger.DividerStyle;
 import com.exteragram.messenger.ExteraConfig;
+import com.exteragram.messenger.nocta.NoctaMarks;
 import com.exteragram.messenger.api.dto.BadgeDTO;
 import com.exteragram.messenger.badges.BadgesController;
 import com.exteragram.messenger.components.BlendedReplyFileText;
@@ -14887,10 +14888,6 @@ public class ChatMessageCell extends BaseCell implements SeekBar.SeekBarDelegate
             return;
         }
         alpha = Math.min(alpha, 1f);
-        final boolean noctaDeletedStrike = currentMessageObject != null && currentMessageObject.deleted && currentMessageObject.getId() > 0 && ExteraConfig.getShowDeletedMessages() && !Theme.chat_msgTextPaint.isStrikeThruText();
-        if (noctaDeletedStrike) {
-            Theme.chat_msgTextPaint.setStrikeThruText(true);
-        }
 
         int firstVisibleBlockNum;
         int lastVisibleBlockNum;
@@ -15246,9 +15243,6 @@ public class ChatMessageCell extends BaseCell implements SeekBar.SeekBarDelegate
             if (restore != Integer.MIN_VALUE) {
                 canvas.restoreToCount(restore);
             }
-        }
-        if (noctaDeletedStrike) {
-            Theme.chat_msgTextPaint.setStrikeThruText(false);
         }
     }
 
@@ -18930,7 +18924,16 @@ public class ChatMessageCell extends BaseCell implements SeekBar.SeekBarDelegate
     @SuppressLint("WrongCall")
     @Override
     protected void onDraw(Canvas canvas) {
+        final boolean noctaDeleted = NoctaMarks.isDeletedMarked(currentMessageObject);
+        int noctaLayer = Integer.MIN_VALUE;
+        if (noctaDeleted) {
+            noctaLayer = canvas.saveLayerAlpha(0, 0, getWidth(), getHeight(), 128);
+        }
         drawInternal(canvas);
+        if (noctaLayer != Integer.MIN_VALUE) {
+            canvas.restoreToCount(noctaLayer);
+            NoctaMarks.drawDeletedMark(canvas, getBackgroundDrawableRight(), getMeasuredHeight(), 210);
+        }
     }
     public void drawInternal(Canvas canvas) {
         if (currentMessageObject == null) {
@@ -21195,6 +21198,16 @@ public class ChatMessageCell extends BaseCell implements SeekBar.SeekBarDelegate
                 }
             }
             end += transitionParams.deltaRight;
+
+            if (nameLayout != null) {
+                final int noctaRank = NoctaMarks.rankFor(currentMessageObject);
+                if (noctaRank != 0) {
+                    final float noctaBadgeX = nx + nameWidth + dp(4);
+                    if (noctaBadgeX + dp(18) < end) {
+                        NoctaMarks.drawBadge(canvas, noctaBadgeX, nameY + nameLayout.getHeight() / 2f, noctaRank, nameContentAlpha * alpha);
+                    }
+                }
+            }
 
             if (isWidePostsMediaProfileHeader()) {
                 drawNameOverlays(canvas, nx + nameOffsetX, ny, end, nameY, Theme.chat_namePaint.getColor());
