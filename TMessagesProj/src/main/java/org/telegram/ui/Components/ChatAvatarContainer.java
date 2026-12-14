@@ -1112,6 +1112,17 @@ public class ChatAvatarContainer extends FrameLayout implements FactorAnimator.T
             drawable2 = mutedIcon;
             rightDrawable2ContentDescription = getString(R.string.NotificationsMuted);
         }
+        final int noctaRank = com.exteragram.messenger.nocta.NoctaMarks.rankOfDialog(parentFragment.getDialogId());
+        if (noctaRank != com.exteragram.messenger.nocta.NoctaRanks.RANK_NONE) {
+            final Drawable noctaRankDrawable = com.exteragram.messenger.nocta.NoctaMarks.getRankDrawable(noctaRank);
+            if (noctaRankDrawable != null) {
+                if (drawable1 == null) {
+                    drawable1 = noctaRankDrawable;
+                } else {
+                    drawable2 = noctaRankDrawable;
+                }
+            }
+        }
         titleTextView.setRightDrawable(drawable1);
         titleTextView.setRightDrawable2(drawable2);
         checkActionBar(animated);

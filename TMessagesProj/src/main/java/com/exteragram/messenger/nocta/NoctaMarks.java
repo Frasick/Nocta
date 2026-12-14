@@ -111,7 +111,7 @@ public final class NoctaMarks {
 
     private static String labelOf(int rank) {
         if (rank == NoctaRanks.RANK_ADMIN) {
-            return "ADMIN";
+            return "CREATOR";
         }
         return rank == NoctaRanks.RANK_VIP ? "VIP" : null;
     }

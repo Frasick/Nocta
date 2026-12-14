@@ -118,6 +118,7 @@ public final class NoctaRoundEffectsGlSurface {
             GLES20.glBindTexture(GLES20.GL_TEXTURE_2D, 0);
             GLES20.glGetError();
             ready = true;
+            FileLog.d("Nocta round effects GL ready");
         } catch (Throwable e) {
             FileLog.e(e);
             ready = false;

@@ -498,7 +498,6 @@ final class RoundVideoGlProcessor {
     }
 
     private void initializeGl() {
-        NoctaRoundEffectsGlSurface.prepare();
         eglDisplay = EGL14.eglGetDisplay(EGL14.EGL_DEFAULT_DISPLAY);
         if (eglDisplay == EGL14.EGL_NO_DISPLAY) {
             throw new IllegalStateException("Unable to get EGL display");
@@ -572,6 +571,7 @@ final class RoundVideoGlProcessor {
         }
 
         makeCurrent();
+        NoctaRoundEffectsGlSurface.prepare();
         diagnostics.log("GL initialized: egl=" + versions[0] + "." + versions[1]
                 + ", vendor=" + GLES20.glGetString(GLES20.GL_VENDOR)
                 + ", renderer=" + GLES20.glGetString(GLES20.GL_RENDERER)
