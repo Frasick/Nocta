@@ -76,36 +76,24 @@ jobs:
         env:
           S_APP_ID: ${{ vars.APP_ID || secrets.APP_ID }}
           S_APP_HASH: ${{ vars.APP_HASH || secrets.APP_HASH }}
-          S_KS_PASS: ${{ secrets.KEYSTORE_PASSWORD }}
-          S_KS_ALIAS: ${{ secrets.KEYSTORE_ALIAS }}
+          KS_PASS: ${{ secrets.KEYSTORE_PASSWORD }}
+          KS_ALIAS: ${{ vars.KEYSTORE_ALIAS }}
         run: |
-          KS_PASS="${S_KS_PASS:-ci-nocta-pass}"
-          KS_ALIAS="${S_KS_ALIAS:-nocta}"
+          if [ -z "$KS_PASS" ]; then
+            echo "::error title=Keystore::the KEYSTORE_PASSWORD secret is not set"
+            exit 1
+          fi
+          KS_ALIAS="${KS_ALIAS:-nocta}"
           APP_ID="${S_APP_ID:-1}"
           APP_HASH="${S_APP_HASH:-0123456789abcdef0123456789abcdef}"
           mkdir -p TMessagesProj/config
-          if [ ! -f TMessagesProj/config/exteraGram.jks ]; then
-          keytool -genkeypair -v \
-            -keystore TMessagesProj/config/exteraGram.jks \
-            -storetype PKCS12 \
-            -storepass "$KS_PASS" -keypass "$KS_PASS" \
-            -alias "$KS_ALIAS" -keyalg RSA -keysize 2048 -validity 10000 \
-            -dname "CN=Nocta, O=Nocta, C=RU"
-          fi
+          openssl enc -d -aes-256-cbc -pbkdf2 -iter 200000 \
+            -in TMessagesProj/config/nocta.keystore.enc \
+            -out TMessagesProj/config/exteraGram.jks \
+            -pass env:KS_PASS
           printf 'APP_ID=%s\nAPP_HASH="%s"\nSIGNING_KEY_STORE_PASSWORD=%s\nSIGNING_KEY_ALIAS=%s\nSIGNING_KEY_PASSWORD=%s\nMAPS_V2_API=\n' \
             "$APP_ID" "$APP_HASH" "$KS_PASS" "$KS_ALIAS" "$KS_PASS" >> API_KEYS
           cat API_KEYS | sed -e 's/=.*/=***/'
-
-
-      - name: Persist signing keystore
-        run: |
-          if git ls-files --error-unmatch TMessagesProj/config/exteraGram.jks > /dev/null 2>&1; then
-            echo 'keystore already in repo'
-          else
-            git add -f TMessagesProj/config/exteraGram.jks
-            git -c user.name=nocta-bot -c user.email=nocta-bot@users.noreply.github.com commit -m 'ci: persist signing keystore so updates keep the same signature'
-            git push
-          fi
 
       - name: Build
         env:
@@ -142,12 +130,4 @@ jobs:
         with:
           name: apk-${{ env.ABI }}
           path: '**/build/outputs/apk/**/*.apk'
-          if-no-files-found: warn
-
-      - name: Upload keystore
-        if: always()
-        uses: actions/upload-artifact@v4
-        with:
-          name: keystore
-          path: TMessagesProj/config/exteraGram.jks
           if-no-files-found: warn
