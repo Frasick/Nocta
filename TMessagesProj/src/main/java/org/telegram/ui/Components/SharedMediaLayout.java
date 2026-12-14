@@ -3555,15 +3555,6 @@ public class SharedMediaLayout extends FrameLayout implements Theme.Colorable, N
             mediaPages[a].scrollHelper = new RecyclerAnimationScrollHelper(mediaPages[a].listView, mediaPages[a].layoutManager);
         }
 
-        if (dialog_id == UserConfig.getInstance(profileActivity.getCurrentAccount()).getClientUserId()
-                && ExteraConfig.getShowGithubContributions()
-                && !TextUtils.isEmpty(ExteraConfig.getGithubUsername())) {
-            // Nocta: the contributions tab of your own profile
-            noctaGithubPage = new GithubContributionsPage(context);
-            updateNoctaGithubPaddingTop();
-            FileLog.d("Nocta github: page for " + ExteraConfig.getGithubUsername());
-        }
-
         if (storiesContainer != null) {
             addView(storiesContainer, LayoutHelper.createFrame(LayoutHelper.MATCH_PARENT, 42, Gravity.TOP, 0, 48, 0, 0));
         }
@@ -7023,10 +7014,6 @@ public class SharedMediaLayout extends FrameLayout implements Theme.Colorable, N
                     final Pair<Integer, CharSequence> tab = tabs.remove(index);
                     tabs.add(0, tab);
                 }
-            }
-            if (noctaGithubPage != null) {
-                // Nocta: your contributions are the first tab, before the posts
-                tabs.add(0, new Pair<>(TAB_NOCTA_GITHUB, (CharSequence) getString(R.string.NoctaGithub)));
             }
             if (!tabs.isEmpty()) {
                 firstTab = tabs.get(0).first;
