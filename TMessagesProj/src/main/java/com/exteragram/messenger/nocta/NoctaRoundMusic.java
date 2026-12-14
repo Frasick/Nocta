@@ -74,6 +74,7 @@ public final class NoctaRoundMusic {
         final int account = UserConfig.selectedAccount;
         final long dialogId = UserConfig.getInstance(account).getClientUserId();
         final int guid = Math.abs(Utilities.random.nextInt());
+        final boolean[] askedServer = new boolean[]{false};
         final NotificationCenter center = NotificationCenter.getInstance(account);
         final NotificationCenter.NotificationCenterDelegate delegate = new NotificationCenter.NotificationCenterDelegate() {
             @Override
@@ -84,7 +85,6 @@ public final class NoctaRoundMusic {
                 if (!(args[3] instanceof Integer) || (Integer) args[3] != guid) {
                     return;
                 }
-                center.removeObserver(this, NotificationCenter.mediaDidLoad);
                 final ArrayList<MessageObject> objects = new ArrayList<>();
                 if (args[2] instanceof ArrayList) {
                     for (Object entry : (ArrayList<?>) args[2]) {
@@ -93,6 +93,12 @@ public final class NoctaRoundMusic {
                         }
                     }
                 }
+                if (objects.isEmpty() && !askedServer[0]) {
+                    askedServer[0] = true;
+                    MediaDataController.getInstance(account).loadMedia(dialogId, 30, 0, 0, MediaDataController.MEDIA_MUSIC, 0, 0, guid, 0, null, null);
+                    return;
+                }
+                center.removeObserver(this, NotificationCenter.mediaDidLoad);
                 showList(activity, resourcesProvider, objects);
             }
         };
