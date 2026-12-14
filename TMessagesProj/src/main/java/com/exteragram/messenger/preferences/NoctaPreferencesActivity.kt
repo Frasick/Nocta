@@ -20,6 +20,8 @@ import com.exteragram.messenger.proxy.NoctaProxyController
 import com.exteragram.messenger.search.NoctaSearchHistory
 import org.telegram.messenger.AndroidUtilities
 import org.telegram.messenger.LocaleController.getString
+import org.telegram.messenger.NoctaDeletedStore
+import org.telegram.messenger.UserConfig
 import org.telegram.messenger.R
 import org.telegram.ui.ActionBar.AlertDialog
 import org.telegram.ui.ActionBar.Theme
@@ -41,7 +43,9 @@ class NoctaPreferencesActivity : BasePreferencesActivity() {
         SEARCH_HISTORY,
         SEARCH_HISTORY_REMEMBER,
         LOGS,
-        STUDIO;
+        STUDIO,
+        SHOW_DELETED_MESSAGES,
+        CLEAR_DELETED_MESSAGES;
 
         val id: Int = ordinal + 1
     }
@@ -62,6 +66,10 @@ class NoctaPreferencesActivity : BasePreferencesActivity() {
 
         items.add(uCheck(NoctaItem.SOUND_ONCE, getString(R.string.NoctaSoundOnce), alertsOnce, linkAlias = "noctaSoundOnce"))
         items.add(UItem.asShadow(getString(R.string.NoctaSoundOnceInfo)))
+
+        items.add(uCheck(NoctaItem.SHOW_DELETED_MESSAGES, getString(R.string.NoctaDeletedMessages), showDeletedMessages, linkAlias = "noctaDeletedMessages"))
+        items.add(uButton(NoctaItem.CLEAR_DELETED_MESSAGES, getString(R.string.NoctaDeletedClear), R.drawable.msg_delete, linkAlias = "noctaDeletedClear"))
+        items.add(UItem.asShadow(getString(R.string.NoctaDeletedMessagesInfo)))
 
         items.add(UItem.asHeader(getString(R.string.NoctaGithubUsername)))
         items.add(
@@ -112,6 +120,8 @@ class NoctaPreferencesActivity : BasePreferencesActivity() {
                 if (it) NoctaProxyController.autoSetup()
             }
             NoctaItem.SOUND_ONCE -> toggleBooleanSettingAndRefresh(item) { alertsOnce = it }
+            NoctaItem.SHOW_DELETED_MESSAGES -> toggleBooleanSettingAndRefresh(item) { showDeletedMessages = it }
+            NoctaItem.CLEAR_DELETED_MESSAGES -> showClearDeletedDialog()
             NoctaItem.GITHUB_USERNAME -> showGithubUsernameDialog()
             NoctaItem.GITHUB_SHOW -> toggleBooleanSettingAndRefresh(item) {
                 showGithubContributions = it
@@ -124,6 +134,24 @@ class NoctaPreferencesActivity : BasePreferencesActivity() {
             NoctaItem.LOGS -> toggleBooleanSettingAndRefresh(item) { setLogging(it) }
             NoctaItem.STUDIO -> presentFragment(NoctaStudioActivity())
         }
+    }
+
+    private fun showClearDeletedDialog() {
+        val currentContext = context ?: return
+        val builder = AlertDialog.Builder(currentContext, resourceProvider)
+        builder.setTitle(getString(R.string.NoctaDeletedClear))
+        builder.setMessage(getString(R.string.NoctaDeletedClearConfirm))
+        builder.setPositiveButton(getString(R.string.Delete)) { dialog, _ ->
+            for (account in 0 until UserConfig.MAX_ACCOUNT_COUNT) {
+                NoctaDeletedStore.getInstance(account).clearAll(null)
+            }
+            BulletinFactory.of(this)
+                .createSimpleBulletin(R.raw.info, getString(R.string.NoctaDeletedCleared))
+                .show()
+            dialog.dismiss()
+        }
+        builder.setNegativeButton(getString(R.string.Cancel), null)
+        showDialog(builder.create())
     }
 
     private fun showSearchHistoryDialog() {
