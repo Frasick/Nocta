@@ -306,6 +306,15 @@
     <string name="NoctaDeletedCleared">Удалённые сообщения очищены</string>
     <string name="NoctaBot">Бот</string>
     <string name="NoctaVip">VIP-панель</string>
+    <string name="NoctaEffectBurst">Взрыв</string>
+    <string name="NoctaEffectConfetti">Конфетти</string>
+    <string name="NoctaEffectHearts">Сердечки</string>
+    <string name="NoctaEffectFire">Огонь</string>
+    <string name="NoctaEffectStars">Искры</string>
+    <string name="NoctaMusicTitle">Музыка для кружка</string>
+    <string name="NoctaMusicEmpty">В Сохранённом пока нет музыки</string>
+    <string name="NoctaMusicStop">Остановить музыку</string>
+    <string name="NoctaMusicDownloading">Скачиваю трек в Сохранённое, выбери его чуть позже</string>
     <string name="NoctaVipInfo">Ты админ Nocta: все, у кого стоит мод, видят красную A рядом с твоим именем. VIP-значок — золотая V, список публикуется в репозиторий, поэтому его видят все.</string>
     <string name="NoctaVipOnlyAdmin">Эта панель только для владельца Nocta.</string>
     <string name="NoctaVipAdd">Выдать VIP</string>
