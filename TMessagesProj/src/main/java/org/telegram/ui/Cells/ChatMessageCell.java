@@ -14887,6 +14887,10 @@ public class ChatMessageCell extends BaseCell implements SeekBar.SeekBarDelegate
             return;
         }
         alpha = Math.min(alpha, 1f);
+        final boolean noctaDeletedStrike = currentMessageObject != null && currentMessageObject.deleted && currentMessageObject.getId() > 0 && ExteraConfig.getShowDeletedMessages() && !Theme.chat_msgTextPaint.isStrikeThruText();
+        if (noctaDeletedStrike) {
+            Theme.chat_msgTextPaint.setStrikeThruText(true);
+        }
 
         int firstVisibleBlockNum;
         int lastVisibleBlockNum;
@@ -15242,6 +15246,9 @@ public class ChatMessageCell extends BaseCell implements SeekBar.SeekBarDelegate
             if (restore != Integer.MIN_VALUE) {
                 canvas.restoreToCount(restore);
             }
+        }
+        if (noctaDeletedStrike) {
+            Theme.chat_msgTextPaint.setStrikeThruText(false);
         }
     }
 
