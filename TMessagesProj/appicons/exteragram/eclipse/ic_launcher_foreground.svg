@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 108 108" width="108" height="108">
+  <defs>
+    <radialGradient id="corona" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0.55" stop-color="#FFB067" stop-opacity="0.95"/>
+      <stop offset="0.72" stop-color="#FF7A45" stop-opacity="0.55"/>
+      <stop offset="1" stop-color="#FF5A2A" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <circle cx="54" cy="54" r="38" fill="url(#corona)"/>
+  <circle cx="54" cy="54" r="27" fill="#07080F"/>
+  <path d="M54,27 A27,27 0 0,1 81,54" stroke="#FFE0B8" stroke-width="3" fill="none" stroke-linecap="round"/>
+  <circle cx="70" cy="34" r="2" fill="#FFE0B8" fill-opacity="0.9"/>
+</svg>
