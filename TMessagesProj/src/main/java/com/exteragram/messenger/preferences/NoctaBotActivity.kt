@@ -25,6 +25,7 @@ import com.exteragram.messenger.botRules
 import com.exteragram.messenger.botToken
 import com.exteragram.messenger.botWebhook
 import org.telegram.messenger.AndroidUtilities
+import org.telegram.messenger.LocaleController.formatString
 import org.telegram.messenger.LocaleController.getString
 import org.telegram.messenger.R
 import org.telegram.ui.ActionBar.AlertDialog
@@ -188,7 +189,7 @@ class NoctaBotActivity : BasePreferencesActivity() {
     private fun statusText(): String {
         if (!NoctaBot.isRunning()) return getString(R.string.NoctaBotStopped)
         val name = NoctaBot.username()
-        return if (name.isEmpty()) getString(R.string.NoctaBotStarting) else getString(R.string.NoctaBotRunningAs, name)
+        return if (name.isEmpty()) getString(R.string.NoctaBotStarting) else formatString(R.string.NoctaBotRunningAs, name)
     }
 
     private fun showModeDialog() {
