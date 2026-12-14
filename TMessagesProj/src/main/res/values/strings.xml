@@ -11730,6 +11730,10 @@
     <string name="NoctaBotModeCommands">Commands</string>
     <string name="NoctaBotModeAi">AI</string>
     <string name="NoctaBotModeWebhook">My server</string>
+    <string name="NoctaBotModePython">My Python code</string>
+    <string name="NoctaBotPythonCode">Python code</string>
+    <string name="NoctaBotPythonLines">%1$d lines</string>
+    <string name="NoctaBotPythonCodeInfo">Your code runs right inside Nocta on the bundled Python 3.11 — requests, bs4, lxml, pillow and yaml are already there. Write handle(text, chat_id) and return the answer, or send it yourself with nocta.send(chat_id, text). nocta.log(...) writes to the log.</string>
     <string name="NoctaBotRun">Run the bot</string>
     <string name="NoctaBotAutoStart">Start with Nocta</string>
     <string name="NoctaBotPrompt">AI prompt</string>
