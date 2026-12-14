@@ -13,6 +13,7 @@ package com.exteragram.messenger.bot
 import com.exteragram.messenger.botAutoStart
 import com.exteragram.messenger.botMode
 import com.exteragram.messenger.botPrompt
+import com.exteragram.messenger.botPython
 import com.exteragram.messenger.botRules
 import com.exteragram.messenger.botToken
 import com.exteragram.messenger.botWebhook
@@ -43,6 +44,7 @@ object NoctaBot {
     const val MODE_COMMANDS = 0
     const val MODE_AI = 1
     const val MODE_WEBHOOK = 2
+    const val MODE_PYTHON = 3
 
     private val logLines = Collections.synchronizedList(ArrayList<String>())
     @Volatile private var running = false
@@ -97,6 +99,9 @@ object NoctaBot {
     }
 
     private fun pollLoop(token: String) {
+        if (botMode == MODE_PYTHON) {
+            addLog(if (NoctaBotPython.prepare()) "python ready" else "python is not available in this build")
+        }
         val me = httpGet("https://api.telegram.org/bot" + token + "/getMe", 20000)
         if (me != null) {
             try {
@@ -181,6 +186,7 @@ object NoctaBot {
         when (botMode) {
             MODE_AI -> aiReply(chatId, text)
             MODE_WEBHOOK -> webhookReply(chatId, message)
+            MODE_PYTHON -> pythonReply(chatId, text)
             else -> commandsReply(chatId, text)
         }
     }
@@ -269,6 +275,32 @@ object NoctaBot {
             isDaemon = true
             start()
         }
+    }
+
+    /** Runs the user's own Python code; it answers through the return value or nocta.send(). */
+    private fun pythonReply(chatId: Long, text: String) {
+        val code = botPython.trim()
+        if (code.isEmpty()) {
+            addLog("python code is empty")
+            return
+        }
+        if (!NoctaBotPython.isAvailable()) {
+            sendMessage(chatId, "This build has no Python inside.")
+            return
+        }
+        Thread({
+            val answer = NoctaBotPython.handle(code, text, chatId)
+            if (!answer.isNullOrEmpty()) {
+                sendMessage(chatId, answer)
+            }
+        }, "NoctaBotPython").apply {
+            isDaemon = true
+            start()
+        }
+    }
+
+    fun addExternalLog(line: String) {
+        addLog(line)
     }
 
     fun sendMessage(chatId: Long, text: String) {
