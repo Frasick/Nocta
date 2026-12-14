@@ -17,6 +17,7 @@ import android.graphics.Path;
 import android.graphics.RadialGradient;
 import android.graphics.RectF;
 import android.graphics.Shader;
+import android.graphics.Typeface;
 import android.opengl.GLES20;
 import android.opengl.GLUtils;
 
@@ -28,14 +29,14 @@ import java.nio.FloatBuffer;
 
 /**
  * Draws the round video effects on the encoder surface with a handful of GL
- * quads. Everything is prepared once, when the recorder creates its GL context,
- * so a frame costs no allocations and no texture uploads: that keeps the encoder
- * timing intact.
+ * quads. The shape atlas is uploaded once, when the recorder creates its GL
+ * context, so a frame costs no allocations and no texture uploads: that keeps
+ * the encoder timing intact.
  */
 public final class NoctaRoundEffectsGlSurface {
 
     private static final int CELL = 64;
-    private static final int CELLS = 3;
+    private static final int CELLS = 8;
     private static final int FLOATS_PER_VERTEX = 8;
     private static final int VERTICES_PER_QUAD = 6;
     private static final int FLOATS_PER_QUAD = FLOATS_PER_VERTEX * VERTICES_PER_QUAD;
@@ -58,8 +59,9 @@ public final class NoctaRoundEffectsGlSurface {
             "varying vec4 vColor;\n" +
             "uniform sampler2D sTexture;\n" +
             "void main() {\n" +
-            "   float a = texture2D(sTexture, vTextureCoord).a * vColor.a;\n" +
-            "   gl_FragColor = vec4(vColor.rgb * a, a);\n" +
+            "   vec4 texel = texture2D(sTexture, vTextureCoord);\n" +
+            "   float a = texel.a * vColor.a;\n" +
+            "   gl_FragColor = vec4(texel.rgb * vColor.rgb * vColor.a, a);\n" +
             "}\n";
 
     private static final float[] values =
@@ -163,7 +165,7 @@ public final class NoctaRoundEffectsGlSurface {
                 final float cy = 1f - values[offset + 1] * 2f;
                 final float radius = values[offset + 3] * 2f;
                 final int shape = (int) values[offset + 4];
-                final float halfHeight = shape == 1 ? radius * 0.55f : radius;
+                final float halfHeight = shape == NoctaRoundEffects.SHAPE_CONFETTI ? radius * 0.55f : radius;
                 final float u0 = shape * CELL / (float) (CELL * CELLS);
                 final float u1 = (shape + 1) * CELL / (float) (CELL * CELLS);
                 putQuad(
@@ -265,6 +267,7 @@ public final class NoctaRoundEffectsGlSurface {
         final Paint paint = new Paint(Paint.ANTI_ALIAS_FLAG);
         final float center = CELL / 2f;
 
+        // 0: soft round dot
         paint.setShader(new RadialGradient(
                 center, center, center,
                 new int[]{0xFFFFFFFF, 0xFFFFFFFF, 0x00FFFFFF},
@@ -274,6 +277,7 @@ public final class NoctaRoundEffectsGlSurface {
         canvas.drawCircle(center, center, center, paint);
         paint.setShader(null);
 
+        // 1: confetti strip
         paint.setColor(0xFFFFFFFF);
         canvas.save();
         canvas.translate(CELL, 0);
@@ -281,6 +285,7 @@ public final class NoctaRoundEffectsGlSurface {
         canvas.drawRoundRect(confetti, CELL * 0.12f, CELL * 0.12f, paint);
         canvas.restore();
 
+        // 2: heart
         canvas.save();
         canvas.translate(CELL * 2f, 0);
         final Path heart = new Path();
@@ -291,6 +296,45 @@ public final class NoctaRoundEffectsGlSurface {
         canvas.drawPath(heart, paint);
         canvas.restore();
 
+        // 3-5: emoji
+        drawEmoji(canvas, 3, "🖕");
+        drawEmoji(canvas, 4, "😂");
+        drawEmoji(canvas, 5, "💩");
+
+        // 6: snowflake
+        canvas.save();
+        canvas.translate(CELL * 6f, 0);
+        paint.setColor(0xFFFFFFFF);
+        paint.setStyle(Paint.Style.STROKE);
+        paint.setStrokeWidth(CELL * 0.07f);
+        for (int a = 0; a < 3; a++) {
+            final double angle = a * Math.PI / 3.0;
+            final float dx = (float) Math.cos(angle) * CELL * 0.42f;
+            final float dy = (float) Math.sin(angle) * CELL * 0.42f;
+            canvas.drawLine(center - dx, center - dy, center + dx, center + dy, paint);
+        }
+        canvas.restore();
+
+        // 7: ring
+        canvas.save();
+        canvas.translate(CELL * 7f, 0);
+        paint.setColor(0xFFFFFFFF);
+        paint.setStyle(Paint.Style.STROKE);
+        paint.setStrokeWidth(CELL * 0.09f);
+        canvas.drawCircle(center, center, CELL * 0.36f, paint);
+        canvas.restore();
+
         return bitmap;
+    }
+
+    private static void drawEmoji(Canvas canvas, int cell, String emoji) {
+        final Paint textPaint = new Paint(Paint.ANTI_ALIAS_FLAG);
+        textPaint.setTypeface(Typeface.DEFAULT);
+        textPaint.setTextAlign(Paint.Align.CENTER);
+        textPaint.setTextSize(CELL * 0.82f);
+        final Paint.FontMetrics metrics = textPaint.getFontMetrics();
+        final float x = cell * CELL + CELL / 2f;
+        final float y = CELL / 2f - (metrics.ascent + metrics.descent) / 2f;
+        canvas.drawText(emoji, x, y, textPaint);
     }
 }
