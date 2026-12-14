@@ -28,6 +28,11 @@ public final class NoctaRoundEffectsGlSurface {
     private NoctaRoundEffectsGlSurface() {
     }
 
+    /** The GL context of the recorder was recreated: drop the stale program. */
+    public static void reset() {
+        effectsGl = null;
+    }
+
     public static void composite(int width, int height) {
         if (width <= 0 || height <= 0) {
             return;

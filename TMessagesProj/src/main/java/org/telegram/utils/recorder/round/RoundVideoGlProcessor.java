@@ -498,6 +498,7 @@ final class RoundVideoGlProcessor {
     }
 
     private void initializeGl() {
+        NoctaRoundEffectsGlSurface.reset();
         eglDisplay = EGL14.eglGetDisplay(EGL14.EGL_DEFAULT_DISPLAY);
         if (eglDisplay == EGL14.EGL_NO_DISPLAY) {
             throw new IllegalStateException("Unable to get EGL display");
