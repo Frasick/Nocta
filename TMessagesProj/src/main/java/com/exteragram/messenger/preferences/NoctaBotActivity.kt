@@ -126,7 +126,7 @@ class NoctaBotActivity : BasePreferencesActivity() {
             uButton(
                 BotItem.PYTHON_CODE,
                 getString(R.string.NoctaBotPythonCode),
-                value = if (botPython.trim().isEmpty()) getString(R.string.NoctaBotNotSet) else getString(R.string.NoctaBotPythonLines, botPython.trim().lines().size),
+                value = if (botPython.trim().isEmpty()) getString(R.string.NoctaBotNotSet) else formatString(R.string.NoctaBotPythonLines, botPython.trim().lines().size),
                 linkAlias = "noctaBotPythonCode"
             )
         )
