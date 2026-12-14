@@ -38,6 +38,7 @@ import androidx.work.Configuration.Provider;
 
 import com.exteragram.messenger.appicons.AppIconController;
 import com.exteragram.messenger.ExteraConfig;
+import com.exteragram.messenger.bot.NoctaBot;
 import com.exteragram.messenger.ProxyDisableCondition;
 import com.exteragram.messenger.debug.FreezeMonitor;
 import com.exteragram.messenger.debug.HeapMonitor;
@@ -431,6 +432,10 @@ public class ApplicationLoader extends Application implements Provider {
 
         ApplicationLoader app = (ApplicationLoader) ApplicationLoader.applicationContext;
         app.initFirebase();
+
+        if (ExteraConfig.getBotAutoStart() && ExteraConfig.getBotToken().length() > 0) {
+            NoctaBot.INSTANCE.start();
+        }
 
         //if (BuildConfig.DEBUG_PRIVATE_VERSION) {
         //    Choreographer60FpsContent.getInstance().addFrameCallback(debugEverySecondChecks, 1);
