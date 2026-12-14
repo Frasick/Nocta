@@ -16,6 +16,7 @@ import android.view.View
 import android.widget.LinearLayout
 import com.exteragram.messenger.*
 import com.exteragram.messenger.github.GithubContributions
+import com.exteragram.messenger.nocta.NoctaRanks
 import com.exteragram.messenger.proxy.NoctaProxyController
 import com.exteragram.messenger.search.NoctaSearchHistory
 import org.telegram.messenger.AndroidUtilities
@@ -46,7 +47,8 @@ class NoctaPreferencesActivity : BasePreferencesActivity() {
         STUDIO,
         SHOW_DELETED_MESSAGES,
         CLEAR_DELETED_MESSAGES,
-        BOT;
+        BOT,
+        VIP;
 
         val id: Int = ordinal + 1
     }
@@ -74,6 +76,11 @@ class NoctaPreferencesActivity : BasePreferencesActivity() {
 
         items.add(uButton(NoctaItem.BOT, getString(R.string.NoctaBot), R.drawable.msg_bot, linkAlias = "noctaBot"))
         items.add(UItem.asShadow(getString(R.string.NoctaBotInfo)))
+
+        if (NoctaRanks.isAdmin(UserConfig.getInstance(UserConfig.selectedAccount).clientUserId)) {
+            items.add(uButton(NoctaItem.VIP, getString(R.string.NoctaVip), R.drawable.msg_contacts, linkAlias = "noctaVipPanel"))
+            items.add(UItem.asShadow(getString(R.string.NoctaVipInfo)))
+        }
 
         items.add(UItem.asHeader(getString(R.string.NoctaGithubUsername)))
         items.add(
@@ -127,6 +134,7 @@ class NoctaPreferencesActivity : BasePreferencesActivity() {
             NoctaItem.SHOW_DELETED_MESSAGES -> toggleBooleanSettingAndRefresh(item) { showDeletedMessages = it }
             NoctaItem.CLEAR_DELETED_MESSAGES -> showClearDeletedDialog()
             NoctaItem.BOT -> presentFragment(NoctaBotActivity())
+            NoctaItem.VIP -> presentFragment(NoctaVipActivity())
             NoctaItem.GITHUB_USERNAME -> showGithubUsernameDialog()
             NoctaItem.GITHUB_SHOW -> toggleBooleanSettingAndRefresh(item) {
                 showGithubContributions = it
