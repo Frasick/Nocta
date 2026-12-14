@@ -299,6 +299,11 @@
     <string name="NoctaLogsInfo">Пишет подробный лог в папку приложения. Выключи, когда закончишь.</string>
     <string name="NoctaSoundOnce">Один звук на чат</string>
     <string name="NoctaSoundOnceInfo">Если в чат приходит несколько сообщений подряд, звук играет только для первого.</string>
+    <string name="NoctaDeletedMessages">Удалённые сообщения</string>
+    <string name="NoctaDeletedMessagesInfo">Сообщения, которые удалили другие, остаются в чате зачёркнутыми. Они сохраняются на устройстве, поэтому видны после перезапуска и без интернета. Кнопка ниже стирает их.</string>
+    <string name="NoctaDeletedClear">Очистить удалённые сообщения</string>
+    <string name="NoctaDeletedClearConfirm">Удалить все сохранённые удалённые сообщения с этого устройства? Отменить не получится.</string>
+    <string name="NoctaDeletedCleared">Удалённые сообщения очищены</string>
     <string name="NoctaGithub">Контрибуции GitHub</string>
     <string name="NoctaGithubInfo">Показывает график ваших контрибуций на GitHub в вашем профиле. Введите ник и включите переключатель.</string>
     <string name="NoctaGithubUsername">Ник на GitHub</string>
