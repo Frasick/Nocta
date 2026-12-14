@@ -313,6 +313,10 @@
     <string name="NoctaBotModeCommands">Команды</string>
     <string name="NoctaBotModeAi">ИИ</string>
     <string name="NoctaBotModeWebhook">Мой сервер</string>
+    <string name="NoctaBotModePython">Мой код на Python</string>
+    <string name="NoctaBotPythonCode">Код на Python</string>
+    <string name="NoctaBotPythonLines">%1$d строк</string>
+    <string name="NoctaBotPythonCodeInfo">Код выполняется прямо в Nocta на встроенном Python 3.11 — requests, bs4, lxml, pillow и yaml уже стоят. Напиши handle(text, chat_id) и верни ответ, либо отправь его сам через nocta.send(chat_id, text). nocta.log(...) пишет в лог.</string>
     <string name="NoctaBotRun">Запустить бота</string>
     <string name="NoctaBotAutoStart">Запускать вместе с Nocta</string>
     <string name="NoctaBotPrompt">Запрос для ИИ</string>
