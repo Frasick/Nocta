@@ -11698,6 +11698,15 @@
     <string name="NoctaPresetApplied">Preset applied</string>
     <string name="NoctaPresetClearAll">Delete all</string>
 
+    <string name="NoctaFonts">Font</string>
+    <string name="NoctaFontPick">Your font file</string>
+    <string name="NoctaFontBuiltIn">built-in</string>
+    <string name="NoctaFontInfo">Any .ttf or .otf from your storage. The font replaces the app typeface across the interface; emoji stay as they are. Restart Nocta to see it on every screen.</string>
+    <string name="NoctaFontReset">Back to the built-in font</string>
+    <string name="NoctaFontApplied">Font applied. Restart Nocta.</string>
+    <string name="NoctaFontResetDone">Built-in font restored</string>
+    <string name="NoctaFontFailed">Could not read that file. Pick a .ttf or .otf font.</string>
+
     <string name="GhostMode">Ghost mode</string>
     <string name="GhostModeInfo">Read receipts, typing indicators and online status are not sent to Telegram servers. You appear offline while this is on.</string>
     <string name="RuMode">Work in Russia</string>
