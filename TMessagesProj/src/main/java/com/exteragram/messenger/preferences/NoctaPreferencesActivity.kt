@@ -10,6 +10,8 @@
 
 package com.exteragram.messenger.preferences
 
+import android.content.Intent
+import android.net.Uri
 import android.text.InputType
 import android.util.TypedValue
 import android.view.View
@@ -48,7 +50,8 @@ class NoctaPreferencesActivity : BasePreferencesActivity() {
         SHOW_DELETED_MESSAGES,
         CLEAR_DELETED_MESSAGES,
         BOT,
-        VIP;
+        VIP,
+        DONATE;
 
         val id: Int = ordinal + 1
     }
@@ -114,6 +117,17 @@ class NoctaPreferencesActivity : BasePreferencesActivity() {
         )
         items.add(UItem.asShadow(getString(R.string.NoctaSearchHistoryInfo)))
 
+        items.add(UItem.asHeader(getString(R.string.NoctaDonate)))
+        items.add(
+            uButton(
+                NoctaItem.DONATE,
+                getString(R.string.NoctaDonate),
+                value = getString(R.string.NoctaDonateValue),
+                linkAlias = "noctaDonate"
+            )
+        )
+        items.add(UItem.asShadow(getString(R.string.NoctaDonateInfo)))
+
         items.add(UItem.asHeader(getString(R.string.NoctaDeveloper)))
         items.add(uCheck(NoctaItem.LOGS, getString(R.string.NoctaLogs), getLogging(), linkAlias = "noctaLogs"))
         items.add(UItem.asShadow(getString(R.string.NoctaLogsInfo)))
@@ -146,6 +160,29 @@ class NoctaPreferencesActivity : BasePreferencesActivity() {
             NoctaItem.SEARCH_HISTORY_REMEMBER -> toggleBooleanSettingAndRefresh(item) { searchHistory = it }
             NoctaItem.LOGS -> toggleBooleanSettingAndRefresh(item) { setLogging(it) }
             NoctaItem.STUDIO -> presentFragment(NoctaStudioActivity())
+            NoctaItem.DONATE -> showDonateDialog()
+        }
+    }
+
+    private fun showDonateDialog() {
+        val currentContext = context ?: return
+        val amounts = arrayOf("50", "100", "250", "500", "1000")
+        val builder = AlertDialog.Builder(currentContext, resourceProvider)
+        builder.setTitle(getString(R.string.NoctaDonatePick))
+        builder.setMessage(getString(R.string.NoctaDonateInfo))
+        builder.setItems(amounts) { dialog, which ->
+            openDonateLink(DONATE_SLUGS[which])
+            dialog.dismiss()
+        }
+        builder.setNegativeButton(getString(R.string.Cancel), null)
+        showDialog(builder.create())
+    }
+
+    private fun openDonateLink(slug: String) {
+        val currentContext = context ?: return
+        try {
+            currentContext.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse("https://t.me/" + slug)))
+        } catch (_: Throwable) {
         }
     }
 
@@ -252,5 +289,14 @@ class NoctaPreferencesActivity : BasePreferencesActivity() {
         }
         showDialog(dialog)
         editText.requestFocus()
+    }
+    private companion object {
+        private val DONATE_SLUGS = arrayOf(
+            "tgQ5viRf-UhZGAAAbFNeS4t0Pq8",
+            "KpNN_SRf-UhaGAAAYwAk9G3MWjM",
+            "ms4-BSRf-UhbGAAA3bmQhy55cfQ",
+            "MSMkMyRf-UhcGAAAES_4cqOr8d4",
+            "0Jcr-iRf-UhdGAAAHzM3fDsnvgM",
+        )
     }
 }

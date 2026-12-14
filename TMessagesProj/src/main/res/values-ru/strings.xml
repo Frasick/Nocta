@@ -382,4 +382,8 @@
     <string name="NoctaClearReactionsClearing">Снимаем</string>
     <string name="NoctaClearReactionsDone">Реакции сняты</string>
     <string name="NoctaClearReactionsNothing">Ничего не найдено</string>
+    <string name="NoctaDonate">Поддержать Nocta</string>
+    <string name="NoctaDonateValue">Звёзды Telegram</string>
+    <string name="NoctaDonatePick">Сколько звёзд</string>
+    <string name="NoctaDonateInfo">Донат полностью по желанию, Nocta остаётся бесплатной для всех. Звёзды уходят автору напрямую, платёж проводит сам Telegram.</string>
 </resources>
