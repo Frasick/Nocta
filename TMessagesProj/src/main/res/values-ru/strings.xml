@@ -281,6 +281,15 @@
     <string name="NoctaPresetApplied">Пресет применён</string>
     <string name="NoctaPresetClearAll">Удалить все</string>
 
+    <string name="NoctaFonts">Шрифт</string>
+    <string name="NoctaFontPick">Свой файл шрифта</string>
+    <string name="NoctaFontBuiltIn">встроенный</string>
+    <string name="NoctaFontInfo">Любой .ttf или .otf из памяти телефона. Шрифт заменяет системный по всему интерфейсу; эмодзи остаются как есть. Перезапусти Nocta, чтобы он применился везде.</string>
+    <string name="NoctaFontReset">Вернуть встроенный шрифт</string>
+    <string name="NoctaFontApplied">Шрифт применён. Перезапусти Nocta.</string>
+    <string name="NoctaFontResetDone">Встроенный шрифт возвращён</string>
+    <string name="NoctaFontFailed">Не удалось прочитать файл. Выбери шрифт .ttf или .otf.</string>
+
     <string name="GhostMode">Невидимка</string>
     <string name="GhostModeInfo">Отметки о прочтении, набор текста и статус «в сети» не отправляются на серверы Telegram. Пока включено, ты выглядишь офлайн.</string>
     <string name="RuMode">Работать в РФ</string>
