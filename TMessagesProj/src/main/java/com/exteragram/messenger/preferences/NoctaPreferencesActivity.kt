@@ -45,7 +45,8 @@ class NoctaPreferencesActivity : BasePreferencesActivity() {
         LOGS,
         STUDIO,
         SHOW_DELETED_MESSAGES,
-        CLEAR_DELETED_MESSAGES;
+        CLEAR_DELETED_MESSAGES,
+        BOT;
 
         val id: Int = ordinal + 1
     }
@@ -70,6 +71,9 @@ class NoctaPreferencesActivity : BasePreferencesActivity() {
         items.add(uCheck(NoctaItem.SHOW_DELETED_MESSAGES, getString(R.string.NoctaDeletedMessages), showDeletedMessages, linkAlias = "noctaDeletedMessages"))
         items.add(uButton(NoctaItem.CLEAR_DELETED_MESSAGES, getString(R.string.NoctaDeletedClear), R.drawable.msg_delete, linkAlias = "noctaDeletedClear"))
         items.add(UItem.asShadow(getString(R.string.NoctaDeletedMessagesInfo)))
+
+        items.add(uButton(NoctaItem.BOT, getString(R.string.NoctaBot), R.drawable.msg_bot, linkAlias = "noctaBot"))
+        items.add(UItem.asShadow(getString(R.string.NoctaBotInfo)))
 
         items.add(UItem.asHeader(getString(R.string.NoctaGithubUsername)))
         items.add(
@@ -122,6 +126,7 @@ class NoctaPreferencesActivity : BasePreferencesActivity() {
             NoctaItem.SOUND_ONCE -> toggleBooleanSettingAndRefresh(item) { alertsOnce = it }
             NoctaItem.SHOW_DELETED_MESSAGES -> toggleBooleanSettingAndRefresh(item) { showDeletedMessages = it }
             NoctaItem.CLEAR_DELETED_MESSAGES -> showClearDeletedDialog()
+            NoctaItem.BOT -> presentFragment(NoctaBotActivity())
             NoctaItem.GITHUB_USERNAME -> showGithubUsernameDialog()
             NoctaItem.GITHUB_SHOW -> toggleBooleanSettingAndRefresh(item) {
                 showGithubContributions = it
