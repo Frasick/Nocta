@@ -383,11 +383,11 @@ public class InstantCameraView extends InstantCameraViewBase implements Notifica
         noctaBarBackground.setCornerRadius(dp(22));
         noctaEffectsBar.setBackground(noctaBarBackground);
         addView(noctaEffectsBar, LayoutHelper.createFrame(LayoutHelper.WRAP_CONTENT, 44, Gravity.CENTER_HORIZONTAL | Gravity.BOTTOM, 0, 0, 0, 8));
-        noctaAddEffectButton("💥", R.string.NoctaEffectBurst, NoctaRoundEffects.BURST);
-        noctaAddEffectButton("🎉", R.string.NoctaEffectConfetti, NoctaRoundEffects.CONFETTI);
-        noctaAddEffectButton("❤️", R.string.NoctaEffectHearts, NoctaRoundEffects.HEARTS);
-        noctaAddEffectButton("🔥", R.string.NoctaEffectFire, NoctaRoundEffects.FIRE);
-        noctaAddEffectButton("✨", R.string.NoctaEffectStars, NoctaRoundEffects.STARS);
+        noctaAddEffectButton("\uD83D\uDCA5", R.string.NoctaEffectBurst, NoctaRoundEffects.BURST);
+        noctaAddEffectButton("\uD83C\uDF89", R.string.NoctaEffectConfetti, NoctaRoundEffects.CONFETTI);
+        noctaAddEffectButton("\u2764\uFE0F", R.string.NoctaEffectHearts, NoctaRoundEffects.HEARTS);
+        noctaAddEffectButton("\uD83D\uDD25", R.string.NoctaEffectFire, NoctaRoundEffects.FIRE);
+        noctaAddEffectButton("\u2728", R.string.NoctaEffectStars, NoctaRoundEffects.STARS);
         noctaAddMusicButton();
 
         switchCameraButton = new FlashViews.ImageViewInvertable(context);
@@ -1141,7 +1141,7 @@ public class InstantCameraView extends InstantCameraViewBase implements Notifica
 
     private void noctaAddMusicButton() {
         final TextView button = new TextView(getContext());
-        button.setText("🎵");
+        button.setText("\uD83C\uDFB5");
         button.setTextSize(19);
         button.setGravity(Gravity.CENTER);
         button.setContentDescription(LocaleController.getString(R.string.NoctaMusicTitle));
