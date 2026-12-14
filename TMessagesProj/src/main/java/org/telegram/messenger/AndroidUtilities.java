@@ -2527,6 +2527,10 @@ public class AndroidUtilities {
     public static Typeface getTypeface(String assetPath) {
         return typefaceCache.computeIfAbsent(assetPath, path -> {
             try {
+                Typeface nocta = getNoctaTypeface();
+                if (nocta != null) {
+                    return nocta;
+                }
                 if (!ExteraConfig.getUseSystemFonts()) {
                     return FontUtils.getFontFromAssets(path);
                 }
@@ -2543,6 +2547,45 @@ public class AndroidUtilities {
         synchronized (typefaceCache) {
             typefaceCache.clear();
             mediumTypeface = null;
+        }
+    }
+
+    /** Nocta: the font file picked in the studio, or null for the built-in one. */
+    private static Typeface noctaTypeface;
+    private static boolean noctaTypefaceLoaded;
+    private static String noctaTypefacePath;
+
+    public static void clearNoctaTypeface() {
+        synchronized (AndroidUtilities.class) {
+            noctaTypeface = null;
+            noctaTypefaceLoaded = false;
+            noctaTypefacePath = null;
+        }
+    }
+
+    @Nullable
+    private static Typeface getNoctaTypeface() {
+        try {
+            String path = ApplicationLoader.applicationContext
+                    .getSharedPreferences("nocta_studio", 0)
+                    .getString("font_path", null);
+            synchronized (AndroidUtilities.class) {
+                if (!noctaTypefaceLoaded || !TextUtils.equals(path, noctaTypefacePath)) {
+                    noctaTypeface = null;
+                    noctaTypefacePath = path;
+                    noctaTypefaceLoaded = true;
+                    if (path != null) {
+                        File file = new File(path);
+                        if (file.exists() && file.length() > 0) {
+                            noctaTypeface = Typeface.createFromFile(file);
+                        }
+                    }
+                }
+                return noctaTypeface;
+            }
+        } catch (Throwable e) {
+            FileLog.e(e);
+            return null;
         }
     }
 
