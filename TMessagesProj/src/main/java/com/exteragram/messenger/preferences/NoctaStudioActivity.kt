@@ -10,7 +10,11 @@
 
 package com.exteragram.messenger.preferences
 
+import android.app.Activity
 import android.content.Context
+import android.content.Intent
+import android.net.Uri
+import android.provider.OpenableColumns
 import android.graphics.Canvas
 import android.graphics.Paint
 import android.graphics.Path
@@ -35,6 +39,7 @@ import org.telegram.ui.Components.EditTextBoldCursor
 import org.telegram.ui.Components.LayoutHelper
 import org.telegram.ui.Components.UItem
 import org.telegram.ui.Components.UniversalAdapter
+import java.io.File
 import java.util.ArrayList
 
 /**
@@ -47,7 +52,9 @@ class NoctaStudioActivity : BasePreferencesActivity() {
         RADIUS,
         TAIL,
         SAVE_PRESET,
-        PRESETS;
+        PRESETS,
+        FONT,
+        FONT_RESET;
 
         val id: Int = ordinal + 1
     }
@@ -87,6 +94,20 @@ class NoctaStudioActivity : BasePreferencesActivity() {
             )
         )
         items.add(UItem.asShadow(getString(R.string.NoctaPresetInfo)))
+
+        items.add(UItem.asHeader(getString(R.string.NoctaFonts)))
+        items.add(
+            uButton(
+                StudioItem.FONT,
+                getString(R.string.NoctaFontPick),
+                value = customFontName() ?: getString(R.string.NoctaFontBuiltIn),
+                linkAlias = "noctaFont"
+            )
+        )
+        items.add(UItem.asShadow(getString(R.string.NoctaFontInfo)))
+        if (customFontName() != null) {
+            items.add(uButton(StudioItem.FONT_RESET, getString(R.string.NoctaFontReset), linkAlias = "noctaFontReset"))
+        }
     }
 
     override fun onClick(item: UItem, view: View, position: Int, x: Float, y: Float) {
@@ -96,7 +117,91 @@ class NoctaStudioActivity : BasePreferencesActivity() {
             StudioItem.TAIL -> toggleBooleanSettingAndRefresh(item) { removeMessageTail = !it }
             StudioItem.SAVE_PRESET -> showPresetNameDialog()
             StudioItem.PRESETS -> showPresetsDialog()
+            StudioItem.FONT -> pickFont()
+            StudioItem.FONT_RESET -> resetFont()
         }
+    }
+
+    private fun customFontName(): String? = studioPrefs().getString("font_name", null)
+
+    private fun pickFont() {
+        val intent = Intent(Intent.ACTION_GET_CONTENT).apply {
+            addCategory(Intent.CATEGORY_OPENABLE)
+            type = "*/*"
+        }
+        try {
+            startActivityForResult(intent, REQUEST_FONT)
+        } catch (t: Throwable) {
+            BulletinFactory.of(this).createSimpleBulletin(R.raw.info, getString(R.string.NoctaFontFailed)).show()
+        }
+    }
+
+    override fun onActivityResultFragment(requestCode: Int, resultCode: Int, data: Intent?) {
+        if (requestCode == REQUEST_FONT && resultCode == Activity.RESULT_OK) {
+            val uri = data?.data
+            if (uri != null) {
+                applyFont(uri)
+            }
+            return
+        }
+        super.onActivityResultFragment(requestCode, resultCode, data)
+    }
+
+    private fun applyFont(uri: Uri) {
+        val appContext = ApplicationLoader.applicationContext
+        val dir = File(appContext.filesDir, "nocta")
+        dir.mkdirs()
+        val dest = File(dir, "custom_font")
+        val copied = try {
+            val input = appContext.contentResolver.openInputStream(uri)
+            if (input == null) {
+                false
+            } else {
+                input.use { ins -> dest.outputStream().use { out -> ins.copyTo(out) } }
+                true
+            }
+        } catch (t: Throwable) {
+            false
+        }
+        if (!copied || dest.length() == 0L) {
+            dest.delete()
+            BulletinFactory.of(this).createSimpleBulletin(R.raw.info, getString(R.string.NoctaFontFailed)).show()
+            return
+        }
+        studioPrefs().edit()
+            .putString("font_path", dest.absolutePath)
+            .putString("font_name", fontName(uri))
+            .apply()
+        refreshTypefaces()
+        BulletinFactory.of(this).createSimpleBulletin(R.raw.info, getString(R.string.NoctaFontApplied)).show()
+    }
+
+    private fun resetFont() {
+        studioPrefs().edit().remove("font_path").remove("font_name").apply()
+        File(ApplicationLoader.applicationContext.filesDir, "nocta/custom_font").delete()
+        refreshTypefaces()
+        BulletinFactory.of(this).createSimpleBulletin(R.raw.info, getString(R.string.NoctaFontResetDone)).show()
+    }
+
+    private fun refreshTypefaces() {
+        AndroidUtilities.clearNoctaTypeface()
+        AndroidUtilities.clearTypefaceCache()
+        listView.adapter?.update(true)
+    }
+
+    private fun fontName(uri: Uri): String {
+        var name: String? = null
+        try {
+            ApplicationLoader.applicationContext.contentResolver
+                .query(uri, arrayOf(OpenableColumns.DISPLAY_NAME), null, null, null)
+                ?.use { cursor ->
+                    if (cursor.moveToFirst() && cursor.columnCount > 0) {
+                        name = cursor.getString(0)
+                    }
+                }
+        } catch (t: Throwable) {
+        }
+        return name ?: uri.lastPathSegment ?: getString(R.string.NoctaFonts)
     }
 
     private fun setBubbleRadius(value: Int) {
@@ -276,5 +381,9 @@ class NoctaStudioActivity : BasePreferencesActivity() {
             rect.set(outLeft, outTop, outRight, outTop + bubbleHeight)
             canvas.drawRoundRect(rect, radius, radius, paint)
         }
+    }
+
+    private companion object {
+        const val REQUEST_FONT = 4127
     }
 }
