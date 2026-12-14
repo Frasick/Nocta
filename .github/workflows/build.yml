@@ -6,6 +6,9 @@ on:
       abi:
         description: 'ABI flavour: arm64, arm, x64, afat'
         default: 'arm64'
+  push:
+    branches:
+      - nocta-build
 
 concurrency:
   group: build-${{ github.ref }}
