@@ -28,6 +28,7 @@ import android.graphics.Outline;
 import android.graphics.Paint;
 import android.graphics.RectF;
 import android.graphics.SurfaceTexture;
+import android.graphics.drawable.GradientDrawable;
 import android.hardware.Camera;
 import android.net.Uri;
 import android.opengl.EGL14;
@@ -53,6 +54,7 @@ import android.view.animation.DecelerateInterpolator;
 import android.widget.FrameLayout;
 import android.widget.ImageView;
 import android.widget.LinearLayout;
+import android.widget.TextView;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
@@ -66,6 +68,9 @@ import com.exteragram.messenger.camera.CameraXSession;
 import com.exteragram.messenger.camera.InstantCameraZoomSlider;
 import com.exteragram.messenger.camera.RoundVideoEncoder;
 import com.exteragram.messenger.camera.RoundVideoUiHelper;
+import com.exteragram.messenger.nocta.NoctaEffectsGl;
+import com.exteragram.messenger.nocta.NoctaRoundEffects;
+import com.exteragram.messenger.nocta.NoctaRoundMusic;
 import com.exteragram.messenger.CameraType;
 import com.exteragram.messenger.VideoMessagesCamera;
 import com.exteragram.messenger.debug.DebugOverlayView;
@@ -184,6 +189,10 @@ public class InstantCameraView extends InstantCameraViewBase implements Notifica
     private Size aspectRatio = SharedConfig.roundCamera16to9 ? new Size(16, 9) : new Size(4, 3);
     private TextureView textureView;
     private BackupImageView textureOverlayView;
+    private View noctaEffectsView;
+    private LinearLayout noctaEffectsBar;
+    private NoctaEffectsGl noctaEffectsGl;
+    private Bitmap noctaEffectsBitmap;
     private final boolean useCamera2 = ExteraConfig.getCameraType() == CameraType.CAMERA_2;
     private CameraSession cameraSession;
     private volatile boolean bothCameras;
@@ -365,6 +374,22 @@ public class InstantCameraView extends InstantCameraViewBase implements Notifica
         buttonsLayout.setOrientation(LinearLayout.HORIZONTAL);
         addView(buttonsLayout, LayoutHelper.createFrame(LayoutHelper.WRAP_CONTENT, 56, Gravity.LEFT | Gravity.BOTTOM, 1, 0, 0, 0));
 
+        noctaEffectsBar = new LinearLayout(context);
+        noctaEffectsBar.setOrientation(LinearLayout.HORIZONTAL);
+        noctaEffectsBar.setGravity(Gravity.CENTER);
+        noctaEffectsBar.setPadding(dp(4), dp(4), dp(4), dp(4));
+        final GradientDrawable noctaBarBackground = new GradientDrawable();
+        noctaBarBackground.setColor(0x66000000);
+        noctaBarBackground.setCornerRadius(dp(22));
+        noctaEffectsBar.setBackground(noctaBarBackground);
+        addView(noctaEffectsBar, LayoutHelper.createFrame(LayoutHelper.WRAP_CONTENT, 44, Gravity.CENTER_HORIZONTAL | Gravity.BOTTOM, 0, 0, 0, 8));
+        noctaAddEffectButton("💥", R.string.NoctaEffectBurst, NoctaRoundEffects.BURST);
+        noctaAddEffectButton("🎉", R.string.NoctaEffectConfetti, NoctaRoundEffects.CONFETTI);
+        noctaAddEffectButton("❤️", R.string.NoctaEffectHearts, NoctaRoundEffects.HEARTS);
+        noctaAddEffectButton("🔥", R.string.NoctaEffectFire, NoctaRoundEffects.FIRE);
+        noctaAddEffectButton("✨", R.string.NoctaEffectStars, NoctaRoundEffects.STARS);
+        noctaAddMusicButton();
+
         switchCameraButton = new FlashViews.ImageViewInvertable(context);
         switchCameraButton.setScaleType(ImageView.ScaleType.CENTER);
         switchCameraButton.setContentDescription(LocaleController.getString(R.string.AccDescrSwitchCamera));
@@ -499,6 +524,25 @@ public class InstantCameraView extends InstantCameraViewBase implements Notifica
             }
         };
         addView(textureOverlayView, new LayoutParams(AndroidUtilities.roundPlayingMessageSize, AndroidUtilities.roundPlayingMessageSize, Gravity.CENTER));
+
+        noctaEffectsView = new View(context) {
+            private final android.graphics.Path noctaClip = new android.graphics.Path();
+
+            @Override
+            protected void onDraw(Canvas canvas) {
+                if (!NoctaRoundEffects.isActive()) {
+                    return;
+                }
+                final int save = canvas.save();
+                noctaClip.reset();
+                noctaClip.addCircle(getWidth() / 2f, getHeight() / 2f, getWidth() / 2f, android.graphics.Path.Direction.CW);
+                canvas.clipPath(noctaClip);
+                NoctaRoundEffects.draw(canvas, getWidth());
+                canvas.restoreToCount(save);
+                postInvalidateOnAnimation();
+            }
+        };
+        addView(noctaEffectsView, new LayoutParams(AndroidUtilities.roundPlayingMessageSize, AndroidUtilities.roundPlayingMessageSize, Gravity.CENTER));
 
         zoomSlider = new InstantCameraZoomSlider(context, resourcesProvider);
         zoomSlider.setOnCameraZoomChangeListener((zoom, fromSlider) -> {
@@ -688,6 +732,7 @@ public class InstantCameraView extends InstantCameraViewBase implements Notifica
     }
 
     public void destroy(boolean async) {
+        NoctaRoundMusic.stop();
         cancelZoomAnimations();
         zoomSlider.unbindSession();
         if (ExteraConfig.getCameraType() != CameraType.CAMERA_X) {
@@ -1073,6 +1118,35 @@ public class InstantCameraView extends InstantCameraViewBase implements Notifica
 
     public InstantViewCameraContainer getCameraContainer() {
         return cameraContainer;
+    }
+
+    private void noctaAddEffectButton(String emoji, int descriptionRes, final int kind) {
+        final TextView button = new TextView(getContext());
+        button.setText(emoji);
+        button.setTextSize(19);
+        button.setGravity(Gravity.CENTER);
+        button.setContentDescription(LocaleController.getString(descriptionRes));
+        button.setOnClickListener(v -> {
+            NoctaRoundEffects.trigger(kind);
+            if (noctaEffectsView != null) {
+                noctaEffectsView.postInvalidateOnAnimation();
+            }
+            try {
+                v.performHapticFeedback(HapticFeedbackConstants.KEYBOARD_TAP, HapticFeedbackConstants.FLAG_IGNORE_GLOBAL_SETTING);
+            } catch (Throwable ignore) {
+            }
+        });
+        noctaEffectsBar.addView(button, LayoutHelper.createLinear(38, 38));
+    }
+
+    private void noctaAddMusicButton() {
+        final TextView button = new TextView(getContext());
+        button.setText("🎵");
+        button.setTextSize(19);
+        button.setGravity(Gravity.CENTER);
+        button.setContentDescription(LocaleController.getString(R.string.NoctaMusicTitle));
+        button.setOnClickListener(v -> NoctaRoundMusic.pick(delegate.getParentActivity(), resourcesProvider));
+        noctaEffectsBar.addView(button, LayoutHelper.createLinear(38, 38));
     }
 
     public void startAnimation(boolean open, boolean fromPaused) {
@@ -2679,6 +2753,7 @@ public class InstantCameraView extends InstantCameraViewBase implements Notifica
 
     private void handleEncoderFinished(RoundVideoEncoder.FinishReason reason) {
         videoEncoder = null;
+        NoctaRoundMusic.stop();
         final int send = reason == RoundVideoEncoder.FinishReason.COMPLETED ? encoderSend : ENCODER_SEND_CANCEL;
         final SendOptions sendOptions = encoderSendOptions;
         encoderSendOptions = null;
@@ -2926,6 +3001,12 @@ public class InstantCameraView extends InstantCameraViewBase implements Notifica
             }
             overlayHelper = new InstantCameraVideoEncoderOverlayHelper(videoWidth, videoHeight);
 
+            if (noctaEffectsBitmap != null) {
+                noctaEffectsBitmap.recycle();
+                noctaEffectsBitmap = null;
+            }
+            noctaEffectsBitmap = Bitmap.createBitmap(videoWidth, videoHeight, Bitmap.Config.ARGB_8888);
+
             int vertexShader = loadShader(GLES20.GL_VERTEX_SHADER, VERTEX_SHADER);
             int fragmentShader = loadShader(GLES20.GL_FRAGMENT_SHADER,
                     ExteraConfig.getCameraType() == CameraType.CAMERA_X ?
@@ -3023,6 +3104,21 @@ public class InstantCameraView extends InstantCameraViewBase implements Notifica
                 }
             }
 
+            if (noctaEffectsBitmap != null && NoctaRoundEffects.isActive()) {
+                NoctaRoundEffects.render(noctaEffectsBitmap);
+                if (noctaEffectsGl == null) {
+                    noctaEffectsGl = new NoctaEffectsGl();
+                }
+                final boolean noctaBlendWasEnabled = GLES20.glIsEnabled(GLES20.GL_BLEND);
+                GLES20.glEnable(GLES20.GL_BLEND);
+                GLES20.glBlendFunc(GLES20.GL_ONE, GLES20.GL_ONE_MINUS_SRC_ALPHA);
+                noctaEffectsGl.draw(noctaEffectsBitmap);
+                if (!noctaBlendWasEnabled) {
+                    GLES20.glDisable(GLES20.GL_BLEND);
+                }
+                GLES20.glBlendFunc(GLES20.GL_SRC_ALPHA, GLES20.GL_ONE_MINUS_SRC_ALPHA);
+            }
+
             thumbActiveTimeNs += frameDeltaNs;
             maybeScheduleKeyframeThumb();
 
@@ -3051,6 +3147,14 @@ public class InstantCameraView extends InstantCameraViewBase implements Notifica
             if (overlayHelper != null) {
                 overlayHelper.destroy();
                 overlayHelper = null;
+            }
+            if (noctaEffectsGl != null) {
+                noctaEffectsGl.release();
+                noctaEffectsGl = null;
+            }
+            if (noctaEffectsBitmap != null) {
+                noctaEffectsBitmap.recycle();
+                noctaEffectsBitmap = null;
             }
             if (drawProgram != 0) {
                 GLES20.glDeleteProgram(drawProgram);
