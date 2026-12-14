@@ -1112,7 +1112,8 @@ public class ChatAvatarContainer extends FrameLayout implements FactorAnimator.T
             drawable2 = mutedIcon;
             rightDrawable2ContentDescription = getString(R.string.NotificationsMuted);
         }
-        final int noctaRank = com.exteragram.messenger.nocta.NoctaMarks.rankOfDialog(parentFragment.getDialogId());
+        final long noctaDialogId = parentFragment != null ? parentFragment.getDialogId() : 0;
+        final int noctaRank = com.exteragram.messenger.nocta.NoctaMarks.rankOfDialog(noctaDialogId);
         if (noctaRank != com.exteragram.messenger.nocta.NoctaRanks.RANK_NONE) {
             final Drawable noctaRankDrawable = com.exteragram.messenger.nocta.NoctaMarks.getRankDrawable(noctaRank);
             if (noctaRankDrawable != null) {
