@@ -102,7 +102,7 @@ class MainPreferencesActivity : BasePreferencesActivity(), NotificationCenter.No
         items.add(
             CommunityCardCell.Factory.of(
                 PreferenceItem.COMMUNITY.id,
-                null,
+                context?.getDrawable(R.drawable.ic_nocta_cat),
                 "GitHub",
                 "@$GITHUB_USERNAME · github.com/$GITHUB_USERNAME"
             ).setLinkAlias("community", this)
