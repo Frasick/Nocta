@@ -21,6 +21,7 @@ import com.exteragram.messenger.bot.NoctaBot
 import com.exteragram.messenger.botAutoStart
 import com.exteragram.messenger.botMode
 import com.exteragram.messenger.botPrompt
+import com.exteragram.messenger.botPython
 import com.exteragram.messenger.botRules
 import com.exteragram.messenger.botToken
 import com.exteragram.messenger.botWebhook
@@ -49,6 +50,7 @@ class NoctaBotActivity : BasePreferencesActivity() {
         PROMPT,
         RULES,
         WEBHOOK,
+        PYTHON_CODE,
         LOG,
         CLEAR_LOG;
 
@@ -120,6 +122,16 @@ class NoctaBotActivity : BasePreferencesActivity() {
         )
         items.add(UItem.asShadow(getString(R.string.NoctaBotCodeInfo)))
 
+        items.add(
+            uButton(
+                BotItem.PYTHON_CODE,
+                getString(R.string.NoctaBotPythonCode),
+                value = if (botPython.trim().isEmpty()) getString(R.string.NoctaBotNotSet) else getString(R.string.NoctaBotPythonLines, botPython.trim().lines().size),
+                linkAlias = "noctaBotPythonCode"
+            )
+        )
+        items.add(UItem.asShadow(getString(R.string.NoctaBotPythonCodeInfo)))
+
         items.add(uButton(BotItem.LOG, getString(R.string.NoctaBotLog), linkAlias = "noctaBotLog"))
         items.add(uButton(BotItem.CLEAR_LOG, getString(R.string.NoctaBotClearLog), linkAlias = "noctaBotClearLog"))
     }
@@ -149,6 +161,14 @@ class NoctaBotActivity : BasePreferencesActivity() {
             }
             BotItem.WEBHOOK -> showTextDialog(getString(R.string.NoctaBotWebhook), botWebhook, false) {
                 botWebhook = it.trim()
+                listView.adapter?.update(true)
+            }
+            BotItem.PYTHON_CODE -> showTextDialog(
+                getString(R.string.NoctaBotPythonCode),
+                if (botPython.trim().isEmpty()) pythonSample() else botPython,
+                true
+            ) {
+                botPython = it
                 listView.adapter?.update(true)
             }
             BotItem.LOG -> showLogDialog()
@@ -183,8 +203,18 @@ class NoctaBotActivity : BasePreferencesActivity() {
     private fun modeName(): String = when (botMode) {
         1 -> getString(R.string.NoctaBotModeAi)
         2 -> getString(R.string.NoctaBotModeWebhook)
+        3 -> getString(R.string.NoctaBotModePython)
         else -> getString(R.string.NoctaBotModeCommands)
     }
+
+    private fun pythonSample(): String = """
+def handle(text, chat_id):
+    text = text.strip()
+    if text == "/ping":
+        return "pong"
+    nocta.log("пришло: " + text)
+    return "Ты написал: " + text
+""".trim()
 
     private fun statusText(): String {
         if (!NoctaBot.isRunning()) return getString(R.string.NoctaBotStopped)
@@ -197,7 +227,8 @@ class NoctaBotActivity : BasePreferencesActivity() {
         val modes = arrayOf(
             getString(R.string.NoctaBotModeCommands),
             getString(R.string.NoctaBotModeAi),
-            getString(R.string.NoctaBotModeWebhook)
+            getString(R.string.NoctaBotModeWebhook),
+            getString(R.string.NoctaBotModePython)
         )
         val builder = AlertDialog.Builder(currentContext, resourceProvider)
         builder.setTitle(getString(R.string.NoctaBotMode))
