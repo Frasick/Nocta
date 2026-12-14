@@ -24278,6 +24278,9 @@ public class ChatActivity extends BaseFragment implements
         if (isFeedSearch()) {
             feedIntegration().onMessagesLoaded();
         }
+        if (chatAdapter != null && chatMode == MODE_DEFAULT && dialog_id != 0 && ExteraConfig.getShowDeletedMessages()) {
+            noctaLoadDeletedMessages();
+        }
     }
 
     private void didReceivedNotification2(int id, int account, final Object... args) {
@@ -28898,6 +28901,81 @@ public class ChatActivity extends BaseFragment implements
         return sponsoredMessagesCount;
     }
 
+    private void noctaLoadDeletedMessages() {
+        final long requestDialogId = dialog_id;
+        NoctaDeletedStore.getInstance(currentAccount).loadDeleted(requestDialogId, (storeDialogId, storeMessages) -> {
+            if (chatAdapter == null || requestDialogId != dialog_id || storeMessages == null || storeMessages.isEmpty()) {
+                return;
+            }
+            if (!ExteraConfig.getShowDeletedMessages()) {
+                return;
+            }
+            ArrayList<MessageObject> objects = new ArrayList<>(storeMessages.size());
+            for (int a = 0; a < storeMessages.size(); a++) {
+                try {
+                    MessageObject object = new MessageObject(currentAccount, storeMessages.get(a), false, false);
+                    object.deleted = true;
+                    objects.add(object);
+                } catch (Throwable e) {
+                    FileLog.e(e);
+                }
+            }
+            noctaInjectDeletedMessages(objects);
+        });
+    }
+
+    /** Puts the stored deleted messages back into the list the chat draws from. */
+    private void noctaInjectDeletedMessages(ArrayList<MessageObject> objects) {
+        if (chatAdapter == null || messages.isEmpty() || objects == null || objects.isEmpty()) {
+            return;
+        }
+        boolean added = false;
+        for (int a = 0; a < objects.size(); a++) {
+            MessageObject object = objects.get(a);
+            if (object == null || object.messageOwner == null) {
+                continue;
+            }
+            final int mid = object.getId();
+            if (mid <= 0 || messagesDict[0].get(mid) != null) {
+                continue;
+            }
+            if (mid < minMessageId[0] || mid > maxMessageId[0]) {
+                continue;
+            }
+            ArrayList<MessageObject> dayArray = messagesByDays.get(object.dateKey);
+            if (dayArray == null) {
+                continue;
+            }
+            object.messageOwner.unread = false;
+            object.messageOwner.mentioned = false;
+            object.messageOwner.media_unread = false;
+            object.deleted = true;
+            object.stableId = lastStableId++;
+            messagesDict[0].put(mid, object);
+            int dayIndex = dayArray.size();
+            for (int b = 0; b < dayArray.size(); b++) {
+                if (dayArray.get(b).getId() > mid) {
+                    dayIndex = b;
+                    break;
+                }
+            }
+            dayArray.add(dayIndex, object);
+            int index = messages.size();
+            for (int b = 0; b < messages.size(); b++) {
+                if (messages.get(b).getId() > mid) {
+                    index = b;
+                    break;
+                }
+            }
+            messages.add(index, object);
+            added = true;
+        }
+        if (added) {
+            chatAdapter.notifyDataSetChanged(false);
+            updateVisibleRows();
+        }
+    }
+
     private void processDeletedMessages(ArrayList<Integer> markAsDeletedMessages, long channelId, boolean sent) {
         processDeletedMessages(markAsDeletedMessages, channelId, sent, true);
     }
@@ -28947,6 +29025,7 @@ public class ChatActivity extends BaseFragment implements
         }
 
         int commentsDeleted = 0;
+        boolean keptVisible = false;
         for (int a = 0; a < size; a++) {
             Integer mid = markAsDeletedMessages.get(a);
             MessageObject obj = chatAdapter != null && chatAdapter.isFiltered ? filteredMessagesDict.get(mid) :  messagesDict[loadIndex].get(mid);
@@ -28994,11 +29073,19 @@ public class ChatActivity extends BaseFragment implements
                     }
                 }
                 obj.deleted = true;
+                if (!sent && !obj.scheduled) {
+                    NoctaDeletedStore.getInstance(currentAccount).saveMessage(dialog_id, obj);
+                }
                 if (obj.scheduled && sent) {
                     obj.scheduledSent = true;
                 }
                 if (editingMessageObject == obj) {
                     hideFieldPanel(true);
+                }
+                if (!sent && !obj.scheduled && loadIndex == 0 && chatMode == MODE_DEFAULT && ExteraConfig.getShowDeletedMessages()) {
+                    // Nocta: keep the message in the chat, it is redrawn struck through
+                    keptVisible = true;
+                    continue;
                 }
                 int index = chatAdapter != null && chatAdapter.isFiltered && filteredMessagesDict != null ? chatAdapter.filteredMessages.indexOf(filteredMessagesDict.get(mid)) : messages.indexOf(obj);
                 if (index != -1) {
@@ -29111,6 +29198,10 @@ public class ChatActivity extends BaseFragment implements
                     updated = true;
                 }
             }
+        }
+        if (keptVisible && !updated && chatAdapter != null && !chatAdapter.isFrozen) {
+            chatAdapter.notifyDataSetChanged(false);
+            updateVisibleRows();
         }
         if (updatedReplies) {
             updateReplyMessageHeader(true);
