@@ -852,7 +852,7 @@ public class SettingsActivity extends BaseFragment implements NotificationCenter
             items.add(UItem.asShadow(null));
         }
 
-        items.add(SettingCell.Factory.of(-1, 0xFFE83030, 0xFFE83030, Theme.isCurrentThemeMonet() ? R.drawable.ic_foreground_solid : R.drawable.ic_foreground, getString(R.string.Preferences)));
+        items.add(SettingCell.Factory.of(-1, 0xFFE83030, 0xFFE83030, R.drawable.ic_nocta_row, getString(R.string.Preferences)));
 
         items.add(UItem.asShadow(null));
 
