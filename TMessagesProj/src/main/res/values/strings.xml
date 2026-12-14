@@ -11723,6 +11723,15 @@
     <string name="NoctaDeletedCleared">Deleted messages cleared</string>
     <string name="NoctaBot">Bot</string>
     <string name="NoctaVip">VIP panel</string>
+    <string name="NoctaEffectBurst">Explosion</string>
+    <string name="NoctaEffectConfetti">Confetti</string>
+    <string name="NoctaEffectHearts">Hearts</string>
+    <string name="NoctaEffectFire">Fire</string>
+    <string name="NoctaEffectStars">Sparkles</string>
+    <string name="NoctaMusicTitle">Music for the round video</string>
+    <string name="NoctaMusicEmpty">No music in Saved Messages yet</string>
+    <string name="NoctaMusicStop">Stop the music</string>
+    <string name="NoctaMusicDownloading">Downloading this track into Saved Messages, pick it again in a moment</string>
     <string name="NoctaVipInfo">You are the admin of Nocta: everyone who installs the mod sees a red A next to your name. VIP marks are a gold V and are published to the repository, so all Nocta users see them.</string>
     <string name="NoctaVipOnlyAdmin">This panel belongs to the owner of Nocta.</string>
     <string name="NoctaVipAdd">Give VIP</string>
