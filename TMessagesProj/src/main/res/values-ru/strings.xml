@@ -407,4 +407,5 @@
     <string name="NoctaBadgeRefresh">Обновить список</string>
     <string name="NoctaBadgeRefreshing">Обновляю список…</string>
     <string name="NoctaBadgeInfo">Значок — плашка рядом с именем, текст и цвет любые. Список лежит в nocta_badges.json в репозитории, его скачивают все, кто пользуется Nocta, поэтому видят все. Поменял — нажми «Опубликовать».</string>
+    <string name="NoctaBadgeRemote">Значков с сервера: %1$s</string>
 </resources>

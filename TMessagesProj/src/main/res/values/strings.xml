@@ -11824,4 +11824,5 @@
     <string name="NoctaBadgeRefresh">Fetch the list again</string>
     <string name="NoctaBadgeRefreshing">Fetching the list...</string>
     <string name="NoctaBadgeInfo">A badge is a pill next to the name, any text and colour. The list lives in nocta_badges.json in the repository and every Nocta downloads it, so everybody sees the same badges. Change something and press Publish.</string>
+    <string name="NoctaBadgeRemote">Badges from the server: %1$s</string>
 </resources>

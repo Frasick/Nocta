@@ -60,6 +60,7 @@ class NoctaVipActivity : BasePreferencesActivity() {
             items.add(UItem.asShadow(getString(R.string.NoctaVipOnlyAdmin)))
             return
         }
+        NoctaRanks.refreshRemote()
         items.add(UItem.asShadow(getString(R.string.NoctaBadgeInfo)))
 
         val badges = NoctaRanks.ownBadges()
@@ -79,6 +80,9 @@ class NoctaVipActivity : BasePreferencesActivity() {
             }
         }
 
+        val remoteError = NoctaRanks.remoteError()
+        val remoteCountText = formatString(R.string.NoctaBadgeRemote, NoctaRanks.remoteCount().toString())
+        items.add(UItem.asShadow(if (remoteError.isEmpty()) remoteCountText else remoteCountText + " (" + remoteError + ")"))
         items.add(uButton(Action.ADD, getString(R.string.NoctaBadgeAdd), linkAlias = "noctaBadgeAdd"))
         items.add(uButton(Action.REFRESH, getString(R.string.NoctaBadgeRefresh), linkAlias = "noctaBadgeRefresh"))
         items.add(uButton(Action.TOKEN, getString(R.string.NoctaVipToken), value = tokenPreview(), linkAlias = "noctaVipToken"))
@@ -105,6 +109,9 @@ class NoctaVipActivity : BasePreferencesActivity() {
                 BulletinFactory.of(this)
                     .createSimpleBulletin(R.raw.info, getString(R.string.NoctaBadgeRefreshing))
                     .show()
+                AndroidUtilities.runOnUIThread({
+                    listView.adapter?.update(true)
+                }, 2500)
             }
             Action.TOKEN -> showTextDialog(getString(R.string.NoctaVipToken), vipGithubToken, false) { text ->
                 vipGithubToken = text.trim()

@@ -1119,7 +1119,7 @@ public class ChatAvatarContainer extends FrameLayout implements FactorAnimator.T
             if (noctaBadgeDrawable != null) {
                 if (drawable1 == null) {
                     drawable1 = noctaBadgeDrawable;
-                } else {
+                } else if (drawable2 == null) {
                     drawable2 = noctaBadgeDrawable;
                 }
             }

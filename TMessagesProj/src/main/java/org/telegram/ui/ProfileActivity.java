@@ -12453,7 +12453,7 @@ public class ProfileActivity extends BaseFragment implements NotificationCenter.
                     if (noctaBadgeDrawable != null) {
                         if (rightDrawable1 == null) {
                             nameTextView.setRightDrawable(noctaBadgeDrawable);
-                        } else {
+                        } else if (rightDrawable2 == null) {
                             nameTextView.setRightDrawable2(noctaBadgeDrawable);
                         }
                     }

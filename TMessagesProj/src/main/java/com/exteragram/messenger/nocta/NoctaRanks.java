@@ -46,9 +46,21 @@ public final class NoctaRanks {
     private static final String FILE_NAME = "nocta_badges.json";
     private static final String LEGACY_FILE_NAME = "nocta_vip.json";
     private static final String REPO = "Frasick/Nocta";
-    private static final String RAW_BASE = "https://raw.githubusercontent.com/" + REPO + "/main/";
+    private static final String[] MIRRORS = {
+            "https://cdn.jsdelivr.net/gh/Frasick/Nocta@main/nocta_badges.json",
+            "https://fastly.jsdelivr.net/gh/Frasick/Nocta@main/nocta_badges.json",
+            "https://gcore.jsdelivr.net/gh/Frasick/Nocta@main/nocta_badges.json",
+            "https://raw.githack.com/Frasick/Nocta/main/nocta_badges.json",
+            "https://cdn.statically.io/gh/Frasick/Nocta/main/nocta_badges.json",
+            "https://ghproxy.net/https://raw.githubusercontent.com/Frasick/Nocta/main/nocta_badges.json",
+            "https://gh-proxy.com/https://raw.githubusercontent.com/Frasick/Nocta/main/nocta_badges.json",
+            "https://raw.githubusercontent.com/Frasick/Nocta/main/nocta_badges.json"
+    };
+    private static final String[] PURGES = {
+            "https://purge.jsdelivr.net/gh/Frasick/Nocta@main/nocta_badges.json"
+    };
     private static final String API_BASE = "https://api.github.com/repos/" + REPO + "/contents/";
-    private static final long REFRESH_INTERVAL = 3L * 60L * 60L * 1000L;
+    private static final long REFRESH_INTERVAL = 10L * 60L * 1000L;
 
     public static final class Badge {
         public final long userId;
@@ -301,29 +313,58 @@ public final class NoctaRanks {
             @Override
             public void run() {
                 try {
-                    String body = httpGet(RAW_BASE + FILE_NAME + "?t=" + System.currentTimeMillis());
-                    if (body == null) {
-                        body = httpGet(RAW_BASE + LEGACY_FILE_NAME + "?t=" + System.currentTimeMillis());
+                    String body = null;
+                    for (int a = 0; a < MIRRORS.length && body == null; a++) {
+                        final String text = httpGet(MIRRORS[a]);
+                        if (text != null && text.indexOf('{') >= 0) {
+                            body = text;
+                        }
                     }
                     if (body == null) {
-                        FileLog.d("Nocta badges: remote unavailable");
+                        ExteraConfig.setVipRemoteError("all mirrors failed");
+                        FileLog.d("Nocta badges: all mirrors failed");
                         return;
                     }
                     final HashMap<Long, Badge> map = new HashMap<>();
                     readAny(body, map);
                     map.remove(ADMIN_ID);
                     if (map.isEmpty()) {
+                        ExteraConfig.setVipRemoteError("empty list");
                         FileLog.d("Nocta badges: remote list is empty");
                         return;
                     }
+                    ExteraConfig.setVipRemoteError("");
                     ExteraConfig.setVipRemoteBadges(arrayOf(new ArrayList<>(map.values())).toString());
                     cache = null;
                     FileLog.d("Nocta badges: remote loaded, " + map.size());
+                    org.telegram.messenger.AndroidUtilities.runOnUIThread(new Runnable() {
+                        @Override
+                        public void run() {
+                            org.telegram.messenger.NotificationCenter.getGlobalInstance()
+                                    .postNotificationName(org.telegram.messenger.NotificationCenter.dialogsNeedReload);
+                            org.telegram.messenger.NotificationCenter
+                                    .getInstance(org.telegram.messenger.UserConfig.selectedAccount)
+                                    .postNotificationName(org.telegram.messenger.NotificationCenter.updateInterfaces,
+                                            org.telegram.messenger.MessagesController.UPDATE_MASK_NAME);
+                        }
+                    });
                 } catch (Throwable e) {
                     FileLog.e(e);
                 }
             }
         });
+    }
+
+    public static String remoteError() {
+        return ExteraConfig.getVipRemoteError();
+    }
+
+    /** How many badges came from the repository, for the owner's panel. */
+    public static int remoteCount() {
+        final HashMap<Long, Badge> map = new HashMap<>();
+        readAny(ExteraConfig.getVipRemoteBadges(), map);
+        map.remove(ADMIN_ID);
+        return map.size();
     }
 
     public static String publish(String token) {
@@ -355,13 +396,16 @@ public final class NoctaRanks {
         }
         final int code = httpPut(url, clean, body.toString());
         if (code >= 200 && code < 300) {
+            for (int a = 0; a < PURGES.length; a++) {
+                httpGet(PURGES[a]);
+            }
             return null;
         }
         return "http " + code;
     }
 
     private static String httpGet(String url) {
-        return readConnection(url, null);
+        return readConnection(url, null, 6000, 8000);
     }
 
     private static String httpGetAuth(String url, String token) {
@@ -369,11 +413,15 @@ public final class NoctaRanks {
     }
 
     private static String readConnection(String url, String token) {
+        return readConnection(url, token, 15000, 20000);
+    }
+
+    private static String readConnection(String url, String token, int connectTimeout, int readTimeout) {
         HttpURLConnection connection = null;
         try {
             connection = (HttpURLConnection) new URL(url).openConnection();
-            connection.setConnectTimeout(15000);
-            connection.setReadTimeout(20000);
+            connection.setConnectTimeout(connectTimeout);
+            connection.setReadTimeout(readTimeout);
             connection.setRequestProperty("Accept", "application/vnd.github+json");
             if (token != null) {
                 connection.setRequestProperty("Authorization", "token " + token);
