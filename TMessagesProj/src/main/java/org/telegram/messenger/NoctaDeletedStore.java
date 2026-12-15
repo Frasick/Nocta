@@ -61,25 +61,36 @@ public class NoctaDeletedStore {
     }
 
     public void saveMessage(long dialogId, MessageObject object) {
-        if (object == null || object.messageOwner == null || object.getId() <= 0) {
+        if (object == null || object.messageOwner == null) {
             return;
         }
-        final long did = dialogId != 0 ? dialogId : MessageObject.getDialogId(object.messageOwner);
+        saveRawMessage(dialogId != 0 ? dialogId : MessageObject.getDialogId(object.messageOwner), object.messageOwner);
+    }
+
+    /**
+     * Same as {@link #saveMessage(long, MessageObject)}, but for a bare TL message, e.g. one that
+     * was just read from the local database before somebody else's deletion removed it.
+     */
+    public void saveRawMessage(long dialogId, TLRPC.Message message) {
+        if (message == null || message.id <= 0) {
+            return;
+        }
+        final long did = dialogId != 0 ? dialogId : MessageObject.getDialogId(message);
         if (did == 0) {
             return;
         }
         final byte[] bytes;
         try {
-            SerializedData data = new SerializedData(object.messageOwner.getObjectSize());
-            object.messageOwner.serializeToStream(data);
+            SerializedData data = new SerializedData(message.getObjectSize());
+            message.serializeToStream(data);
             bytes = data.toByteArray();
             data.cleanup();
         } catch (Throwable e) {
             FileLog.e(e);
             return;
         }
-        final int mid = object.getId();
-        final int date = object.messageOwner.date;
+        final int mid = message.id;
+        final int date = message.date;
         executor.execute(() -> {
             try {
                 ContentValues values = new ContentValues();
