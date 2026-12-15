@@ -620,6 +620,10 @@ public final class NoctaGifts {
         }
     }
 
+    public static void notifyMarksChanged() {
+        notifyChanged();
+    }
+
     private static void notifyChanged() {
         AndroidUtilities.runOnUIThread(new Runnable() {
             @Override

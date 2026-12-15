@@ -206,6 +206,7 @@ class NoctaPreferencesActivity : BasePreferencesActivity() {
     private fun syncFakePremium(enabled: Boolean) {
         val token = vipGithubToken.trim()
         if (token.isEmpty()) {
+            NoctaGifts.notifyMarksChanged()
             BulletinFactory.of(this)
                 .createSimpleBulletin(R.raw.info, getString(R.string.NoctaGiftsPremiumLocal))
                 .show()
