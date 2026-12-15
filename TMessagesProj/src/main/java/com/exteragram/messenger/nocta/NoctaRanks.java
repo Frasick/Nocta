@@ -291,6 +291,7 @@ public final class NoctaRanks {
     public static String buildJson() {
         try {
             final JSONObject root = new JSONObject();
+            root.put("updated", System.currentTimeMillis());
             root.put("badges", arrayOf(ownBadges()));
             return root.toString(2);
         } catch (Throwable e) {
@@ -313,17 +314,56 @@ public final class NoctaRanks {
             @Override
             public void run() {
                 try {
-                    String body = null;
-                    for (int a = 0; a < MIRRORS.length && body == null; a++) {
-                        final String text = httpGet(MIRRORS[a]);
-                        if (text != null && text.indexOf('{') >= 0) {
-                            body = text;
+                    final List<String> bodies = Collections.synchronizedList(new ArrayList<String>());
+                    final Thread[] workers = new Thread[MIRRORS.length];
+                    for (int a = 0; a < MIRRORS.length; a++) {
+                        final String mirror = MIRRORS[a];
+                        workers[a] = new Thread(new Runnable() {
+                            @Override
+                            public void run() {
+                                final String text = httpGet(mirror);
+                                if (text != null && text.indexOf('{') >= 0) {
+                                    bodies.add(text);
+                                }
+                            }
+                        });
+                        workers[a].start();
+                    }
+                    final long deadline = System.currentTimeMillis() + 9000;
+                    for (int a = 0; a < workers.length; a++) {
+                        final long left = deadline - System.currentTimeMillis();
+                        if (left <= 0) {
+                            break;
+                        }
+                        try {
+                            workers[a].join(left);
+                        } catch (InterruptedException ignore) {
                         }
                     }
-                    if (body == null) {
+                    if (bodies.isEmpty()) {
                         ExteraConfig.setVipRemoteError("all mirrors failed");
                         FileLog.d("Nocta badges: all mirrors failed");
                         return;
+                    }
+                    String body = null;
+                    long bestUpdated = -1;
+                    int bestCount = -1;
+                    for (int a = 0; a < bodies.size(); a++) {
+                        final String text = bodies.get(a);
+                        final HashMap<Long, Badge> candidate = new HashMap<>();
+                        readAny(text, candidate);
+                        candidate.remove(ADMIN_ID);
+                        long updated = 0;
+                        try {
+                            updated = new JSONObject(text).optLong("updated", 0);
+                        } catch (Throwable ignore) {
+                        }
+                        if (body == null || updated > bestUpdated
+                                || (updated == bestUpdated && candidate.size() > bestCount)) {
+                            body = text;
+                            bestUpdated = updated;
+                            bestCount = candidate.size();
+                        }
                     }
                     final HashMap<Long, Badge> map = new HashMap<>();
                     readAny(body, map);

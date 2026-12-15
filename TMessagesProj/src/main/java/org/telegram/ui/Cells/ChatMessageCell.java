@@ -17129,6 +17129,10 @@ public class ChatMessageCell extends BaseCell implements SeekBar.SeekBarDelegate
                 if (isAdmin || isOwner) adminWidth += dp(12);
                 nameWidth -= adminWidth;
             }
+            final NoctaRanks.Badge noctaMeasureBadge = NoctaMarks.badgeFor(currentMessageObject);
+            if (noctaMeasureBadge != null && adminString != null) {
+                nameWidth -= (int) Math.ceil(NoctaMarks.badgeWidth(noctaMeasureBadge)) + dp(10);
+            }
 
             currentNameStatus = null;
             nameStatusSlug = null;
@@ -21259,7 +21263,12 @@ public class ChatMessageCell extends BaseCell implements SeekBar.SeekBarDelegate
                         nameEnd += dp(4 + 12 + 4);
                     }
                     // the name was ellipsized to leave the label's width plus 8dp
-                    ax = nameEnd + dp(8);
+                    float tagGap = dp(8);
+                    final NoctaRanks.Badge noctaTagBadge = NoctaMarks.badgeFor(currentMessageObject);
+                    if (noctaTagBadge != null) {
+                        tagGap += NoctaMarks.badgeWidth(noctaTagBadge) + dp(8);
+                    }
+                    ax = nameEnd + tagGap;
                     ax2 = ax + lineWidth + (adminLayoutIsAdmin ? dp(6) : 0);
                 }
 
