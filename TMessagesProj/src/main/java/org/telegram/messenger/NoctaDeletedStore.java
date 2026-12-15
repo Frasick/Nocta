@@ -100,6 +100,7 @@ public class NoctaDeletedStore {
                 values.put("deleted_at", System.currentTimeMillis());
                 values.put("data", bytes);
                 getDatabase().insertWithOnConflict("deleted", null, values, SQLiteDatabase.CONFLICT_REPLACE);
+                FileLog.d("Nocta deleted: saved " + mid + " in " + did);
             } catch (Throwable e) {
                 FileLog.e(e);
             }
@@ -148,6 +149,7 @@ public class NoctaDeletedStore {
                 synchronized (cache) {
                     cache.put(dialogId, loaded);
                 }
+                FileLog.d("Nocta deleted: read " + loaded.size() + " rows for " + dialogId);
                 result = loaded;
             }
             final ArrayList<TLRPC.Message> finalResult = result;

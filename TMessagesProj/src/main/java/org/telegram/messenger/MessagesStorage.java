@@ -14950,6 +14950,7 @@ public class MessagesStorage extends BaseController {
                             message.readAttachPath(data, currentUser);
                             if (remote && did != currentUser && !message.out) {
                                 // somebody else deleted it: keep a copy before the row disappears
+                                FileLog.d("Nocta deleted: remote delete of " + message.id + " in " + did);
                                 NoctaDeletedStore.getInstance(currentAccount).saveRawMessage(did, message);
                             }
                             if (deletedMessages != null) {
