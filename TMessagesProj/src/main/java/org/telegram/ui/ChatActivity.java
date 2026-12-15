@@ -24280,6 +24280,7 @@ public class ChatActivity extends BaseFragment implements
             feedIntegration().onMessagesLoaded();
         }
         if (chatAdapter != null && chatMode == MODE_DEFAULT && dialog_id != 0 && ExteraConfig.getShowDeletedMessages()) {
+            noctaApplyRetries = 0;
             if (noctaDeletedStored.isEmpty()) {
                 noctaLoadDeletedMessages();
             } else {
@@ -24825,6 +24826,10 @@ public class ChatActivity extends BaseFragment implements
                 scheduleNowDialog = null;
             }
             processDeletedMessages(markAsDeletedMessages, channelId, sent, !movedToScheduled);
+            if (!messages.isEmpty()) {
+                // somebody else deleted a message in this chat: bring it back right away
+                AndroidUtilities.runOnUIThread(this::noctaReloadDeletedMessages, 1200);
+            }
             if (movedToScheduled && chatMode != ChatActivity.MODE_SCHEDULED) {
                 getMessagesController().forceNoReload(dialog_id, ChatActivity.MODE_SCHEDULED);
                 openScheduledMessages(scheduledMessageId, true);
@@ -28907,6 +28912,15 @@ public class ChatActivity extends BaseFragment implements
     }
 
     private final ArrayList<TLRPC.Message> noctaDeletedStored = new ArrayList<>();
+    private int noctaApplyRetries;
+
+    private void noctaReloadDeletedMessages() {
+        if (!ExteraConfig.getShowDeletedMessages() || chatMode != MODE_DEFAULT) {
+            return;
+        }
+        noctaDeletedStored.clear();
+        noctaLoadDeletedMessages();
+    }
 
     private void noctaLoadDeletedMessages() {
         final long requestDialogId = dialog_id;
@@ -28918,24 +28932,120 @@ public class ChatActivity extends BaseFragment implements
             noctaDeletedStored.clear();
             noctaDeletedStored.addAll(storeMessages);
             FileLog.d("Nocta deleted: " + storeMessages.size() + " stored for " + requestDialogId);
+            noctaApplyRetries = 0;
             noctaApplyDeletedMessages();
         });
     }
 
+    /** Day header that the chat list is missing for a restored message. */
+    private MessageObject noctaDateObjectFor(MessageObject source) {
+        if (source == null || source.messageOwner == null) {
+            return null;
+        }
+        TLRPC.Message dateMsg = new TLRPC.TL_message();
+        dateMsg.message = LocaleController.formatDateChat(source.messageOwner.date);
+        dateMsg.id = 0;
+        Calendar calendar = Calendar.getInstance();
+        calendar.setTimeInMillis(((long) source.messageOwner.date) * 1000);
+        calendar.set(Calendar.HOUR_OF_DAY, 0);
+        calendar.set(Calendar.MINUTE, 0);
+        calendar.set(Calendar.SECOND, 0);
+        calendar.set(Calendar.MILLISECOND, 0);
+        dateMsg.date = (int) (calendar.getTimeInMillis() / 1000);
+        MessageObject dateObject = new MessageObject(currentAccount, dateMsg, false, false);
+        dateObject.type = MessageObject.TYPE_DATE;
+        dateObject.contentType = 1;
+        dateObject.isDateObject = true;
+        dateObject.stableId = lastStableId++;
+        return dateObject;
+    }
+
+    /** Index 0 of {@link #messages} is the newest message or the oldest one, depending on layout. */
+    private boolean noctaNewestFirst() {
+        int firstId = 0, lastId = 0;
+        for (int a = 0; a < messages.size(); a++) {
+            MessageObject m = messages.get(a);
+            if (m != null && !m.isDateObject && m.getId() > 0) {
+                firstId = m.getId();
+                break;
+            }
+        }
+        for (int a = messages.size() - 1; a >= 0; a--) {
+            MessageObject m = messages.get(a);
+            if (m != null && !m.isDateObject && m.getId() > 0) {
+                lastId = m.getId();
+                break;
+            }
+        }
+        return firstId >= lastId;
+    }
+
+    private int noctaInsertIndex(int mid, boolean newestFirst) {
+        for (int b = 0; b < messages.size(); b++) {
+            MessageObject m = messages.get(b);
+            if (m == null || m.isDateObject || m.getId() <= 0) {
+                continue;
+            }
+            if (newestFirst ? m.getId() < mid : m.getId() > mid) {
+                return b;
+            }
+        }
+        return messages.size();
+    }
+
+    private boolean noctaDayHasHeader(MessageObject object) {
+        for (int b = 0; b < messages.size(); b++) {
+            MessageObject m = messages.get(b);
+            if (m != null && m.isDateObject && object.dateKey.equals(m.dateKey)) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    /** Reads from the existing separators whether a day header sits before or after its messages. */
+    private boolean noctaHeaderGoesAfterBlock() {
+        for (int b = 0; b < messages.size(); b++) {
+            MessageObject m = messages.get(b);
+            if (m == null || !m.isDateObject) {
+                continue;
+            }
+            if (b + 1 < messages.size()) {
+                MessageObject next = messages.get(b + 1);
+                if (next != null && !next.isDateObject && m.dateKey.equals(next.dateKey)) {
+                    return false;
+                }
+            }
+            if (b - 1 >= 0) {
+                MessageObject prev = messages.get(b - 1);
+                if (prev != null && !prev.isDateObject && m.dateKey.equals(prev.dateKey)) {
+                    return true;
+                }
+            }
+        }
+        return false;
+    }
+
     private void noctaApplyDeletedMessages() {
-        if (chatAdapter == null || chatMode != MODE_DEFAULT || noctaDeletedStored.isEmpty()) {
-            FileLog.d("Nocta deleted: cannot apply, adapter=" + (chatAdapter != null) + " mode=" + chatMode + " stored=" + noctaDeletedStored.size());
+        if (!ExteraConfig.getShowDeletedMessages() || noctaDeletedStored.isEmpty()) {
             return;
         }
-        if (!ExteraConfig.getShowDeletedMessages()) {
+        if (chatAdapter == null || chatMode != MODE_DEFAULT || messages.isEmpty()) {
+            if (noctaApplyRetries < 8) {
+                noctaApplyRetries++;
+                AndroidUtilities.runOnUIThread(this::noctaApplyDeletedMessages, 300);
+            } else {
+                FileLog.d("Nocta deleted: cannot apply, adapter=" + (chatAdapter != null) + " mode=" + chatMode + " size=" + messages.size());
+            }
             return;
         }
-        boolean added = false;
-        int skipped = 0;
+        noctaApplyRetries = 0;
+        final boolean newestFirst = noctaNewestFirst();
+        final boolean headerAfterBlock = noctaHeaderGoesAfterBlock();
+        int added = 0;
         for (int a = 0; a < noctaDeletedStored.size(); a++) {
             TLRPC.Message owner = noctaDeletedStored.get(a);
             if (owner == null || owner.id <= 0) {
-                skipped++;
                 continue;
             }
             final int mid = owner.id;
@@ -28947,7 +29057,6 @@ public class ChatActivity extends BaseFragment implements
                 object = new MessageObject(currentAccount, owner, false, false);
             } catch (Throwable e) {
                 FileLog.e(e);
-                skipped++;
                 continue;
             }
             object.messageOwner.unread = false;
@@ -28955,36 +29064,44 @@ public class ChatActivity extends BaseFragment implements
             object.messageOwner.media_unread = false;
             object.deleted = true;
             object.stableId = lastStableId++;
+
+            final int index = noctaInsertIndex(mid, newestFirst);
             messagesDict[0].put(mid, object);
+            messages.add(index, object);
+            if (!noctaDayHasHeader(object)) {
+                MessageObject header = noctaDateObjectFor(object);
+                if (header != null) {
+                    messages.add(headerAfterBlock ? index + 1 : index, header);
+                }
+            }
+
             ArrayList<MessageObject> dayArray = messagesByDays.get(object.dateKey);
             if (dayArray == null) {
                 dayArray = new ArrayList<>();
                 messagesByDays.put(object.dateKey, dayArray);
+                messagesByDaysSorted.put(object.dateKeyInt, dayArray);
             }
             int dayIndex = dayArray.size();
             for (int b = 0; b < dayArray.size(); b++) {
-                if (dayArray.get(b).getId() > mid) {
+                MessageObject m = dayArray.get(b);
+                if (m == null || m.isDateObject || m.getId() <= 0) {
+                    continue;
+                }
+                if (newestFirst ? m.getId() < mid : m.getId() > mid) {
                     dayIndex = b;
                     break;
                 }
             }
             dayArray.add(dayIndex, object);
-            int index = messages.size();
-            for (int b = 0; b < messages.size(); b++) {
-                if (messages.get(b).getId() > mid) {
-                    index = b;
-                    break;
-                }
-            }
-            messages.add(index, object);
-            added = true;
+            added++;
         }
-        if (added) {
+        if (added > 0) {
             chatAdapter.notifyDataSetChanged(false);
             updateVisibleRows();
-            FileLog.d("Nocta deleted: applied, total in list " + messages.size());
-        } else if (skipped > 0) {
-            FileLog.d("Nocta deleted: skipped " + skipped);
+            if (chatListView != null) {
+                chatListView.requestLayout();
+            }
+            FileLog.d("Nocta deleted: applied " + added + ", newestFirst=" + newestFirst + ", total " + messages.size());
         }
     }
 
