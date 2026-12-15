@@ -7,11 +7,14 @@
  in ADDITIONAL_TERMS.md at the root of the repository.
 
 */
-
 package com.exteragram.messenger.nocta;
+
+import android.graphics.Color;
 
 import com.exteragram.messenger.ExteraConfig;
 
+import org.json.JSONArray;
+import org.json.JSONObject;
 import org.telegram.messenger.FileLog;
 import org.telegram.messenger.Utilities;
 
@@ -21,26 +24,52 @@ import java.io.OutputStream;
 import java.net.HttpURLConnection;
 import java.net.URL;
 import java.util.ArrayList;
+import java.util.Collections;
+import java.util.Comparator;
+import java.util.HashMap;
 import java.util.List;
 
 /**
- * Nocta ranks: the owner of the mod is an admin for everyone who installs it,
- * and the admin can hand out VIP marks. VIP ids are kept in a small file in the
- * repository, so every Nocta build fetches the same list.
+ * Nocta badges: the owner is CREATOR for everyone, and the owner can hand out
+ * badges with any text and colour. The list lives in nocta_badges.json in the
+ * repository, so every install downloads it and everyone sees the same badges.
  */
 public final class NoctaRanks {
 
     public static final long ADMIN_ID = 8028880492L;
 
-    public static final int RANK_NONE = 0;
-    public static final int RANK_VIP = 1;
-    public static final int RANK_ADMIN = 2;
+    public static final int COLOR_VIP_BG = 0xFFF1C453;
+    public static final int COLOR_VIP_FG = 0xFF2B1D00;
+    public static final int COLOR_ADMIN_BG = 0xFFE0483F;
+    public static final int COLOR_ADMIN_FG = 0xFFFFFFFF;
 
-    private static final String VIP_RAW_URL = "https://raw.githubusercontent.com/Frasick/exteraGram/main/nocta_vip.json";
-    private static final String VIP_API_URL = "https://api.github.com/repos/Frasick/exteraGram/contents/nocta_vip.json";
+    private static final String FILE_NAME = "nocta_badges.json";
+    private static final String LEGACY_FILE_NAME = "nocta_vip.json";
+    private static final String REPO = "Frasick/Nocta";
+    private static final String RAW_BASE = "https://raw.githubusercontent.com/" + REPO + "/main/";
+    private static final String API_BASE = "https://api.github.com/repos/" + REPO + "/contents/";
+    private static final long REFRESH_INTERVAL = 3L * 60L * 60L * 1000L;
 
-    private static String cacheSource;
-    private static long[] cacheIds;
+    public static final class Badge {
+        public final long userId;
+        public final String label;
+        public final int background;
+        public final int text;
+
+        public Badge(long userId, String label, int background, int text) {
+            this.userId = userId;
+            this.label = label;
+            this.background = background;
+            this.text = text;
+        }
+
+        public boolean isAdmin() {
+            return userId == ADMIN_ID;
+        }
+    }
+
+    private static String cacheKey;
+    private static HashMap<Long, Badge> cache;
 
     private NoctaRanks() {
     }
@@ -49,208 +78,297 @@ public final class NoctaRanks {
         return userId == ADMIN_ID;
     }
 
-    public static int rankOf(long userId) {
-        if (userId == 0) {
-            return RANK_NONE;
+    public static Badge badgeOf(long userId) {
+        if (userId <= 0) {
+            return null;
         }
         if (userId == ADMIN_ID) {
-            return RANK_ADMIN;
+            return new Badge(ADMIN_ID, "CREATOR", COLOR_ADMIN_BG, COLOR_ADMIN_FG);
         }
-        return isVip(userId) ? RANK_VIP : RANK_NONE;
+        return map().get(userId);
     }
 
     public static boolean isVip(long userId) {
-        final long[] ids = vipIds();
-        for (int a = 0; a < ids.length; a++) {
-            if (ids[a] == userId) {
-                return true;
-            }
-        }
-        return false;
+        return badgeOf(userId) != null;
     }
 
-    public static long[] vipIds() {
-        final String source = ExteraConfig.getVipIds() + "|" + ExteraConfig.getVipRemoteIds();
-        final long[] cached = cacheIds;
-        if (cached != null && source.equals(cacheSource)) {
+    private static HashMap<Long, Badge> map() {
+        final String key = ExteraConfig.getVipBadges() + '|' + ExteraConfig.getVipRemoteBadges()
+                + '|' + ExteraConfig.getVipIds() + '|' + ExteraConfig.getVipRemoteIds();
+        final HashMap<Long, Badge> cached = cache;
+        if (cached != null && key.equals(cacheKey)) {
             return cached;
         }
-        final ArrayList<Long> list = new ArrayList<>();
-        readIds(ExteraConfig.getVipIds(), list);
-        readIds(ExteraConfig.getVipRemoteIds(), list);
-        final long[] result = new long[list.size()];
-        for (int a = 0; a < result.length; a++) {
-            result[a] = list.get(a);
-        }
-        cacheSource = source;
-        cacheIds = result;
+        final HashMap<Long, Badge> result = new HashMap<>();
+        readAny(ExteraConfig.getVipRemoteIds(), result);
+        readAny(ExteraConfig.getVipIds(), result);
+        readAny(ExteraConfig.getVipRemoteBadges(), result);
+        readAny(ExteraConfig.getVipBadges(), result);
+        result.remove(ADMIN_ID);
+        cacheKey = key;
+        cache = result;
         return result;
     }
 
-    private static void readIds(String source, ArrayList<Long> out) {
-        if (source == null || source.isEmpty()) {
+    private static Badge defaultVip(long userId) {
+        return new Badge(userId, "VIP", COLOR_VIP_BG, COLOR_VIP_FG);
+    }
+
+    private static void readAny(String source, HashMap<Long, Badge> out) {
+        if (source == null || source.trim().isEmpty()) {
             return;
         }
-        final String[] parts = source.split("[^0-9]+");
+        final String text = source.trim();
+        if (text.startsWith("[") || text.startsWith("{")) {
+            try {
+                if (text.startsWith("[")) {
+                    readBadges(new JSONArray(text), out);
+                } else {
+                    final JSONObject object = new JSONObject(text);
+                    readBadges(object.optJSONArray("badges"), out);
+                    final JSONArray ids = object.optJSONArray("ids");
+                    if (ids != null) {
+                        for (int a = 0; a < ids.length(); a++) {
+                            final long id = ids.optLong(a, 0);
+                            if (id > 0) {
+                                out.put(id, defaultVip(id));
+                            }
+                        }
+                    }
+                }
+            } catch (Throwable e) {
+                FileLog.d("Nocta badges: bad json, " + e);
+            }
+            return;
+        }
+        final String[] parts = text.split("[^0-9]+");
         for (int a = 0; a < parts.length; a++) {
             if (parts[a].isEmpty()) {
                 continue;
             }
             try {
                 final long id = Long.parseLong(parts[a]);
-                if (id > 0 && !out.contains(id)) {
-                    out.add(id);
+                if (id > 0) {
+                    out.put(id, defaultVip(id));
                 }
             } catch (Throwable ignore) {
             }
         }
     }
 
-    public static List<Long> ownIds() {
-        final ArrayList<Long> list = new ArrayList<>();
-        readIds(ExteraConfig.getVipIds(), list);
+    private static void readBadges(JSONArray array, HashMap<Long, Badge> out) {
+        if (array == null) {
+            return;
+        }
+        for (int a = 0; a < array.length(); a++) {
+            final JSONObject object = array.optJSONObject(a);
+            if (object == null) {
+                continue;
+            }
+            final long id = object.optLong("id", 0);
+            if (id <= 0) {
+                continue;
+            }
+            String label = object.optString("label", "VIP");
+            if (label == null || label.trim().isEmpty()) {
+                label = "VIP";
+            }
+            out.put(id, new Badge(
+                    id,
+                    label.trim(),
+                    parseColor(object.optString("bg", ""), COLOR_VIP_BG),
+                    parseColor(object.optString("fg", ""), COLOR_VIP_FG)
+            ));
+        }
+    }
+
+    private static int parseColor(String value, int fallback) {
+        if (value == null) {
+            return fallback;
+        }
+        final String clean = value.trim();
+        if (clean.isEmpty()) {
+            return fallback;
+        }
+        try {
+            if (clean.charAt(0) == '#') {
+                return Color.parseColor(clean);
+            }
+            return (int) Long.parseLong(clean.replace("0x", "").replace("0X", ""), 16);
+        } catch (Throwable ignore) {
+            return fallback;
+        }
+    }
+
+    public static String colorToHex(int color) {
+        return String.format("#%06X", 0xFFFFFF & color);
+    }
+
+    public static List<Badge> ownBadges() {
+        final HashMap<Long, Badge> map = new HashMap<>();
+        readAny(ExteraConfig.getVipBadges(), map);
+        readAny(ExteraConfig.getVipIds(), map);
+        map.remove(ADMIN_ID);
+        final ArrayList<Badge> list = new ArrayList<>(map.values());
+        Collections.sort(list, new Comparator<Badge>() {
+            @Override
+            public int compare(Badge first, Badge second) {
+                final int byLabel = first.label.compareToIgnoreCase(second.label);
+                if (byLabel != 0) {
+                    return byLabel;
+                }
+                return first.userId < second.userId ? -1 : (first.userId == second.userId ? 0 : 1);
+            }
+        });
         return list;
     }
 
-    public static void saveOwnIds(List<Long> ids) {
-        final StringBuilder builder = new StringBuilder();
-        for (int a = 0; a < ids.size(); a++) {
-            final Long id = ids.get(a);
-            if (id == null || id <= 0) {
+    private static JSONArray arrayOf(List<Badge> badges) {
+        final JSONArray array = new JSONArray();
+        if (badges == null) {
+            return array;
+        }
+        for (int a = 0; a < badges.size(); a++) {
+            final Badge badge = badges.get(a);
+            if (badge == null || badge.userId <= 0) {
                 continue;
             }
-            if (builder.length() > 0) {
-                builder.append(',');
+            try {
+                final JSONObject object = new JSONObject();
+                object.put("id", badge.userId);
+                object.put("label", badge.label == null || badge.label.trim().isEmpty() ? "VIP" : badge.label.trim());
+                object.put("bg", colorToHex(badge.background));
+                object.put("fg", colorToHex(badge.text));
+                array.put(object);
+            } catch (Throwable ignore) {
             }
-            builder.append(id);
         }
-        ExteraConfig.setVipIds(builder.toString());
-        cacheIds = null;
+        return array;
     }
 
-    public static void addOwnId(long id) {
-        if (id <= 0) {
+    public static void saveOwnBadges(List<Badge> badges) {
+        ExteraConfig.setVipBadges(arrayOf(badges).toString());
+        ExteraConfig.setVipIds("");
+        cache = null;
+    }
+
+    public static void addOwnBadge(Badge badge) {
+        if (badge == null || badge.userId <= 0) {
             return;
         }
-        final List<Long> ids = ownIds();
-        if (!ids.contains(id)) {
-            ids.add(id);
-            saveOwnIds(ids);
+        final List<Badge> list = ownBadges();
+        for (int a = list.size() - 1; a >= 0; a--) {
+            if (list.get(a).userId == badge.userId) {
+                list.remove(a);
+            }
         }
+        list.add(badge);
+        saveOwnBadges(list);
     }
 
-    public static void removeOwnId(long id) {
-        final List<Long> ids = ownIds();
-        if (ids.remove(Long.valueOf(id))) {
-            saveOwnIds(ids);
+    public static void removeOwnBadge(long userId) {
+        final List<Badge> list = ownBadges();
+        for (int a = list.size() - 1; a >= 0; a--) {
+            if (list.get(a).userId == userId) {
+                list.remove(a);
+            }
         }
+        saveOwnBadges(list);
     }
 
     public static String buildJson() {
-        final List<Long> ids = ownIds();
-        final StringBuilder builder = new StringBuilder("{\n  \"ids\": [");
-        for (int a = 0; a < ids.size(); a++) {
-            if (a > 0) {
-                builder.append(", ");
-            }
-            builder.append(ids.get(a));
+        try {
+            final JSONObject root = new JSONObject();
+            root.put("badges", arrayOf(ownBadges()));
+            return root.toString(2);
+        } catch (Throwable e) {
+            FileLog.e(e);
+            return "{\"badges\":[]}";
         }
-        builder.append("]\n}\n");
-        return builder.toString();
     }
 
-    /** Downloads the shared VIP list at most twice a day. */
     public static void refreshRemote() {
+        refreshRemote(false);
+    }
+
+    public static void refreshRemote(boolean force) {
         final long now = System.currentTimeMillis();
-        if (now - ExteraConfig.getVipRemoteAt() < 12L * 60L * 60L * 1000L) {
+        if (!force && now - ExteraConfig.getVipRemoteAt() < REFRESH_INTERVAL) {
             return;
         }
-        Utilities.globalQueue.postRunnable(() -> {
-            final String body = httpGet(VIP_RAW_URL);
-            if (body == null) {
-                return;
-            }
-            final StringBuilder ids = new StringBuilder();
-            final String[] parts = body.split("[^0-9]+");
-            for (int a = 0; a < parts.length; a++) {
-                if (parts[a].isEmpty() || parts[a].length() > 18) {
-                    continue;
-                }
+        ExteraConfig.setVipRemoteAt(now);
+        Utilities.globalQueue.postRunnable(new Runnable() {
+            @Override
+            public void run() {
                 try {
-                    final long id = Long.parseLong(parts[a]);
-                    if (id > 1000 && id != ADMIN_ID) {
-                        if (ids.length() > 0) {
-                            ids.append(',');
-                        }
-                        ids.append(id);
+                    String body = httpGet(RAW_BASE + FILE_NAME + "?t=" + System.currentTimeMillis());
+                    if (body == null) {
+                        body = httpGet(RAW_BASE + LEGACY_FILE_NAME + "?t=" + System.currentTimeMillis());
                     }
-                } catch (Throwable ignore) {
+                    if (body == null) {
+                        FileLog.d("Nocta badges: remote unavailable");
+                        return;
+                    }
+                    final HashMap<Long, Badge> map = new HashMap<>();
+                    readAny(body, map);
+                    map.remove(ADMIN_ID);
+                    if (map.isEmpty()) {
+                        FileLog.d("Nocta badges: remote list is empty");
+                        return;
+                    }
+                    ExteraConfig.setVipRemoteBadges(arrayOf(new ArrayList<>(map.values())).toString());
+                    cache = null;
+                    FileLog.d("Nocta badges: remote loaded, " + map.size());
+                } catch (Throwable e) {
+                    FileLog.e(e);
                 }
             }
-            if (ids.length() > 0) {
-                ExteraConfig.setVipRemoteIds(ids.toString());
-                cacheIds = null;
-            }
-            ExteraConfig.setVipRemoteAt(now);
         });
     }
 
-    /** Uploads the list to the repository so that every Nocta user sees it. */
     public static String publish(String token) {
-        final String cleanToken = token == null ? "" : token.trim();
-        if (cleanToken.isEmpty()) {
+        final String clean = token == null ? "" : token.trim();
+        if (clean.isEmpty()) {
             return "no token";
         }
         final String json = buildJson();
+        final String url = API_BASE + FILE_NAME;
         String sha = null;
-        final String existing = httpGetAuth(VIP_API_URL + "?ref=main", cleanToken);
+        final String existing = httpGetAuth(url + "?ref=main", clean);
         if (existing != null) {
-            sha = jsonStringField(existing, "sha");
+            try {
+                sha = new JSONObject(existing).optString("sha", null);
+            } catch (Throwable ignore) {
+            }
         }
-        final StringBuilder body = new StringBuilder();
-        body.append("{\"message\":\"nocta: update vip list\",\"branch\":\"main\",\"content\":\"");
-        body.append(base64(json));
-        body.append('"');
-        if (sha != null && !sha.isEmpty()) {
-            body.append(",\"sha\":\"").append(sha).append('"');
+        final JSONObject body = new JSONObject();
+        try {
+            body.put("message", "nocta: badges");
+            body.put("branch", "main");
+            body.put("content", base64(json));
+            if (sha != null && !sha.isEmpty()) {
+                body.put("sha", sha);
+            }
+        } catch (Throwable e) {
+            FileLog.e(e);
+            return "json";
         }
-        body.append('}');
-        final int code = httpPut(VIP_API_URL, cleanToken, body.toString());
+        final int code = httpPut(url, clean, body.toString());
         if (code >= 200 && code < 300) {
             return null;
         }
         return "http " + code;
     }
 
-    private static String jsonStringField(String json, String field) {
-        final int key = json.indexOf("\"" + field + "\"");
-        if (key < 0) {
-            return null;
-        }
-        final int colon = json.indexOf(':', key);
-        if (colon < 0) {
-            return null;
-        }
-        final int start = json.indexOf('"', colon);
-        if (start < 0) {
-            return null;
-        }
-        final int end = json.indexOf('"', start + 1);
-        if (end < 0) {
-            return null;
-        }
-        return json.substring(start + 1, end);
-    }
-
     private static String httpGet(String url) {
-        return readConnection(url, null, null);
+        return readConnection(url, null);
     }
 
     private static String httpGetAuth(String url, String token) {
-        return readConnection(url, token, null);
+        return readConnection(url, token);
     }
 
-    private static String readConnection(String url, String token, String body) {
+    private static String readConnection(String url, String token) {
         HttpURLConnection connection = null;
         try {
             connection = (HttpURLConnection) new URL(url).openConnection();
@@ -260,20 +378,11 @@ public final class NoctaRanks {
             if (token != null) {
                 connection.setRequestProperty("Authorization", "token " + token);
             }
-            if (body != null) {
-                connection.setRequestMethod("PUT");
-                connection.setDoOutput(true);
-                connection.setRequestProperty("Content-Type", "application/json; charset=utf-8");
-                final OutputStream output = connection.getOutputStream();
-                output.write(body.getBytes("UTF-8"));
-                output.close();
-            }
             final int code = connection.getResponseCode();
             if (code < 200 || code >= 300) {
                 return null;
             }
-            final BufferedReader reader = new BufferedReader(new InputStreamReader(
-                    code >= 200 && code < 300 ? connection.getInputStream() : connection.getErrorStream(), "UTF-8"));
+            final BufferedReader reader = new BufferedReader(new InputStreamReader(connection.getInputStream(), "UTF-8"));
             final StringBuilder builder = new StringBuilder();
             String line;
             while ((line = reader.readLine()) != null) {

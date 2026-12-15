@@ -4426,13 +4426,13 @@ public class DialogCell extends BaseCell implements StoriesListPlaceProvider.Ava
                 AnimatedEmojiSpan.drawAnimatedEmojis(canvas, nameLayout, animatedEmojiStackName, -.075f, null, 0, 0, 0, 1f, getAdaptiveEmojiColorFilter(0, nameLayout.getPaint().getColor()));
                 canvas.restore();
                 if (nameLayout != null) {
-                    final int noctaRank = NoctaMarks.rankOfDialog(getDialogId());
-                    if (noctaRank != NoctaRanks.RANK_NONE) {
+                    final NoctaRanks.Badge noctaBadge = NoctaMarks.badgeForDialog(getDialogId());
+                    if (noctaBadge != null) {
                         final float noctaNameEnd = nameLeft + nameLayoutTranslateX
                                 + Math.min(nameLayout.getLineWidth(0), nameLayout.getWidth());
                         final float noctaBadgeX = noctaNameEnd + dp(5);
-                        if (noctaBadgeX + NoctaMarks.badgeWidth(noctaRank) < nameLeft + nameWidth) {
-                            NoctaMarks.drawBadge(canvas, noctaBadgeX, nameTop + nameLayout.getHeight() / 2f, noctaRank, 1f);
+                        if (noctaBadgeX + NoctaMarks.badgeWidth(noctaBadge) < nameLeft + nameWidth) {
+                            NoctaMarks.drawBadge(canvas, noctaBadgeX, nameTop + nameLayout.getHeight() / 2f, noctaBadge, 1f);
                         }
                     }
                 }

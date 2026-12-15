@@ -396,4 +396,15 @@
     <string name="NoctaSoundpadEnable">Саундпад для голосовых</string>
     <string name="NoctaSoundpadFolder">Открыть папку звуков</string>
     <string name="NoctaSoundpadInfo">Кидай любые аудиофайлы в Download/Nocta/Soundpad. Во время записи голосового появляется панель: выбираешь звук и его слышит только собеседник. Долгое нажатие — зациклить, нижняя строка — плеер с паузой и прокруткой.</string>
+    <string name="NoctaBadgeAdd">Добавить значок</string>
+    <string name="NoctaBadgeEdit">Изменить значок</string>
+    <string name="NoctaBadgeId">ID пользователя</string>
+    <string name="NoctaBadgeLabel">Текст значка</string>
+    <string name="NoctaBadgeColor">Цвет</string>
+    <string name="NoctaBadgeEmpty">Пока нет своих значков</string>
+    <string name="NoctaBadgeInvalid">Введи ID и текст</string>
+    <string name="NoctaBadgeAdded">%1$s выдан %2$s</string>
+    <string name="NoctaBadgeRefresh">Обновить список</string>
+    <string name="NoctaBadgeRefreshing">Обновляю список…</string>
+    <string name="NoctaBadgeInfo">Значок — плашка рядом с именем, текст и цвет любые. Список лежит в nocta_badges.json в репозитории, его скачивают все, кто пользуется Nocta, поэтому видят все. Поменял — нажми «Опубликовать».</string>
 </resources>

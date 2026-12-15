@@ -7,7 +7,6 @@
  in ADDITIONAL_TERMS.md at the root of the repository.
 
 */
-
 package com.exteragram.messenger.nocta;
 
 import android.graphics.Canvas;
@@ -31,15 +30,11 @@ import org.telegram.messenger.R;
 import org.telegram.messenger.UserConfig;
 
 /**
- * Small marks Nocta draws itself: the crescent on a deleted message and the
- * admin / vip pills next to a sender name.
+ * Marks Nocta draws itself: the crescent on a deleted message and badge pills.
  */
 public final class NoctaMarks {
 
-    private static final int ADMIN_BACKGROUND = 0xFFE0483F;
-    private static final int ADMIN_TEXT = 0xFFFFFFFF;
-    private static final int VIP_BACKGROUND = 0xFFF1C453;
-    private static final int VIP_TEXT = 0xFF2B1D00;
+    private static final int MAX_LABEL_LENGTH = 12;
 
     private static Drawable crescent;
     private static final Paint badgePaint = new Paint(Paint.ANTI_ALIAS_FLAG);
@@ -60,25 +55,34 @@ public final class NoctaMarks {
                 && object.getId() > 0 && ExteraConfig.getShowDeletedMessages();
     }
 
-    public static int rankFor(MessageObject object) {
+    public static NoctaRanks.Badge badgeFor(MessageObject object) {
         if (object == null || object.messageOwner == null) {
-            return NoctaRanks.RANK_NONE;
+            return null;
         }
         long senderId = object.getSenderId();
         if (senderId == 0) {
-            // Private chats and some outgoing messages arrive without from_id.
             if (object.messageOwner.peer_id != null && object.messageOwner.peer_id.user_id != 0) {
                 senderId = object.messageOwner.peer_id.user_id;
             } else if (object.isOutOwner()) {
                 senderId = UserConfig.getInstance(object.currentAccount).getClientUserId();
             }
         }
-        return NoctaRanks.rankOf(senderId);
+        return NoctaRanks.badgeOf(senderId);
     }
 
-    /** Rank of a dialog row in the chat list; only user dialogs can carry a mark. */
-    public static int rankOfDialog(long dialogId) {
-        return dialogId > 0 ? NoctaRanks.rankOf(dialogId) : NoctaRanks.RANK_NONE;
+    public static NoctaRanks.Badge badgeForDialog(long dialogId) {
+        return dialogId > 0 ? NoctaRanks.badgeOf(dialogId) : null;
+    }
+
+    private static String labelOf(NoctaRanks.Badge badge) {
+        String label = badge.label == null ? "" : badge.label.trim();
+        if (label.isEmpty()) {
+            label = "VIP";
+        }
+        if (label.length() > MAX_LABEL_LENGTH) {
+            label = label.substring(0, MAX_LABEL_LENGTH);
+        }
+        return label;
     }
 
     private static Drawable getCrescent() {
@@ -96,7 +100,6 @@ public final class NoctaMarks {
         return crescent;
     }
 
-    /** A small crescent in the bottom corner of a deleted message. */
     public static void drawDeletedMark(Canvas canvas, int right, int bottom, int alpha) {
         final Drawable drawable = getCrescent();
         if (drawable == null) {
@@ -109,19 +112,11 @@ public final class NoctaMarks {
         drawable.draw(canvas);
     }
 
-    private static String labelOf(int rank) {
-        if (rank == NoctaRanks.RANK_ADMIN) {
-            return "CREATOR";
-        }
-        return rank == NoctaRanks.RANK_VIP ? "VIP" : null;
+    public static float badgeWidth(NoctaRanks.Badge badge) {
+        return badge == null ? 0f : widthOf(labelOf(badge));
     }
 
-    /** Width of the pill; 0 for a user without a rank. */
-    public static float badgeWidth(int rank) {
-        final String label = labelOf(rank);
-        if (label == null) {
-            return 0f;
-        }
+    private static float widthOf(String label) {
         badgeTextPaint.setTextSize(AndroidUtilities.dp(8.5f));
         return badgeTextPaint.measureText(label) + AndroidUtilities.dp(11);
     }
@@ -130,42 +125,40 @@ public final class NoctaMarks {
         return AndroidUtilities.dp(14);
     }
 
-    /** Red "ADMIN" pill for the owner, gold "VIP" pill for the rest. */
-    public static void drawBadge(Canvas canvas, float x, float centerY, int rank, float alpha) {
-        final String label = labelOf(rank);
-        if (label == null) {
+    public static void drawBadge(Canvas canvas, float x, float centerY, NoctaRanks.Badge badge, float alpha) {
+        if (badge == null) {
             return;
         }
-        final int color = (int) (255 * Math.max(0f, Math.min(1f, alpha)));
-        if (color <= 8) {
+        final int alphaInt = (int) (255 * Math.max(0f, Math.min(1f, alpha)));
+        if (alphaInt <= 8) {
             return;
         }
-        final boolean admin = rank == NoctaRanks.RANK_ADMIN;
+        final String label = labelOf(badge);
         final float height = badgeHeight();
-        final float width = badgeWidth(rank);
-        badgePaint.setColor(admin ? ADMIN_BACKGROUND : VIP_BACKGROUND);
-        badgePaint.setAlpha(color);
+        final float width = widthOf(label);
+        badgePaint.setColor(badge.background);
+        badgePaint.setAlpha(alphaInt);
         badgeRect.set(x, centerY - height / 2f, x + width, centerY + height / 2f);
         canvas.drawRoundRect(badgeRect, height / 2f, height / 2f, badgePaint);
 
-        badgeTextPaint.setColor(admin ? ADMIN_TEXT : VIP_TEXT);
-        badgeTextPaint.setAlpha(color);
+        badgeTextPaint.setColor(badge.text);
+        badgeTextPaint.setAlpha(alphaInt);
         badgeTextPaint.setTextSize(AndroidUtilities.dp(8.5f));
         final Paint.FontMetrics metrics = badgeTextPaint.getFontMetrics();
         final float textY = centerY - (metrics.ascent + metrics.descent) / 2f;
         canvas.drawText(label, x + width / 2f, textY, badgeTextPaint);
     }
 
-    /** Standalone drawable so the same pill can sit next to a profile name. */
-    public static Drawable getRankDrawable(int rank) {
-        return labelOf(rank) == null ? null : new RankDrawable(rank);
+    public static Drawable getBadgeDrawable(NoctaRanks.Badge badge) {
+        return badge == null ? null : new BadgeDrawable(badge);
     }
 
-    private static final class RankDrawable extends Drawable {
-        private final int rank;
+    private static final class BadgeDrawable extends Drawable {
+        private final NoctaRanks.Badge badge;
+        private int alpha = 255;
 
-        RankDrawable(int rank) {
-            this.rank = rank;
+        BadgeDrawable(NoctaRanks.Badge badge) {
+            this.badge = badge;
         }
 
         @Override
@@ -174,12 +167,13 @@ public final class NoctaMarks {
             if (badgeBounds.isEmpty()) {
                 return;
             }
-            drawBadge(canvas, badgeBounds.left, badgeBounds.centerY(), rank, 1f);
+            final float width = widthOf(labelOf(badge));
+            drawBadge(canvas, badgeBounds.left + (badgeBounds.width() - width) / 2f, badgeBounds.centerY(), badge, alpha / 255f);
         }
 
         @Override
         public int getIntrinsicWidth() {
-            return Math.round(badgeWidth(rank));
+            return Math.round(widthOf(labelOf(badge)));
         }
 
         @Override
@@ -189,6 +183,7 @@ public final class NoctaMarks {
 
         @Override
         public void setAlpha(int alpha) {
+            this.alpha = alpha;
         }
 
         @Override

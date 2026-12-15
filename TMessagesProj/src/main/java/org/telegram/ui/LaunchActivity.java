@@ -498,6 +498,7 @@ public class LaunchActivity extends BasePermissionsActivity implements INavigati
         ApplicationLoader.postInitApplication();
         IconManager.INSTANCE.awaitInitialization();
         NoctaProxyController.INSTANCE.ensureStarted();
+        com.exteragram.messenger.nocta.NoctaRanks.refreshRemote();
         NoctaGhost.pushOffline();
         AndroidUtilities.checkDisplaySize(this, getResources().getConfiguration());
         currentAccount = UserConfig.selectedAccount;

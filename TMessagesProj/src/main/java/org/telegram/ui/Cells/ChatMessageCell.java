@@ -21201,12 +21201,16 @@ public class ChatMessageCell extends BaseCell implements SeekBar.SeekBarDelegate
             end += transitionParams.deltaRight;
 
             if (nameLayout != null) {
-                final int noctaRank = NoctaMarks.rankFor(currentMessageObject);
-                if (noctaRank != NoctaRanks.RANK_NONE) {
+                final NoctaRanks.Badge noctaBadge = NoctaMarks.badgeFor(currentMessageObject);
+                if (noctaBadge != null) {
                     final float noctaTextWidth = Math.min(nameLayout.getLineWidth(0), nameLayout.getWidth());
-                    final float noctaBadgeX = nx + noctaTextWidth + dp(5);
-                    if (noctaBadgeX + NoctaMarks.badgeWidth(noctaRank) <= getMeasuredWidth()) {
-                        NoctaMarks.drawBadge(canvas, noctaBadgeX, ny + nameLayout.getHeight() / 2f, noctaRank, nameContentAlpha * alpha);
+                    float noctaBadgeX = nx + noctaTextWidth + dp(5);
+                    if (drawNameStatus && currentNameStatusDrawable != null) {
+                        // premium emoji status is painted right after the name
+                        noctaBadgeX = Math.max(noctaBadgeX, nx + nameOffsetX + nameStatusOffsetX + dp(24));
+                    }
+                    if (noctaBadgeX + NoctaMarks.badgeWidth(noctaBadge) <= getMeasuredWidth()) {
+                        NoctaMarks.drawBadge(canvas, noctaBadgeX, ny + nameLayout.getHeight() / 2f, noctaBadge, nameContentAlpha * alpha);
                     }
                 }
             }

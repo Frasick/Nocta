@@ -11813,4 +11813,15 @@
     <string name="NoctaSoundpadEnable">Soundpad for voice messages</string>
     <string name="NoctaSoundpadFolder">Open sounds folder</string>
     <string name="NoctaSoundpadInfo">Drop any audio files into Download/Nocta/Soundpad. While you record a voice message a panel shows up: pick a sound and only the other side hears it. Long press a sound to loop it, the row below is a player with pause and seek.</string>
+    <string name="NoctaBadgeAdd">Add a badge</string>
+    <string name="NoctaBadgeEdit">Edit badge</string>
+    <string name="NoctaBadgeId">User ID</string>
+    <string name="NoctaBadgeLabel">Badge text</string>
+    <string name="NoctaBadgeColor">Colour</string>
+    <string name="NoctaBadgeEmpty">No custom badges yet</string>
+    <string name="NoctaBadgeInvalid">Enter a user ID and a text</string>
+    <string name="NoctaBadgeAdded">%1$s given to %2$s</string>
+    <string name="NoctaBadgeRefresh">Fetch the list again</string>
+    <string name="NoctaBadgeRefreshing">Fetching the list...</string>
+    <string name="NoctaBadgeInfo">A badge is a pill next to the name, any text and colour. The list lives in nocta_badges.json in the repository and every Nocta downloads it, so everybody sees the same badges. Change something and press Publish.</string>
 </resources>
