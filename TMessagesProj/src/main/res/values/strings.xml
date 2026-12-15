@@ -11733,6 +11733,11 @@
     <string name="NoctaEffectFire">Fire</string>
     <string name="NoctaEffectStars">Sparkles</string>
     <string name="NoctaMusicTitle">Music for the round video</string>
+    <string name="NoctaEffectFingers">Fingers</string>
+    <string name="NoctaEffectLaugh">Laugh</string>
+    <string name="NoctaEffectPoop">Poop</string>
+    <string name="NoctaEffectSnow">Snow</string>
+    <string name="NoctaEffectFireworks">Fireworks</string>
     <string name="NoctaMusicEmpty">No music in Saved Messages yet</string>
     <string name="NoctaMusicStop">Stop the music</string>
     <string name="NoctaMusicDownloading">Downloading this track into Saved Messages, pick it again in a moment</string>

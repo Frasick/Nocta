@@ -327,11 +327,11 @@ public final class InstantCameraView2 extends InstantCameraViewBase {
                 0,
                 58
         ));
-        noctaAddExtraEffectButton("🖕", "Fingers", NoctaRoundEffects.FINGERS);
-        noctaAddExtraEffectButton("😂", "Laugh", NoctaRoundEffects.LAUGH);
-        noctaAddExtraEffectButton("💩", "Poop", NoctaRoundEffects.POOP);
-        noctaAddExtraEffectButton("❄️", "Snow", NoctaRoundEffects.SNOW);
-        noctaAddExtraEffectButton("🎆", "Fireworks", NoctaRoundEffects.FIREWORKS);
+        noctaAddExtraEffectButton("🖕", R.string.NoctaEffectFingers, NoctaRoundEffects.FINGERS);
+        noctaAddExtraEffectButton("😂", R.string.NoctaEffectLaugh, NoctaRoundEffects.LAUGH);
+        noctaAddExtraEffectButton("💩", R.string.NoctaEffectPoop, NoctaRoundEffects.POOP);
+        noctaAddExtraEffectButton("❄️", R.string.NoctaEffectSnow, NoctaRoundEffects.SNOW);
+        noctaAddExtraEffectButton("🎆", R.string.NoctaEffectFireworks, NoctaRoundEffects.FIREWORKS);
         noctaEffectsBarExtra.setVisibility(GONE);
 
         noctaEffectsToggle = new TextView(context);
@@ -1246,9 +1246,9 @@ public final class InstantCameraView2 extends InstantCameraViewBase {
         );
     }
 
-    private void noctaAddExtraEffectButton(String emoji, CharSequence description, final int kind) {
+    private void noctaAddExtraEffectButton(String emoji, int descriptionRes, final int kind) {
         noctaEffectsBarExtra.addView(
-                noctaCreateEffectButton(emoji, description, kind),
+                noctaCreateEffectButton(emoji, LocaleController.getString(descriptionRes), kind),
                 LayoutHelper.createLinear(38, 38)
         );
     }

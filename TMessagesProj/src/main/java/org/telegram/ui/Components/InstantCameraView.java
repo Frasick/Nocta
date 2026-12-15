@@ -191,6 +191,8 @@ public class InstantCameraView extends InstantCameraViewBase implements Notifica
     private BackupImageView textureOverlayView;
     private View noctaEffectsView;
     private LinearLayout noctaEffectsBar;
+    private LinearLayout noctaEffectsBarExtra;
+    private TextView noctaEffectsToggle;
     private NoctaEffectsGl noctaEffectsGl;
     private Bitmap noctaEffectsBitmap;
     private final boolean useCamera2 = ExteraConfig.getCameraType() == CameraType.CAMERA_2;
@@ -389,6 +391,35 @@ public class InstantCameraView extends InstantCameraViewBase implements Notifica
         noctaAddEffectButton("\uD83D\uDD25", R.string.NoctaEffectFire, NoctaRoundEffects.FIRE);
         noctaAddEffectButton("\u2728", R.string.NoctaEffectStars, NoctaRoundEffects.STARS);
         noctaAddMusicButton();
+
+        noctaEffectsBarExtra = new LinearLayout(context);
+        noctaEffectsBarExtra.setOrientation(LinearLayout.HORIZONTAL);
+        noctaEffectsBarExtra.setGravity(Gravity.CENTER);
+        noctaEffectsBarExtra.setPadding(dp(4), dp(4), dp(4), dp(4));
+        final GradientDrawable noctaExtraBarBackground = new GradientDrawable();
+        noctaExtraBarBackground.setColor(0x66000000);
+        noctaExtraBarBackground.setCornerRadius(dp(22));
+        noctaEffectsBarExtra.setBackground(noctaExtraBarBackground);
+        addView(noctaEffectsBarExtra, LayoutHelper.createFrame(LayoutHelper.WRAP_CONTENT, 44, Gravity.CENTER_HORIZONTAL | Gravity.BOTTOM, 0, 58, 0, 8));
+        noctaAddExtraEffectButton("\uD83D\uDD95", R.string.NoctaEffectFingers, NoctaRoundEffects.FINGERS);
+        noctaAddExtraEffectButton("\uD83D\uDE02", R.string.NoctaEffectLaugh, NoctaRoundEffects.LAUGH);
+        noctaAddExtraEffectButton("\uD83D\uDCA9", R.string.NoctaEffectPoop, NoctaRoundEffects.POOP);
+        noctaAddExtraEffectButton("\u2744\uFE0F", R.string.NoctaEffectSnow, NoctaRoundEffects.SNOW);
+        noctaAddExtraEffectButton("\uD83C\uDF86", R.string.NoctaEffectFireworks, NoctaRoundEffects.FIREWORKS);
+        noctaEffectsBarExtra.setVisibility(GONE);
+
+        noctaEffectsToggle = new TextView(context);
+        noctaEffectsToggle.setText("\u2728");
+        noctaEffectsToggle.setTextSize(19);
+        noctaEffectsToggle.setGravity(Gravity.CENTER);
+        noctaEffectsToggle.setContentDescription("Nocta effects");
+        final GradientDrawable noctaToggleBackground = new GradientDrawable();
+        noctaToggleBackground.setColor(0x66000000);
+        noctaToggleBackground.setCornerRadius(dp(22));
+        noctaEffectsToggle.setBackground(noctaToggleBackground);
+        noctaEffectsToggle.setOnClickListener(v -> noctaSetEffectsExpanded(true));
+        addView(noctaEffectsToggle, LayoutHelper.createFrame(44, 44, Gravity.CENTER_HORIZONTAL | Gravity.BOTTOM, 0, 0, 0, 8));
+        noctaEffectsBar.setVisibility(GONE);
 
         switchCameraButton = new FlashViews.ImageViewInvertable(context);
         switchCameraButton.setScaleType(ImageView.ScaleType.CENTER);
@@ -1120,7 +1151,19 @@ public class InstantCameraView extends InstantCameraViewBase implements Notifica
         return cameraContainer;
     }
 
-    private void noctaAddEffectButton(String emoji, int descriptionRes, final int kind) {
+    private void noctaSetEffectsExpanded(boolean expanded) {
+        if (noctaEffectsBar != null) {
+            noctaEffectsBar.setVisibility(expanded ? VISIBLE : GONE);
+        }
+        if (noctaEffectsBarExtra != null) {
+            noctaEffectsBarExtra.setVisibility(expanded ? VISIBLE : GONE);
+        }
+        if (noctaEffectsToggle != null) {
+            noctaEffectsToggle.setVisibility(expanded ? GONE : VISIBLE);
+        }
+    }
+
+    private TextView noctaCreateEffectButton(String emoji, int descriptionRes, final int kind) {
         final TextView button = new TextView(getContext());
         button.setText(emoji);
         button.setTextSize(19);
@@ -1128,6 +1171,7 @@ public class InstantCameraView extends InstantCameraViewBase implements Notifica
         button.setContentDescription(LocaleController.getString(descriptionRes));
         button.setOnClickListener(v -> {
             NoctaRoundEffects.trigger(kind);
+            noctaSetEffectsExpanded(false);
             if (noctaEffectsView != null) {
                 noctaEffectsView.postInvalidateOnAnimation();
             }
@@ -1136,7 +1180,15 @@ public class InstantCameraView extends InstantCameraViewBase implements Notifica
             } catch (Throwable ignore) {
             }
         });
-        noctaEffectsBar.addView(button, LayoutHelper.createLinear(38, 38));
+        return button;
+    }
+
+    private void noctaAddEffectButton(String emoji, int descriptionRes, final int kind) {
+        noctaEffectsBar.addView(noctaCreateEffectButton(emoji, descriptionRes, kind), LayoutHelper.createLinear(38, 38));
+    }
+
+    private void noctaAddExtraEffectButton(String emoji, int descriptionRes, final int kind) {
+        noctaEffectsBarExtra.addView(noctaCreateEffectButton(emoji, descriptionRes, kind), LayoutHelper.createLinear(38, 38));
     }
 
     private void noctaAddMusicButton() {

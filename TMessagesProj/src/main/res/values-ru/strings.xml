@@ -316,6 +316,11 @@
     <string name="NoctaEffectFire">Огонь</string>
     <string name="NoctaEffectStars">Искры</string>
     <string name="NoctaMusicTitle">Музыка для кружка</string>
+    <string name="NoctaEffectFingers">Средний палец</string>
+    <string name="NoctaEffectLaugh">Смех</string>
+    <string name="NoctaEffectPoop">Какашка</string>
+    <string name="NoctaEffectSnow">Снег</string>
+    <string name="NoctaEffectFireworks">Фейерверк</string>
     <string name="NoctaMusicEmpty">В Сохранённом пока нет музыки</string>
     <string name="NoctaMusicStop">Остановить музыку</string>
     <string name="NoctaMusicDownloading">Скачиваю трек в Сохранённое, выбери его чуть позже</string>
