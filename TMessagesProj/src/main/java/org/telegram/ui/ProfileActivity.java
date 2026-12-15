@@ -12446,17 +12446,15 @@ public class ProfileActivity extends BaseFragment implements NotificationCenter.
                 nameTextView.setRightDrawable(rightDrawable1);
                 nameTextView.setRightDrawable2(rightDrawable2);
 
-                final int noctaRank = com.exteragram.messenger.nocta.NoctaMarks.rankOfDialog(user.id);
-                if (noctaRank != com.exteragram.messenger.nocta.NoctaRanks.RANK_NONE) {
-                    final android.graphics.drawable.Drawable noctaRankDrawable =
-                            com.exteragram.messenger.nocta.NoctaMarks.getRankDrawable(noctaRank);
-                    if (noctaRankDrawable != null) {
-                        nameTextView.setRightDrawableOnClick(null);
-                        nameTextView.setRightDrawable2OnClick(null);
+                final com.exteragram.messenger.nocta.NoctaRanks.Badge noctaBadge = com.exteragram.messenger.nocta.NoctaMarks.badgeForDialog(user.id);
+                if (noctaBadge != null) {
+                    final android.graphics.drawable.Drawable noctaBadgeDrawable =
+                            com.exteragram.messenger.nocta.NoctaMarks.getBadgeDrawable(noctaBadge);
+                    if (noctaBadgeDrawable != null) {
                         if (rightDrawable1 == null) {
-                            nameTextView.setRightDrawable(noctaRankDrawable);
+                            nameTextView.setRightDrawable(noctaBadgeDrawable);
                         } else {
-                            nameTextView.setRightDrawable2(noctaRankDrawable);
+                            nameTextView.setRightDrawable2(noctaBadgeDrawable);
                         }
                     }
                 }
