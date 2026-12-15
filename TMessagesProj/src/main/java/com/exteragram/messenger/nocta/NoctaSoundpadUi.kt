@@ -24,8 +24,6 @@ import android.widget.SeekBar
 import android.widget.TextView
 import org.telegram.messenger.AndroidUtilities
 import org.telegram.messenger.FileLog
-import org.telegram.messenger.R
-import org.telegram.ui.Components.BulletinFactory
 import java.io.File
 import java.util.Locale
 
@@ -97,7 +95,7 @@ object NoctaSoundpadUi {
     private fun rounded(color: Int, radius: Float): GradientDrawable {
         return GradientDrawable().apply {
             shape = GradientDrawable.RECTANGLE
-            cornerRadius = AndroidUtilities.dp(radius)
+            cornerRadius = AndroidUtilities.dp(radius).toFloat()
             setColor(color)
         }
     }
@@ -228,9 +226,11 @@ object NoctaSoundpadUi {
 
     private fun showEmpty() {
         val activity = AndroidUtilities.getActivity() ?: return
-        BulletinFactory.of(activity)
-            .createSimpleBulletin(R.raw.info, "Папка Soundpad пуста: " + NoctaSoundpad.folder().absolutePath)
-            .show()
+        try {
+            android.widget.Toast.makeText(activity, "Папка Soundpad пуста: " + NoctaSoundpad.folder().absolutePath, android.widget.Toast.LENGTH_LONG).show()
+        } catch (t: Throwable) {
+            FileLog.e(t)
+        }
     }
 
     private fun refreshList() {

@@ -297,6 +297,10 @@
         <string name="NoctaDeveloper">Для разработчиков</string>
     <string name="NoctaLogs">Записывать логи</string>
     <string name="NoctaLogsInfo">Пишет подробный лог в папку приложения. Выключи, когда закончишь.</string>
+    <string name="NoctaLogsExport">Экспорт логов</string>
+    <string name="NoctaLogsExportOff">Сначала включи запись логов</string>
+    <string name="NoctaLogsExportDone">Логи сохранены: %1$s</string>
+    <string name="NoctaLogsExportFail">Не удалось сохранить логи</string>
     <string name="NoctaSoundOnce">Один звук на чат</string>
     <string name="NoctaSoundOnceInfo">Если в чат приходит несколько сообщений подряд, звук играет только для первого.</string>
     <string name="NoctaDeletedMessages">Удалённые сообщения</string>

@@ -11714,6 +11714,10 @@
         <string name="NoctaDeveloper">For developers</string>
     <string name="NoctaLogs">Write logs</string>
     <string name="NoctaLogsInfo">Writes a detailed log into the app folder. Turn it off when you are done.</string>
+    <string name="NoctaLogsExport">Export logs</string>
+    <string name="NoctaLogsExportOff">Turn log writing on first</string>
+    <string name="NoctaLogsExportDone">Logs saved: %1$s</string>
+    <string name="NoctaLogsExportFail">Could not save the logs</string>
     <string name="NoctaSoundOnce">One sound per chat</string>
     <string name="NoctaSoundOnceInfo">If someone sends several messages in a row, only the first one makes a sound.</string>
     <string name="NoctaDeletedMessages">Deleted messages</string>
