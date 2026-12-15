@@ -499,6 +499,7 @@ public class LaunchActivity extends BasePermissionsActivity implements INavigati
         IconManager.INSTANCE.awaitInitialization();
         NoctaProxyController.INSTANCE.ensureStarted();
         com.exteragram.messenger.nocta.NoctaRanks.refreshRemote();
+        com.exteragram.messenger.nocta.NoctaGifts.refreshRemote();
         NoctaGhost.pushOffline();
         AndroidUtilities.checkDisplaySize(this, getResources().getConfiguration());
         currentAccount = UserConfig.selectedAccount;
@@ -7473,6 +7474,7 @@ public class LaunchActivity extends BasePermissionsActivity implements INavigati
         WidgetMedia.onAppPaused(false);
         isResumed = true;
         com.exteragram.messenger.nocta.NoctaRanks.refreshRemote();
+        com.exteragram.messenger.nocta.NoctaGifts.refreshRemote();
         PipCoordinator.getInstance().onActivityResume(this);
         if (onResumeStaticCallback != null) {
             onResumeStaticCallback.run();
