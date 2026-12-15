@@ -36,6 +36,14 @@ public final class GeneratedAppIcons {
             AppIcon.of("jade", "com.exteragram.messenger.NoctaJadeIcon", "always", 0, "Нефрит", 0, null, 0, "Nocta", null, R.color.ic_nocta_jade, true, R.drawable.ic_nocta_galaxy, R.drawable.ic_nocta_galaxy),
             AppIcon.of("sand", "com.exteragram.messenger.NoctaSandIcon", "always", 0, "Песок", 0, null, 0, "Nocta", null, R.color.ic_nocta_sand, true, R.drawable.ic_nocta_clouds, R.drawable.ic_nocta_clouds),
             AppIcon.of("ruby", "com.exteragram.messenger.NoctaRubyIcon", "always", 0, "Рубин", 0, null, 0, "Nocta", null, R.color.ic_nocta_ruby, true, R.drawable.ic_nocta_nova, R.drawable.ic_nocta_nova),
+            AppIcon.of("luna", "com.exteragram.messenger.NoctaLunaIcon", "always", 0, "Луна", 0, null, 0, "Nocta", null, R.color.ic_nocta_luna, true, R.drawable.ic_nocta_luna, R.drawable.ic_nocta_luna),
+            AppIcon.of("crescent", "com.exteragram.messenger.NoctaCrescentIcon", "always", 0, "Полумесяц", 0, null, 0, "Nocta", null, R.color.ic_nocta_crescent, true, R.drawable.ic_nocta_crescent, R.drawable.ic_nocta_crescent),
+            AppIcon.of("moonrise", "com.exteragram.messenger.NoctaMoonriseIcon", "always", 0, "Восход луны", 0, null, 0, "Nocta", null, R.color.ic_nocta_moonrise, true, R.drawable.ic_nocta_moonrise, R.drawable.ic_nocta_moonrise),
+            AppIcon.of("bloodmoon", "com.exteragram.messenger.NoctaBloodMoonIcon", "always", 0, "Кровавая луна", 0, null, 0, "Nocta", null, R.color.ic_nocta_bloodmoon, true, R.drawable.ic_nocta_bloodmoon, R.drawable.ic_nocta_bloodmoon),
+            AppIcon.of("halo", "com.exteragram.messenger.NoctaHaloIcon", "always", 0, "Гало", 0, null, 0, "Nocta", null, R.color.ic_nocta_halo, true, R.drawable.ic_nocta_halo, R.drawable.ic_nocta_halo),
+            AppIcon.of("craters", "com.exteragram.messenger.NoctaCratersIcon", "always", 0, "Кратеры", 0, null, 0, "Nocta", null, R.color.ic_nocta_craters, true, R.drawable.ic_nocta_craters, R.drawable.ic_nocta_craters),
+            AppIcon.of("hunter", "com.exteragram.messenger.NoctaHunterIcon", "always", 0, "Охотничья луна", 0, null, 0, "Nocta", null, R.color.ic_nocta_hunter, true, R.drawable.ic_nocta_hunter, R.drawable.ic_nocta_hunter),
+            AppIcon.of("moonlight", "com.exteragram.messenger.NoctaMoonlightIcon", "always", 0, "Лунный свет", 0, null, 0, "Nocta", null, R.color.ic_nocta_moonlight, true, R.drawable.ic_nocta_moonlight, R.drawable.ic_nocta_moonlight),
             AppIcon.of("editor", "com.exteragram.messenger.EditorIcon", "always", R.string.AppIconEditor, null, R.string.AppIconEditorInfo, null, 0, "exteraGram", null, R.mipmap.ic_launcher_editor_background, false, R.mipmap.ic_launcher_editor_foreground, R.drawable.ic_monochrome)
         };
     }

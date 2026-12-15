@@ -38,4 +38,12 @@
     <color name="ic_nocta_jade">#0B2018</color>
     <color name="ic_nocta_sand">#241E14</color>
     <color name="ic_nocta_ruby">#2A0C14</color>
+    <color name="ic_nocta_luna">#0A0E1A</color>
+    <color name="ic_nocta_crescent">#0C1226</color>
+    <color name="ic_nocta_moonrise">#101A30</color>
+    <color name="ic_nocta_bloodmoon">#1B0A0C</color>
+    <color name="ic_nocta_halo">#0B1428</color>
+    <color name="ic_nocta_craters">#0E1220</color>
+    <color name="ic_nocta_hunter">#171008</color>
+    <color name="ic_nocta_moonlight">#07101C</color>
 </resources>

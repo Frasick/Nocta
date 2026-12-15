@@ -58,6 +58,8 @@ object NoctaProxyController {
 
     private const val CHECK_TIMEOUT_MS = 15_000L
     private const val FAIL_SWITCH_MS = 8_000L
+    /** While stuck, a fresh proxy list is pulled at this pace no matter the normal schedule. */
+    private const val FORCE_FETCH_MS = 20_000L
     private const val HEALTH_MS = 30_000L
     private const val REPLENISH_MS = 10 * 60_000L
     private const val LOW_POOL = 4
@@ -96,6 +98,11 @@ object NoctaProxyController {
     private var lastHealth = 0L
     private var lastFetch = 0L
     private var lastAttempt = 0L
+
+    /** Proxies that failed to carry traffic in the current stuck window, skipped until we connect. */
+    private val blocked = HashSet<String>()
+    private var stuckRounds = 0
+    private var lastForcedFetch = 0L
 
     fun autoSetup() {
         ensureStarted()
@@ -442,16 +449,24 @@ object NoctaProxyController {
 
         val current = controller.getCurrentProxy()
         val currentIsOurs = current != null && NAME == controller.getName(current)
-        var chosen = if (currentIsOurs && current!!.available) current else alive.firstOrNull()
-        if (chosen == null && (current == null || currentIsOurs) && dead.isNotEmpty()) {
+        var chosen = if (current != null && currentIsOurs && current.available && !blocked.contains(keyOf(current))) {
+            current
+        } else {
+            alive.firstOrNull { !blocked.contains(keyOf(it)) }
+        }
+        if (chosen == null && (current == null || currentIsOurs)) {
             // nothing verified right now: still try the freshest parked entry instead of giving up
-            chosen = dead.first()
+            chosen = dead.firstOrNull { !blocked.contains(keyOf(it)) }
         }
         if (chosen != null) {
             applyProxy(chosen)
         }
         controller.saveProxyList()
         log("pool=" + alive.size + " parked=" + minOf(park, dead.size) + " current=" + (chosen?.settings?.address ?: "none"))
+    }
+
+    private fun keyOf(info: SharedConfig.ProxyInfo): String {
+        return info.settings.address + ":" + info.settings.port
     }
 
     // ---------------------------------------------------------------- watchdog
@@ -473,16 +488,38 @@ object NoctaProxyController {
                         val connected = ConnectionsManager.getInstance(UserConfig.selectedAccount).connectionState == ConnectionsManager.ConnectionStateConnected
                         if (connected) {
                             failSince = 0L
+                            stuckRounds = 0
+                            if (blocked.isNotEmpty()) {
+                                blocked.clear()
+                            }
                         } else {
                             if (failSince == 0L) {
                                 failSince = now
                             } else if (now - failSince >= FAIL_SWITCH_MS) {
-                                failSince = 0L
-                                log("no traffic, switching")
+                                failSince = now
+                                stuckRounds++
+                                val proxyController = ProxyController.getInstance()
+                                val stuck = proxyController.getCurrentProxy()
+                                if (stuck != null && NAME == proxyController.getName(stuck)) {
+                                    blocked.add(keyOf(stuck))
+                                }
+                                log("stuck for " + (FAIL_SWITCH_MS / 1000) + "s, round " + stuckRounds + ", rotating")
                                 dropCurrent()
                                 val best = bestOurs()
                                 if (best != null) {
                                     applyProxy(best)
+                                } else {
+                                    // nothing verified left: grab a fresh list right now
+                                    log("nothing left to switch to, fetching new proxies")
+                                    blocked.clear()
+                                    lastAttempt = 0L
+                                    Utilities.globalQueue.postRunnable { refresh(true) }
+                                }
+                                if (stuckRounds >= 3 && now - lastForcedFetch >= FORCE_FETCH_MS) {
+                                    lastForcedFetch = now
+                                    log("still stuck, forcing a fresh fetch")
+                                    lastAttempt = 0L
+                                    Utilities.globalQueue.postRunnable { refresh(true) }
                                 }
                             }
                         }
@@ -528,7 +565,7 @@ object NoctaProxyController {
         val controller = ProxyController.getInstance()
         var best: SharedConfig.ProxyInfo? = null
         for (info in controller.getProxyList()) {
-            if (NAME == controller.getName(info) && info.available) {
+            if (NAME == controller.getName(info) && info.available && !blocked.contains(keyOf(info))) {
                 if (best == null || info.ping < best.ping) {
                     best = info
                 }
@@ -588,7 +625,7 @@ object NoctaProxyController {
         }
         var next: SharedConfig.ProxyInfo? = null
         for (info in controller.getProxyList()) {
-            if (NAME == controller.getName(info) && info.available) {
+            if (NAME == controller.getName(info) && info.available && !blocked.contains(keyOf(info))) {
                 if (next == null || info.ping < next.ping) {
                     next = info
                 }
