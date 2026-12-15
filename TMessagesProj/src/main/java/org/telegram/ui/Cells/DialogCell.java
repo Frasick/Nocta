@@ -4427,7 +4427,8 @@ public class DialogCell extends BaseCell implements StoriesListPlaceProvider.Ava
                 canvas.restore();
                 if (nameLayout != null) {
                     final NoctaRanks.Badge noctaBadge = NoctaMarks.badgeForDialog(getDialogId());
-                    if (noctaBadge != null) {
+                    final boolean noctaPremium = NoctaMarks.premiumForDialog(getDialogId());
+                    if (noctaBadge != null || noctaPremium) {
                         final float noctaNameEnd = nameLeft + nameLayoutTranslateX
                                 + Math.min(nameLayout.getLineWidth(0), nameLayout.getWidth());
                         final float noctaBadgeX = noctaNameEnd + dp(5);
@@ -4435,8 +4436,8 @@ public class DialogCell extends BaseCell implements StoriesListPlaceProvider.Ava
                         if (drawPremium || drawBadge || drawVerified || drawScam != 0) {
                             noctaLimit = Math.min(noctaLimit, nameMuteLeft - dp(6));
                         }
-                        if (noctaBadgeX + NoctaMarks.badgeWidth(noctaBadge) < noctaLimit) {
-                            NoctaMarks.drawBadge(canvas, noctaBadgeX, nameTop + nameLayout.getHeight() / 2f, noctaBadge, 1f);
+                        if (noctaBadgeX + NoctaMarks.marksWidth(noctaBadge, noctaPremium) < noctaLimit) {
+                            NoctaMarks.drawMarks(canvas, noctaBadgeX, nameTop + nameLayout.getHeight() / 2f, noctaBadge, noctaPremium, 1f);
                         }
                     }
                 }

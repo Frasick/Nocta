@@ -1114,8 +1114,9 @@ public class ChatAvatarContainer extends FrameLayout implements FactorAnimator.T
         }
         final long noctaDialogId = parentFragment != null ? parentFragment.getDialogId() : 0;
         final com.exteragram.messenger.nocta.NoctaRanks.Badge noctaBadge = com.exteragram.messenger.nocta.NoctaMarks.badgeForDialog(noctaDialogId);
-        if (noctaBadge != null) {
-            final Drawable noctaBadgeDrawable = com.exteragram.messenger.nocta.NoctaMarks.getBadgeDrawable(noctaBadge);
+        final boolean noctaPremium = com.exteragram.messenger.nocta.NoctaMarks.premiumForDialog(noctaDialogId);
+        if (noctaBadge != null || noctaPremium) {
+            final Drawable noctaBadgeDrawable = com.exteragram.messenger.nocta.NoctaMarks.getMarksDrawable(noctaBadge, noctaPremium);
             if (noctaBadgeDrawable != null) {
                 if (drawable1 == null) {
                     drawable1 = noctaBadgeDrawable;

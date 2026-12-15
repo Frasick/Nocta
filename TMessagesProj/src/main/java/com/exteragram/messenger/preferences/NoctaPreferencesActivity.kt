@@ -19,6 +19,7 @@ import android.view.View
 import android.widget.LinearLayout
 import com.exteragram.messenger.*
 import com.exteragram.messenger.github.GithubContributions
+import com.exteragram.messenger.nocta.NoctaGifts
 import com.exteragram.messenger.nocta.NoctaLogExport
 import com.exteragram.messenger.nocta.NoctaSoundpad
 import com.exteragram.messenger.nocta.NoctaRanks
@@ -60,7 +61,9 @@ class NoctaPreferencesActivity : BasePreferencesActivity() {
         DONATE_50,
         DONATE_100,
         DONATE_500,
-        DONATE_1000;
+        DONATE_1000,
+        VISUAL,
+        FAKE_PREMIUM;
 
         val id: Int = ordinal + 1
     }
@@ -143,6 +146,11 @@ class NoctaPreferencesActivity : BasePreferencesActivity() {
         items.add(uButton(NoctaItem.DONATE_500, String.format(getString(R.string.NoctaDonateRow), "500"), linkAlias = "noctaDonate500"))
         items.add(uButton(NoctaItem.DONATE_1000, String.format(getString(R.string.NoctaDonateRow), "1000"), linkAlias = "noctaDonate1000"))
         items.add(UItem.asShadow(getString(R.string.NoctaDonateInfo)))
+
+        items.add(UItem.asHeader(getString(R.string.NoctaVisual)))
+        items.add(uButton(NoctaItem.VISUAL, getString(R.string.NoctaVisualOpen), R.drawable.menu_gift, linkAlias = "noctaVisual"))
+        items.add(uCheck(NoctaItem.FAKE_PREMIUM, getString(R.string.NoctaFakePremium), noctaFakePremium, linkAlias = "noctaFakePremium"))
+        items.add(UItem.asShadow(getString(R.string.NoctaVisualInfo)))
     }
 
     override fun onClick(item: UItem, view: View, position: Int, x: Float, y: Float) {
@@ -187,6 +195,41 @@ class NoctaPreferencesActivity : BasePreferencesActivity() {
             NoctaItem.DONATE_100 -> openDonateLink(DONATE_100)
             NoctaItem.DONATE_500 -> openDonateLink(DONATE_500)
             NoctaItem.DONATE_1000 -> openDonateLink(DONATE_1000)
+            NoctaItem.VISUAL -> presentFragment(NoctaGiftsActivity())
+            NoctaItem.FAKE_PREMIUM -> toggleBooleanSettingAndRefresh(item) {
+                noctaFakePremium = it
+                syncFakePremium(it)
+            }
+        }
+    }
+
+    private fun syncFakePremium(enabled: Boolean) {
+        val token = vipGithubToken.trim()
+        if (token.isEmpty()) {
+            BulletinFactory.of(this)
+                .createSimpleBulletin(R.raw.info, getString(R.string.NoctaGiftsPremiumLocal))
+                .show()
+            return
+        }
+        val selfId = UserConfig.getInstance(UserConfig.selectedAccount).clientUserId
+        BulletinFactory.of(this)
+            .createSimpleBulletin(R.raw.info, getString(R.string.NoctaGiftsPremiumSync))
+            .show()
+        Thread({
+            val error = NoctaGifts.publishPremium(token, selfId, enabled)
+            AndroidUtilities.runOnUIThread {
+                val text = if (error == null) {
+                    getString(R.string.NoctaGiftsPremiumSynced)
+                } else {
+                    String.format(getString(R.string.NoctaGiftsPremiumFailed), error)
+                }
+                BulletinFactory.of(this)
+                    .createSimpleBulletin(R.raw.info, text)
+                    .show()
+            }
+        }, "NoctaPremiumPublish").apply {
+            isDaemon = true
+            start()
         }
     }
 

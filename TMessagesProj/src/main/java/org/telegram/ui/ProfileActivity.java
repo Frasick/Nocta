@@ -670,6 +670,7 @@ public class ProfileActivity extends BaseFragment implements NotificationCenter.
     private NowPlayingCardData nowPlayingCardData;
     private int githubRow = -1;
     private int githubSectionRow = -1;
+    private int noctaGiftsRow = -1;
     private GithubContributions.Snapshot githubData;
     private boolean nowPlayingLoading;
 
@@ -4751,6 +4752,8 @@ public class ProfileActivity extends BaseFragment implements NotificationCenter.
                 presentFragment(new IdenticonActivity(args));
             } else if (position == settingsTimerRow) {
                 showDialog(AlertsCreator.createTTLAlert(getParentActivity(), currentEncryptedChat, getResourceProvider()).create());
+            } else if (position == noctaGiftsRow) {
+                showNoctaGiftsDialog();
             } else if (position == notificationsRow) {
                 onNotificationsClicked(false, x, y, view);
 
@@ -11350,6 +11353,17 @@ public class ProfileActivity extends BaseFragment implements NotificationCenter.
         return chatId != 0;
     }
 
+    private void showNoctaGiftsDialog() {
+        if (getParentActivity() == null) {
+            return;
+        }
+        AlertDialog.Builder builder = new AlertDialog.Builder(getParentActivity(), getResourceProvider());
+        builder.setTitle(LocaleController.getString(R.string.NoctaProfileGifts));
+        builder.setMessage(com.exteragram.messenger.nocta.NoctaGifts.listText(userId));
+        builder.setPositiveButton("OK", null);
+        showDialog(builder.create());
+    }
+
     private void updateRowsIds() {
         updateNotifications(false);
         final int oldHeaderExtraHeight = getHeaderExtraHeight();
@@ -11477,6 +11491,7 @@ public class ProfileActivity extends BaseFragment implements NotificationCenter.
         nowPlayingSectionRow = -1;
         githubRow = -1;
         githubSectionRow = -1;
+        noctaGiftsRow = -1;
         visibleChatParticipants.clear();
         visibleSortedUsers.clear();
 
@@ -11652,6 +11667,9 @@ public class ProfileActivity extends BaseFragment implements NotificationCenter.
                     if (userInfo.note != null) {
                         noteRow = rowCount++;
                     }
+                }
+                if (userId > 0 && com.exteragram.messenger.nocta.NoctaGifts.giftCount(userId) > 0) {
+                    noctaGiftsRow = rowCount++;
                 }
                 if (actionsView == null && userId != getUserConfig().getClientUserId()) {
                     notificationsRow = rowCount++;
@@ -12447,9 +12465,10 @@ public class ProfileActivity extends BaseFragment implements NotificationCenter.
                 nameTextView.setRightDrawable2(rightDrawable2);
 
                 final com.exteragram.messenger.nocta.NoctaRanks.Badge noctaBadge = com.exteragram.messenger.nocta.NoctaMarks.badgeForDialog(user.id);
-                if (noctaBadge != null) {
+                final boolean noctaPremium = com.exteragram.messenger.nocta.NoctaMarks.premiumForDialog(user.id);
+                if (noctaBadge != null || noctaPremium) {
                     final android.graphics.drawable.Drawable noctaBadgeDrawable =
-                            com.exteragram.messenger.nocta.NoctaMarks.getBadgeDrawable(noctaBadge);
+                            com.exteragram.messenger.nocta.NoctaMarks.getMarksDrawable(noctaBadge, noctaPremium);
                     if (noctaBadgeDrawable != null) {
                         if (rightDrawable1 == null) {
                             nameTextView.setRightDrawable(noctaBadgeDrawable);
@@ -14753,7 +14772,14 @@ public class ProfileActivity extends BaseFragment implements NotificationCenter.
                     textCell.setTag(Theme.key_windowBackgroundWhiteBlackText);
                     boolean showLoading = false;
                     boolean animated = holder.itemView.getTag() != null && ((Integer) holder.itemView.getTag()) == position;
-                    if (position == settingsTimerRow) {
+                    if (position == noctaGiftsRow) {
+                        textCell.setTextAndValueAndIcon(
+                                LocaleController.getString(R.string.NoctaProfileGifts),
+                                com.exteragram.messenger.nocta.NoctaGifts.summary(userId),
+                                R.drawable.menu_gift,
+                                needsDivider
+                        );
+                    } else if (position == settingsTimerRow) {
                         TLRPC.EncryptedChat encryptedChat = getMessagesController().getEncryptedChat(DialogObject.getEncryptedChatId(dialogId));
                         String value;
                         if (encryptedChat.ttl == 0) {
@@ -15362,7 +15388,7 @@ public class ProfileActivity extends BaseFragment implements NotificationCenter.
                         position == policyRow || position == sendLogsRow || position == sendLastLogsRow || position == exteraRow ||
                         position == clearLogsRow || position == updateRemoteConfigRow || position == switchBackendRow || position == setAvatarRow ||
                         position == addToGroupButtonRow || position == premiumRow || position == premiumGiftingRow ||
-                        position == businessRow || position == liteModeRow || position == birthdayRow || position == channelRow ||
+                        position == noctaGiftsRow || position == businessRow || position == liteModeRow || position == birthdayRow || position == channelRow ||
                         position == starsRow || position == tonRow || position == linkedCommunityRow;
             }
             if (holder.itemView instanceof UserCell) {
@@ -15407,7 +15433,7 @@ public class ProfileActivity extends BaseFragment implements NotificationCenter.
                     position == questionRow || position == devicesRow || position == filtersRow || position == stickersRow ||
                     position == policyRow || position == sendLogsRow || position == sendLastLogsRow ||
                     position == clearLogsRow || position == updateRemoteConfigRow || position == switchBackendRow || position == setAvatarRow || position == addToGroupButtonRow ||
-                    position == addToContactsRow || position == liteModeRow || position == premiumGiftingRow || position == businessRow ||
+                    position == addToContactsRow || position == liteModeRow || position == premiumGiftingRow || position == businessRow || position == noctaGiftsRow ||
                     position == botStarsBalanceRow || position == botTonBalanceRow || position == channelBalanceRow || position == botPermissionLocation ||
                     position == botPermissionBiometry || position == botPermissionEmojiStatus || position == tonRow
             ) {

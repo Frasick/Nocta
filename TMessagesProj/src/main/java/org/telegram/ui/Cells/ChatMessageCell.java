@@ -17130,8 +17130,9 @@ public class ChatMessageCell extends BaseCell implements SeekBar.SeekBarDelegate
                 nameWidth -= adminWidth;
             }
             final NoctaRanks.Badge noctaMeasureBadge = NoctaMarks.badgeFor(currentMessageObject);
-            if (noctaMeasureBadge != null && adminString != null) {
-                nameWidth -= (int) Math.ceil(NoctaMarks.badgeWidth(noctaMeasureBadge)) + dp(10);
+            final boolean noctaMeasurePremium = NoctaMarks.premiumFor(currentMessageObject);
+            if ((noctaMeasureBadge != null || noctaMeasurePremium) && adminString != null) {
+                nameWidth -= (int) Math.ceil(NoctaMarks.marksWidth(noctaMeasureBadge, noctaMeasurePremium)) + dp(10);
             }
 
             currentNameStatus = null;
@@ -21206,15 +21207,16 @@ public class ChatMessageCell extends BaseCell implements SeekBar.SeekBarDelegate
 
             if (nameLayout != null) {
                 final NoctaRanks.Badge noctaBadge = NoctaMarks.badgeFor(currentMessageObject);
-                if (noctaBadge != null) {
+                final boolean noctaPremium = NoctaMarks.premiumFor(currentMessageObject);
+                if (noctaBadge != null || noctaPremium) {
                     final float noctaTextWidth = Math.min(nameLayout.getLineWidth(0), nameLayout.getWidth());
                     float noctaBadgeX = nx + noctaTextWidth + dp(5);
                     if (drawNameStatus && currentNameStatusDrawable != null) {
                         // premium emoji status is painted right after the name
                         noctaBadgeX = Math.max(noctaBadgeX, nx + nameOffsetX + nameStatusOffsetX + dp(24));
                     }
-                    if (noctaBadgeX + NoctaMarks.badgeWidth(noctaBadge) <= getMeasuredWidth()) {
-                        NoctaMarks.drawBadge(canvas, noctaBadgeX, ny + nameLayout.getHeight() / 2f, noctaBadge, nameContentAlpha * alpha);
+                    if (noctaBadgeX + NoctaMarks.marksWidth(noctaBadge, noctaPremium) <= getMeasuredWidth()) {
+                        NoctaMarks.drawMarks(canvas, noctaBadgeX, ny + nameLayout.getHeight() / 2f, noctaBadge, noctaPremium, nameContentAlpha * alpha);
                     }
                 }
             }
@@ -21265,8 +21267,9 @@ public class ChatMessageCell extends BaseCell implements SeekBar.SeekBarDelegate
                     // the name was ellipsized to leave the label's width plus 8dp
                     float tagGap = dp(8);
                     final NoctaRanks.Badge noctaTagBadge = NoctaMarks.badgeFor(currentMessageObject);
-                    if (noctaTagBadge != null) {
-                        tagGap += NoctaMarks.badgeWidth(noctaTagBadge) + dp(8);
+                    final boolean noctaTagPremium = NoctaMarks.premiumFor(currentMessageObject);
+                    if (noctaTagBadge != null || noctaTagPremium) {
+                        tagGap += NoctaMarks.marksWidth(noctaTagBadge, noctaTagPremium) + dp(8);
                     }
                     ax = nameEnd + tagGap;
                     ax2 = ax + lineWidth + (adminLayoutIsAdmin ? dp(6) : 0);
