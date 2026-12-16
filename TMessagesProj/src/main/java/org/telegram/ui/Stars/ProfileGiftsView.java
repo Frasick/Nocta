@@ -261,7 +261,14 @@ public class ProfileGiftsView extends View implements NotificationCenter.Notific
             return;
         }
 
-        maxCount = MessagesController.getInstance(currentAccount).stargiftsPinnedToTopLimit;
+        // Nocta: the view can draw at most 6 gift circles, and every circle needs its own place.
+        // A server value of 0 or a value above the drawn amount made several gifts share one slot,
+        // so they were painted on top of each other as a single blob.
+        int limit = MessagesController.getInstance(currentAccount).stargiftsPinnedToTopLimit;
+        if (limit <= 0) {
+            limit = 6;
+        }
+        maxCount = Math.min(limit, 6);
         oldGifts.clear();
         oldGifts.addAll(gifts);
         gifts.clear();
@@ -331,11 +338,10 @@ public class ProfileGiftsView extends View implements NotificationCenter.Notific
             }
         }
 
-        List<Integer> positions = new ArrayList<>();
-        for (int i = 0; i < maxCount; i++) {
-            positions.add(i);
-        }
+        final int slots = Math.max(1, Math.min(maxCount, 6));
+        final boolean[] used = new boolean[slots];
 
+        // Keep the slots that the already visible gifts own, drop the rest.
         for (int i = 0; i < oldGifts.size(); i++) {
             final Gift g = oldGifts.get(i);
             Gift newGift = null;
@@ -349,19 +355,30 @@ public class ProfileGiftsView extends View implements NotificationCenter.Notific
                 g.emojiDrawable.removeView(this);
                 g.emojiDrawable = null;
                 g.gradient = null;
+            } else if (g.position >= 0 && g.position < slots && !used[g.position]) {
+                used[g.position] = true;
             } else {
-                positions.remove((Object) g.position);
+                newGift.position = -1;
             }
         }
 
-        if (!positions.isEmpty()) {
-            BagRandomizer<Integer> bagRandomizer = new BagRandomizer<>(positions);
-            for (int i = 0; i < gifts.size(); ++i) {
-                final Gift g = gifts.get(i);
-                if (g.position == -1) {
-                    g.position = bagRandomizer.next();
-                }
+        // Hand out only free slots, once each. Gifts without a free slot stay hidden
+        // instead of being stacked on a circle that already belongs to another gift.
+        int nextSlot = 0;
+        for (int i = 0; i < gifts.size(); ++i) {
+            final Gift g = gifts.get(i);
+            if (g.position >= 0 && g.position < slots) {
+                continue;
             }
+            while (nextSlot < slots && used[nextSlot]) {
+                nextSlot++;
+            }
+            if (nextSlot >= slots) {
+                g.position = -1;
+                continue;
+            }
+            g.position = nextSlot;
+            used[nextSlot] = true;
         }
 
         if (changed)
@@ -401,6 +418,9 @@ public class ProfileGiftsView extends View implements NotificationCenter.Notific
 
         for (int i = 0; i < gifts.size(); ++i) {
             final Gift gift = gifts.get(i);
+            if (gift.position < 0) {
+                continue;
+            }
             final float enter = gift.animatedFloat.set(1.0f);
             float scale = lerp(0.5f, 1.0f, enter);
             final float alpha = enter * (1.0f - expandProgress) * (1.0f - actionBarProgress) * (closedAlpha);
