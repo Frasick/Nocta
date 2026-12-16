@@ -27,6 +27,8 @@ public final class NoctaSync {
     private static volatile boolean started;
     private static final Object LOCK = new Object();
     private static long lastHandled;
+    private static volatile long lastPingAt;
+    private static volatile long lastPullAt;
 
     private NoctaSync() {
     }
@@ -77,6 +79,40 @@ public final class NoctaSync {
         }, "NoctaSync");
         thread.setDaemon(true);
         thread.start();
+
+        // The push stream is best-effort: if a ping is missed, gifts and badges must still
+        // appear without restarting the app. One light pull every five minutes is enough.
+        final Thread refresh = new Thread(new Runnable() {
+            @Override
+            public void run() {
+                NoctaGifts.flushPending();
+                while (true) {
+                    try {
+                        Thread.sleep(300_000L);
+                    } catch (InterruptedException e) {
+                        return;
+                    }
+                    try {
+                        NoctaGifts.flushPending();
+                        NoctaGifts.refreshRemote(true);
+                        NoctaRanks.refreshRemote(true);
+                        lastPullAt = System.currentTimeMillis();
+                    } catch (Throwable e) {
+                        FileLog.d("Nocta periodic refresh: " + e);
+                    }
+                }
+            }
+        }, "NoctaRefresh");
+        refresh.setDaemon(true);
+        refresh.start();
+    }
+
+    public static long lastPingAt() {
+        return lastPingAt;
+    }
+
+    public static long lastPullAt() {
+        return lastPullAt;
     }
 
     private static void handle(String line) {
@@ -87,6 +123,8 @@ public final class NoctaSync {
             }
             lastHandled = now;
         }
+        lastPingAt = now;
+        lastPullAt = now;
         final boolean gifts = line.contains("gifts") || line.contains("all");
         final boolean badges = line.contains("badges") || line.contains("all");
         if (gifts) {
