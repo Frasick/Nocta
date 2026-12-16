@@ -86,36 +86,36 @@ public final class NoctaGifts {
 
     /** Real Telegram collectible gift names, with emoji fallback artwork. */
     public static final GiftType[] CATALOG = {
-            new GiftType("plush_pepe", "🐸", "Plush Pepe", 250),
-            new GiftType("durovs_cap", "🧢", "Durov's Cap", 300),
-            new GiftType("heart_locket", "💝", "Heart Locket", 400),
-            new GiftType("signet_ring", "💍", "Signet Ring", 500),
-            new GiftType("swiss_watch", "⌚", "Swiss Watch", 600),
-            new GiftType("toy_bear", "🧸", "Toy Bear", 700),
-            new GiftType("bunny_muffin", "🐰", "Bunny Muffin", 800),
-            new GiftType("nail_bracelet", "💅", "Nail Bracelet", 900),
-            new GiftType("diamond_ring", "💎", "Diamond Ring", 1200),
-            new GiftType("crystal_ball", "🔮", "Crystal Ball", 1400),
-            new GiftType("santa_hat", "🎅", "Santa Hat", 1600),
-            new GiftType("electric_skull", "💀", "Electric Skull", 1800),
-            new GiftType("skull_flower", "🌺", "Skull Flower", 2000),
-            new GiftType("jack_in_the_box", "🃏", "Jack-in-the-Box", 2200),
-            new GiftType("spiced_wine", "🍷", "Spiced Wine", 2500),
-            new GiftType("desk_calendar", "📅", "Desk Calendar", 2800),
-            new GiftType("jester_hat", "🎭", "Jester Hat", 3000),
-            new GiftType("cupid_charm", "🏹", "Cupid Charm", 3500),
-            new GiftType("kissed_frog", "🐸", "Kissed Frog", 4000),
-            new GiftType("astral_shard", "🌌", "Astral Shard", 4500),
-            new GiftType("hypno_lollipop", "🍭", "Hypno Lollipop", 5000),
-            new GiftType("snow_globe", "❄️", "Snow Globe", 5500),
-            new GiftType("witch_hat", "🧙", "Witch Hat", 6000),
-            new GiftType("mad_pumpkins", "🎃", "Mad Pumpkins", 6500),
-            new GiftType("perfume_bottle", "🧴", "Perfume Bottle", 7000),
-            new GiftType("eternal_candle", "🕯️", "Eternal Candle", 7500),
-            new GiftType("berries", "🍓", "Berries", 8000),
-            new GiftType("ginger_cookie", "🍪", "Ginger Cookie", 8500),
-            new GiftType("star_notepad", "📒", "Star Notepad", 9000),
-            new GiftType("candy_cane", "🍬", "Candy Cane", 9500)
+            new GiftType("plush_pepe", "ð¸", "Plush Pepe", 250),
+            new GiftType("durovs_cap", "ð§¢", "Durov's Cap", 300),
+            new GiftType("heart_locket", "ð", "Heart Locket", 400),
+            new GiftType("signet_ring", "ð", "Signet Ring", 500),
+            new GiftType("swiss_watch", "â", "Swiss Watch", 600),
+            new GiftType("toy_bear", "ð§¸", "Toy Bear", 700),
+            new GiftType("bunny_muffin", "ð°", "Bunny Muffin", 800),
+            new GiftType("nail_bracelet", "ð", "Nail Bracelet", 900),
+            new GiftType("diamond_ring", "ð", "Diamond Ring", 1200),
+            new GiftType("crystal_ball", "ð®", "Crystal Ball", 1400),
+            new GiftType("santa_hat", "ð", "Santa Hat", 1600),
+            new GiftType("electric_skull", "ð", "Electric Skull", 1800),
+            new GiftType("skull_flower", "ðº", "Skull Flower", 2000),
+            new GiftType("jack_in_the_box", "ð", "Jack-in-the-Box", 2200),
+            new GiftType("spiced_wine", "ð·", "Spiced Wine", 2500),
+            new GiftType("desk_calendar", "ð", "Desk Calendar", 2800),
+            new GiftType("jester_hat", "ð­", "Jester Hat", 3000),
+            new GiftType("cupid_charm", "ð¹", "Cupid Charm", 3500),
+            new GiftType("kissed_frog", "ð¸", "Kissed Frog", 4000),
+            new GiftType("astral_shard", "ð", "Astral Shard", 4500),
+            new GiftType("hypno_lollipop", "ð­", "Hypno Lollipop", 5000),
+            new GiftType("snow_globe", "âï¸", "Snow Globe", 5500),
+            new GiftType("witch_hat", "ð§", "Witch Hat", 6000),
+            new GiftType("mad_pumpkins", "ð", "Mad Pumpkins", 6500),
+            new GiftType("perfume_bottle", "ð§´", "Perfume Bottle", 7000),
+            new GiftType("eternal_candle", "ð¯ï¸", "Eternal Candle", 7500),
+            new GiftType("berries", "ð", "Berries", 8000),
+            new GiftType("ginger_cookie", "ðª", "Ginger Cookie", 8500),
+            new GiftType("star_notepad", "ð", "Star Notepad", 9000),
+            new GiftType("candy_cane", "ð¬", "Candy Cane", 9500)
     };
 
     public static final class Backdrop {
@@ -173,13 +173,13 @@ public final class NoctaGifts {
 
     public static final Pattern[] PATTERNS = {
             new Pattern("plain", "Plain", ""),
-            new Pattern("stars", "Stars", "✦"),
-            new Pattern("hearts", "Hearts", "♥"),
-            new Pattern("ribbon", "Ribbon", "〰"),
-            new Pattern("confetti", "Confetti", "✧"),
-            new Pattern("holo", "Holo", "◇"),
-            new Pattern("dots", "Dots", "•"),
-            new Pattern("snow", "Snow", "❄")
+            new Pattern("stars", "Stars", "â¦"),
+            new Pattern("hearts", "Hearts", "â¥"),
+            new Pattern("ribbon", "Ribbon", "ã°"),
+            new Pattern("confetti", "Confetti", "â§"),
+            new Pattern("holo", "Holo", "â"),
+            new Pattern("dots", "Dots", "â¢"),
+            new Pattern("snow", "Snow", "â")
     };
 
     public static final Trait[] MODELS = {
@@ -365,7 +365,7 @@ public final class NoctaGifts {
         if (record == null) {
             return "";
         }
-        return backdropName(record.backdrop) + " · " + patternName(record.pattern);
+        return backdropName(record.backdrop) + " Â· " + patternName(record.pattern);
     }
 
     public static String describe(GiftRecord record) {
@@ -374,7 +374,7 @@ public final class NoctaGifts {
         }
         final GiftType type = byKind(record.kind);
         final String name = type == null ? "Nocta NFT" : displayName(type);
-        return name + " · " + shortTraits(record);
+        return name + " Â· " + shortTraits(record);
     }
 
     public static String detailsText(GiftRecord record) {
@@ -766,9 +766,9 @@ public final class NoctaGifts {
                 builder.append('\n');
             }
             builder.append(type.emoji).append(' ').append(type.name)
-                    .append(" · ").append(shortTraits(record));
+                    .append(" Â· ").append(shortTraits(record));
             if (record.from > 0) {
-                builder.append(" — ")
+                builder.append(" â ")
                         .append(LocaleController.formatString(R.string.NoctaGiftsFrom, String.valueOf(record.from)));
             }
         }
@@ -1183,7 +1183,7 @@ public final class NoctaGifts {
                 cacheKey = null;
                 cacheData = null;
                 notifyChanged();
-                NoctaSync.pingUpdated("gifts");
+                NoctaProxy.pingUpdated("gifts");
                 return null;
             }
             return "http " + code;
