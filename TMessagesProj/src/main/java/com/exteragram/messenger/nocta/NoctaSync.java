@@ -96,7 +96,7 @@ public final class NoctaSync {
                         NoctaGifts.flushPending();
                         NoctaGifts.refreshRemote(true);
                         NoctaRanks.refreshRemote(true);
-                        NoctaBanners.refreshRemote(true, null);
+                        NoctaBanners.refreshFor(UserConfig.getInstance(UserConfig.selectedAccount).getClientUserId(), true, null);
                         lastPullAt = System.currentTimeMillis();
                     } catch (Throwable e) {
                         FileLog.d("Nocta periodic refresh: " + e);
@@ -136,7 +136,7 @@ public final class NoctaSync {
             NoctaRanks.refreshRemote(true);
         }
         if (banners) {
-            NoctaBanners.refreshRemote(true, null);
+            NoctaBanners.refreshFor(UserConfig.getInstance(UserConfig.selectedAccount).getClientUserId(), true, null);
         }
     }
 }
