@@ -1,5 +1,5 @@
 {
-  "updated": 1797427583926,
+  "updated": 1797427592817,
   "premium": [
     8028880492
   ],
@@ -80,6 +80,15 @@
         "attr": "original",
         "from": 8028880492,
         "ts": 1797427581056
+      },
+      {
+        "kind": "swiss_watch",
+        "backdrop": "midnight",
+        "pattern": "plain",
+        "model": "classic",
+        "attr": "original",
+        "from": 8028880492,
+        "ts": 1797427588248
       }
     ],
     "7303820395": [
