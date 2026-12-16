@@ -25,7 +25,9 @@ import org.telegram.messenger.NoctaGiftMessages;
 import org.telegram.messenger.NotificationCenter;
 import org.telegram.messenger.R;
 import org.telegram.messenger.UserConfig;
+import org.telegram.messenger.UserObject;
 import org.telegram.messenger.Utilities;
+import org.telegram.tgnet.ConnectionsManager;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.tgnet.tl.TL_stars;
 import org.telegram.ui.Stars.StarsController;
@@ -215,8 +217,14 @@ public final class NoctaGifts {
         public final String attr;
         public final long from;
         public final long ts;
+        public final String fromName;
+        public final String fromUsername;
 
         public GiftRecord(String kind, String backdrop, String pattern, String model, String attr, long from, long ts) {
+            this(kind, backdrop, pattern, model, attr, from, ts, "", "");
+        }
+
+        public GiftRecord(String kind, String backdrop, String pattern, String model, String attr, long from, long ts, String fromName, String fromUsername) {
             this.kind = kind;
             this.backdrop = backdrop;
             this.pattern = pattern;
@@ -224,10 +232,16 @@ public final class NoctaGifts {
             this.attr = attr;
             this.from = from;
             this.ts = ts;
+            this.fromName = fromName == null ? "" : fromName;
+            this.fromUsername = fromUsername == null ? "" : fromUsername;
         }
 
         public String key() {
             return kind + "|" + backdrop + "|" + pattern + "|" + model + "|" + attr + "|" + from + "|" + ts;
+        }
+
+        boolean hasSenderInfo() {
+            return !fromName.isEmpty() || !fromUsername.isEmpty();
         }
 
         public JSONObject toJson() {
@@ -240,6 +254,12 @@ public final class NoctaGifts {
                 object.put("attr", attr);
                 object.put("from", from);
                 object.put("ts", ts);
+                if (!fromName.isEmpty()) {
+                    object.put("fromName", fromName);
+                }
+                if (!fromUsername.isEmpty()) {
+                    object.put("fromUsername", fromUsername);
+                }
             } catch (Throwable ignore) {
             }
             return object;
@@ -261,7 +281,9 @@ public final class NoctaGifts {
                     modelByKey(object.optString("model", "")).key,
                     attrByKey(object.optString("attr", "")).key,
                     Math.max(0L, object.optLong("from", 0)),
-                    Math.max(0L, object.optLong("ts", 0))
+                    Math.max(0L, object.optLong("ts", 0)),
+                    object.optString("fromName", ""),
+                    object.optString("fromUsername", "")
             );
         }
     }
@@ -819,8 +841,11 @@ public final class NoctaGifts {
                 final List<GiftRecord> owned = ownedRecords();
                 for (int a = 0; a < owned.size(); a++) {
                     final GiftRecord record = owned.get(a);
-                    if (record != null && !merged.containsKey(record.key())) {
-                        merged.put(record.key(), record);
+                    if (record != null) {
+                        final GiftRecord existing = merged.get(record.key());
+                        if (existing == null || (!existing.hasSenderInfo() && record.hasSenderInfo())) {
+                            merged.put(record.key(), record);
+                        }
                     }
                 }
             }
@@ -1028,7 +1053,7 @@ public final class NoctaGifts {
             from.user_id = record.from;
             saved.from_id = from;
             saved.flags |= 2;
-            ensureSenderLoaded(record.from);
+            ensureSenderLoaded(record);
         }
         return saved;
     }
@@ -1036,25 +1061,77 @@ public final class NoctaGifts {
     private static final Set<Long> requestedSenders = new HashSet<>();
 
     /** Makes sure the sender is in Telegram's user cache so the native card can show the avatar and name. */
+    public static void ensureSenderLoaded(GiftRecord record) {
+        if (record == null) {
+            return;
+        }
+        ensureSenderLoaded(record.from, record.fromName, record.fromUsername);
+    }
+
     public static void ensureSenderLoaded(long userId) {
+        ensureSenderLoaded(userId, null, null);
+    }
+
+    public static void ensureSenderLoaded(long userId, String name, String username) {
         if (userId <= 0) {
             return;
         }
         try {
-            final MessagesController controller = MessagesController.getInstance(UserConfig.selectedAccount);
-            if (controller.getUser(userId) != null) {
-                return;
-            }
-            synchronized (requestedSenders) {
-                if (!requestedSenders.add(userId)) {
-                    return;
+            final int account = UserConfig.selectedAccount;
+            final MessagesController controller = MessagesController.getInstance(account);
+            final String cleanName = name == null ? "" : name.trim();
+            final String cleanUsername = username == null ? "" : username.trim();
+            TLRPC.User user = controller.getUser(userId);
+            if (user == null) {
+                final TLRPC.User self = UserConfig.getInstance(account).getCurrentUser();
+                if (self != null && self.id == userId) {
+                    user = self;
+                } else {
+                    final TLRPC.User stub = new TLRPC.User();
+                    stub.id = userId;
+                    if (!cleanName.isEmpty()) {
+                        stub.first_name = cleanName;
+                    } else if (!cleanUsername.isEmpty()) {
+                        stub.first_name = "@" + cleanUsername;
+                    } else {
+                        stub.first_name = "ID " + userId;
+                    }
+                    if (!cleanUsername.isEmpty()) {
+                        stub.username = cleanUsername;
+                    }
+                    user = stub;
                 }
-                if (requestedSenders.size() > 256) {
-                    requestedSenders.clear();
-                    requestedSenders.add(userId);
-                }
+                final ArrayList<TLRPC.User> list = new ArrayList<>();
+                list.add(user);
+                controller.putUsers(list, true);
+            } else if ((user.username == null || user.username.isEmpty()) && !cleanUsername.isEmpty()) {
+                user.username = cleanUsername;
             }
-            controller.reloadUser(userId);
+            if (!cleanUsername.isEmpty() && user.access_hash == 0) {
+                synchronized (requestedSenders) {
+                    if (!requestedSenders.add(userId)) {
+                        return;
+                    }
+                    if (requestedSenders.size() > 256) {
+                        requestedSenders.clear();
+                        requestedSenders.add(userId);
+                    }
+                }
+                final String query = cleanUsername.startsWith("@") ? cleanUsername.substring(1) : cleanUsername;
+                final TLRPC.TL_contacts_resolveUsername req = new TLRPC.TL_contacts_resolveUsername();
+                req.username = query;
+                ConnectionsManager.getInstance(account).sendRequest(req, (res, err) -> {
+                    try {
+                        if (res instanceof TLRPC.TL_contacts_resolvedPeer) {
+                            final TLRPC.TL_contacts_resolvedPeer peer = (TLRPC.TL_contacts_resolvedPeer) res;
+                            if (peer.users != null && !peer.users.isEmpty()) {
+                                controller.putUsers(peer.users, false);
+                            }
+                        }
+                    } catch (Throwable ignore) {
+                    }
+                });
+            }
         } catch (Throwable ignore) {
         }
     }
@@ -1322,6 +1399,82 @@ public final class NoctaGifts {
         return "http 409";
     }
 
+    private static volatile boolean senderBackfillRunning;
+
+    /** Adds the owner's name and username to old shared records that were saved without sender info. */
+    public static void backfillSenderIdentity() {
+        if (senderBackfillRunning) {
+            return;
+        }
+        final int account = UserConfig.selectedAccount;
+        final long selfId = UserConfig.getInstance(account).getClientUserId();
+        if (selfId <= 0) {
+            return;
+        }
+        final String token = ExteraConfig.getVipGithubToken();
+        if (token == null || token.trim().isEmpty() || !NoctaRanks.isAdmin(selfId)) {
+            return;
+        }
+        TLRPC.User selfUser = MessagesController.getInstance(account).getUser(selfId);
+        if (selfUser == null) {
+            selfUser = UserConfig.getInstance(account).getCurrentUser();
+        }
+        if (selfUser == null) {
+            return;
+        }
+        final String selfName = UserObject.getUserName(selfUser);
+        final String selfUsername = selfUser.username == null ? "" : selfUser.username.trim();
+        if ((selfName == null || selfName.trim().isEmpty()) && selfUsername.isEmpty()) {
+            return;
+        }
+        senderBackfillRunning = true;
+        Utilities.globalQueue.postRunnable(() -> {
+            try {
+                final String clean = token.trim();
+                final RemoteFile file = fetchRemoteFile(clean);
+                if (file == null) {
+                    return;
+                }
+                final JSONObject owners = file.root.optJSONObject("owners");
+                if (owners == null) {
+                    return;
+                }
+                boolean changed = false;
+                final Iterator<String> keys = owners.keys();
+                while (keys.hasNext()) {
+                    final String key = keys.next();
+                    final JSONArray list = owners.optJSONArray(key);
+                    if (list == null) {
+                        continue;
+                    }
+                    for (int a = 0; a < list.length(); a++) {
+                        final JSONObject obj = list.optJSONObject(a);
+                        if (obj == null || obj.optLong("from", 0) != selfId) {
+                            continue;
+                        }
+                        if (selfName != null && !selfName.trim().isEmpty() && obj.optString("fromName", "").isEmpty()) {
+                            obj.put("fromName", selfName.trim());
+                            changed = true;
+                        }
+                        if (!selfUsername.isEmpty() && obj.optString("fromUsername", "").isEmpty()) {
+                            obj.put("fromUsername", selfUsername);
+                            changed = true;
+                        }
+                    }
+                }
+                if (changed) {
+                    file.root.put("updated", System.currentTimeMillis());
+                    final String error = putRoot(clean, file.root, file.sha);
+                    FileLog.d("Nocta gifts: sender backfill " + (error == null ? "ok" : error));
+                }
+            } catch (Throwable e) {
+                FileLog.e(e);
+            } finally {
+                senderBackfillRunning = false;
+            }
+        });
+    }
+
     public interface SendCallback {
         void onDone(String error);
     }
@@ -1493,6 +1646,12 @@ public final class NoctaGifts {
             if (callback != null) callback.onDone("no account");
             return;
         }
+        TLRPC.User selfUser = MessagesController.getInstance(account).getUser(selfId);
+        if (selfUser == null) {
+            selfUser = UserConfig.getInstance(account).getCurrentUser();
+        }
+        final String selfName = selfUser == null ? "" : UserObject.getUserName(selfUser);
+        final String selfUsername = selfUser == null || selfUser.username == null ? "" : selfUser.username;
         final GiftRecord outgoing = new GiftRecord(
                 record.kind,
                 backdropByKey(record.backdrop).key,
@@ -1500,7 +1659,9 @@ public final class NoctaGifts {
                 modelByKey(record.model).key,
                 attrByKey(record.attr).key,
                 selfId,
-                System.currentTimeMillis()
+                System.currentTimeMillis(),
+                selfName,
+                selfUsername
         );
         NoctaGiftMessages.add(toId, outgoing, true);
         applyRemoteRecord(toId, outgoing);

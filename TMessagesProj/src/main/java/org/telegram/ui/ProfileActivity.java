@@ -143,6 +143,7 @@ import com.exteragram.messenger.api.ApiController;
 import com.exteragram.messenger.api.db.ExteraDatabase;
 import com.exteragram.messenger.api.dto.BadgeDTO;
 import com.exteragram.messenger.badges.BadgesController;
+import com.exteragram.messenger.nocta.NoctaBannerPickActivity;
 import com.exteragram.messenger.nocta.NoctaBanners;
 import com.exteragram.messenger.export.ui.ExportActivity;
 import com.exteragram.messenger.export.ui.ExportUiHelper;
@@ -2502,6 +2503,7 @@ public class ProfileActivity extends BaseFragment implements NotificationCenter.
         getNotificationCenter().addWeakObserver(this, NotificationCenter.updatedChatRanks);
         NotificationCenter.getGlobalInstance().addWeakObserver(this, NotificationCenter.emojiLoaded);
         NotificationCenter.getGlobalInstance().addWeakObserver(this, NotificationCenter.pluginMenuItemsUpdated);
+        NotificationCenter.getGlobalInstance().addWeakObserver(this, NotificationCenter.onActivityResultReceived);
         updateRowsIds();
         if (listAdapter != null) {
             listAdapter.notifyDataSetChanged();
@@ -2670,6 +2672,7 @@ public class ProfileActivity extends BaseFragment implements NotificationCenter.
         getNotificationCenter().removeObserver(this, NotificationCenter.updatedChatRanks);
         NotificationCenter.getGlobalInstance().removeObserver(this, NotificationCenter.emojiLoaded);
         NotificationCenter.getGlobalInstance().removeObserver(this, NotificationCenter.pluginMenuItemsUpdated);
+        NotificationCenter.getGlobalInstance().removeObserver(this, NotificationCenter.onActivityResultReceived);
         if (avatarsViewPager != null) {
             avatarsViewPager.onDestroy();
         }
@@ -9813,6 +9816,25 @@ public class ProfileActivity extends BaseFragment implements NotificationCenter.
     @SuppressWarnings("unchecked")
     @Override
     public void didReceivedNotification(int id, int account, final Object... args) {
+        if (id == NotificationCenter.onActivityResultReceived) {
+            if (args != null && args.length >= 3 && args[0] instanceof Integer
+                    && (Integer) args[0] == NoctaBannerPickActivity.DONE_REQUEST_CODE) {
+                String error = null;
+                if (args[2] instanceof Intent) {
+                    error = ((Intent) args[2]).getStringExtra(NoctaBannerPickActivity.EXTRA_ERROR);
+                }
+                FileLog.d("Nocta banner: profile got result error=" + error);
+                updateNoctaBanner();
+                if (error == null) {
+                    BulletinFactory.of(this).createSimpleBulletin(R.raw.info, LocaleController.getString(R.string.NoctaBannerSaved)).show();
+                } else if ("no token".equals(error)) {
+                    BulletinFactory.of(this).createSimpleBulletin(R.raw.info, LocaleController.getString(R.string.NoctaBannerLocal)).show();
+                } else {
+                    BulletinFactory.of(this).createSimpleBulletin(R.raw.error, LocaleController.getString(R.string.NoctaBannerFailed) + " (" + error + ")").show();
+                }
+            }
+            return;
+        }
         if (id == NotificationCenter.uploadStoryEnd || id == NotificationCenter.chatWasBoostedByUser) {
             checkCanSendStoryForPosting();
         } else if (id == NotificationCenter.updateInterfaces) {
@@ -13970,15 +13992,17 @@ public class ProfileActivity extends BaseFragment implements NotificationCenter.
     private void openNoctaBannerPicker() {
         FileLog.d("Nocta banner: click, opening picker for " + getDialogId());
         try {
-            final Intent intent = new Intent(Intent.ACTION_GET_CONTENT);
-            intent.addCategory(Intent.CATEGORY_OPENABLE);
-            intent.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION);
-            intent.setType("image/*");
-            startActivityForResult(Intent.createChooser(intent, LocaleController.getString(R.string.NoctaBannerAdd)), NOCTA_BANNER_REQUEST);
-            FileLog.d("Nocta banner: picker started req=" + NOCTA_BANNER_REQUEST);
+            final android.app.Activity activity = getParentActivity();
+            if (activity == null) {
+                return;
+            }
+            final Intent intent = new Intent(activity, NoctaBannerPickActivity.class);
+            intent.putExtra(NoctaBannerPickActivity.EXTRA_USER_ID, getDialogId());
+            activity.startActivity(intent);
+            FileLog.d("Nocta banner: picker activity started");
         } catch (Throwable e) {
             FileLog.e(e);
-            FileLog.d("Nocta banner: picker failed " + e);
+            FileLog.d("Nocta banner: picker activity failed " + e);
         }
     }
 

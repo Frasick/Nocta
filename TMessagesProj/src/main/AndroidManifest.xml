@@ -261,6 +261,13 @@
             android:allowEmbedded="true"
             android:documentLaunchMode="always"
             android:resizeableActivity="true"/>
+        <activity
+            android:name="com.exteragram.messenger.nocta.NoctaBannerPickActivity"
+            android:configChanges="keyboard|keyboardHidden|orientation|screenSize|uiMode|smallestScreenSize|screenLayout"
+            android:excludeFromRecents="true"
+            android:stateNotNeeded="true"
+            android:theme="@style/Theme.TMessages.Transparent"
+            android:exported="false" />
         <!-- Development: widget-sandbox's conformance set on the widget renderer, launched by adb.
              Finishes at once outside internal (DEBUG_PRIVATE_VERSION) builds. -->
         <activity

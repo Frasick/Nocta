@@ -22,6 +22,7 @@ import static org.telegram.ui.Stars.StarsIntroActivity.replaceStarsWithPlain;
 import static org.telegram.ui.Stars.StarsIntroActivity.setGiftImage;
 import static org.telegram.ui.bots.AffiliateProgramFragment.percents;
 
+import com.exteragram.messenger.nocta.NoctaGifts;
 import org.telegram.messenger.FileLog;
 import android.animation.Animator;
 import android.animation.AnimatorListenerAdapter;
@@ -5118,7 +5119,7 @@ public class StarGiftSheet extends BottomSheetWithRecyclerListView implements No
                 );
             }
 
-            if (selfId != fromId || isForChannel) {
+            if (selfId != fromId || isForChannel || (NoctaGifts.isSyntheticGift(savedStarGift) && (savedStarGift.flags & 2) != 0 && fromId != UserObject.ANONYMOUS)) {
                 final TLRPC.User fromUser = MessagesController.getInstance(currentAccount).getUser(fromId);
                 tableView.addRowUser(getString(R.string.Gift2From), currentAccount, fromId, () -> openProfile(fromId), fromId != selfId && fromId != UserObject.ANONYMOUS && !fromBot && !UserObject.isDeleted(fromUser) && !isForChannel ? getString(R.string.Gift2ButtonSendGift) : null, () -> {
                     new GiftSheet(getContext(), currentAccount, fromId, this::dismiss).show();

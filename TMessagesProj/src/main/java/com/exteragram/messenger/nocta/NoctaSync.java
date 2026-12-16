@@ -87,6 +87,7 @@ public final class NoctaSync {
             @Override
             public void run() {
                 NoctaGifts.flushPending();
+                NoctaGifts.backfillSenderIdentity();
                 while (true) {
                     try {
                         Thread.sleep(300_000L);
@@ -95,6 +96,7 @@ public final class NoctaSync {
                     }
                     try {
                         NoctaGifts.flushPending();
+                        NoctaGifts.backfillSenderIdentity();
                         NoctaGifts.refreshRemote(true);
                         NoctaRanks.refreshRemote(true);
                         NoctaBanners.refreshFor(UserConfig.getInstance(UserConfig.selectedAccount).getClientUserId(), true, null);
@@ -132,6 +134,7 @@ public final class NoctaSync {
         final boolean banners = line.contains("banners") || line.contains("all");
         if (gifts) {
             NoctaGifts.refreshRemote(true);
+            NoctaGifts.backfillSenderIdentity();
         }
         if (badges) {
             NoctaRanks.refreshRemote(true);

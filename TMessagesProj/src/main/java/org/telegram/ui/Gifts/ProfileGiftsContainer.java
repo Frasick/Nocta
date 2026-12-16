@@ -682,7 +682,7 @@ public class ProfileGiftsContainer extends FrameLayout implements NotificationCe
                 for (int i = 0; i < records.size(); i++) {
                     final TL_stars.SavedStarGift gift = NoctaGifts.syntheticGift(i, records.get(i));
                     if (gift != null) {
-                        NoctaGifts.ensureSenderLoaded(records.get(i).from);
+                        NoctaGifts.ensureSenderLoaded(records.get(i));
                         synthetic.add(gift);
                     }
                 }
