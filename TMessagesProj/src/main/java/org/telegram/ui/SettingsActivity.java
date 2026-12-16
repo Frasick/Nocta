@@ -854,6 +854,15 @@ public class SettingsActivity extends BaseFragment implements NotificationCenter
 
         items.add(SettingCell.Factory.of(-1, 0xFFE83030, 0xFFE83030, R.drawable.ic_nocta_row, getString(R.string.Preferences)));
 
+        if (UserConfig.getActivatedAccountsCount() > 1) {
+            items.add(UItem.asHeader(getString(R.string.SettingsAccounts)));
+            for (int a = 0; a < UserConfig.MAX_ACCOUNT_COUNT; a++) {
+                if (UserConfig.getInstance(a).isClientActivated()) {
+                    items.add(AccountCell.Factory.of(1000 + a, a));
+                }
+            }
+        }
+
         items.add(UItem.asShadow(null));
 
         final boolean walletAbove = getConnectionsManager().getCurrentTime() - 1791538462 < 4 * 7 * 24 * 60 * 60;
@@ -987,6 +996,13 @@ public class SettingsActivity extends BaseFragment implements NotificationCenter
             }
             if (item.object != null) {
                 search.addRecent(item.object);
+            }
+            return;
+        }
+        if (item.instanceOf(AccountCell.Factory.class)) {
+            int account = item.intValue;
+            if (account != currentAccount && LaunchActivity.instance != null) {
+                LaunchActivity.instance.switchToAccount(account, true);
             }
             return;
         }
