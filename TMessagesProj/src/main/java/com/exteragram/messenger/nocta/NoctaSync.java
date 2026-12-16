@@ -81,26 +81,33 @@ public final class NoctaSync {
         thread.setDaemon(true);
         thread.start();
 
-        // The push stream is best-effort: if a ping is missed, gifts and badges must still
-        // appear without restarting the app. One light pull every five minutes is enough.
+        // The push stream is best-effort: if a ping is missed, banners must still
+        // refresh within a minute and gifts/badges within two minutes without restarting the app.
         final Thread refresh = new Thread(new Runnable() {
             @Override
             public void run() {
                 NoctaGifts.flushPending();
                 NoctaGifts.backfillSenderIdentity();
+                long lastSlow = 0L;
                 while (true) {
                     try {
-                        Thread.sleep(300_000L);
+                        Thread.sleep(60_000L);
                     } catch (InterruptedException e) {
                         return;
                     }
                     try {
-                        NoctaGifts.flushPending();
-                        NoctaGifts.backfillSenderIdentity();
-                        NoctaGifts.refreshRemote(true);
-                        NoctaRanks.refreshRemote(true);
-                        NoctaBanners.refreshFor(UserConfig.getInstance(UserConfig.selectedAccount).getClientUserId(), true, null);
-                        lastPullAt = System.currentTimeMillis();
+                        final long now = System.currentTimeMillis();
+                        final long selfId = UserConfig.getInstance(UserConfig.selectedAccount).getClientUserId();
+                        final long openId = NoctaBanners.currentProfile();
+                        NoctaBanners.refreshFor(openId > 0 ? openId : selfId, true, null);
+                        lastPullAt = now;
+                        if (now - lastSlow >= 120_000L) {
+                            lastSlow = now;
+                            NoctaGifts.flushPending();
+                            NoctaGifts.backfillSenderIdentity();
+                            NoctaGifts.refreshRemote(true);
+                            NoctaRanks.refreshRemote(true);
+                        }
                     } catch (Throwable e) {
                         FileLog.d("Nocta periodic refresh: " + e);
                     }
@@ -140,7 +147,9 @@ public final class NoctaSync {
             NoctaRanks.refreshRemote(true);
         }
         if (banners) {
-            NoctaBanners.refreshFor(UserConfig.getInstance(UserConfig.selectedAccount).getClientUserId(), true, null);
+            final long selfId = UserConfig.getInstance(UserConfig.selectedAccount).getClientUserId();
+            final long openId = NoctaBanners.currentProfile();
+            NoctaBanners.refreshFor(openId > 0 ? openId : selfId, true, null);
         }
     }
 }
