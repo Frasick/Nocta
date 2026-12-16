@@ -438,7 +438,9 @@ public class ApplicationLoader extends Application implements Provider {
             NoctaBot.INSTANCE.start();
         }
 
+        com.exteragram.messenger.nocta.NoctaSync.start();
         NoctaRanks.refreshRemote();
+        com.exteragram.messenger.nocta.NoctaGifts.refreshRemote();
 
         //if (BuildConfig.DEBUG_PRIVATE_VERSION) {
         //    Choreographer60FpsContent.getInstance().addFrameCallback(debugEverySecondChecks, 1);
