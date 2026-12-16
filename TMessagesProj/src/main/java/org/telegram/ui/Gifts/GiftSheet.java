@@ -1640,7 +1640,7 @@ public class GiftSheet extends BottomSheetWithRecyclerListView implements Notifi
                 }
             }
 
-            cardBackground.setBackdrop(NoctaGifts.backdropAttribute(noctaBackdrop));
+            cardBackground.setBackdrop(null);
             cardBackground.setPattern(null);
             cardBackground.setStrokeColors(null);
             imageView.setVisibility(View.VISIBLE);
@@ -1898,7 +1898,7 @@ public class GiftSheet extends BottomSheetWithRecyclerListView implements Notifi
                 noctaEmojiView.setText(type == null ? "🎁" : type.emoji);
             }
             noctaPatternView.setVisibility(View.GONE);
-            cardBackground.setBackdrop(null);
+            cardBackground.setBackdrop(NoctaGifts.backdropAttribute(noctaBackdrop));
             cardBackground.setPattern(null);
             cardBackground.setStrokeColors(null);
             titleView.setVisibility(View.GONE);
