@@ -1,0 +1,99 @@
+/*
+
+ This is the source of Nocta, a fork of exteraGram for Android.
+
+ Based on exteraGram, Copyright @exteraGram, 2022-2026.
+ Licensed under the GNU GPL v. 3 or later, with the additional terms
+ in ADDITIONAL_TERMS.md at the root of the repository.
+
+*/
+package com.exteragram.messenger.nocta;
+
+import org.telegram.messenger.FileLog;
+
+import java.io.BufferedReader;
+import java.io.InputStreamReader;
+import java.net.HttpURLConnection;
+import java.net.URL;
+
+/**
+ * Keeps one lightweight push stream open while the app process is alive.
+ * The mini proxy (or the owner's app) sends a ping when badges/gifts change,
+ * and we immediately pull the fresh JSON instead of waiting for a manual
+ * refresh or restarting the app. There is no periodic timer here.
+ */
+public final class NoctaSync {
+
+    private static volatile boolean started;
+    private static final Object LOCK = new Object();
+    private static long lastHandled;
+
+    private NoctaSync() {
+    }
+
+    public static void start() {
+        if (started) {
+            return;
+        }
+        started = true;
+        final Thread thread = new Thread(new Runnable() {
+            @Override
+            public void run() {
+                while (true) {
+                    HttpURLConnection connection = null;
+                    try {
+                        final URL url = new URL("https://ntfy.sh/" + NoctaProxy.UPDATE_TOPIC + "/json");
+                        connection = (HttpURLConnection) url.openConnection();
+                        connection.setConnectTimeout(15000);
+                        connection.setReadTimeout(0);
+                        connection.setRequestProperty("Accept", "application/x-ndjson");
+                        final int code = connection.getResponseCode();
+                        if (code >= 200 && code < 300) {
+                            final BufferedReader reader = new BufferedReader(
+                                    new InputStreamReader(connection.getInputStream(), "UTF-8"));
+                            String line;
+                            while ((line = reader.readLine()) != null) {
+                                if (line.contains("message")
+                                        && (line.contains("gifts") || line.contains("badges") || line.contains("all"))) {
+                                    handle(line);
+                                }
+                            }
+                            reader.close();
+                        }
+                    } catch (Throwable e) {
+                        FileLog.d("Nocta sync stream: " + e);
+                    } finally {
+                        if (connection != null) {
+                            connection.disconnect();
+                        }
+                    }
+                    try {
+                        Thread.sleep(4000L);
+                    } catch (InterruptedException e) {
+                        return;
+                    }
+                }
+            }
+        }, "NoctaSync");
+        thread.setDaemon(true);
+        thread.start();
+    }
+
+    private static void handle(String line) {
+        final long now = System.currentTimeMillis();
+        synchronized (LOCK) {
+            if (now - lastHandled < 1200L) {
+                return;
+            }
+            lastHandled = now;
+        }
+        final boolean gifts = line.contains("gifts") || line.contains("all");
+        final boolean badges = line.contains("badges") || line.contains("all");
+        if (gifts) {
+            NoctaGifts.refreshRemote(true);
+        }
+        if (badges) {
+            NoctaRanks.refreshRemote(true);
+        }
+    }
+}
