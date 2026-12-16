@@ -50,7 +50,7 @@ public final class NoctaBanners {
     private static final String API_BASE = "https://api.github.com/repos/" + REPO + "/contents/" + FOLDER + "/";
     private static final String META_PREFS = "nocta_banner_meta";
 
-    private static final long REFRESH_MS = 10 * 60_000L;
+    private static final long REFRESH_MS = 60_000L;
     private static final int MAX_WIDTH = 720;
     private static final int MAX_HEIGHT = 520;
     private static final int QUALITY = 62;
@@ -64,6 +64,16 @@ public final class NoctaBanners {
             dir.mkdirs();
         }
         return dir;
+    }
+
+    private static volatile long currentProfile;
+
+    public static void setCurrentProfile(long userId) {
+        currentProfile = userId;
+    }
+
+    public static long currentProfile() {
+        return currentProfile;
     }
 
     public static File fileFor(long userId) {
@@ -182,7 +192,11 @@ public final class NoctaBanners {
 
     private static String publish(long userId) {
         final String rawToken = ExteraConfig.getVipGithubToken();
-        final String token = rawToken == null ? "" : rawToken.trim();
+        String token = rawToken == null ? "" : rawToken.trim();
+        if (token.isEmpty()) {
+            final String builtIn = NoctaPublishToken.get();
+            token = builtIn == null ? "" : builtIn.trim();
+        }
         FileLog.d("Nocta banner: publish user=" + userId + " token=" + (token.isEmpty() ? "empty" : "present"));
         if (token.isEmpty()) {
             return "no token";
