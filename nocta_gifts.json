@@ -1,5 +1,5 @@
 {
-  "updated": 1797421810364,
+  "updated": 1797427355129,
   "premium": [
     8028880492
   ],
@@ -129,6 +129,17 @@
         "attr": "original",
         "from": 7303820395,
         "ts": 1797421806285
+      }
+    ],
+    "7004840508": [
+      {
+        "kind": "electric_skull",
+        "backdrop": "midnight",
+        "pattern": "plain",
+        "model": "classic",
+        "attr": "original",
+        "from": 8028880492,
+        "ts": 1797427352726
       }
     ]
   },
