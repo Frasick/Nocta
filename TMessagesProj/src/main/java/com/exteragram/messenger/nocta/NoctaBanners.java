@@ -8,7 +8,6 @@ import android.net.Uri;
 
 import com.exteragram.messenger.ExteraConfig;
 
-import org.json.JSONArray;
 import org.json.JSONObject;
 import org.telegram.messenger.AndroidUtilities;
 import org.telegram.messenger.ApplicationLoader;
@@ -22,18 +21,14 @@ import java.io.InputStream;
 import java.io.OutputStream;
 import java.net.HttpURLConnection;
 import java.net.URL;
-import java.util.ArrayList;
-import java.util.Collections;
-import java.util.Comparator;
-import java.util.List;
 
 /**
  * Nocta profile banners.
  *
- * The picture is compressed on the phone and published by its owner into
- * nocta_banners.json in the repository, so every Nocta install can download it
- * and show the same banner on that person's profile. People without a GitHub
- * token can still set a banner for themselves; it just stays on their device.
+ * Every banner is its own picture in the repository (nocta-banners/&lt;id&gt;.jpg).
+ * The owner of a banner compresses it on the phone and publishes it with the GitHub
+ * token from the Nocta settings; every Nocta install then downloads the same file
+ * when that profile is opened. Without a token the banner stays on the device.
  */
 public final class NoctaBanners {
 
@@ -41,30 +36,24 @@ public final class NoctaBanners {
         void done(String error);
     }
 
-    private static final String FILE_NAME = "nocta_banners.json";
+    private static final String FOLDER = "nocta-banners";
     private static final String REPO = "Frasick/Nocta";
     private static final String[] MIRRORS = {
-            "https://cdn.jsdelivr.net/gh/Frasick/Nocta@main/" + FILE_NAME,
-            "https://fastly.jsdelivr.net/gh/Frasick/Nocta@main/" + FILE_NAME,
-            "https://gcore.jsdelivr.net/gh/Frasick/Nocta@main/" + FILE_NAME,
-            "https://raw.githack.com/Frasick/Nocta/main/" + FILE_NAME,
-            "https://ghproxy.net/https://raw.githubusercontent.com/Frasick/Nocta/main/" + FILE_NAME,
-            "https://gh-proxy.com/https://raw.githubusercontent.com/Frasick/Nocta/main/" + FILE_NAME,
-            "https://raw.githubusercontent.com/Frasick/Nocta/main/" + FILE_NAME
+            "https://cdn.jsdelivr.net/gh/Frasick/Nocta@main/" + FOLDER + "/",
+            "https://fastly.jsdelivr.net/gh/Frasick/Nocta@main/" + FOLDER + "/",
+            "https://gcore.jsdelivr.net/gh/Frasick/Nocta@main/" + FOLDER + "/",
+            "https://raw.githack.com/Frasick/Nocta/main/" + FOLDER + "/",
+            "https://ghproxy.net/https://raw.githubusercontent.com/Frasick/Nocta/main/" + FOLDER + "/",
+            "https://gh-proxy.com/https://raw.githubusercontent.com/Frasick/Nocta/main/" + FOLDER + "/",
+            "https://raw.githubusercontent.com/Frasick/Nocta/main/" + FOLDER + "/"
     };
-    private static final String[] PURGES = {
-            "https://purge.jsdelivr.net/gh/Frasick/Nocta@main/" + FILE_NAME
-    };
-    private static final String API_BASE = "https://api.github.com/repos/" + REPO + "/contents/";
+    private static final String API_BASE = "https://api.github.com/repos/" + REPO + "/contents/" + FOLDER + "/";
     private static final String META_PREFS = "nocta_banner_meta";
 
-    private static final long REFRESH_MS = 5 * 60_000L;
+    private static final long REFRESH_MS = 10 * 60_000L;
     private static final int MAX_WIDTH = 720;
+    private static final int MAX_HEIGHT = 520;
     private static final int QUALITY = 62;
-    private static final int MAX_USERS = 6;
-
-    private static long lastRefreshAt;
-    private static boolean refreshing;
 
     private NoctaBanners() {
     }
@@ -101,7 +90,7 @@ public final class NoctaBanners {
         }
     }
 
-    /** Saves a picked picture for the user and publishes it when a token is present. */
+    /** Saves a picked picture and publishes it when a GitHub token is configured. */
     public static void setFromUri(final long userId, final Uri uri, final Callback callback) {
         if (userId <= 0 || uri == null) {
             if (callback != null) {
@@ -116,11 +105,11 @@ public final class NoctaBanners {
                 if (bitmap == null) {
                     error = "image";
                 } else {
-                    final File out = fileFor(userId);
-                    final FileOutputStream fos = new FileOutputStream(out);
+                    final FileOutputStream fos = new FileOutputStream(fileFor(userId));
                     bitmap.compress(Bitmap.CompressFormat.JPEG, QUALITY, fos);
                     fos.close();
                     bitmap.recycle();
+                    meta().edit().putLong("check_" + userId, System.currentTimeMillis()).apply();
                 }
             } catch (Throwable e) {
                 FileLog.e(e);
@@ -148,11 +137,12 @@ public final class NoctaBanners {
             in.close();
         }
         final int width = bounds.outWidth;
-        if (width <= 0) {
+        final int height = bounds.outHeight;
+        if (width <= 0 || height <= 0) {
             return null;
         }
         int sample = 1;
-        while (width / (sample * 2) >= MAX_WIDTH) {
+        while (width / (sample * 2) >= MAX_WIDTH || height / (sample * 2) >= MAX_HEIGHT) {
             sample *= 2;
         }
         BitmapFactory.Options options = new BitmapFactory.Options();
@@ -162,9 +152,19 @@ public final class NoctaBanners {
         if (in != null) {
             in.close();
         }
-        if (bitmap != null && bitmap.getWidth() > MAX_WIDTH) {
-            final int newWidth = MAX_WIDTH;
-            final int newHeight = Math.max(1, (int) ((long) bitmap.getHeight() * newWidth / bitmap.getWidth()));
+        if (bitmap == null) {
+            return null;
+        }
+        float scale = 1f;
+        if (bitmap.getWidth() > MAX_WIDTH) {
+            scale = (float) MAX_WIDTH / bitmap.getWidth();
+        }
+        if (bitmap.getHeight() * scale > MAX_HEIGHT) {
+            scale = (float) MAX_HEIGHT / bitmap.getHeight();
+        }
+        if (scale < 1f) {
+            final int newWidth = Math.max(1, Math.round(bitmap.getWidth() * scale));
+            final int newHeight = Math.max(1, Math.round(bitmap.getHeight() * scale));
             final Bitmap scaled = Bitmap.createScaledBitmap(bitmap, newWidth, newHeight, true);
             if (scaled != bitmap) {
                 bitmap.recycle();
@@ -181,73 +181,33 @@ public final class NoctaBanners {
             return "no token";
         }
         try {
-            final String url = API_BASE + FILE_NAME;
-            final String meta = read(url + "?ref=main&_=" + System.currentTimeMillis(), token);
-            JSONObject root = new JSONObject();
-            String sha = null;
-            if (meta != null && meta.indexOf('{') >= 0) {
-                final JSONObject object = new JSONObject(meta);
-                sha = object.optString("sha", "");
-                final String content = object.optString("content", "");
-                if (!content.isEmpty()) {
-                    final byte[] bytes = android.util.Base64.decode(content, android.util.Base64.DEFAULT);
-                    final String decoded = new String(bytes, "UTF-8");
-                    if (!decoded.trim().isEmpty()) {
-                        root = new JSONObject(decoded);
-                    }
-                }
-            }
-            final String data = fileBase64(fileFor(userId));
-            if (data == null) {
+            final byte[] bytes = readFile(fileFor(userId));
+            if (bytes == null) {
                 return "io";
             }
-            final long now = System.currentTimeMillis();
-            final List<JSONObject> list = new ArrayList<>();
-            final JSONArray banners = root.optJSONArray("banners");
-            if (banners != null) {
-                for (int a = 0; a < banners.length(); a++) {
-                    final JSONObject object = banners.optJSONObject(a);
-                    if (object == null) {
-                        continue;
-                    }
-                    final long id = object.optLong("id", 0);
-                    if (id <= 0 || id == userId || object.optString("data", "").isEmpty()) {
-                        continue;
-                    }
-                    list.add(object);
+            final String path = FOLDER + "/" + userId + ".jpg";
+            final String url = "https://api.github.com/repos/" + REPO + "/contents/" + path;
+            String sha = null;
+            final String meta = read(url + "?ref=main&_=" + System.currentTimeMillis(), token);
+            if (meta != null && meta.indexOf('{') >= 0) {
+                final JSONObject object = new JSONObject(meta);
+                final String value = object.optString("sha", "");
+                if (!value.isEmpty()) {
+                    sha = value;
                 }
             }
-            final JSONObject self = new JSONObject();
-            self.put("id", userId);
-            self.put("updated", now);
-            self.put("data", data);
-            list.add(self);
-            Collections.sort(list, new Comparator<JSONObject>() {
-                @Override
-                public int compare(JSONObject first, JSONObject second) {
-                    return Long.compare(second.optLong("updated", 0), first.optLong("updated", 0));
-                }
-            });
-            final JSONArray next = new JSONArray();
-            for (int a = 0; a < list.size() && a < MAX_USERS; a++) {
-                next.put(list.get(a));
-            }
-            root.put("updated", now);
-            root.put("banners", next);
             final JSONObject body = new JSONObject();
-            body.put("message", "nocta: banner");
+            body.put("message", "nocta: banner " + userId);
             body.put("branch", "main");
-            body.put("content", android.util.Base64.encodeToString(root.toString().getBytes("UTF-8"), android.util.Base64.NO_WRAP));
-            if (sha != null && !sha.isEmpty()) {
+            body.put("content", android.util.Base64.encodeToString(bytes, android.util.Base64.NO_WRAP));
+            if (sha != null) {
                 body.put("sha", sha);
             }
             final int code = put(url, token, body.toString());
             if (code < 200 || code >= 300) {
                 return "http " + code;
             }
-            for (String purge : PURGES) {
-                read(purge, null);
-            }
+            read("https://purge.jsdelivr.net/gh/Frasick/Nocta@main/" + path, null);
             NoctaProxy.pingUpdated("banners");
             return null;
         } catch (Throwable e) {
@@ -256,127 +216,80 @@ public final class NoctaBanners {
         }
     }
 
-    /** Downloads the shared banner file; the callback always runs on the UI thread. */
-    public static void refreshRemote(boolean force, final Runnable onDone) {
+    /** Downloads the shared picture of this user; onDone always runs on the UI thread. */
+    public static void refreshFor(final long userId, boolean force, final Runnable onDone) {
+        if (userId <= 0) {
+            if (onDone != null) {
+                AndroidUtilities.runOnUIThread(onDone);
+            }
+            return;
+        }
+        final SharedPreferences prefs = meta();
+        final String key = "check_" + userId;
         final long now = System.currentTimeMillis();
-        if (!force && now - lastRefreshAt < REFRESH_MS) {
+        if (!force && now - prefs.getLong(key, 0) < REFRESH_MS) {
             if (onDone != null) {
                 AndroidUtilities.runOnUIThread(onDone);
             }
             return;
         }
-        if (refreshing) {
-            if (onDone != null) {
-                AndroidUtilities.runOnUIThread(onDone);
-            }
-            return;
-        }
-        refreshing = true;
-        lastRefreshAt = now;
+        prefs.edit().putLong(key, now).apply();
         Utilities.globalQueue.postRunnable(() -> {
             try {
-                final List<String> bodies = Collections.synchronizedList(new ArrayList<String>());
-                final List<Thread> threads = new ArrayList<>();
-                for (String mirror : MIRRORS) {
-                    final String url = mirror + (mirror.indexOf('?') >= 0 ? "&" : "?") + "_=" + System.currentTimeMillis();
-                    final Thread thread = new Thread(() -> {
-                        final String text = read(url, null);
-                        if (text != null && text.indexOf('{') >= 0) {
-                            bodies.add(text);
-                        }
-                    });
-                    threads.add(thread);
-                    thread.start();
-                }
-                final long deadline = System.currentTimeMillis() + 8000;
-                for (Thread thread : threads) {
-                    final long left = deadline - System.currentTimeMillis();
-                    if (left <= 0) {
-                        break;
-                    }
-                    try {
-                        thread.join(left);
-                    } catch (InterruptedException ignore) {
-                    }
-                }
-                String best = null;
-                long bestUpdated = -1;
-                int bestCount = -1;
-                for (String text : bodies) {
-                    try {
-                        final JSONObject object = new JSONObject(text);
-                        final JSONArray banners = object.optJSONArray("banners");
-                        final int count = banners == null ? 0 : banners.length();
-                        final long updated = object.optLong("updated", 0);
-                        if (best == null || updated > bestUpdated || (updated == bestUpdated && count > bestCount)) {
-                            best = text;
-                            bestUpdated = updated;
-                            bestCount = count;
-                        }
-                    } catch (Throwable ignore) {
-                    }
-                }
-                if (best != null) {
-                    apply(best);
+                final byte[] bytes = download(userId);
+                if (bytes != null && bytes.length >= 64) {
+                    final FileOutputStream fos = new FileOutputStream(fileFor(userId));
+                    fos.write(bytes);
+                    fos.close();
                 }
             } catch (Throwable e) {
                 FileLog.e(e);
             }
-            refreshing = false;
             if (onDone != null) {
                 AndroidUtilities.runOnUIThread(onDone);
             }
         });
     }
 
-    private static void apply(String body) {
-        try {
-            final JSONObject root = new JSONObject(body);
-            final JSONArray banners = root.optJSONArray("banners");
-            if (banners == null) {
-                return;
-            }
-            final SharedPreferences prefs = meta();
-            final SharedPreferences.Editor editor = prefs.edit();
-            for (int a = 0; a < banners.length(); a++) {
-                final JSONObject object = banners.optJSONObject(a);
-                if (object == null) {
+    private static byte[] download(long userId) {
+        for (String mirror : MIRRORS) {
+            HttpURLConnection connection = null;
+            try {
+                final String url = mirror + userId + ".jpg?_=" + System.currentTimeMillis();
+                connection = (HttpURLConnection) new URL(url).openConnection();
+                connection.setConnectTimeout(6000);
+                connection.setReadTimeout(9000);
+                connection.setRequestProperty("User-Agent", "Nocta");
+                if (connection.getResponseCode() != 200) {
                     continue;
                 }
-                final long id = object.optLong("id", 0);
-                final long updated = object.optLong("updated", 0);
-                final String data = object.optString("data", "");
-                if (id <= 0 || data.isEmpty()) {
-                    continue;
+                final InputStream in = connection.getInputStream();
+                final ByteArrayOutputStream out = new ByteArrayOutputStream();
+                final byte[] buffer = new byte[8192];
+                int read;
+                while ((read = in.read(buffer)) != -1) {
+                    out.write(buffer, 0, read);
                 }
-                if (updated <= prefs.getLong(String.valueOf(id), 0)) {
-                    continue;
+                in.close();
+                final byte[] bytes = out.toByteArray();
+                if (bytes.length >= 64) {
+                    return bytes;
                 }
-                try {
-                    final byte[] bytes = android.util.Base64.decode(data, android.util.Base64.DEFAULT);
-                    if (bytes.length < 64) {
-                        continue;
-                    }
-                    final File out = fileFor(id);
-                    final FileOutputStream fos = new FileOutputStream(out);
-                    fos.write(bytes);
-                    fos.close();
-                    editor.putLong(String.valueOf(id), updated);
-                } catch (Throwable e) {
-                    FileLog.e(e);
+            } catch (Throwable ignore) {
+            } finally {
+                if (connection != null) {
+                    connection.disconnect();
                 }
             }
-            editor.apply();
-        } catch (Throwable e) {
-            FileLog.e(e);
         }
+        return null;
     }
 
     private static SharedPreferences meta() {
         return ApplicationLoader.applicationContext.getSharedPreferences(META_PREFS, Context.MODE_PRIVATE);
     }
 
-    private static String fileBase64(File file) {
+    private static byte[] readFile(File file) {
         try {
             if (!file.exists() || file.length() < 64) {
                 return null;
@@ -389,7 +302,7 @@ public final class NoctaBanners {
                 out.write(buffer, 0, read);
             }
             in.close();
-            return android.util.Base64.encodeToString(out.toByteArray(), android.util.Base64.NO_WRAP);
+            return out.toByteArray();
         } catch (Throwable e) {
             FileLog.e(e);
             return null;
