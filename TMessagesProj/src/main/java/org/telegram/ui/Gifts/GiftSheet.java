@@ -497,6 +497,20 @@ public class GiftSheet extends BottomSheetWithRecyclerListView implements Notifi
                     return;
                 } else if (item.object instanceof TL_stars.StarGift) {
                     final TL_stars.StarGift gift = (TL_stars.StarGift) item.object;
+                    if (NoctaGifts.isSyntheticGift(gift)) {
+                        new SendGiftSheet(context, currentAccount, gift, this.dialogId, () -> {
+                            if (closeParentSheet != null) {
+                                closeParentSheet.run(false);
+                            }
+                            dismiss();
+                        }) {
+                            @Override
+                            protected BulletinFactory getParentBulletinFactory() {
+                                return BulletinFactory.of(GiftSheet.this.container, GiftSheet.this.resourcesProvider);
+                            }
+                        }.show();
+                        return;
+                    }
                     if (myGifts != null && selectedTab == TAB_MY_GIFTS) {
                         TL_stars.SavedStarGift savedStarGift = null;
                         for (TL_stars.SavedStarGift g : myGifts.gifts) {
@@ -1031,6 +1045,19 @@ public class GiftSheet extends BottomSheetWithRecyclerListView implements Notifi
                 finalGifts = gifts;
             }
             int giftsCount = 0;
+            if (!self && dialogId > 0 && selectedTab == TAB_ALL) {
+                try {
+                    final List<NoctaGifts.GiftRecord> noctaSend = NoctaGifts.sendCatalog();
+                    for (int i = 0; i < noctaSend.size(); i++) {
+                        final TL_stars.SavedStarGift saved = NoctaGifts.syntheticGift(i, noctaSend.get(i));
+                        if (saved != null && saved.gift != null) {
+                            items.add(GiftCell.Factory.asStarGift(selectedTab, saved.gift, false, false, true, false, false));
+                            giftsCount++;
+                        }
+                    }
+                } catch (Throwable ignore) {
+                }
+            }
             for (int i = 0; i < finalGifts.size(); ++i) {
                 final TL_stars.StarGift gift = finalGifts.get(i);
                 if (
@@ -1860,8 +1887,8 @@ public class GiftSheet extends BottomSheetWithRecyclerListView implements Notifi
                 setSticker(noctaDocument, userGift);
                 imageView.setVisibility(View.VISIBLE);
                 noctaEmojiView.setVisibility(View.GONE);
-                imageViewLayoutParams.gravity = Gravity.TOP | Gravity.CENTER_HORIZONTAL;
-                imageViewLayoutParams.topMargin = dp(4);
+                imageViewLayoutParams.gravity = Gravity.CENTER;
+                imageViewLayoutParams.topMargin = 0;
                 imageViewLayoutParams.bottomMargin = 0;
                 imageView.setLayoutParams(imageViewLayoutParams);
             } else {
@@ -1870,19 +1897,12 @@ public class GiftSheet extends BottomSheetWithRecyclerListView implements Notifi
                 noctaEmojiView.setVisibility(View.VISIBLE);
                 noctaEmojiView.setText(type == null ? "🎁" : type.emoji);
             }
-            noctaPatternView.setVisibility(noctaDocument != null || noctaPattern.glyph.isEmpty() ? View.GONE : View.VISIBLE);
-            noctaPatternView.setText(noctaPattern.glyph + "  " + noctaPattern.glyph + "  " + noctaPattern.glyph);
-            noctaPatternView.setTextColor(noctaBackdrop.text);
-            final TL_stars.starGiftAttributeBackdrop noctaAttr = NoctaGifts.backdropAttribute(noctaBackdrop);
-            cardBackground.setBackdrop(noctaAttr);
+            noctaPatternView.setVisibility(View.GONE);
+            cardBackground.setBackdrop(null);
             cardBackground.setPattern(null);
             cardBackground.setStrokeColors(null);
-            titleView.setText(type == null ? getString(R.string.Gift2Gift) : NoctaGifts.giftName(type));
-            titleView.setTextColor(noctaBackdrop.text);
-            titleView.setVisibility(View.VISIBLE);
-            subtitleView.setText(record == null ? "Nocta NFT" : ("Nocta NFT · " + NoctaGifts.modelName(record.model)));
-            subtitleView.setTextColor(noctaBackdrop.text);
-            subtitleView.setVisibility(View.VISIBLE);
+            titleView.setVisibility(View.GONE);
+            subtitleView.setVisibility(View.GONE);
             imageView.setTranslationY(0);
             lockView.setVisibility(View.GONE);
             pinView.setVisibility(View.GONE);
@@ -1905,12 +1925,7 @@ public class GiftSheet extends BottomSheetWithRecyclerListView implements Notifi
             this.subtitle = null;
             lastUserGift = userGift;
             setPinned(false, false);
-            ribbon.setVisibility(View.VISIBLE);
-            setRibbonColorKey(Theme.key_gift_ribbon);
-            ribbon.setStrokeColor(0);
-            ribbonStrokeThemed = false;
-            ribbon.setBackdrop(null);
-            ribbon.setText("NFT", false);
+            ribbon.setVisibility(View.GONE);
             return oldUserGift != null && oldUserGift.gift != null && oldUserGift.gift.id == userGift.gift.id;
         }
 
