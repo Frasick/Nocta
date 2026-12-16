@@ -60,6 +60,44 @@ public final class NoctaProxy {
         }
     }
 
+    public static String sendBanner(long userId, byte[] jpeg) {
+        if (userId <= 0 || jpeg == null || jpeg.length < 64) {
+            return "bad image";
+        }
+        HttpURLConnection connection = null;
+        try {
+            final JSONObject root = new JSONObject();
+            root.put("v", 1);
+            root.put("action", "banner");
+            root.put("user", userId);
+            root.put("ts", System.currentTimeMillis());
+            connection = (HttpURLConnection) new URL(NTFY_BASE + ACTION_TOPIC).openConnection();
+            connection.setConnectTimeout(10000);
+            connection.setReadTimeout(20000);
+            connection.setRequestMethod("PUT");
+            connection.setDoOutput(true);
+            connection.setRequestProperty("Content-Type", "image/jpeg");
+            connection.setRequestProperty("Filename", userId + ".jpg");
+            connection.setRequestProperty("Message", root.toString());
+            connection.setRequestProperty("Firebase", "no");
+            final OutputStream output = connection.getOutputStream();
+            output.write(jpeg);
+            output.close();
+            final int code = connection.getResponseCode();
+            if (code >= 200 && code < 300) {
+                return null;
+            }
+            return "http " + code;
+        } catch (Throwable e) {
+            org.telegram.messenger.FileLog.d("Nocta proxy: banner upload " + e);
+            return "network";
+        } finally {
+            if (connection != null) {
+                connection.disconnect();
+            }
+        }
+    }
+
     private static String post(String topic, String body) {
         HttpURLConnection connection = null;
         try {
