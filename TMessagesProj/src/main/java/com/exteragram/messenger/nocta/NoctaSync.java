@@ -10,6 +10,7 @@
 package com.exteragram.messenger.nocta;
 
 import org.telegram.messenger.FileLog;
+import org.telegram.messenger.UserConfig;
 
 import java.io.BufferedReader;
 import java.io.InputStreamReader;
