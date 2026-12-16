@@ -29,6 +29,7 @@ import androidx.interpolator.view.animation.FastOutSlowInInterpolator;
 
 import com.exteragram.messenger.ExteraConfig;
 import com.exteragram.messenger.speech.VoiceRecognitionController;
+import com.exteragram.messenger.speech.ui.RecognitionModelDialogs;
 import com.exteragram.messenger.speech.utils.MediaLoader;
 import com.exteragram.messenger.utils.chats.ChatUtils;
 import org.telegram.messenger.AccountInstance;
@@ -47,7 +48,9 @@ import org.telegram.messenger.Utilities;
 import org.telegram.tgnet.ConnectionsManager;
 import org.telegram.tgnet.RequestDelegate;
 import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.ActionBar.BaseFragment;
 import org.telegram.ui.ActionBar.Theme;
+import org.telegram.ui.LaunchActivity;
 import org.telegram.ui.Cells.ChatMessageCell;
 
 import java.util.ArrayList;
@@ -768,7 +771,7 @@ public class TranscribeButton {
                     }
                 };
 
-                if (VoiceRecognitionController.isCustomRecognitionEnabled() && !UserConfig.getInstance(UserConfig.selectedAccount).isPremium()) {
+                if (VoiceRecognitionController.isCustomRecognitionEnabled()) {
                     MediaLoader.loadFiles(AccountInstance.getInstance(account), new ArrayList<>() {{
                         add(messageObject);
                     }}, count -> transcribeLocally(messageObject, requestDelegate));
@@ -791,13 +794,11 @@ public class TranscribeButton {
     private static void transcribeLocally(MessageObject messageObject, RequestDelegate onComplete) {
         var mediaPath = ChatUtils.getInstance().getPathToMessage(messageObject);
         if (TextUtils.isEmpty(mediaPath)) {
-            var err = new TLRPC.TL_error();
-            err.text = "RECOGNIZE_FAILED";
-            onComplete.run(null, err);
+            failLocalTranscription(onComplete, "RECOGNIZE_FAILED");
             return;
         }
 
-        int account = messageObject.currentAccount;
+        final int account = messageObject.currentAccount;
         TLRPC.InputPeer peer = MessagesController.getInstance(account).getInputPeer(messageObject.messageOwner.peer_id);
         long dialogId = DialogObject.getPeerDialogId(peer);
         int messageId = messageObject.messageOwner.id;
@@ -806,41 +807,73 @@ public class TranscribeButton {
         var key = recognitionController.key(dialogId, messageId);
         var hashCode = Long.valueOf(key.hashCode());
 
-        recognitionController.startRecognition(key, ExteraConfig.getRecognitionLanguage(), mediaPath, "vosk", new VoiceRecognitionController.RecognitionCallback() {
+        recognitionController.startRecognition(key, VoiceRecognitionController.getRecognitionLanguage(), mediaPath, "vosk", new VoiceRecognitionController.RecognitionCallback() {
             @Override
             public void onChunk(String text) {
-                var res = new TLRPC.TL_messages_transcribedAudio();
-                res.text = text;
-                res.pending = true;
-                res.transcription_id = hashCode;
-                onComplete.run(res, null);
+                AndroidUtilities.runOnUIThread(() -> {
+                    var res = new TLRPC.TL_messages_transcribedAudio();
+                    res.text = text;
+                    res.pending = true;
+                    res.transcription_id = hashCode;
+                    onComplete.run(res, null);
+                });
             }
 
             @Override
             public void onCompleted(String finalText) {
-                var res = new TLRPC.TL_messages_transcribedAudio();
-                res.text = finalText;
-                res.pending = false;
-                res.transcription_id = hashCode;
-                onComplete.run(res, null);
+                AndroidUtilities.runOnUIThread(() -> {
+                    var res = new TLRPC.TL_messages_transcribedAudio();
+                    res.text = finalText;
+                    res.pending = false;
+                    res.transcription_id = hashCode;
+                    onComplete.run(res, null);
+                });
             }
 
             @Override
             public void onError(Exception e) {
-                var err = new TLRPC.TL_error();
-                err.text = "RECOGNIZE_FAILED";
-                onComplete.run(null, err);
+                failLocalTranscription(onComplete, "RECOGNIZE_FAILED");
             }
 
             @Override
             public void onLanguageNotDownloaded(String language) {
-
+                AndroidUtilities.runOnUIThread(() -> {
+                    BaseFragment fragment = LaunchActivity.getLastFragment();
+                    if (fragment == null || fragment.getContext() == null) {
+                        failLocalTranscription(onComplete, "RECOGNIZE_FAILED");
+                        return;
+                    }
+                    VoiceRecognitionController.RecognitionModel model = null;
+                    for (VoiceRecognitionController.RecognitionModel available : recognitionController.listAvailableModels("vosk")) {
+                        if (available.getLanguage().equals(language)) {
+                            model = available;
+                            break;
+                        }
+                    }
+                    if (model == null) {
+                        failLocalTranscription(onComplete, "RECOGNIZE_FAILED");
+                        return;
+                    }
+                    RecognitionModelDialogs.showDownloadDialog(fragment, language, model, () -> {
+                        MediaLoader.loadFiles(AccountInstance.getInstance(account), new ArrayList<>() {{
+                            add(messageObject);
+                        }}, count -> transcribeLocally(messageObject, onComplete));
+                    }, () -> failLocalTranscription(onComplete, "RECOGNIZE_CANCELLED"));
+                });
             }
 
             @Override
             public void onLanguageNotSupported(String language) {
-
+                failLocalTranscription(onComplete, "RECOGNIZE_FAILED");
             }
+        });
+    }
+
+    private static void failLocalTranscription(RequestDelegate onComplete, String errorText) {
+        AndroidUtilities.runOnUIThread(() -> {
+            var err = new TLRPC.TL_error();
+            err.text = errorText;
+            onComplete.run(null, err);
         });
     }
 
