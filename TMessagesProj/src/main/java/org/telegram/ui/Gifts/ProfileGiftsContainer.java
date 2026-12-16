@@ -752,7 +752,7 @@ public class ProfileGiftsContainer extends FrameLayout implements NotificationCe
                 if (NoctaGifts.isSyntheticGift(userGift)) {
                     if (reordering) return;
                     final NoctaGifts.GiftRecord record = NoctaGifts.syntheticRecord(userGift);
-                    final String title = record == null ? "Nocta NFT" : NoctaGifts.describe(record);
+                    final String title = record == null ? getString(R.string.Gift2Gift) : NoctaGifts.describe(record);
                     final String details = NoctaGifts.detailsText(record);
                     BulletinFactory.of(parent.fragment)
                             .createSimpleBulletin(R.raw.info, title + "\n" + details)
