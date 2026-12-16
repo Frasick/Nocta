@@ -44,6 +44,7 @@ import android.graphics.Bitmap;
 import android.graphics.Canvas;
 import android.graphics.Color;
 import android.graphics.ColorFilter;
+import android.graphics.LinearGradient;
 import android.graphics.Matrix;
 import android.graphics.Paint;
 import android.graphics.Path;
@@ -51,6 +52,7 @@ import android.graphics.PixelFormat;
 import android.graphics.Point;
 import android.graphics.PorterDuff;
 import android.graphics.PorterDuffColorFilter;
+import android.graphics.PorterDuffXfermode;
 import android.graphics.RadialGradient;
 import android.graphics.Rect;
 import android.graphics.RectF;
@@ -483,7 +485,10 @@ public class ProfileActivity extends BaseFragment implements NotificationCenter.
     private ProfileGooeyView avatarGooey;
     private ProfileStoriesView storyView;
     public ProfileGiftsView giftsView;
-    private ImageView noctaBannerView;
+    private Bitmap noctaBannerBitmap;
+    private Paint noctaBannerPaint;
+    private Paint noctaBannerMaskPaint;
+    private int noctaBannerShaderHeight = -1;
     private TextView noctaBannerButton;
     private static final int NOCTA_BANNER_REQUEST = 5193;
 
@@ -1495,6 +1500,20 @@ public class ProfileActivity extends BaseFragment implements NotificationCenter.
                 if (progressToGradient > 0) {
                     backgroundPaint.setAlpha((int) (0xFF * progressToGradient));
                     canvas.drawRect(0, 0, getMeasuredWidth(), y1, backgroundPaint);
+                }
+                // Nocta: banner lives only in the avatar/header area and fades into the theme.
+                final int noctaActionsExtra = getActionsExtraHeight();
+                float noctaAvatarExtra = extraHeight - noctaActionsExtra;
+                if (noctaAvatarExtra < 0f) {
+                    noctaAvatarExtra = 0f;
+                }
+                final float noctaMaxExtra = getHeaderOnlyExtraHeight();
+                if (noctaAvatarExtra > noctaMaxExtra) {
+                    noctaAvatarExtra = noctaMaxExtra;
+                }
+                final int noctaBannerBottom = (int) ((height + noctaAvatarExtra) * (1.0f - mediaHeaderAnimationProgress));
+                if (noctaBannerBottom > 0) {
+                    drawNoctaBanner(canvas, Math.min(noctaBannerBottom, y1));
                 }
                 if (hasEmoji && !capturing) {
                     final float loadedScale = emojiLoadedT.set(isEmojiLoaded());
@@ -6072,11 +6091,7 @@ public class ProfileActivity extends BaseFragment implements NotificationCenter.
         giftsView = new ProfileGiftsView(context, currentAccount, getDialogId(), avatarContainer, avatarImage, resourcesProvider);
         avatarContainer2.addView(giftsView, 0, LayoutHelper.createFrame(LayoutHelper.MATCH_PARENT, LayoutHelper.MATCH_PARENT));
 
-        // Nocta: the banner is drawn behind the avatar, the name and the action cards.
-        noctaBannerView = new ImageView(context);
-        noctaBannerView.setScaleType(ImageView.ScaleType.CENTER_CROP);
-        avatarContainer2.addView(noctaBannerView, 0, LayoutHelper.createFrame(LayoutHelper.MATCH_PARENT, 240, Gravity.TOP));
-
+        // Nocta: the banner is drawn by TopView inside the avatar header and fades into the theme.
         updateNoctaBanner();
         updateProfileData(true);
 
@@ -14007,17 +14022,66 @@ public class ProfileActivity extends BaseFragment implements NotificationCenter.
     }
 
     private void updateNoctaBanner() {
-        if (noctaBannerView == null) {
+        noctaBannerBitmap = NoctaBanners.load(getDialogId());
+        noctaBannerShaderHeight = -1;
+        if (topView != null) {
+            topView.invalidate();
+        }
+        if (avatarContainer2 != null) {
+            avatarContainer2.invalidate();
+        }
+    }
+
+    /**
+     * Draws the profile banner inside the header, clipped to the avatar area.
+     * The bottom half fades to transparent, so the Telegram theme shows through
+     * smoothly instead of ending with a hard edge.
+     */
+    private void drawNoctaBanner(Canvas canvas, int bottomY) {
+        final Bitmap bitmap = noctaBannerBitmap;
+        if (canvas == null || bitmap == null || bitmap.isRecycled() || bottomY <= 0) {
             return;
         }
-        final Bitmap bitmap = NoctaBanners.load(getDialogId());
-        noctaBannerView.setImageBitmap(bitmap);
-        noctaBannerView.setVisibility(bitmap != null ? View.VISIBLE : View.GONE);
-        if (bitmap != null) {
-            final FrameLayout.LayoutParams lp = new FrameLayout.LayoutParams(
-                    LayoutHelper.MATCH_PARENT, Math.max(dp(200), getHeaderExtraHeight()));
-            lp.gravity = Gravity.TOP;
-            noctaBannerView.setLayoutParams(lp);
+        final int width = getMeasuredWidth();
+        final int bw = bitmap.getWidth();
+        final int bh = bitmap.getHeight();
+        if (width <= 0 || bw <= 0 || bh <= 0) {
+            return;
+        }
+        final float height = Math.min(bottomY, getMeasuredHeight());
+        if (height <= 0f) {
+            return;
+        }
+        final float scale = Math.max(width / (float) bw, height / (float) bh);
+        final float dx = (width - bw * scale) * 0.5f;
+        final float dy = (height - bh * scale) * 0.5f;
+        if (noctaBannerPaint == null) {
+            noctaBannerPaint = new Paint(Paint.ANTI_ALIAS_FLAG | Paint.FILTER_BITMAP_FLAG);
+            noctaBannerMaskPaint = new Paint(Paint.ANTI_ALIAS_FLAG);
+        }
+        final int save = canvas.save();
+        try {
+            canvas.clipRect(0f, 0f, width, height);
+            final int layer = canvas.saveLayer(0f, 0f, width, height, null);
+            final int inner = canvas.save();
+            canvas.translate(dx, dy);
+            canvas.scale(scale, scale);
+            canvas.drawBitmap(bitmap, 0f, 0f, noctaBannerPaint);
+            canvas.restoreToCount(inner);
+            final float fadeStart = height * 0.55f;
+            if (noctaBannerShaderHeight != bottomY) {
+                noctaBannerShaderHeight = bottomY;
+                noctaBannerMaskPaint.setShader(new LinearGradient(
+                        0f, fadeStart, 0f, height,
+                        Color.argb(255, 255, 255, 255),
+                        Color.argb(0, 255, 255, 255),
+                        Shader.TileMode.CLAMP));
+                noctaBannerMaskPaint.setXfermode(new PorterDuffXfermode(PorterDuff.Mode.DST_IN));
+            }
+            canvas.drawRect(0f, fadeStart, width, height, noctaBannerMaskPaint);
+            canvas.restoreToCount(layer);
+        } finally {
+            canvas.restoreToCount(save);
         }
     }
 
@@ -14032,9 +14096,6 @@ public class ProfileActivity extends BaseFragment implements NotificationCenter.
         }
         if (requestCode == NOCTA_BANNER_REQUEST && resultCode == android.app.Activity.RESULT_OK && data != null && data.getData() != null) {
             NoctaBanners.setFromUri(getDialogId(), data.getData(), error -> {
-                if (noctaBannerView == null) {
-                    return;
-                }
                 updateNoctaBanner();
                 if ("no token".equals(error)) {
                     BulletinFactory.of(this).createSimpleBulletin(R.raw.info, LocaleController.getString(R.string.NoctaBannerLocal)).show();

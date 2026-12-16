@@ -60,22 +60,21 @@ public class NoctaBannerPickActivity extends Activity {
                 FileLog.d("Nocta banner: picker activity saved error=" + error);
                 finishWithError(error);
             });
-            finish();
         } else {
             finish();
         }
     }
 
     private void finishWithError(final String error) {
-        if (error != null && !"cancel".equals(error)) {
-            final Intent result = new Intent();
+        final Intent result = new Intent();
+        if (error != null) {
             result.putExtra(EXTRA_ERROR, error);
-            NotificationCenter.getGlobalInstance().postNotificationName(
-                    NotificationCenter.onActivityResultReceived,
-                    DONE_REQUEST_CODE,
-                    RESULT_OK,
-                    result);
         }
+        NotificationCenter.getGlobalInstance().postNotificationName(
+                NotificationCenter.onActivityResultReceived,
+                DONE_REQUEST_CODE,
+                RESULT_OK,
+                result);
         finish();
     }
 
