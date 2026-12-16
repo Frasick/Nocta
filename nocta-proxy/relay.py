@@ -113,7 +113,6 @@ def ping_update():
             method="POST",
             headers={
                 "Content-Type": "application/json",
-                "Cache": "no",
                 "Firebase": "no",
                 "User-Agent": "nocta-proxy",
             },
