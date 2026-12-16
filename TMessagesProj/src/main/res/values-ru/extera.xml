@@ -1106,7 +1106,7 @@
     <string name="MakeDonation">Сделать пожертвование</string>
     <string name="DonateApp">Карта, СБП или криптовалюта</string>
     <string name="DonateAppInfo">Оплатите %1$s картой, по СБП или криптовалютой.</string>
-    <string name="SupportBannerTitle">Поддержите Nocta</string>
+    <string name="SupportBannerTitle">Поддержите Exteragram</string>
     <string name="SupportBannerInfo">Получите номерной значок и другие бонусы.</string>
     <string name="SupportBannerButton">Поддержать</string>
     <string name="SupportBannerBadge">Ваш значок — %1$s.</string>
