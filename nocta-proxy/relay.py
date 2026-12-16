@@ -1,0 +1,273 @@
+#!/usr/bin/env python3
+"""
+Nocta mini proxy relay.
+
+Listens to a random public relay topic and writes gift actions into
+nocta_gifts.json through the GitHub API using the repository token that
+GitHub Actions provides to this workflow. The APK only knows the topic and
+never embeds a GitHub token.
+"""
+import base64
+import json
+import os
+import sys
+import time
+import urllib.error
+import urllib.request
+
+ACTION_TOPIC = "nocta_act_9c4e2a7b1f6d8035b2e7c9a4d1f60835"
+UPDATE_TOPIC = "nocta_upd_4f8b1d6a3e9c7025a1d8f4b6c2e90357"
+REPO = "Frasick/Nocta"
+FILE_NAME = "nocta_gifts.json"
+API_URL = "https://api.github.com/repos/" + REPO + "/contents/" + FILE_NAME
+PURGES = [
+    "https://purge.jsdelivr.net/gh/Frasick/Nocta@main/nocta_gifts.json",
+]
+MAX_GIFTS = 60
+TOKEN = os.environ.get("GH_TOKEN") or os.environ.get("GITHUB_TOKEN") or ""
+
+KINDS = {
+    "plush_pepe", "durovs_cap", "heart_locket", "signet_ring", "swiss_watch",
+    "toy_bear", "bunny_muffin", "nail_bracelet", "diamond_ring", "crystal_ball",
+    "santa_hat", "electric_skull", "skull_flower", "jack_in_the_box", "spiced_wine",
+    "desk_calendar", "jester_hat", "cupid_charm", "kissed_frog", "astral_shard",
+    "hypno_lollipop", "snow_globe", "witch_hat", "mad_pumpkins", "perfume_bottle",
+    "eternal_candle", "berries", "ginger_cookie", "star_notepad", "candy_cane",
+}
+BACKDROPS = {
+    "midnight", "ocean", "sunset", "candy", "forest", "royal",
+    "snow", "ember", "lavender", "gold",
+}
+PATTERNS = {
+    "plain", "stars", "hearts", "ribbon", "confetti", "holo", "dots", "snow",
+}
+MODELS = {"classic", "rare", "epic", "legendary", "golden", "crafted"}
+ATTRS = {"original", "lucky", "signed", "glow", "mythic"}
+
+
+def log(message):
+    print("[nocta-proxy] " + str(message), flush=True)
+
+
+def github_request(method, url, payload=None):
+    headers = {
+        "Authorization": "Bearer " + TOKEN,
+        "Accept": "application/vnd.github+json",
+        "User-Agent": "nocta-proxy",
+        "Content-Type": "application/json",
+    }
+    data = json.dumps(payload).encode("utf-8") if payload is not None else None
+    request = urllib.request.Request(url, data=data, method=method, headers=headers)
+    try:
+        with urllib.request.urlopen(request, timeout=25) as response:
+            return response.status, response.read().decode("utf-8", "replace")
+    except urllib.error.HTTPError as error:
+        return error.code, error.read().decode("utf-8", "replace")
+
+
+def get_state():
+    code, body = github_request("GET", API_URL + "?ref=main&_=" + str(int(time.time() * 1000)))
+    if code != 200:
+        return None, None, "get http " + str(code)
+    try:
+        obj = json.loads(body)
+        sha = obj.get("sha")
+        content = base64.b64decode(obj.get("content", "") or "").decode("utf-8")
+        root = json.loads(content) if content.strip() else {}
+        if not isinstance(root, dict):
+            root = {}
+    except Exception as error:
+        return None, None, "get json " + str(error)
+    if not isinstance(root.get("premium"), list):
+        root["premium"] = []
+    if not isinstance(root.get("owners"), dict):
+        root["owners"] = {}
+    if not isinstance(root.get("stars"), dict):
+        root["stars"] = {}
+    root["updated"] = int(root.get("updated") or 0)
+    return root, sha, None
+
+
+def put_state(root, sha):
+    content = json.dumps(root, ensure_ascii=False, indent=2) + "\n"
+    payload = {
+        "message": "nocta: gifts",
+        "branch": "main",
+        "content": base64.b64encode(content.encode("utf-8")).decode("ascii"),
+    }
+    if sha:
+        payload["sha"] = sha
+    return github_request("PUT", API_URL, payload)
+
+
+def ping_update():
+    body = json.dumps({
+        "event": "updated",
+        "scope": "gifts",
+        "ts": int(time.time() * 1000),
+    }).encode("utf-8")
+    try:
+        request = urllib.request.Request(
+            "https://ntfy.sh/" + UPDATE_TOPIC,
+            data=body,
+            method="POST",
+            headers={
+                "Content-Type": "application/json",
+                "Cache": "no",
+                "Firebase": "no",
+                "User-Agent": "nocta-proxy",
+            },
+        )
+        with urllib.request.urlopen(request, timeout=12) as response:
+            response.read()
+    except Exception as error:
+        log("ping failed: " + str(error))
+
+
+def normalize_gift(raw, from_id):
+    if not isinstance(raw, dict):
+        return None
+    kind = str(raw.get("kind") or "")
+    if kind not in KINDS:
+        return None
+    backdrop = str(raw.get("backdrop") or "midnight")
+    if backdrop not in BACKDROPS:
+        backdrop = "midnight"
+    pattern = str(raw.get("pattern") or "plain")
+    if pattern not in PATTERNS:
+        pattern = "plain"
+    model = str(raw.get("model") or "classic")
+    if model not in MODELS:
+        model = "classic"
+    attr = str(raw.get("attr") or "original")
+    if attr not in ATTRS:
+        attr = "original"
+    try:
+        ts = int(raw.get("ts") or 0)
+    except Exception:
+        ts = 0
+    if ts <= 0:
+        ts = int(time.time() * 1000)
+    try:
+        sender = int(raw.get("from") or 0)
+    except Exception:
+        sender = 0
+    if sender <= 0:
+        sender = max(0, from_id)
+    if sender < 0:
+        sender = 0
+    return {
+        "kind": kind,
+        "backdrop": backdrop,
+        "pattern": pattern,
+        "model": model,
+        "attr": attr,
+        "from": sender,
+        "ts": ts,
+    }
+
+
+def process_action(payload):
+    try:
+        to_id = int(payload.get("to") or 0)
+        from_id = int(payload.get("from") or 0)
+    except Exception:
+        return
+    if to_id <= 0:
+        return
+    gift = normalize_gift(payload.get("gift"), from_id)
+    if gift is None:
+        log("bad gift in action")
+        return
+    if from_id <= 0:
+        gift["from"] = 0
+
+    for attempt in range(4):
+        root, sha, error = get_state()
+        if error:
+            log(error)
+            return
+        owners = root.get("owners")
+        if not isinstance(owners, dict):
+            owners = {}
+        key = str(to_id)
+        gifts = owners.get(key)
+        if not isinstance(gifts, list):
+            gifts = []
+        duplicate = False
+        for item in gifts:
+            if not isinstance(item, dict):
+                continue
+            if (item.get("ts") == gift["ts"] and item.get("kind") == gift["kind"]
+                    and int(item.get("from") or 0) == gift["from"]):
+                duplicate = True
+                break
+        if duplicate:
+            log("duplicate skipped for " + key)
+            ping_update()
+            return
+        gifts.append(gift)
+        if len(gifts) > MAX_GIFTS:
+            gifts = gifts[-MAX_GIFTS:]
+        owners[key] = gifts
+        root["owners"] = owners
+        root["updated"] = int(time.time() * 1000)
+        code, body = put_state(root, sha)
+        if 200 <= code < 300:
+            log("wrote " + gift["kind"] + " for " + key + " from " + str(gift["from"]))
+            for purge in PURGES:
+                try:
+                    urllib.request.urlopen(purge, timeout=8).read()
+                except Exception:
+                    pass
+            ping_update()
+            return
+        if code in (409, 422):
+            time.sleep(0.4 * (attempt + 1))
+            continue
+        log("put http " + str(code) + ": " + str(body)[:200])
+        return
+    log("gave up after conflicts")
+
+
+def main():
+    if not TOKEN:
+        log("GH_TOKEN is missing")
+        sys.exit(1)
+    log("relay started")
+    while True:
+        try:
+            url = "https://ntfy.sh/" + ACTION_TOPIC + "/json?since=5m"
+            request = urllib.request.Request(url, headers={
+                "Accept": "application/x-ndjson",
+                "User-Agent": "nocta-proxy",
+            })
+            with urllib.request.urlopen(request, timeout=180) as response:
+                for raw in response:
+                    line = raw.decode("utf-8", "replace").strip()
+                    if not line:
+                        continue
+                    try:
+                        event = json.loads(line)
+                    except Exception:
+                        continue
+                    if event.get("event") != "message":
+                        continue
+                    message = event.get("message") or ""
+                    try:
+                        payload = json.loads(message)
+                    except Exception:
+                        continue
+                    if not isinstance(payload, dict):
+                        continue
+                    if payload.get("action") == "send_gift":
+                        process_action(payload)
+                    elif payload.get("action") == "ping":
+                        ping_update()
+        except Exception as error:
+            log("stream error: " + str(error))
+        time.sleep(2)
+
+
+if __name__ == "__main__":
+    main()
