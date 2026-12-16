@@ -15,6 +15,7 @@ import android.content.Context
 import android.os.Build
 import android.os.Environment
 import android.provider.MediaStore
+import com.exteragram.messenger.noctaGiftsRemoteAt
 import org.telegram.messenger.AndroidUtilities
 import org.telegram.messenger.ApplicationLoader
 import org.telegram.messenger.BuildConfig
@@ -98,7 +99,7 @@ object NoctaLogExport {
             .append(", premium=").append(NoctaGifts.remotePremiumCount())
             .append(", pending=").append(NoctaGifts.pendingCount())
             .append(", error=").append(NoctaGifts.remoteError().ifEmpty { "none" })
-            .append(", lastRefresh=").append(formatTime(runCatching { com.exteragram.messenger.ExteraConfig.noctaGiftsRemoteAt }.getOrDefault(0L)))
+            .append(", lastRefresh=").append(formatTime(runCatching { noctaGiftsRemoteAt }.getOrDefault(0L)))
             .append('\n')
         body.append("badges: shared=").append(runCatching { NoctaRanks.remoteCount() }.getOrDefault(0)).append('\n')
         body.append("sync: lastPing=").append(formatTime(runCatching { NoctaSync.lastPingAt() }.getOrDefault(0L)))
