@@ -1642,6 +1642,8 @@ public class GiftSheet extends BottomSheetWithRecyclerListView implements Notifi
             }
 
             imageViewLayoutParams.gravity = Gravity.TOP | Gravity.CENTER_HORIZONTAL;
+            imageViewLayoutParams.topMargin = dp(12);
+            imageViewLayoutParams.bottomMargin = dp(12);
             imageView.setLayoutParams(imageViewLayoutParams);
 
             priceView.setPadding(dp(10), 0, dp(10), 0);
@@ -1853,11 +1855,22 @@ public class GiftSheet extends BottomSheetWithRecyclerListView implements Notifi
             final NoctaGifts.GiftRecord record = NoctaGifts.syntheticRecord(userGift);
             final NoctaGifts.Backdrop noctaBackdrop = NoctaGifts.backdropByKey(record == null ? null : record.backdrop);
             final NoctaGifts.Pattern noctaPattern = NoctaGifts.patternByKey(record == null ? null : record.pattern);
-            setSticker(null, userGift);
-            imageView.setVisibility(View.GONE);
-            noctaEmojiView.setVisibility(View.VISIBLE);
-            noctaEmojiView.setText(type == null ? "🎁" : type.emoji);
-            noctaPatternView.setVisibility(noctaPattern.glyph.isEmpty() ? View.GONE : View.VISIBLE);
+            final TLRPC.Document noctaDocument = type == null ? null : NoctaGifts.catalogDocument(type);
+            if (noctaDocument != null) {
+                setSticker(noctaDocument, userGift);
+                imageView.setVisibility(View.VISIBLE);
+                noctaEmojiView.setVisibility(View.GONE);
+                imageViewLayoutParams.gravity = Gravity.TOP | Gravity.CENTER_HORIZONTAL;
+                imageViewLayoutParams.topMargin = dp(4);
+                imageViewLayoutParams.bottomMargin = 0;
+                imageView.setLayoutParams(imageViewLayoutParams);
+            } else {
+                setSticker(null, userGift);
+                imageView.setVisibility(View.GONE);
+                noctaEmojiView.setVisibility(View.VISIBLE);
+                noctaEmojiView.setText(type == null ? "🎁" : type.emoji);
+            }
+            noctaPatternView.setVisibility(noctaDocument != null || noctaPattern.glyph.isEmpty() ? View.GONE : View.VISIBLE);
             noctaPatternView.setText(noctaPattern.glyph + "  " + noctaPattern.glyph + "  " + noctaPattern.glyph);
             noctaPatternView.setTextColor(noctaBackdrop.text);
             final TL_stars.starGiftAttributeBackdrop noctaAttr = NoctaGifts.backdropAttribute(noctaBackdrop);
