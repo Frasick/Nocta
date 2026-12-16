@@ -608,7 +608,7 @@ public final class NoctaRanks {
                 }
                 cache = null;
                 notifyBadgesChanged();
-                NoctaSync.pingUpdated("badges");
+                NoctaProxy.pingUpdated("badges");
                 return null;
             }
             if (code != 409 && code != 422) {
