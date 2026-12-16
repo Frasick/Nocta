@@ -7,6 +7,7 @@ import static org.telegram.messenger.LocaleController.formatSpannable;
 import static org.telegram.messenger.LocaleController.formatString;
 import static org.telegram.messenger.LocaleController.getString;
 
+import com.exteragram.messenger.nocta.NoctaGifts;
 import org.telegram.messenger.FileLog;
 import android.app.Activity;
 import android.content.Context;
@@ -657,13 +658,18 @@ public class SendGiftSheet extends BottomSheetWithRecyclerListView implements No
                 button.setSubText(null, animated);
             }
         } else if (starGift != null) {
-            final long balance = StarsController.getInstance(currentAccount).getBalance().amount;
-            final long price = this.starGift.stars + (upgrade ? this.starGift.upgrade_stars : 0) + (TextUtils.isEmpty(messageEdit.getText()) ? 0 : send_paid_messages_stars);
-            button.setText(StarsIntroActivity.replaceStars(LocaleController.formatPluralStringComma(self ? "Gift2SendSelf" : "Gift2Send", (int) price), cachedStarSpan), animated);
-            if (StarsController.getInstance(currentAccount).balanceAvailable() && price > balance) {
-                button.setSubText(LocaleController.formatPluralStringComma("Gift2SendYourBalance", (int) balance), animated);
-            } else {
+            if (NoctaGifts.isSyntheticGift(starGift)) {
+                button.setText(getString(R.string.Send), animated);
                 button.setSubText(null, animated);
+            } else {
+                final long balance = StarsController.getInstance(currentAccount).getBalance().amount;
+                final long price = this.starGift.stars + (upgrade ? this.starGift.upgrade_stars : 0) + (TextUtils.isEmpty(messageEdit.getText()) ? 0 : send_paid_messages_stars);
+                button.setText(StarsIntroActivity.replaceStars(LocaleController.formatPluralStringComma(self ? "Gift2SendSelf" : "Gift2Send", (int) price), cachedStarSpan), animated);
+                if (StarsController.getInstance(currentAccount).balanceAvailable() && price > balance) {
+                    button.setSubText(LocaleController.formatPluralStringComma("Gift2SendYourBalance", (int) balance), animated);
+                } else {
+                    button.setSubText(null, animated);
+                }
             }
         } else if (premiumTier != null) {
             if (useStars) {
@@ -707,6 +713,27 @@ public class SendGiftSheet extends BottomSheetWithRecyclerListView implements No
     }
 
     private void buyStarGift() {
+        if (NoctaGifts.isSyntheticGift(starGift)) {
+            final long selfId = UserConfig.getInstance(currentAccount).getClientUserId();
+            final NoctaGifts.GiftRecord record = NoctaGifts.recordFromSyntheticGift(starGift, selfId);
+            if (record == null) {
+                button.setLoading(false);
+                return;
+            }
+            final BulletinFactory bulletinFactory = getParentBulletinFactory();
+            NoctaGifts.sendSyntheticGift(currentAccount, record, dialogId, error -> {
+                button.setLoading(false);
+                AndroidUtilities.hideKeyboard(messageEdit);
+                if (closeParentSheet != null) {
+                    closeParentSheet.run();
+                }
+                dismiss();
+                if (error != null && bulletinFactory != null) {
+                    bulletinFactory.createSimpleBulletin(R.raw.info, "Отправлено. Синхронизация: " + error).show();
+                }
+            });
+            return;
+        }
         StarsController.getInstance(currentAccount).buyStarGift(
             this.starGift,
             anonymous,
