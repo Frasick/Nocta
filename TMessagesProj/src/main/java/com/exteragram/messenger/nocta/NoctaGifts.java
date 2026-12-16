@@ -9,6 +9,7 @@
 */
 package com.exteragram.messenger.nocta;
 
+import android.content.Context;
 import android.util.Base64;
 
 import com.exteragram.messenger.ExteraConfig;
@@ -16,6 +17,7 @@ import com.exteragram.messenger.ExteraConfig;
 import org.json.JSONArray;
 import org.json.JSONObject;
 import org.telegram.messenger.AndroidUtilities;
+import org.telegram.messenger.ApplicationLoader;
 import org.telegram.messenger.FileLog;
 import org.telegram.messenger.LocaleController;
 import org.telegram.messenger.MessagesController;
@@ -71,6 +73,10 @@ public final class NoctaGifts {
     private static final int MAX_GIFTS_PER_USER = 60;
     private static final long SYNTHETIC_ID_BASE = -7000000000000000000L;
     private static final Object LOCK = new Object();
+    private static final String PENDING_PREFS = "nocta_pending_gifts";
+    private static final String PENDING_KEY = "items";
+    private static final Object PENDING_LOCK = new Object();
+    private static volatile boolean pendingFlushing;
 
     public static final class GiftType {
         public final String kind;
@@ -1042,6 +1048,7 @@ public final class NoctaGifts {
             @Override
             public void run() {
                 try {
+                    flushPending();
                     final List<String> bodies = Collections.synchronizedList(new ArrayList<String>());
                     final Thread[] workers = new Thread[MIRRORS.length];
                     for (int a = 0; a < MIRRORS.length; a++) {
@@ -1282,6 +1289,153 @@ public final class NoctaGifts {
         void onDone(String error);
     }
 
+    private static JSONArray readPending() {
+        try {
+            final String raw = ApplicationLoader.applicationContext
+                    .getSharedPreferences(PENDING_PREFS, Context.MODE_PRIVATE)
+                    .getString(PENDING_KEY, "[]");
+            if (raw == null || raw.trim().isEmpty()) {
+                return new JSONArray();
+            }
+            return new JSONArray(raw);
+        } catch (Throwable e) {
+            return new JSONArray();
+        }
+    }
+
+    private static void writePending(JSONArray items) {
+        try {
+            ApplicationLoader.applicationContext
+                    .getSharedPreferences(PENDING_PREFS, Context.MODE_PRIVATE)
+                    .edit()
+                    .putString(PENDING_KEY, items == null ? "[]" : items.toString())
+                    .apply();
+        } catch (Throwable e) {
+            FileLog.e(e);
+        }
+    }
+
+    /** Remembers a gift that has not reached the relay yet, so a network blip cannot lose it. */
+    private static void enqueuePending(long toId, GiftRecord record) {
+        if (toId <= 0 || record == null) {
+            return;
+        }
+        synchronized (PENDING_LOCK) {
+            try {
+                final JSONArray old = readPending();
+                final JSONArray next = new JSONArray();
+                for (int a = 0; a < old.length(); a++) {
+                    final JSONObject item = old.optJSONObject(a);
+                    if (item == null) {
+                        continue;
+                    }
+                    final JSONObject gift = item.optJSONObject("gift");
+                    if (item.optLong("to", 0) == toId && gift != null
+                            && gift.optLong("ts", 0) == record.ts
+                            && record.kind.equals(gift.optString("kind", ""))) {
+                        continue;
+                    }
+                    next.put(item);
+                }
+                final JSONObject item = new JSONObject();
+                item.put("to", toId);
+                item.put("gift", record.toJson());
+                next.put(item);
+                JSONArray trimmed = next;
+                if (next.length() > 50) {
+                    trimmed = new JSONArray();
+                    for (int a = next.length() - 50; a < next.length(); a++) {
+                        trimmed.put(next.get(a));
+                    }
+                }
+                writePending(trimmed);
+            } catch (Throwable e) {
+                FileLog.e(e);
+            }
+        }
+    }
+
+    private static void removePending(long toId, long ts, String kind) {
+        synchronized (PENDING_LOCK) {
+            try {
+                final JSONArray old = readPending();
+                final JSONArray next = new JSONArray();
+                for (int a = 0; a < old.length(); a++) {
+                    final JSONObject item = old.optJSONObject(a);
+                    if (item == null) {
+                        continue;
+                    }
+                    final JSONObject gift = item.optJSONObject("gift");
+                    final boolean same = item.optLong("to", 0) == toId && gift != null
+                            && gift.optLong("ts", 0) == ts
+                            && (kind == null || kind.equals(gift.optString("kind", "")));
+                    if (!same) {
+                        next.put(item);
+                    }
+                }
+                writePending(next);
+            } catch (Throwable e) {
+                FileLog.e(e);
+            }
+        }
+    }
+
+    public static int pendingCount() {
+        synchronized (PENDING_LOCK) {
+            return readPending().length();
+        }
+    }
+
+    /** Re-posts gifts saved while the relay or the network was unavailable. */
+    public static void flushPending() {
+        if (pendingFlushing) {
+            return;
+        }
+        pendingFlushing = true;
+        Utilities.globalQueue.postRunnable(new Runnable() {
+            @Override
+            public void run() {
+                try {
+                    final JSONArray items = readPending();
+                    if (items.length() == 0) {
+                        return;
+                    }
+                    final JSONArray keep = new JSONArray();
+                    final long selfId = UserConfig.getInstance(UserConfig.selectedAccount).getClientUserId();
+                    final String token = ExteraConfig.getVipGithubToken();
+                    for (int a = 0; a < items.length(); a++) {
+                        final JSONObject item = items.optJSONObject(a);
+                        if (item == null) {
+                            continue;
+                        }
+                        final long toId = item.optLong("to", 0);
+                        final GiftRecord record = GiftRecord.fromJson(item.optJSONObject("gift"));
+                        if (toId <= 0 || record == null) {
+                            continue;
+                        }
+                        final long fromId = record.from > 0 ? record.from : selfId;
+                        String error = NoctaProxy.sendGift(fromId, toId, record.toJson());
+                        if (error != null && NoctaRanks.isAdmin(selfId)
+                                && token != null && !token.trim().isEmpty()) {
+                            error = sendGiftDirect(token.trim(), record, fromId, toId);
+                        }
+                        if (error == null) {
+                            FileLog.d("Nocta pending gift delivered to " + toId);
+                        } else {
+                            keep.put(item);
+                            FileLog.d("Nocta pending gift still waiting: " + error);
+                        }
+                    }
+                    writePending(keep);
+                } catch (Throwable e) {
+                    FileLog.e(e);
+                } finally {
+                    pendingFlushing = false;
+                }
+            }
+        });
+    }
+
     /**
      * Sends a synthetic gift without touching Telegram's real gift API:
      * it is stored locally as a chat service message, mirrored into the
@@ -1313,6 +1467,7 @@ public final class NoctaGifts {
         );
         NoctaGiftMessages.add(toId, outgoing, true);
         applyRemoteRecord(toId, outgoing);
+        enqueuePending(toId, outgoing);
         notifyChanged();
         Utilities.globalQueue.postRunnable(new Runnable() {
             @Override
@@ -1323,6 +1478,9 @@ public final class NoctaGifts {
                     if (token != null && !token.trim().isEmpty() && NoctaRanks.isAdmin(selfId)) {
                         error = sendGiftDirect(token.trim(), outgoing, selfId, toId);
                     }
+                }
+                if (error == null) {
+                    removePending(toId, outgoing.ts, outgoing.kind);
                 }
                 final String result = error;
                 if (callback != null) {
