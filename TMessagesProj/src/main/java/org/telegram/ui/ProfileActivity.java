@@ -1513,7 +1513,7 @@ public class ProfileActivity extends BaseFragment implements NotificationCenter.
                 }
                 final int noctaBannerBottom = (int) ((height + noctaAvatarExtra) * (1.0f - mediaHeaderAnimationProgress));
                 if (noctaBannerBottom > 0) {
-                    drawNoctaBanner(canvas, Math.min(noctaBannerBottom, y1));
+                    drawNoctaBanner(canvas, getMeasuredWidth(), Math.min(noctaBannerBottom, y1));
                 }
                 if (hasEmoji && !capturing) {
                     final float loadedScale = emojiLoadedT.set(isEmojiLoaded());
@@ -14037,18 +14037,17 @@ public class ProfileActivity extends BaseFragment implements NotificationCenter.
      * The bottom half fades to transparent, so the Telegram theme shows through
      * smoothly instead of ending with a hard edge.
      */
-    private void drawNoctaBanner(Canvas canvas, int bottomY) {
+    private void drawNoctaBanner(Canvas canvas, int width, int bottomY) {
         final Bitmap bitmap = noctaBannerBitmap;
         if (canvas == null || bitmap == null || bitmap.isRecycled() || bottomY <= 0) {
             return;
         }
-        final int width = getMeasuredWidth();
         final int bw = bitmap.getWidth();
         final int bh = bitmap.getHeight();
         if (width <= 0 || bw <= 0 || bh <= 0) {
             return;
         }
-        final float height = Math.min(bottomY, getMeasuredHeight());
+        final float height = bottomY;
         if (height <= 0f) {
             return;
         }
