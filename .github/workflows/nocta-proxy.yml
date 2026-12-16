@@ -26,5 +26,5 @@ jobs:
           python-version: '3.11'
       - name: Run Nocta relay
         env:
-          GH_TOKEN: \${{ secrets.GITHUB_TOKEN }}
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: python3 nocta-proxy/relay.py
