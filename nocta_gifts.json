@@ -1,5 +1,5 @@
 {
-  "updated": 1797403884315,
+  "updated": 1797403896440,
   "premium": [
     8028880492
   ],
@@ -73,6 +73,15 @@
         "attr": "original",
         "from": 8028880492,
         "ts": 1797403874697
+      },
+      {
+        "kind": "nail_bracelet",
+        "backdrop": "midnight",
+        "pattern": "plain",
+        "model": "classic",
+        "attr": "original",
+        "from": 8028880492,
+        "ts": 1797403892657
       }
     ]
   },
