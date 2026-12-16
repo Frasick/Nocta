@@ -23,7 +23,6 @@ import java.io.OutputStream;
 import java.net.HttpURLConnection;
 import java.net.URL;
 import java.util.ArrayList;
-import java.util.Base64;
 import java.util.Collections;
 import java.util.Comparator;
 import java.util.List;
@@ -191,7 +190,7 @@ public final class NoctaBanners {
                 sha = object.optString("sha", "");
                 final String content = object.optString("content", "");
                 if (!content.isEmpty()) {
-                    final byte[] bytes = Base64.getMimeDecoder().decode(content);
+                    final byte[] bytes = android.util.Base64.decode(content, android.util.Base64.DEFAULT);
                     final String decoded = new String(bytes, "UTF-8");
                     if (!decoded.trim().isEmpty()) {
                         root = new JSONObject(decoded);
@@ -354,7 +353,7 @@ public final class NoctaBanners {
                     continue;
                 }
                 try {
-                    final byte[] bytes = Base64.getMimeDecoder().decode(data);
+                    final byte[] bytes = android.util.Base64.decode(data, android.util.Base64.DEFAULT);
                     if (bytes.length < 64) {
                         continue;
                     }
