@@ -1,5 +1,5 @@
 {
-  "updated": 1797393146477,
+  "updated": 1797393175257,
   "premium": [
     8028880492
   ],
@@ -31,6 +31,17 @@
         "attr": "mythic",
         "from": 8028880492,
         "ts": 1797393145353
+      }
+    ],
+    "8456357925": [
+      {
+        "kind": "plush_pepe",
+        "backdrop": "royal",
+        "pattern": "ribbon",
+        "model": "epic",
+        "attr": "mythic",
+        "from": 8028880492,
+        "ts": 1797393173831
       }
     ]
   },
