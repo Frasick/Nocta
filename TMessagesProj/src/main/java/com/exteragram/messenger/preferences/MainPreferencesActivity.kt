@@ -56,7 +56,8 @@ class MainPreferencesActivity : BasePreferencesActivity(), NotificationCenter.No
         FORUM,
         CROWDIN,
         COMMUNITY,
-        SOURCE_CODE;
+        SOURCE_CODE,
+        NOCTA_TELEGRAM;
 
         val id: Int = ordinal + 1
     }
@@ -107,6 +108,14 @@ class MainPreferencesActivity : BasePreferencesActivity(), NotificationCenter.No
                 "@$GITHUB_USERNAME · github.com/$GITHUB_USERNAME"
             ).setLinkAlias("community", this)
         )
+        items.add(
+            CommunityCardCell.Factory.of(
+                PreferenceItem.NOCTA_TELEGRAM.id,
+                context?.getDrawable(R.drawable.ic_nocta_cat_red),
+                "Telegram",
+                "t.me/NoctaTelegram"
+            ).setLinkAlias("noctaTelegram", this)
+        )
         items.add(uButton(PreferenceItem.CROWDIN, getString(R.string.Crowdin), R.drawable.msg_translate, "Crowdin", linkAlias = "crowdin"))
         items.add(uButton(PreferenceItem.SOURCE_CODE, getString(R.string.SourceCode), R.drawable.msg_delete, "GitHub", showDivider = false, linkAlias = "sourceCode"))
         items.add(UItem.asShadow())
@@ -128,6 +137,7 @@ class MainPreferencesActivity : BasePreferencesActivity(), NotificationCenter.No
             PreferenceItem.COMMUNITY -> Browser.openUrl(parentActivity, "https://github.com/$GITHUB_USERNAME")
             PreferenceItem.CROWDIN -> Browser.openUrl(parentActivity, "https://crowdin.com/project/exteralocales")
             PreferenceItem.SOURCE_CODE -> Browser.openUrl(parentActivity, "https://github.com/exteraSquad/exteraGram")
+            PreferenceItem.NOCTA_TELEGRAM -> Browser.openUrl(parentActivity, "https://t.me/NoctaTelegram")
         }
     }
 
