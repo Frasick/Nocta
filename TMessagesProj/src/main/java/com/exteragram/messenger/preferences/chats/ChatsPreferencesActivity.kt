@@ -58,7 +58,7 @@ class ChatsPreferencesActivity : BasePreferencesActivity() {
 
     companion object {
         private const val SWIPE_ACTIONS_SHOWN = 5
-        private val languageCodes = listOf("none", "en", "es", "zh", "hi", "fa", "fr", "ru", "pt", "de", "ja", "ko", "it", "uk", "gu", "pl", "nl", "tr", "vi", "cs", "uz", "eo", "kk", "tg", "ca")
+        private val languageCodes = listOf("ru", "en", "es", "zh", "hi", "fa", "fr", "pt", "de", "ja", "ko", "it", "uk", "gu", "pl", "nl", "tr", "vi", "cs", "uz", "eo", "kk", "tg", "ca")
     }
 
     enum class ChatsItem {
@@ -393,8 +393,7 @@ class ChatsPreferencesActivity : BasePreferencesActivity() {
         items.add(UItem.asShadow(getString(R.string.GroupMessageMenuInfo)))
 
         items.add(UItem.asHeader(getString(R.string.PremiumPreviewVoiceToText)))
-        items.add(uButton(ChatsItem.SPEECH_RECOGNITION_LANGUAGE, getString(R.string.RecognitionLanguage), value = TranslatorUtils.getLanguageTitleSystem(recognitionLanguage), linkAlias = "recognitionLanguage"))
-        items.addIf(AiController.canUseAI() && VoiceRecognitionController.isCustomRecognitionEnabled(), uCheck(ChatsItem.POST_PROCESSING_WITH_AI, getString(R.string.PostProcessingWithAi), postprocessingWithAi, getString(R.string.PostProcessingWithAiInfo), linkAlias = "postprocessingWithAi"))
+        items.add(uButton(ChatsItem.SPEECH_RECOGNITION_LANGUAGE, getString(R.string.RecognitionLanguage), value = TranslatorUtils.getLanguageTitleSystem(VoiceRecognitionController.getRecognitionLanguage()), linkAlias = "recognitionLanguage"))
         items.addIf(downloadedRecognitionModels.isNotEmpty(), uButton(ChatsItem.DELETE_RECOGNITION_MODEL, getString(R.string.DeleteRecognitionModel), icon = R.drawable.msg_delete, red = true, linkAlias = "deleteRecognitionModel"))
         items.add(UItem.asShadow(getString(R.string.RecognitionInfo)))
 
@@ -536,8 +535,8 @@ class ChatsPreferencesActivity : BasePreferencesActivity() {
                 && DualCameraView.dualAvailableStatic(context)
 
     private fun handleSpeechRecognitionLanguageClick(item: UItem) {
-        PopupUtils.showDialog(recognitionLanguageOptions, null, getString(R.string.RecognitionLanguage), languageCodes.indexOf(recognitionLanguage), context) { i ->
-            val old = recognitionLanguage
+        PopupUtils.showDialog(recognitionLanguageOptions, null, getString(R.string.RecognitionLanguage), languageCodes.indexOf(VoiceRecognitionController.getRecognitionLanguage()), context) { i ->
+            val old = VoiceRecognitionController.getRecognitionLanguage()
             val newValue = languageCodes[i]
             if (old == newValue) return@showDialog
 
@@ -567,7 +566,6 @@ class ChatsPreferencesActivity : BasePreferencesActivity() {
 
     private fun handleDeleteRecognitionModelClick() {
         RecognitionModelDialogs.showDeleteFlow(this, downloadedRecognitionModels) { model ->
-            if (recognitionLanguage == model.language) recognitionLanguage = "none"
             listView.adapter.update(true)
         }
     }
