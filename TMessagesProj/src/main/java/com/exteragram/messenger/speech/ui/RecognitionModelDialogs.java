@@ -47,15 +47,35 @@ public final class RecognitionModelDialogs {
     }
 
     public static void showDownloadDialog(BaseFragment fragment, String languageCode, VoiceRecognitionController.RecognitionModel model, Runnable onDownloaded) {
-        if (fragment.getContext() == null) {
+        showDownloadDialog(fragment, languageCode, model, onDownloaded, null);
+    }
+
+    public static void showDownloadDialog(BaseFragment fragment, String languageCode, VoiceRecognitionController.RecognitionModel model, Runnable onDownloaded, Runnable onFailed) {
+        if (fragment == null || fragment.getContext() == null) {
+            if (onFailed != null) {
+                onFailed.run();
+            }
             return;
         }
+
+        final boolean[] started = new boolean[]{false};
+        final boolean[] failed = new boolean[]{false};
+        Runnable failOnce = () -> {
+            if (!started[0] && !failed[0]) {
+                failed[0] = true;
+                if (onFailed != null) {
+                    onFailed.run();
+                }
+            }
+        };
 
         AlertDialog.Builder builder = new AlertDialog.Builder(fragment.getContext());
         builder.setTitle(getString(R.string.MissingLanguageModel));
         builder.setSubtitle(AndroidUtilities.replaceTags(LocaleController.formatString(R.string.ModelDownloadInfo, TranslatorUtils.getLanguageTitleSystem(languageCode))));
-        builder.setNegativeButton(getString(R.string.Cancel), null);
+        builder.setNegativeButton(getString(R.string.Cancel), (dialog, which) -> failOnce.run());
+        builder.setOnCancelListener(dialog -> failOnce.run());
         builder.setPositiveButton(LocaleController.formatString(R.string.ModelDownload, AndroidUtilities.formatFileSize(model.getSize())), (dialog, which) -> {
+            started[0] = true;
             fragment.dismissCurrentDialog();
             LoadingModelView loadingModelView = new LoadingModelView(fragment.getContext());
             AlertDialog.Builder progressBuilder = new AlertDialog.Builder(fragment.getContext());
@@ -104,13 +124,18 @@ public final class RecognitionModelDialogs {
                     AndroidUtilities.runOnUIThread(() -> {
                         alert.dismiss();
                         BulletinFactory.of(fragment).createErrorBulletin(getString(R.string.ModelError)).show();
+                        if (!failed[0]) {
+                            failed[0] = true;
+                            if (onFailed != null) {
+                                onFailed.run();
+                            }
+                        }
                     });
                 }
             });
         });
         fragment.showDialog(builder.create());
     }
-
     public static void showDeleteFlow(BaseFragment fragment, List<VoiceRecognitionController.RecognitionModel> downloadedModels, Utilities.Callback<VoiceRecognitionController.RecognitionModel> onDeleted) {
         if (fragment.getContext() == null || downloadedModels.isEmpty()) {
             return;
