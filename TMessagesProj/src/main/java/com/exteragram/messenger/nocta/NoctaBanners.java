@@ -192,14 +192,17 @@ public final class NoctaBanners {
 
     private static String publish(long userId) {
         final String rawToken = ExteraConfig.getVipGithubToken();
-        String token = rawToken == null ? "" : rawToken.trim();
-        if (token.isEmpty()) {
-            final String builtIn = NoctaPublishToken.get();
-            token = builtIn == null ? "" : builtIn.trim();
-        }
+        final String token = rawToken == null ? "" : rawToken.trim();
         FileLog.d("Nocta banner: publish user=" + userId + " token=" + (token.isEmpty() ? "empty" : "present"));
         if (token.isEmpty()) {
-            return "no token";
+            final byte[] relayBytes = readFile(fileFor(userId));
+            if (relayBytes == null) {
+                FileLog.d("Nocta banner: no local bytes to publish");
+                return "io";
+            }
+            final String relayError = NoctaProxy.sendBanner(userId, relayBytes);
+            FileLog.d("Nocta banner: relay upload -> " + relayError);
+            return relayError;
         }
         try {
             final byte[] bytes = readFile(fileFor(userId));
