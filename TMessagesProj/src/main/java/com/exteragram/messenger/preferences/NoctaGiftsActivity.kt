@@ -10,11 +10,16 @@
 package com.exteragram.messenger.preferences
 
 import android.content.Context
+import android.graphics.drawable.GradientDrawable
 import android.text.InputType
 import android.util.TypedValue
+import android.view.Gravity
 import android.view.View
 import android.widget.LinearLayout
+import android.widget.TextView
 import com.exteragram.messenger.nocta.NoctaGifts
+import com.exteragram.messenger.nocta.NoctaProxy
+import com.exteragram.messenger.nocta.NoctaRanks
 import com.exteragram.messenger.vipGithubToken
 import org.telegram.messenger.AndroidUtilities
 import org.telegram.messenger.LocaleController.formatString
@@ -31,16 +36,17 @@ import org.telegram.ui.Components.UniversalAdapter
 import java.util.ArrayList
 
 /**
- * Visual-only Nocta features: fake Stars, fake NFT gifts and sending gifts to
- * other Nocta users through nocta_gifts.json in the repository.
+ * Visual Nocta features: fake Stars and Telegram-style NFT collectible gifts.
+ * Tapping a gift opens the customisation card (backdrop, pattern, model,
+ * attribute); receiving/sending is immediate and syncs through the mini proxy
+ * without asking ordinary users for any GitHub token.
  */
 class NoctaGiftsActivity : BasePreferencesActivity() {
 
     enum class Action {
         ADD_100,
         ADD_1000,
-        REFRESH,
-        TOKEN;
+        REFRESH;
 
         val id: Int = ordinal + 1
     }
@@ -48,6 +54,7 @@ class NoctaGiftsActivity : BasePreferencesActivity() {
     override fun getTitle(): String = getString(R.string.NoctaGiftsTitle)
 
     override fun fillItems(items: ArrayList<UItem>, adapter: UniversalAdapter) {
+        NoctaGifts.refreshRemote(false)
         val stars = NoctaGifts.stars()
         items.add(UItem.asHeader(getString(R.string.NoctaGiftsTitle)))
         items.add(UItem.asShadow(formatString(R.string.NoctaGiftsBalance, stars.toString())))
@@ -63,43 +70,43 @@ class NoctaGiftsActivity : BasePreferencesActivity() {
             items.add(
                 uButton(
                     100 + index,
-                    type.emoji + " " + NoctaGifts.giftName(type),
+                    type.emoji + " " + type.name,
                     value = type.price.toString() + " ⭐",
                     linkAlias = "noctaGiftBuy_" + type.kind
                 )
             )
         }
+        items.add(
+            UItem.asShadow(
+                "Нажмите на подарок, выберите фон/backdrop, узор/pattern, модель и атрибут — NFT выдаётся сразу."
+            )
+        )
 
         items.add(UItem.asHeader(getString(R.string.NoctaGiftsOwned)))
-        var hasOwned = false
-        for (index in catalog.indices) {
-            val type = catalog[index]
-            val count = NoctaGifts.ownedCount(type.kind)
-            if (count > 0) {
-                hasOwned = true
+        val owned = NoctaGifts.ownedRecords()
+        if (owned.isEmpty()) {
+            items.add(UItem.asShadow(getString(R.string.NoctaGiftsOwnedEmpty)))
+        } else {
+            for (index in owned.indices) {
+                val record = owned[index]
+                val type = NoctaGifts.byKind(record.kind) ?: continue
                 items.add(
                     uButton(
-                        200 + index,
-                        type.emoji + " " + NoctaGifts.giftName(type),
-                        value = "x" + count,
-                        linkAlias = "noctaGiftOwned_" + type.kind
+                        1000 + index,
+                        type.emoji + " " + type.name,
+                        value = NoctaGifts.shortTraits(record),
+                        linkAlias = "noctaGiftOwned_" + index
                     )
                 )
             }
         }
-        if (!hasOwned) {
-            items.add(UItem.asShadow(getString(R.string.NoctaGiftsOwnedEmpty)))
-        }
-
-        items.add(UItem.asHeader(getString(R.string.NoctaGiftsSync)))
         items.add(
-            uButton(
-                Action.TOKEN,
-                getString(R.string.NoctaGiftsToken),
-                value = tokenPreview(),
-                linkAlias = "noctaGiftsToken"
+            UItem.asShadow(
+                "NFT видны в профиле всем пользователям Nocta. Получение и отправка работают через мини-прокси без GitHub-токена."
             )
         )
+
+        items.add(UItem.asHeader(getString(R.string.NoctaGiftsSync)))
         items.add(uButton(Action.REFRESH, getString(R.string.NoctaGiftsRefresh), linkAlias = "noctaGiftsRefresh"))
         val remoteText = formatString(
             R.string.NoctaGiftsRemote,
@@ -108,44 +115,31 @@ class NoctaGiftsActivity : BasePreferencesActivity() {
         )
         val remoteError = NoctaGifts.remoteError()
         items.add(UItem.asShadow(if (remoteError.isEmpty()) remoteText else remoteText + " (" + remoteError + ")"))
-        items.add(UItem.asShadow(getString(R.string.NoctaGiftsTokenInfo)))
     }
 
     override fun onClick(item: UItem, view: View, position: Int, x: Float, y: Float) {
         val catalog = NoctaGifts.catalog()
         if (item.id in 100..199) {
             val type = catalog.getOrNull(item.id - 100) ?: return
-            if (NoctaGifts.buy(type.kind)) {
-                listView.adapter?.update(true)
-                publishStarsAsync()
-                BulletinFactory.of(this)
-                    .createSimpleBulletin(
-                        R.raw.info,
-                        formatString(R.string.NoctaGiftsBuyDone, type.emoji + " " + NoctaGifts.giftName(type))
-                    )
-                    .show()
-            } else {
-                BulletinFactory.of(this)
-                    .createSimpleBulletin(R.raw.info, getString(R.string.NoctaGiftsNoStars))
-                    .show()
-            }
+            showCreateDialog(type)
             return
         }
-        if (item.id in 200..299) {
-            val type = catalog.getOrNull(item.id - 200) ?: return
-            showSendDialog(type)
+        if (item.id >= 1000) {
+            val included = NoctaGifts.ownedRecords()
+            val record = included.getOrNull(item.id - 1000) ?: return
+            showSendDialog(record)
             return
         }
         when (Action.entries.getOrNull(item.id - 1)) {
             Action.ADD_100 -> {
                 NoctaGifts.addStars(100L)
                 listView.adapter?.update(true)
-                publishStarsAsync()
+                publishStarsIfOwner()
             }
             Action.ADD_1000 -> {
                 NoctaGifts.addStars(1000L)
                 listView.adapter?.update(true)
-                publishStarsAsync()
+                publishStarsIfOwner()
             }
             Action.REFRESH -> {
                 NoctaGifts.refreshRemote(true)
@@ -156,20 +150,19 @@ class NoctaGiftsActivity : BasePreferencesActivity() {
                     listView.adapter?.update(true)
                 }, 2500)
             }
-            Action.TOKEN -> showTextDialog(getString(R.string.NoctaGiftsToken), vipGithubToken, false) { text ->
-                vipGithubToken = text.trim()
-                listView.adapter?.update(true)
-                publishStarsAsync()
-            }
             null -> {}
         }
     }
 
-    private fun publishStarsAsync() {
-        val token = vipGithubToken.trim()
-        if (token.isEmpty()) return
+    private fun publishStarsIfOwner() {
         val selfId = UserConfig.getInstance(UserConfig.selectedAccount).clientUserId
-        if (selfId <= 0) return
+        if (!NoctaRanks.isAdmin(selfId)) {
+            return
+        }
+        val token = vipGithubToken.trim()
+        if (token.isEmpty()) {
+            return
+        }
         val amount = NoctaGifts.stars()
         Thread({
             NoctaGifts.publishStars(token, selfId, amount)
@@ -179,15 +172,176 @@ class NoctaGiftsActivity : BasePreferencesActivity() {
         }
     }
 
-    private fun tokenPreview(): String {
-        val token = vipGithubToken.trim()
-        if (token.isEmpty()) {
-            return getString(R.string.NoctaBotNotSet)
+    private fun optionRow(context: Context): TextView {
+        return TextView(context).apply {
+            gravity = Gravity.CENTER_VERTICAL
+            setTextSize(TypedValue.COMPLEX_UNIT_DIP, 16f)
+            setTextColor(Theme.getColor(Theme.key_windowBackgroundWhiteBlackText, resourceProvider))
+            setPadding(
+                AndroidUtilities.dp(12f),
+                AndroidUtilities.dp(12f),
+                AndroidUtilities.dp(12f),
+                AndroidUtilities.dp(12f)
+            )
         }
-        return if (token.length <= 12) token else token.substring(0, 6) + "..." + token.substring(token.length - 4)
     }
 
-    private fun showSendDialog(type: NoctaGifts.GiftType) {
+    private fun showCreateDialog(type: NoctaGifts.GiftType) {
+        val currentContext = context ?: return
+        var backdropIndex = 0
+        var patternIndex = 0
+        var modelIndex = 0
+        var attrIndex = 0
+
+        val preview = TextView(currentContext).apply {
+            gravity = Gravity.CENTER
+            setTextSize(TypedValue.COMPLEX_UNIT_DIP, 17f)
+            setTypeface(AndroidUtilities.bold())
+            setPadding(
+                AndroidUtilities.dp(10f),
+                AndroidUtilities.dp(14f),
+                AndroidUtilities.dp(10f),
+                AndroidUtilities.dp(14f)
+            )
+        }
+        val backdropRow = optionRow(currentContext)
+        val patternRow = optionRow(currentContext)
+        val modelRow = optionRow(currentContext)
+        val attrRow = optionRow(currentContext)
+
+        fun paint() {
+            val bd = NoctaGifts.BACKDROPS[backdropIndex]
+            val pat = NoctaGifts.PATTERNS[patternIndex]
+            val model = NoctaGifts.MODELS[modelIndex]
+            val attr = NoctaGifts.ATTRS[attrIndex]
+            val drawable = GradientDrawable(
+                GradientDrawable.Orientation.TL_BR,
+                intArrayOf(bd.center, bd.edge)
+            )
+            drawable.cornerRadius = AndroidUtilities.dp(16f)
+            preview.background = drawable
+            preview.setTextColor(bd.text)
+            val glyph = if (pat.glyph.isEmpty()) "" else pat.glyph + "  "
+            preview.text = type.emoji + "\n" + glyph + type.name + "\n" + bd.name + " · " + pat.name + "\n" + model.name + " · " + attr.name
+            backdropRow.text = "Фон / Backdrop: " + bd.name
+            patternRow.text = "Узор / Pattern: " + pat.name
+            modelRow.text = "Модель / Model: " + model.name
+            attrRow.text = "Атрибут / Attribute: " + attr.name
+        }
+
+        backdropRow.setOnClickListener {
+            backdropIndex = (backdropIndex + 1) % NoctaGifts.BACKDROPS.size
+            paint()
+        }
+        patternRow.setOnClickListener {
+            patternIndex = (patternIndex + 1) % NoctaGifts.PATTERNS.size
+            paint()
+        }
+        modelRow.setOnClickListener {
+            modelIndex = (modelIndex + 1) % NoctaGifts.MODELS.size
+            paint()
+        }
+        attrRow.setOnClickListener {
+            attrIndex = (attrIndex + 1) % NoctaGifts.ATTRS.size
+            paint()
+        }
+        paint()
+
+        val container = LinearLayout(currentContext).apply {
+            orientation = LinearLayout.VERTICAL
+            addView(preview, LayoutHelper.createLinear(LayoutHelper.MATCH_PARENT, LayoutHelper.WRAP_CONTENT, 20f, 8f, 20f, 8f))
+            addView(backdropRow, LayoutHelper.createLinear(LayoutHelper.MATCH_PARENT, LayoutHelper.WRAP_CONTENT, 20f, 2f, 20f, 2f))
+            addView(patternRow, LayoutHelper.createLinear(LayoutHelper.MATCH_PARENT, LayoutHelper.WRAP_CONTENT, 20f, 2f, 20f, 2f))
+            addView(modelRow, LayoutHelper.createLinear(LayoutHelper.MATCH_PARENT, LayoutHelper.WRAP_CONTENT, 20f, 2f, 20f, 2f))
+            addView(attrRow, LayoutHelper.createLinear(LayoutHelper.MATCH_PARENT, LayoutHelper.WRAP_CONTENT, 20f, 2f, 20f, 10f))
+        }
+
+        val builder = AlertDialog.Builder(currentContext, resourceProvider).apply {
+            setTitle("Создать NFT: " + type.name)
+            makeCustomMaxHeight()
+            setView(container)
+            setWidth(AndroidUtilities.dp(300f))
+            setPositiveButton("Получить") { _, _ ->
+                val bd = NoctaGifts.BACKDROPS[backdropIndex]
+                val pat = NoctaGifts.PATTERNS[patternIndex]
+                val model = NoctaGifts.MODELS[modelIndex]
+                val attr = NoctaGifts.ATTRS[attrIndex]
+                claimGift(type, bd.key, pat.key, model.key, attr.key)
+            }
+            setNegativeButton(getString(R.string.Cancel), null)
+        }
+        showDialog(builder.create())
+    }
+
+    private fun claimGift(
+        type: NoctaGifts.GiftType,
+        backdrop: String,
+        pattern: String,
+        model: String,
+        attr: String
+    ) {
+        val selfId = UserConfig.getInstance(UserConfig.selectedAccount).clientUserId
+        if (selfId <= 0) {
+            return
+        }
+        val record = NoctaGifts.createRecord(type.kind, backdrop, pattern, model, attr, 0L) ?: return
+        NoctaGifts.appendOwned(record)
+        NoctaGifts.applyRemoteRecord(selfId, record)
+        listView.adapter?.update(true)
+        BulletinFactory.of(this)
+            .createSimpleBulletin(
+                R.raw.info,
+                "Получено: " + NoctaGifts.displayName(type) + " · " + NoctaGifts.shortTraits(record)
+            )
+            .show()
+        publishGift(record, selfId, selfId, null, null)
+    }
+
+    private fun publishGift(
+        record: NoctaGifts.GiftRecord,
+        fromId: Long,
+        toId: Long,
+        successText: String?,
+        restore: NoctaGifts.GiftRecord?
+    ) {
+        Thread({
+            var error = NoctaProxy.sendGift(fromId, toId, record.toJson())
+            if (error != null) {
+                val selfId = UserConfig.getInstance(UserConfig.selectedAccount).clientUserId
+                val token = vipGithubToken.trim()
+                if (NoctaRanks.isAdmin(selfId) && token.isNotEmpty()) {
+                    error = NoctaGifts.sendGiftDirect(token, record, fromId, toId)
+                }
+            }
+            val finalError = error
+            AndroidUtilities.runOnUIThread {
+                if (finalError == null) {
+                    listView.adapter?.update(true)
+                    if (successText != null) {
+                        BulletinFactory.of(this@NoctaGiftsActivity)
+                            .createSimpleBulletin(R.raw.info, successText)
+                            .show()
+                    }
+                } else {
+                    if (restore != null) {
+                        NoctaGifts.appendOwned(restore)
+                    }
+                    listView.adapter?.update(true)
+                    BulletinFactory.of(this@NoctaGiftsActivity)
+                        .createSimpleBulletin(
+                            R.raw.info,
+                            "Синхронизация: " + finalError + ". Сохранено локально."
+                        )
+                        .show()
+                }
+            }
+        }, "NoctaGiftPublish").apply {
+            isDaemon = true
+            start()
+        }
+    }
+
+    private fun showSendDialog(record: NoctaGifts.GiftRecord) {
         val currentContext = context ?: return
         val idField = createInput(
             currentContext,
@@ -207,7 +361,7 @@ class NoctaGiftsActivity : BasePreferencesActivity() {
             )
         }
         val builder = AlertDialog.Builder(currentContext, resourceProvider).apply {
-            setTitle(formatString(R.string.NoctaGiftsSendTitle, type.emoji + " " + NoctaGifts.giftName(type)))
+            setTitle(formatString(R.string.NoctaGiftsSendTitle, NoctaGifts.describe(record)))
             makeCustomMaxHeight()
             setView(container)
             setWidth(AndroidUtilities.dp(292f))
@@ -220,42 +374,31 @@ class NoctaGiftsActivity : BasePreferencesActivity() {
                         .show()
                     return@setPositiveButton
                 }
-                val token = vipGithubToken.trim()
-                if (token.isEmpty()) {
-                    BulletinFactory.of(this@NoctaGiftsActivity)
-                        .createSimpleBulletin(R.raw.info, getString(R.string.NoctaGiftsNeedToken))
-                        .show()
+                val selfId = UserConfig.getInstance(UserConfig.selectedAccount).clientUserId
+                if (selfId <= 0) {
                     return@setPositiveButton
                 }
-                val selfId = UserConfig.getInstance(UserConfig.selectedAccount).clientUserId
+                val outgoing = NoctaGifts.createRecord(
+                    record.kind,
+                    record.backdrop,
+                    record.pattern,
+                    record.model,
+                    record.attr,
+                    selfId
+                ) ?: return@setPositiveButton
+                NoctaGifts.consumeOwnedRecord(record)
+                NoctaGifts.applyRemoteRecord(toId, outgoing)
+                listView.adapter?.update(true)
                 BulletinFactory.of(this@NoctaGiftsActivity)
                     .createSimpleBulletin(R.raw.info, getString(R.string.NoctaGiftsSending))
                     .show()
-                Thread({
-                    val error = NoctaGifts.sendGift(token, type.kind, selfId, toId)
-                    AndroidUtilities.runOnUIThread {
-                        if (error == null) {
-                            NoctaGifts.consumeOwned(type.kind)
-                            listView.adapter?.update(true)
-                            BulletinFactory.of(this@NoctaGiftsActivity)
-                                .createSimpleBulletin(
-                                    R.raw.info,
-                                    formatString(R.string.NoctaGiftsSent, toId.toString())
-                                )
-                                .show()
-                        } else {
-                            BulletinFactory.of(this@NoctaGiftsActivity)
-                                .createSimpleBulletin(
-                                    R.raw.info,
-                                    formatString(R.string.NoctaGiftsSendFailed, error)
-                                )
-                                .show()
-                        }
-                    }
-                }, "NoctaGiftSend").apply {
-                    isDaemon = true
-                    start()
-                }
+                publishGift(
+                    outgoing,
+                    selfId,
+                    toId,
+                    formatString(R.string.NoctaGiftsSent, toId.toString()),
+                    record
+                )
             }
             setNegativeButton(getString(R.string.Cancel), null)
         }
@@ -287,59 +430,5 @@ class NoctaGiftsActivity : BasePreferencesActivity() {
             )
             setCursorColor(Theme.getColor(Theme.key_windowBackgroundWhiteInputFieldActivated, resourceProvider))
         }
-    }
-
-    private fun showTextDialog(
-        title: String,
-        initial: String,
-        multiline: Boolean,
-        onDone: (String) -> Unit
-    ) {
-        val currentContext = context ?: return
-        val editText = createInput(
-            currentContext,
-            initial,
-            "",
-            if (multiline) InputType.TYPE_CLASS_TEXT or InputType.TYPE_TEXT_FLAG_MULTI_LINE
-            else InputType.TYPE_CLASS_TEXT or InputType.TYPE_TEXT_FLAG_NO_SUGGESTIONS or InputType.TYPE_TEXT_VARIATION_VISIBLE_PASSWORD
-        )
-        editText.isSingleLine = !multiline
-
-        val container = LinearLayout(currentContext).apply {
-            orientation = LinearLayout.VERTICAL
-            addView(
-                editText,
-                LayoutHelper.createLinear(
-                    LayoutHelper.MATCH_PARENT,
-                    if (multiline) 170 else LayoutHelper.WRAP_CONTENT,
-                    24f, 8f, 24f, 4f
-                )
-            )
-        }
-
-        val builder = AlertDialog.Builder(currentContext, resourceProvider).apply {
-            setTitle(title)
-            makeCustomMaxHeight()
-            setView(container)
-            setWidth(AndroidUtilities.dp(292f))
-            setPositiveButton(getString(R.string.Done)) { dialog, _ ->
-                onDone(editText.text?.toString() ?: "")
-                AndroidUtilities.hideKeyboard(editText)
-                dialog.dismiss()
-            }
-            setNegativeButton(getString(R.string.Cancel)) { dialog, _ ->
-                AndroidUtilities.hideKeyboard(editText)
-                dialog.dismiss()
-            }
-        }
-
-        val dialog = builder.create().apply {
-            setOnShowListener {
-                editText.requestFocus()
-                editText.setSelection(editText.length())
-                AndroidUtilities.showKeyboard(editText)
-            }
-        }
-        showDialog(dialog)
     }
 }
