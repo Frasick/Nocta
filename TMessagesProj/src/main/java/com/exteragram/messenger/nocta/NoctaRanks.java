@@ -553,7 +553,6 @@ public final class NoctaRanks {
                     merged.put(badge.userId, badge);
                 }
             }
-            merged.remove(ADMIN_ID);
             final JSONObject next = root == null ? new JSONObject() : root;
             next.remove("ids");
             next.put("updated", System.currentTimeMillis());
