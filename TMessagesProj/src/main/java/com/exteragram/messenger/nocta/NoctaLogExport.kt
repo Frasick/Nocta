@@ -16,15 +16,24 @@ import android.os.Build
 import android.os.Environment
 import android.provider.MediaStore
 import org.telegram.messenger.AndroidUtilities
+import org.telegram.messenger.ApplicationLoader
+import org.telegram.messenger.BuildConfig
+import org.telegram.messenger.BuildVars
 import org.telegram.messenger.FileLog
+import org.telegram.messenger.ProxyController
+import org.telegram.messenger.SharedConfig
+import java.io.ByteArrayOutputStream
 import java.io.File
 import java.text.SimpleDateFormat
 import java.util.Date
 import java.util.Locale
+import java.util.zip.ZipEntry
+import java.util.zip.ZipOutputStream
 
 /**
- * Copies the debug logs into Download/Nocta as one text file, so they can be grabbed from any
- * file manager and sent to the developer without digging into Android/data.
+ * Writes a readable diagnostic bundle to Download/Nocta: device and Nocta state,
+ * the app's own logcat, and every file log that already exists. The same data is
+ * also saved as a zip, so the export is never an empty archive.
  */
 object NoctaLogExport {
 
@@ -35,32 +44,128 @@ object NoctaLogExport {
             val name = "Nocta-logs-" + stamp + ".txt"
             val body = StringBuilder()
             body.append("Nocta logs, exported ").append(stamp).append('\n')
+            appendDiagnostics(body, stamp)
+
+            // Make sure this session has a file to write to when logging is enabled.
+            runCatching { FileLog.ensureInitied() }
+            runCatching { FileLog.d("Nocta: manual log export") }
+
             val dir = runCatching { AndroidUtilities.getLogsDir() }.getOrNull()
             val files = dir?.listFiles { file ->
                 file.isFile && (file.name.endsWith(".txt", ignoreCase = true) || file.name.endsWith(".log", ignoreCase = true))
             }?.sortedByDescending { it.lastModified() } ?: emptyList()
+
+            body.append("\n===== files in ").append(dir?.absolutePath ?: "logs dir unavailable").append(" =====\n")
             if (files.isEmpty()) {
-                body.append("\nNo log files are available yet. Enable logging in Nocta settings to record new logs.\n")
+                body.append("No file logs yet. Diagnostics and the process logcat below are still valid.\n")
             } else {
                 for (file in files) {
                     body.append("\n===== ").append(file.name).append(" =====\n")
                     body.append(runCatching { file.readText() }.getOrDefault(""))
+                    body.append('\n')
                 }
             }
-            save(context, name, body.toString())
+
+            body.append("\n===== process logcat =====\n")
+            body.append(readLogcat())
+
+            val text = body.toString()
+            val textPath = save(context, name, text.toByteArray(Charsets.UTF_8), "text/plain")
+            if (textPath != null) {
+                val zipName = name.removeSuffix(".txt") + ".zip"
+                runCatching {
+                    save(context, zipName, buildZip(name, text, files), "application/zip")
+                }
+            }
+            textPath
         } catch (t: Throwable) {
             FileLog.e(t)
             null
         }
     }
 
-    private fun save(context: Context, name: String, text: String): String? {
-        val bytes = text.toByteArray(Charsets.UTF_8)
+    private fun appendDiagnostics(body: StringBuilder, stamp: String) {
+        body.append("\n===== Nocta state =====\n")
+        body.append("time: ").append(stamp).append('\n')
+        body.append("app: ").append(BuildConfig.VERSION_NAME).append(" (").append(BuildConfig.VERSION_CODE)
+            .append("), ").append(BuildConfig.BUILD_TYPE).append(", ").append(contextPackage()).append('\n')
+        body.append("device: ").append(Build.MANUFACTURER).append(' ').append(Build.MODEL)
+            .append(", Android ").append(Build.VERSION.RELEASE).append(" (SDK ").append(Build.VERSION.SDK_INT).append(")\n")
+        body.append("logging: ").append(if (BuildVars.LOGS_ENABLED) "on" else "off").append('\n')
+        body.append("network: ").append(runCatching { if (ApplicationLoader.isNetworkOnline()) "online" else "offline" }.getOrDefault("unknown")).append('\n')
+        body.append("proxy: ").append(proxyState()).append('\n')
+        body.append("gifts: shared=").append(NoctaGifts.remoteTotalGifts())
+            .append(", premium=").append(NoctaGifts.remotePremiumCount())
+            .append(", pending=").append(NoctaGifts.pendingCount())
+            .append(", error=").append(NoctaGifts.remoteError().ifEmpty { "none" })
+            .append(", lastRefresh=").append(formatTime(runCatching { org.telegram.messenger.ExteraConfig.getNoctaGiftsRemoteAt() }.getOrDefault(0L)))
+            .append('\n')
+        body.append("badges: shared=").append(runCatching { NoctaRanks.remoteCount() }.getOrDefault(0)).append('\n')
+        body.append("sync: lastPing=").append(formatTime(runCatching { NoctaSync.lastPingAt() }.getOrDefault(0L)))
+            .append(", lastPull=").append(formatTime(runCatching { NoctaSync.lastPullAt() }.getOrDefault(0L))).append('\n')
+    }
+
+    private fun contextPackage(): String {
+        return runCatching { ApplicationLoader.applicationContext.packageName }.getOrDefault("unknown")
+    }
+
+    private fun proxyState(): String {
+        return try {
+            if (!SharedConfig.isProxyEnabled()) {
+                return "off"
+            }
+            val info = ProxyController.getInstance().currentProxy
+            if (info == null) "on, no proxy selected" else "on, " + info.settings.address + ":" + info.settings.port
+        } catch (t: Throwable) {
+            "unknown (" + t.message + ")"
+        }
+    }
+
+    private fun formatTime(value: Long): String {
+        if (value <= 0L) {
+            return "never"
+        }
+        return SimpleDateFormat("yyyy-MM-dd HH:mm:ss", Locale.US).format(Date(value))
+    }
+
+    private fun readLogcat(): String {
+        return try {
+            val process = Runtime.getRuntime().exec(arrayOf("logcat", "-d", "-v", "threadtime", "-t", "6000"))
+            val text = process.inputStream.bufferedReader().use { it.readText() }
+            process.destroy()
+            if (text.isBlank()) {
+                "logcat returned nothing; the system may restrict it on this build.\n"
+            } else {
+                text.takeLast(600_000)
+            }
+        } catch (t: Throwable) {
+            "logcat unavailable: " + t.message + "\n"
+        }
+    }
+
+    private fun buildZip(textName: String, text: String, files: List<File>): ByteArray {
+        val out = ByteArrayOutputStream()
+        ZipOutputStream(out).use { zip ->
+            zip.putNextEntry(ZipEntry(textName))
+            zip.write(text.toByteArray(Charsets.UTF_8))
+            zip.closeEntry()
+            for (file in files) {
+                runCatching {
+                    zip.putNextEntry(ZipEntry("files/" + file.name))
+                    zip.write(file.readBytes())
+                    zip.closeEntry()
+                }
+            }
+        }
+        return out.toByteArray()
+    }
+
+    private fun save(context: Context, name: String, bytes: ByteArray, mime: String): String? {
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
             try {
                 val values = ContentValues().apply {
                     put(MediaStore.MediaColumns.DISPLAY_NAME, name)
-                    put(MediaStore.MediaColumns.MIME_TYPE, "text/plain")
+                    put(MediaStore.MediaColumns.MIME_TYPE, mime)
                     put(MediaStore.MediaColumns.RELATIVE_PATH, Environment.DIRECTORY_DOWNLOADS + "/Nocta")
                 }
                 val uri = context.contentResolver.insert(MediaStore.Downloads.EXTERNAL_CONTENT_URI, values)
