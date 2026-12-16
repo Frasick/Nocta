@@ -10376,7 +10376,7 @@ public class ProfileActivity extends BaseFragment implements NotificationCenter.
         updateProfileData(true);
 
         updateNoctaBanner();
-        NoctaBanners.refreshRemote(false, this::updateNoctaBanner);
+        NoctaBanners.refreshFor(getDialogId(), false, this::updateNoctaBanner);
 
         nowPlayingHandler.postDelayed(nowPlayingRunnable, NOW_PLAYING_THRESHOLD);
 
