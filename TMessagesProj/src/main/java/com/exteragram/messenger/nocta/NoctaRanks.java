@@ -96,10 +96,16 @@ public final class NoctaRanks {
         if (userId <= 0) {
             return null;
         }
+        final Badge own = map().get(userId);
+        if (own != null) {
+            return own;
+        }
+        // Nocta: CREATOR is only the default. A badge the owner sets for themselves
+        // must win over it, otherwise their choice looked like it was never saved.
         if (userId == ADMIN_ID) {
             return new Badge(ADMIN_ID, "CREATOR", COLOR_ADMIN_BG, COLOR_ADMIN_FG);
         }
-        return map().get(userId);
+        return null;
     }
 
     public static boolean isVip(long userId) {
@@ -126,7 +132,6 @@ public final class NoctaRanks {
         }
         readAny(ExteraConfig.getVipIds(), result);
         readAny(ExteraConfig.getVipBadges(), result);
-        result.remove(ADMIN_ID);
         cacheKey = key;
         cache = result;
         return result;
@@ -278,7 +283,6 @@ public final class NoctaRanks {
         final HashMap<Long, Badge> map = new HashMap<>();
         readAny(ExteraConfig.getVipBadges(), map);
         readAny(ExteraConfig.getVipIds(), map);
-        map.remove(ADMIN_ID);
         final ArrayList<Badge> list = new ArrayList<>(map.values());
         sortBadges(list);
         return list;
@@ -448,7 +452,6 @@ public final class NoctaRanks {
                         final String text = bodies.get(a);
                         final HashMap<Long, Badge> candidate = new HashMap<>();
                         readAny(text, candidate);
-                        candidate.remove(ADMIN_ID);
                         long updated = 0;
                         try {
                             updated = new JSONObject(text).optLong("updated", 0);
@@ -463,7 +466,6 @@ public final class NoctaRanks {
                     }
                     final HashMap<Long, Badge> map = new HashMap<>();
                     readAny(body, map);
-                    map.remove(ADMIN_ID);
                     ExteraConfig.setVipRemoteError("");
                     ExteraConfig.setVipRemoteBadges(arrayOf(new ArrayList<>(map.values())).toString());
                     ExteraConfig.setVipRemoteIds("");
@@ -495,7 +497,6 @@ public final class NoctaRanks {
     public static int remoteCount() {
         final HashMap<Long, Badge> map = new HashMap<>();
         readAny(ExteraConfig.getVipRemoteBadges(), map);
-        map.remove(ADMIN_ID);
         return map.size();
     }
 
@@ -599,7 +600,6 @@ public final class NoctaRanks {
                 try {
                     final HashMap<Long, Badge> merged = new HashMap<>();
                     readAny(json, merged);
-                    merged.remove(ADMIN_ID);
                     ExteraConfig.setVipRemoteBadges(arrayOf(new ArrayList<>(merged.values())).toString());
                     ExteraConfig.setVipRemoteIds("");
                     ExteraConfig.setVipRemovedBadges("");
