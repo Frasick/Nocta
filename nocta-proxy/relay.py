@@ -237,7 +237,7 @@ def main():
     log("relay started")
     while True:
         try:
-            url = "https://ntfy.sh/" + ACTION_TOPIC + "/json?since=5m"
+            url = "https://ntfy.sh/" + ACTION_TOPIC + "/json?since=12h"
             request = urllib.request.Request(url, headers={
                 "Accept": "application/x-ndjson",
                 "User-Agent": "nocta-proxy",
