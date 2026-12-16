@@ -503,7 +503,7 @@ public class GiftSheet extends BottomSheetWithRecyclerListView implements Notifi
                                 closeParentSheet.run(false);
                             }
                             dismiss();
-                        }) {
+                        }, false, false) {
                             @Override
                             protected BulletinFactory getParentBulletinFactory() {
                                 return BulletinFactory.of(GiftSheet.this.container, GiftSheet.this.resourcesProvider);
