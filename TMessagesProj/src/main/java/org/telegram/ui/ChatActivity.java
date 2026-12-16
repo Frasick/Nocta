@@ -135,6 +135,8 @@ import androidx.viewpager.widget.ViewPager;
 
 import com.exteragram.messenger.ExteraConfig;
 import org.telegram.messenger.NoctaDeletedStore;
+import org.telegram.messenger.NoctaGiftMessages;
+import com.exteragram.messenger.nocta.NoctaGifts;
 import com.exteragram.messenger.search.NoctaSearchHistory;
 import com.exteragram.messenger.reactions.NoctaReactionsUi;
 import com.exteragram.messenger.export.ui.ExportActivity;
@@ -24287,9 +24289,24 @@ public class ChatActivity extends BaseFragment implements
                 noctaApplyDeletedMessages();
             }
         }
+        if (chatAdapter != null && chatMode == MODE_DEFAULT && dialog_id != 0) {
+            final int giftVersion = NoctaGiftMessages.version();
+            if (noctaGiftLoadedDialog != dialog_id || noctaGiftSeenVersion != giftVersion) {
+                noctaGiftLoadedDialog = dialog_id;
+                noctaGiftSeenVersion = giftVersion;
+                noctaReloadGiftMessages();
+            }
+        }
     }
 
     private void didReceivedNotification2(int id, int account, final Object... args) {
+        if (id == NotificationCenter.updateInterfaces && chatMode == MODE_DEFAULT && dialog_id != 0) {
+            final int giftVersion = NoctaGiftMessages.version();
+            if (noctaGiftSeenVersion != giftVersion) {
+                noctaGiftSeenVersion = giftVersion;
+                noctaReloadGiftMessages();
+            }
+        }
         if (id == NotificationCenter.invalidateMotionBackground) {
             if (chatListView != null) {
                 chatListView.invalidateViews();
@@ -28912,6 +28929,9 @@ public class ChatActivity extends BaseFragment implements
     }
 
     private final ArrayList<TLRPC.Message> noctaDeletedStored = new ArrayList<>();
+    private final ArrayList<TLRPC.Message> noctaGiftStored = new ArrayList<>();
+    private long noctaGiftLoadedDialog;
+    private int noctaGiftSeenVersion = -1;
     private int noctaApplyRetries;
 
     private void noctaReloadDeletedMessages() {
@@ -29102,6 +29122,105 @@ public class ChatActivity extends BaseFragment implements
                 chatListView.requestLayout();
             }
             FileLog.d("Nocta deleted: applied " + added + ", newestFirst=" + newestFirst + ", total " + messages.size());
+        }
+    }
+
+    private void noctaReloadGiftMessages() {
+        if (chatMode != MODE_DEFAULT) {
+            return;
+        }
+        noctaGiftStored.clear();
+        NoctaGifts.ensureCatalogLoaded();
+        NoctaGiftMessages.syncRemote();
+        noctaLoadGiftMessages();
+    }
+
+    private void noctaLoadGiftMessages() {
+        final long requestDialogId = dialog_id;
+        NoctaGiftMessages.load(requestDialogId, (storeDialogId, storeMessages) -> {
+            if (requestDialogId != dialog_id) {
+                return;
+            }
+            noctaGiftStored.clear();
+            if (storeMessages != null) {
+                noctaGiftStored.addAll(storeMessages);
+            }
+            noctaApplyGiftMessages();
+        });
+    }
+
+    private int noctaGiftInsertIndex(int date, boolean newestFirst) {
+        for (int b = 0; b < messages.size(); b++) {
+            final MessageObject m = messages.get(b);
+            if (m == null || m.isDateObject || m.messageOwner == null) {
+                continue;
+            }
+            if (newestFirst ? m.messageOwner.date < date : m.messageOwner.date > date) {
+                return b;
+            }
+        }
+        return messages.size();
+    }
+
+    private void noctaApplyGiftMessages() {
+        if (noctaGiftStored.isEmpty()) {
+            return;
+        }
+        if (chatAdapter == null || chatMode != MODE_DEFAULT || messages.isEmpty()) {
+            if (noctaApplyRetries < 8) {
+                noctaApplyRetries++;
+                AndroidUtilities.runOnUIThread(this::noctaApplyGiftMessages, 300);
+            }
+            return;
+        }
+        final boolean newestFirst = noctaNewestFirst();
+        final boolean headerAfterBlock = noctaHeaderGoesAfterBlock();
+        int added = 0;
+        for (int a = 0; a < noctaGiftStored.size(); a++) {
+            final TLRPC.Message owner = noctaGiftStored.get(a);
+            if (owner == null) {
+                continue;
+            }
+            final int mid = owner.id;
+            if (messagesDict[0].get(mid) != null) {
+                continue;
+            }
+            MessageObject object;
+            try {
+                object = new MessageObject(currentAccount, owner, false, false);
+            } catch (Throwable e) {
+                FileLog.e(e);
+                continue;
+            }
+            object.messageOwner.unread = false;
+            object.messageOwner.mentioned = false;
+            object.messageOwner.media_unread = false;
+            object.stableId = lastStableId++;
+            final int index = noctaGiftInsertIndex(object.messageOwner.date, newestFirst);
+            messagesDict[0].put(mid, object);
+            messages.add(index, object);
+            if (!noctaDayHasHeader(object)) {
+                final MessageObject header = noctaDateObjectFor(object);
+                if (header != null) {
+                    messages.add(headerAfterBlock ? index + 1 : index, header);
+                }
+            }
+            ArrayList<MessageObject> dayArray = messagesByDays.get(object.dateKey);
+            if (dayArray == null) {
+                dayArray = new ArrayList<>();
+                messagesByDays.put(object.dateKey, dayArray);
+                messagesByDaysSorted.put(object.dateKeyInt, dayArray);
+            }
+            dayArray.add(object);
+            added++;
+        }
+        if (added > 0) {
+            chatAdapter.notifyDataSetChanged(false);
+            updateVisibleRows();
+            if (chatListView != null) {
+                chatListView.requestLayout();
+            }
+            FileLog.d("Nocta gift messages: applied " + added + ", total " + messages.size());
         }
     }
 
