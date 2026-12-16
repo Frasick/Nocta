@@ -57,7 +57,7 @@ object NoctaProxyController {
     private const val CHECK_BATCH = 40
 
     private const val CHECK_TIMEOUT_MS = 15_000L
-    private const val FAIL_SWITCH_MS = 8_000L
+    private const val FAIL_SWITCH_MS = 30_000L
     /** While stuck, a fresh proxy list is pulled at this pace no matter the normal schedule. */
     private const val FORCE_FETCH_MS = 20_000L
     private const val HEALTH_MS = 30_000L
@@ -585,6 +585,8 @@ object NoctaProxyController {
         return count
     }
 
+    private val healthFails = HashMap<String, Int>()
+
     private fun healthCheck() {
         if (!online()) {
             return
@@ -597,10 +599,21 @@ object NoctaProxyController {
         val delegate = RequestTimeDelegate { time ->
             AndroidUtilities.runOnUIThread {
                 if (time == -1L) {
-                    log("current proxy is dead")
-                    current.available = false
-                    dropCurrent()
+                    // One missed check is not death: a phone that just woke up often fails it.
+                    // Two in a row are needed before the proxy is dropped and the app reconnects.
+                    val key = keyOf(current)
+                    val fails = (healthFails[key] ?: 0) + 1
+                    healthFails[key] = fails
+                    if (fails >= 2 || aliveCount() <= MIN_KEEP) {
+                        log("current proxy is dead, checks failed: " + fails)
+                        healthFails.remove(key)
+                        current.available = false
+                        dropCurrent()
+                    } else {
+                        log("current proxy missed a check, keeping it")
+                    }
                 } else {
+                    healthFails.remove(keyOf(current))
                     current.available = true
                     current.ping = time
                 }
