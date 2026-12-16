@@ -11,6 +11,7 @@ import android.graphics.Shader;
 import android.graphics.Typeface;
 import android.graphics.drawable.GradientDrawable;
 import android.graphics.drawable.StateListDrawable;
+import android.media.MediaPlayer;
 import android.os.SystemClock;
 import android.util.TypedValue;
 import android.view.Gravity;
@@ -19,6 +20,7 @@ import android.view.animation.DecelerateInterpolator;
 import android.widget.FrameLayout;
 import android.widget.TextView;
 
+import org.telegram.messenger.R;
 import org.telegram.ui.Components.ScaleStateListAnimator;
 
 import java.util.ArrayList;
@@ -39,9 +41,14 @@ public final class NoctaWelcomeView extends FrameLayout {
     }
 
     private static final long SHOW_CONTINUE_AT = 4750L;
+    private static final float MUSIC_VOLUME = 0.18f;
+    private static final float TYPING_VOLUME = 0.30f;
 
     private final StageView stage;
     private final TextView continueButton;
+    private MediaPlayer typingPlayer;
+    private MediaPlayer musicPlayer;
+    private boolean dismissed;
     private final Runnable showContinueRunnable = new Runnable() {
         @Override
         public void run() {
@@ -59,7 +66,12 @@ public final class NoctaWelcomeView extends FrameLayout {
         super(context);
         setBackgroundColor(StageView.BG_EDGE);
 
-        stage = new StageView(context);
+        stage = new StageView(context, new StageView.TypingListener() {
+            @Override
+            public void onTypingState(boolean typing) {
+                setTypingSound(typing);
+            }
+        });
         addView(stage, new LayoutParams(LayoutParams.MATCH_PARENT, LayoutParams.MATCH_PARENT));
 
         continueButton = new TextView(context);
@@ -73,7 +85,11 @@ public final class NoctaWelcomeView extends FrameLayout {
         continueButton.setAlpha(0f);
         continueButton.setTranslationY(dp(context, 18));
         continueButton.setVisibility(View.INVISIBLE);
-        continueButton.setOnClickListener(v -> listener.onContinue());
+        continueButton.setOnClickListener(v -> {
+            dismissed = true;
+            stopAudio();
+            listener.onContinue();
+        });
         ScaleStateListAnimator.apply(continueButton, 0.02f, 1.2f);
         LayoutParams buttonLp = new LayoutParams(LayoutParams.MATCH_PARENT, dp(context, 54), Gravity.BOTTOM | Gravity.CENTER_HORIZONTAL);
         buttonLp.leftMargin = dp(context, 28);
@@ -89,7 +105,11 @@ public final class NoctaWelcomeView extends FrameLayout {
         skipButton.setGravity(Gravity.CENTER);
         skipButton.setPadding(dp(context, 18), dp(context, 8), dp(context, 18), dp(context, 8));
         skipButton.setContentDescription("Пропустить");
-        skipButton.setOnClickListener(v -> listener.onSkip());
+        skipButton.setOnClickListener(v -> {
+            dismissed = true;
+            stopAudio();
+            listener.onSkip();
+        });
         LayoutParams skipLp = new LayoutParams(LayoutParams.WRAP_CONTENT, LayoutParams.WRAP_CONTENT, Gravity.BOTTOM | Gravity.CENTER_HORIZONTAL);
         skipLp.bottomMargin = dp(context, 24);
         addView(skipButton, skipLp);
@@ -100,6 +120,118 @@ public final class NoctaWelcomeView extends FrameLayout {
         if (stage != null) {
             stage.stopAnimation();
         }
+        stopAudio();
+    }
+
+    private void ensureAudio() {
+        if (musicPlayer == null) {
+            try {
+                musicPlayer = MediaPlayer.create(getContext(), R.raw.back);
+                if (musicPlayer != null) {
+                    musicPlayer.setLooping(true);
+                    musicPlayer.setVolume(MUSIC_VOLUME, MUSIC_VOLUME);
+                }
+            } catch (Exception ignore) {
+                musicPlayer = null;
+            }
+        }
+        if (typingPlayer == null) {
+            try {
+                typingPlayer = MediaPlayer.create(getContext(), R.raw.keypad2);
+                if (typingPlayer != null) {
+                    typingPlayer.setVolume(TYPING_VOLUME, TYPING_VOLUME);
+                }
+            } catch (Exception ignore) {
+                typingPlayer = null;
+            }
+        }
+    }
+
+    private void startMusic() {
+        if (dismissed) {
+            return;
+        }
+        ensureAudio();
+        if (musicPlayer != null && !musicPlayer.isPlaying()) {
+            try {
+                musicPlayer.start();
+            } catch (Exception ignore) {
+            }
+        }
+    }
+
+    private void setTypingSound(boolean typing) {
+        if (dismissed) {
+            return;
+        }
+        if (typing) {
+            ensureAudio();
+            if (typingPlayer != null) {
+                try {
+                    if (typingPlayer.isPlaying()) {
+                        typingPlayer.pause();
+                    }
+                    typingPlayer.seekTo(0);
+                    typingPlayer.start();
+                } catch (Exception ignore) {
+                }
+            }
+        } else if (typingPlayer != null) {
+            try {
+                if (typingPlayer.isPlaying()) {
+                    typingPlayer.pause();
+                }
+                typingPlayer.seekTo(0);
+            } catch (Exception ignore) {
+            }
+        }
+    }
+
+    private void stopAudio() {
+        if (musicPlayer != null) {
+            try {
+                if (musicPlayer.isPlaying()) {
+                    musicPlayer.pause();
+                }
+            } catch (Exception ignore) {
+            }
+        }
+        if (typingPlayer != null) {
+            try {
+                if (typingPlayer.isPlaying()) {
+                    typingPlayer.pause();
+                }
+                typingPlayer.seekTo(0);
+            } catch (Exception ignore) {
+            }
+        }
+    }
+
+    private void releaseAudio() {
+        if (typingPlayer != null) {
+            try {
+                typingPlayer.release();
+            } catch (Exception ignore) {
+            }
+            typingPlayer = null;
+        }
+        if (musicPlayer != null) {
+            try {
+                musicPlayer.release();
+            } catch (Exception ignore) {
+            }
+            musicPlayer = null;
+        }
+    }
+
+    @Override
+    protected void onWindowVisibilityChanged(int visibility) {
+        super.onWindowVisibilityChanged(visibility);
+        if (visibility == View.VISIBLE) {
+            startMusic();
+        } else {
+            stopAudio();
+        }
     }
 
     @Override
@@ -108,6 +240,7 @@ public final class NoctaWelcomeView extends FrameLayout {
         if (stage != null) {
             stage.begin();
         }
+        startMusic();
         removeCallbacks(showContinueRunnable);
         long elapsed = stage != null ? stage.elapsed() : 0L;
         if (elapsed >= SHOW_CONTINUE_AT) {
@@ -124,6 +257,7 @@ public final class NoctaWelcomeView extends FrameLayout {
         if (stage != null) {
             stage.stopAnimation();
         }
+        releaseAudio();
     }
 
     private static int dp(Context context, float value) {
@@ -151,6 +285,10 @@ public final class NoctaWelcomeView extends FrameLayout {
     }
 
     private static final class StageView extends View {
+        interface TypingListener {
+            void onTypingState(boolean typing);
+        }
+
         static final int BG_EDGE = 0xFF07110D;
         private static final int COL_TEXT = 0xFFEAF8F2;
         private static final int COL_CYAN = 0xFF7FF3DC;
@@ -169,7 +307,7 @@ public final class NoctaWelcomeView extends FrameLayout {
         private static final long LINE_OUT_DUR = 350L;
 
         private static final long T_LOGO = 3480L;
-        private static final long LOGO_DUR = 820L;
+        private static final long LOGO_DUR = 1200L;
         private static final long T_NOCTA = 4040L;
         private static final long NOCTA_STEP = 66L;
         private static final long NOCTA_CHAR_DUR = 250L;
@@ -210,6 +348,8 @@ public final class NoctaWelcomeView extends FrameLayout {
         private RadialGradient vignetteShader;
         private RadialGradient bottomFadeShader;
 
+        private final TypingListener typingListener;
+        private boolean lastTyping;
         private long startTime;
         private long nextMeteorAt = 380L;
         private boolean animating;
@@ -220,8 +360,9 @@ public final class NoctaWelcomeView extends FrameLayout {
         private float logoR;
         private float density;
 
-        StageView(Context context) {
+        StageView(Context context, TypingListener typingListener) {
             super(context);
+            this.typingListener = typingListener;
             density = context.getResources().getDisplayMetrics().density;
 
             meteorPaint.setStyle(Paint.Style.STROKE);
@@ -286,6 +427,12 @@ public final class NoctaWelcomeView extends FrameLayout {
 
         void stopAnimation() {
             animating = false;
+            if (lastTyping) {
+                lastTyping = false;
+                if (typingListener != null) {
+                    typingListener.onTypingState(false);
+                }
+            }
         }
 
         long elapsed() {
@@ -364,6 +511,13 @@ public final class NoctaWelcomeView extends FrameLayout {
                 startTime = now;
             }
             long t = now - startTime;
+            boolean typing = isTyping(t);
+            if (typing != lastTyping) {
+                lastTyping = typing;
+                if (typingListener != null) {
+                    typingListener.onTypingState(typing);
+                }
+            }
             float sec = t / 1000f;
             float bgFade = easeOutCubic(clamp01(t / 650f));
 
@@ -524,7 +678,7 @@ public final class NoctaWelcomeView extends FrameLayout {
             }
             float appear = easeOutCubic(clamp01((t - T_LOGO) / 460f));
             float scaleP = clamp01((t - T_LOGO) / LOGO_DUR);
-            float scale = 0.55f + 0.45f * easeOutBack(scaleP);
+            float scale = 0.55f + 0.45f * easeOutCubic(scaleP);
 
             float glowPulse = 0.78f + 0.22f * (float) Math.sin(sec * 2.4f);
             glowPaint.setAlpha(clampAlpha((int) (255f * appear * glowPulse)));
@@ -555,6 +709,19 @@ public final class NoctaWelcomeView extends FrameLayout {
                 float subBaseline = titleBaseline + dp(27f);
                 drawStaggered(canvas, STR_RULES, cx, subBaseline, smallPaint, t - T_SUB2, SUB_STEP, SUB_CHAR_DUR, dp(6f), 0.86f, dp(2.2f));
             }
+        }
+
+        private boolean isTyping(long t) {
+            if (t >= T_WELCOME && t < T_WELCOME + STR_WELCOME.length() * WELCOME_STEP) {
+                return true;
+            }
+            if (t >= T_LINE && t < T_SUB1 + STR_RULES.length() * 15L) {
+                return true;
+            }
+            if (t >= T_NOCTA && t < T_SUB2 + STR_RULES.length() * SUB_STEP) {
+                return true;
+            }
+            return false;
         }
 
         private void drawSparkle(Canvas canvas, float x, float y, float r) {
