@@ -1,5 +1,5 @@
 {
-  "updated": 1797427658000,
+  "updated": 1797427767997,
   "premium": [
     8028880492
   ],
@@ -31,6 +31,15 @@
         "attr": "mythic",
         "from": 8028880492,
         "ts": 1797393145353
+      },
+      {
+        "kind": "durovs_cap",
+        "backdrop": "royal",
+        "pattern": "hearts",
+        "model": "epic",
+        "attr": "lucky",
+        "from": 8028880492,
+        "ts": 1797427765864
       }
     ],
     "8456357925": [
