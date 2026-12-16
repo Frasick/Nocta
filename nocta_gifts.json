@@ -1,5 +1,5 @@
 {
-  "updated": 1797434567040,
+  "updated": 1797434588579,
   "premium": [
     8028880492
   ],
@@ -327,6 +327,15 @@
         "attr": "original",
         "from": 8028880492,
         "ts": 1797434565265
+      },
+      {
+        "kind": "nail_bracelet",
+        "backdrop": "royal",
+        "pattern": "stars",
+        "model": "legendary",
+        "attr": "glow",
+        "from": 8028880492,
+        "ts": 1797434586853
       }
     ],
     "8456357925": [
