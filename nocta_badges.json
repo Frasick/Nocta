@@ -1,17 +1,17 @@
 {
-  "updated": 1797377022576,
+  "updated": 1797380601956,
   "badges": [
     {
       "id": 8456357925,
       "label": "ADMIN",
-      "bg": "#30343F",
-      "fg": "#FFFFFF"
+      "bg": "#FF7AB8",
+      "fg": "#3A0A22"
     },
     {
       "id": 7303820395,
-      "label": "СЕМКА",
-      "bg": "#F1C453",
-      "fg": "#2B1D00"
+      "label": "HelperNocta",
+      "bg": "#30343F",
+      "fg": "#FFFFFF"
     }
   ]
 }
