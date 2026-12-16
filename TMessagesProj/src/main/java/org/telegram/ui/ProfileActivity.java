@@ -4276,6 +4276,9 @@ public class ProfileActivity extends BaseFragment implements NotificationCenter.
                     case ProfileActionsView.KEY_SETTINGS:
                         presentFragment(new SettingsActivity());
                         break;
+                    case ProfileActionsView.KEY_NOCTA_BANNER:
+                        openNoctaBannerPicker();
+                        break;
                 }
             });
         }
@@ -6066,21 +6069,10 @@ public class ProfileActivity extends BaseFragment implements NotificationCenter.
         giftsView = new ProfileGiftsView(context, currentAccount, getDialogId(), avatarContainer, avatarImage, resourcesProvider);
         avatarContainer2.addView(giftsView, 0, LayoutHelper.createFrame(LayoutHelper.MATCH_PARENT, LayoutHelper.MATCH_PARENT));
 
+        // Nocta: the banner is drawn behind the avatar, the name and the action cards.
         noctaBannerView = new ImageView(context);
         noctaBannerView.setScaleType(ImageView.ScaleType.CENTER_CROP);
-        avatarContainer2.addView(noctaBannerView, 0, LayoutHelper.createFrame(LayoutHelper.MATCH_PARENT, 150, Gravity.TOP));
-
-        noctaBannerButton = new TextView(context);
-        noctaBannerButton.setText(LocaleController.getString(R.string.NoctaBannerAdd));
-        noctaBannerButton.setTextSize(TypedValue.COMPLEX_UNIT_DIP, 12);
-        noctaBannerButton.setTypeface(AndroidUtilities.bold());
-        noctaBannerButton.setTextColor(0xFFFFFFFF);
-        noctaBannerButton.setGravity(Gravity.CENTER);
-        noctaBannerButton.setPadding(dp(12), dp(7), dp(12), dp(7));
-        noctaBannerButton.setBackground(Theme.createRoundRectDrawable(dp(14), 0x66000000));
-        noctaBannerButton.setOnClickListener(v -> openNoctaBannerPicker());
-        avatarContainer2.addView(noctaBannerButton, LayoutHelper.createFrame(LayoutHelper.WRAP_CONTENT, LayoutHelper.WRAP_CONTENT, Gravity.TOP | Gravity.RIGHT, 0, dp(64), dp(12), 0));
-        noctaBannerButton.setVisibility(userId != 0 && userId == getUserConfig().getClientUserId() ? View.VISIBLE : View.GONE);
+        avatarContainer2.addView(noctaBannerView, 0, LayoutHelper.createFrame(LayoutHelper.MATCH_PARENT, 240, Gravity.TOP));
 
         updateNoctaBanner();
         updateProfileData(true);
@@ -6100,6 +6092,9 @@ public class ProfileActivity extends BaseFragment implements NotificationCenter.
                     actionsView.addCameraAction();
                     actionsView.addEditInfo();
                     actionsView.addSettings();
+        if (userId != 0 && userId == getUserConfig().getClientUserId()) {
+            actionsView.addNoctaBanner();
+        }
                     actionsView.commitActions();
                 } else {
                     writeButton.setAnimation(cameraDrawable);
@@ -13989,6 +13984,12 @@ public class ProfileActivity extends BaseFragment implements NotificationCenter.
         final Bitmap bitmap = NoctaBanners.load(getDialogId());
         noctaBannerView.setImageBitmap(bitmap);
         noctaBannerView.setVisibility(bitmap != null ? View.VISIBLE : View.GONE);
+        if (bitmap != null) {
+            final FrameLayout.LayoutParams lp = new FrameLayout.LayoutParams(
+                    LayoutHelper.MATCH_PARENT, Math.max(dp(200), getHeaderExtraHeight()));
+            lp.gravity = Gravity.TOP;
+            noctaBannerView.setLayoutParams(lp);
+        }
     }
 
     @Override
