@@ -460,6 +460,7 @@ public class ProfileGiftsContainer extends FrameLayout implements NotificationCe
             super.onAttachedToWindow();
             NotificationCenter.getInstance(currentAccount).addWeakObserver(this, NotificationCenter.starUserGiftsLoaded);
             NotificationCenter.getInstance(currentAccount).addWeakObserver(this, NotificationCenter.starBalanceUpdated);
+            NotificationCenter.getInstance(currentAccount).addWeakObserver(this, NotificationCenter.starGiftsLoaded);
         }
 
         @Override
@@ -467,6 +468,7 @@ public class ProfileGiftsContainer extends FrameLayout implements NotificationCe
             super.onDetachedFromWindow();
             NotificationCenter.getInstance(currentAccount).removeObserver(this, NotificationCenter.starUserGiftsLoaded);
             NotificationCenter.getInstance(currentAccount).removeObserver(this, NotificationCenter.starBalanceUpdated);
+            NotificationCenter.getInstance(currentAccount).removeObserver(this, NotificationCenter.starGiftsLoaded);
         }
 
         @Override
@@ -480,6 +482,8 @@ public class ProfileGiftsContainer extends FrameLayout implements NotificationCe
                     list.load();
                 }
             } else if (id == NotificationCenter.starBalanceUpdated) {
+                update(true);
+            } else if (id == NotificationCenter.starGiftsLoaded) {
                 update(true);
             }
         }
@@ -687,18 +691,18 @@ public class ProfileGiftsContainer extends FrameLayout implements NotificationCe
             final int spanCount = !synthetic.isEmpty() ? 3 : Math.max(1, list == null || list.totalCount == 0 ? 3 : Math.min(3, list.totalCount));
             if (list != null) {
                 int spanCountLeft = 3;
-                for (TL_stars.SavedStarGift userGift : list.gifts) {
-                    items.add(
-                        GiftSheet.GiftCell.Factory.asStarGift(0, userGift, true, false, isCollection)
-                            .setReordering(reordering && (list == parent.list ? userGift.pinned_to_top : true))
-                    );
+                for (int i = 0; i < synthetic.size(); i++) {
+                    items.add(GiftSheet.GiftCell.Factory.asStarGift(0, synthetic.get(i), true, false, false));
                     spanCountLeft--;
                     if (spanCountLeft == 0) {
                         spanCountLeft = 3;
                     }
                 }
-                for (int i = 0; i < synthetic.size(); i++) {
-                    items.add(GiftSheet.GiftCell.Factory.asStarGift(0, synthetic.get(i), true, false, false));
+                for (TL_stars.SavedStarGift userGift : list.gifts) {
+                    items.add(
+                        GiftSheet.GiftCell.Factory.asStarGift(0, userGift, true, false, isCollection)
+                            .setReordering(reordering && (list == parent.list ? userGift.pinned_to_top : true))
+                    );
                     spanCountLeft--;
                     if (spanCountLeft == 0) {
                         spanCountLeft = 3;
