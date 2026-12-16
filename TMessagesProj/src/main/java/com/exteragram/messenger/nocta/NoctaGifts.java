@@ -19,6 +19,7 @@ import org.telegram.messenger.AndroidUtilities;
 import org.telegram.messenger.FileLog;
 import org.telegram.messenger.LocaleController;
 import org.telegram.messenger.MessagesController;
+import org.telegram.messenger.NoctaGiftMessages;
 import org.telegram.messenger.NotificationCenter;
 import org.telegram.messenger.R;
 import org.telegram.messenger.UserConfig;
@@ -280,6 +281,16 @@ public final class NoctaGifts {
 
     public static GiftType[] catalog() {
         return CATALOG;
+    }
+
+    /** Plain catalog records used by the real-looking gift picker. */
+    public static List<GiftRecord> sendCatalog() {
+        final ArrayList<GiftRecord> list = new ArrayList<>();
+        for (int a = 0; a < CATALOG.length; a++) {
+            final GiftType type = CATALOG[a];
+            list.add(new GiftRecord(type.kind, "midnight", "plain", "classic", "original", 0, 0));
+        }
+        return list;
     }
 
     public static GiftType byKind(String kind) {
@@ -710,6 +721,10 @@ public final class NoctaGifts {
                 FileLog.e(e);
             }
         }
+        try {
+            NoctaGiftMessages.syncRemote();
+        } catch (Throwable ignore) {
+        }
         notifyChanged();
     }
 
@@ -810,6 +825,46 @@ public final class NoctaGifts {
 
     public static boolean isSyntheticGift(TL_stars.SavedStarGift saved) {
         return saved != null && saved.gift != null && saved.gift.id <= SYNTHETIC_ID_BASE;
+    }
+
+    public static boolean isSyntheticGift(TL_stars.StarGift gift) {
+        return gift != null && gift.id <= SYNTHETIC_ID_BASE;
+    }
+
+    /** Rebuilds a sendable record from a synthetic catalog gift shown in the picker. */
+    public static GiftRecord recordFromSyntheticGift(TL_stars.StarGift gift, long from) {
+        if (!isSyntheticGift(gift) || gift.slug == null) {
+            return null;
+        }
+        String kind = gift.slug;
+        String backdrop = "midnight";
+        String pattern = "plain";
+        String model = "classic";
+        String attr = "original";
+        final String[] parts = gift.slug.split("\\|");
+        if (parts.length > 0) kind = parts[0];
+        if (parts.length > 1) backdrop = parts[1];
+        if (parts.length > 2) pattern = parts[2];
+        if (parts.length > 3) model = parts[3];
+        if (parts.length > 4) attr = parts[4];
+        final GiftType type = byKind(kind);
+        if (type == null) {
+            return null;
+        }
+        return new GiftRecord(
+                type.kind,
+                backdropByKey(backdrop).key,
+                patternByKey(pattern).key,
+                modelByKey(model).key,
+                attrByKey(attr).key,
+                Math.max(0L, from),
+                System.currentTimeMillis()
+        );
+    }
+
+    /** All shared gift records, grouped by recipient id. */
+    public static HashMap<Long, List<GiftRecord>> remoteOwners() {
+        return new HashMap<>(remote().owners);
     }
 
     public static GiftType syntheticKind(TL_stars.SavedStarGift saved) {
@@ -953,7 +1008,6 @@ public final class NoctaGifts {
         gift.sticker = catalogDocument(type);
         gift.limited = false;
         gift.attributes = new ArrayList<>();
-        gift.attributes.add(backdropAttribute(backdropByKey(record.backdrop)));
         final TL_stars.TL_savedStarGift saved = new TL_stars.TL_savedStarGift();
         saved.gift = gift;
         saved.saved_id = gift.id;
@@ -1037,6 +1091,10 @@ public final class NoctaGifts {
                     cacheKey = null;
                     cacheData = null;
                     FileLog.d("Nocta gifts: remote loaded, updated=" + bestUpdated + ", items=" + bestCount);
+                    try {
+                        NoctaGiftMessages.syncRemote();
+                    } catch (Throwable ignore) {
+                    }
                     notifyChanged();
                 } catch (Throwable e) {
                     FileLog.e(e);
@@ -1219,6 +1277,65 @@ public final class NoctaGifts {
         return "http 409";
     }
 
+    public interface SendCallback {
+        void onDone(String error);
+    }
+
+    /**
+     * Sends a synthetic gift without touching Telegram's real gift API:
+     * it is stored locally as a chat service message, mirrored into the
+     * shared gift file through the relay, and silently ignored by non-Nocta
+     * clients because no real message is created on the server.
+     */
+    public static void sendSyntheticGift(final int account, final GiftRecord record, final long toId, final SendCallback callback) {
+        if (record == null || byKind(record.kind) == null) {
+            if (callback != null) callback.onDone("bad gift");
+            return;
+        }
+        if (toId <= 0) {
+            if (callback != null) callback.onDone("bad user");
+            return;
+        }
+        final long selfId = UserConfig.getInstance(account).getClientUserId();
+        if (selfId <= 0) {
+            if (callback != null) callback.onDone("no account");
+            return;
+        }
+        final GiftRecord outgoing = new GiftRecord(
+                record.kind,
+                backdropByKey(record.backdrop).key,
+                patternByKey(record.pattern).key,
+                modelByKey(record.model).key,
+                attrByKey(record.attr).key,
+                selfId,
+                System.currentTimeMillis()
+        );
+        NoctaGiftMessages.add(toId, outgoing, true);
+        applyRemoteRecord(toId, outgoing);
+        notifyChanged();
+        Utilities.globalQueue.postRunnable(new Runnable() {
+            @Override
+            public void run() {
+                String error = NoctaProxy.sendGift(selfId, toId, outgoing.toJson());
+                if (error != null) {
+                    final String token = ExteraConfig.getVipGithubToken();
+                    if (token != null && !token.trim().isEmpty() && NoctaRanks.isAdmin(selfId)) {
+                        error = sendGiftDirect(token.trim(), outgoing, selfId, toId);
+                    }
+                }
+                final String result = error;
+                if (callback != null) {
+                    AndroidUtilities.runOnUIThread(new Runnable() {
+                        @Override
+                        public void run() {
+                            callback.onDone(result);
+                        }
+                    });
+                }
+            }
+        });
+    }
+
     private static RemoteFile fetchRemoteFile(String token) {
         try {
             final String raw = readConnection(API_BASE + FILE_NAME + "?ref=main&_=" + System.currentTimeMillis(), token, 15000, 20000);
@@ -1280,6 +1397,10 @@ public final class NoctaGifts {
     }
 
     public static void notifyMarksChanged() {
+        notifyChanged();
+    }
+
+    public static void notifyGiftMessagesChanged() {
         notifyChanged();
     }
 
