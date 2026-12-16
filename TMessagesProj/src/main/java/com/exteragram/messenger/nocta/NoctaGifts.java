@@ -15,8 +15,6 @@ import com.exteragram.messenger.ExteraConfig;
 
 import org.json.JSONArray;
 import org.json.JSONObject;
-import org.telegram.tgnet.tl.TL_stars;
-import org.telegram.ui.Stars.StarsController;
 import org.telegram.messenger.AndroidUtilities;
 import org.telegram.messenger.FileLog;
 import org.telegram.messenger.LocaleController;
@@ -25,6 +23,8 @@ import org.telegram.messenger.NotificationCenter;
 import org.telegram.messenger.R;
 import org.telegram.messenger.UserConfig;
 import org.telegram.messenger.Utilities;
+import org.telegram.tgnet.tl.TL_stars;
+import org.telegram.ui.Stars.StarsController;
 
 import java.io.BufferedReader;
 import java.io.InputStreamReader;
@@ -42,9 +42,10 @@ import java.util.Map;
 import java.util.Set;
 
 /**
- * Nocta visual features: fake NFT gifts, fake Nocta Stars and fake Telegram Premium.
- * Everything is cosmetic and local; the shared state lives in nocta_gifts.json in
- * the repository and is refreshed through mirrors, just like nocta_badges.json.
+ * Nocta visual features: real Telegram collectible-style NFT gifts with
+ * customisable backdrop/pattern/model/attribute, Nocta Stars and fake Premium.
+ * Regular users write through the mini proxy (no GitHub token needed); the
+ * shared state lives in nocta_gifts.json and is refreshed through mirrors.
  */
 public final class NoctaGifts {
 
@@ -64,44 +65,196 @@ public final class NoctaGifts {
             "https://purge.jsdelivr.net/gh/Frasick/Nocta@main/nocta_gifts.json"
     };
     private static final String API_BASE = "https://api.github.com/repos/" + REPO + "/contents/";
-    private static final long REFRESH_INTERVAL = 3L * 60L * 1000L;
+    private static final long REFRESH_INTERVAL = 15L * 1000L;
     private static final int MAX_GIFTS_PER_USER = 60;
     private static final long SYNTHETIC_ID_BASE = -7000000000000000000L;
+    private static final Object LOCK = new Object();
 
     public static final class GiftType {
         public final String kind;
         public final String emoji;
-        public final int nameRes;
+        public final String name;
         public final int price;
 
-        GiftType(String kind, String emoji, int nameRes, int price) {
+        GiftType(String kind, String emoji, String name, int price) {
             this.kind = kind;
             this.emoji = emoji;
-            this.nameRes = nameRes;
+            this.name = name;
             this.price = price;
         }
     }
 
+    /** Real Telegram collectible gift names, with emoji fallback artwork. */
     public static final GiftType[] CATALOG = {
-            new GiftType("moon", "\uD83C\uDF19", R.string.NoctaGiftMoon, 100),
-            new GiftType("star", "\u2B50", R.string.NoctaGiftStar, 250),
-            new GiftType("cat", "\uD83D\uDC31", R.string.NoctaGiftCat, 500),
-            new GiftType("rocket", "\uD83D\uDE80", R.string.NoctaGiftRocket, 900),
-            new GiftType("ufo", "\uD83D\uDEF8", R.string.NoctaGiftUfo, 1500),
-            new GiftType("crown", "\uD83D\uDC51", R.string.NoctaGiftCrown, 2500),
-            new GiftType("diamond", "\uD83D\uDC8E", R.string.NoctaGiftDiamond, 4000),
-            new GiftType("galaxy", "\uD83C\uDF0C", R.string.NoctaGiftGalaxy, 7777)
+            new GiftType("plush_pepe", "🐸", "Plush Pepe", 250),
+            new GiftType("durovs_cap", "🧢", "Durov's Cap", 300),
+            new GiftType("heart_locket", "💝", "Heart Locket", 400),
+            new GiftType("signet_ring", "💍", "Signet Ring", 500),
+            new GiftType("swiss_watch", "⌚", "Swiss Watch", 600),
+            new GiftType("toy_bear", "🧸", "Toy Bear", 700),
+            new GiftType("bunny_muffin", "🐰", "Bunny Muffin", 800),
+            new GiftType("nail_bracelet", "💅", "Nail Bracelet", 900),
+            new GiftType("diamond_ring", "💎", "Diamond Ring", 1200),
+            new GiftType("crystal_ball", "🔮", "Crystal Ball", 1400),
+            new GiftType("santa_hat", "🎅", "Santa Hat", 1600),
+            new GiftType("electric_skull", "💀", "Electric Skull", 1800),
+            new GiftType("skull_flower", "🌺", "Skull Flower", 2000),
+            new GiftType("jack_in_the_box", "🃏", "Jack-in-the-Box", 2200),
+            new GiftType("spiced_wine", "🍷", "Spiced Wine", 2500),
+            new GiftType("desk_calendar", "📅", "Desk Calendar", 2800),
+            new GiftType("jester_hat", "🎭", "Jester Hat", 3000),
+            new GiftType("cupid_charm", "🏹", "Cupid Charm", 3500),
+            new GiftType("kissed_frog", "🐸", "Kissed Frog", 4000),
+            new GiftType("astral_shard", "🌌", "Astral Shard", 4500),
+            new GiftType("hypno_lollipop", "🍭", "Hypno Lollipop", 5000),
+            new GiftType("snow_globe", "❄️", "Snow Globe", 5500),
+            new GiftType("witch_hat", "🧙", "Witch Hat", 6000),
+            new GiftType("mad_pumpkins", "🎃", "Mad Pumpkins", 6500),
+            new GiftType("perfume_bottle", "🧴", "Perfume Bottle", 7000),
+            new GiftType("eternal_candle", "🕯️", "Eternal Candle", 7500),
+            new GiftType("berries", "🍓", "Berries", 8000),
+            new GiftType("ginger_cookie", "🍪", "Ginger Cookie", 8500),
+            new GiftType("star_notepad", "📒", "Star Notepad", 9000),
+            new GiftType("candy_cane", "🍬", "Candy Cane", 9500)
+    };
+
+    public static final class Backdrop {
+        public final String key;
+        public final String name;
+        public final int center;
+        public final int edge;
+        public final int patternColor;
+        public final int text;
+
+        Backdrop(String key, String name, int center, int edge, int patternColor, int text) {
+            this.key = key;
+            this.name = name;
+            this.center = center;
+            this.edge = edge;
+            this.patternColor = patternColor;
+            this.text = text;
+        }
+    }
+
+    public static final class Pattern {
+        public final String key;
+        public final String name;
+        public final String glyph;
+
+        Pattern(String key, String name, String glyph) {
+            this.key = key;
+            this.name = name;
+            this.glyph = glyph;
+        }
+    }
+
+    public static final class Trait {
+        public final String key;
+        public final String name;
+
+        Trait(String key, String name) {
+            this.key = key;
+            this.name = name;
+        }
+    }
+
+    public static final Backdrop[] BACKDROPS = {
+            new Backdrop("midnight", "Midnight", 0xFF1B2A4A, 0xFF070B18, 0xFF8FB4FF, 0xFFFFFFFF),
+            new Backdrop("ocean", "Ocean", 0xFF1E6F9F, 0xFF06283D, 0xFF7FDBFF, 0xFFFFFFFF),
+            new Backdrop("sunset", "Sunset", 0xFFE86A3A, 0xFF5A1E3C, 0xFFFFC857, 0xFFFFFFFF),
+            new Backdrop("candy", "Candy", 0xFFFF8FB8, 0xFF7A2150, 0xFFFFFFFF, 0xFFFFFFFF),
+            new Backdrop("forest", "Forest", 0xFF237A57, 0xFF0B2E21, 0xFF8FE3B0, 0xFFFFFFFF),
+            new Backdrop("royal", "Royal", 0xFF6A3FD1, 0xFF231046, 0xFFFFD166, 0xFFFFFFFF),
+            new Backdrop("snow", "Snow", 0xFFDDEBFF, 0xFF7A9CC6, 0xFFFFFFFF, 0xFF1B2A4A),
+            new Backdrop("ember", "Ember", 0xFFB33A1F, 0xFF2B0C08, 0xFFFFB703, 0xFFFFFFFF),
+            new Backdrop("lavender", "Lavender", 0xFF9B7EDE, 0xFF3A2466, 0xFFE0C3FC, 0xFFFFFFFF),
+            new Backdrop("gold", "Golden", 0xFFD4A017, 0xFF5C3D00, 0xFFFFE08A, 0xFF2B1D00)
+    };
+
+    public static final Pattern[] PATTERNS = {
+            new Pattern("plain", "Plain", ""),
+            new Pattern("stars", "Stars", "✦"),
+            new Pattern("hearts", "Hearts", "♥"),
+            new Pattern("ribbon", "Ribbon", "〰"),
+            new Pattern("confetti", "Confetti", "✧"),
+            new Pattern("holo", "Holo", "◇"),
+            new Pattern("dots", "Dots", "•"),
+            new Pattern("snow", "Snow", "❄")
+    };
+
+    public static final Trait[] MODELS = {
+            new Trait("classic", "Classic"),
+            new Trait("rare", "Rare"),
+            new Trait("epic", "Epic"),
+            new Trait("legendary", "Legendary"),
+            new Trait("golden", "Golden"),
+            new Trait("crafted", "Crafted")
+    };
+
+    public static final Trait[] ATTRS = {
+            new Trait("original", "Original"),
+            new Trait("lucky", "Lucky"),
+            new Trait("signed", "Signed"),
+            new Trait("glow", "Glow"),
+            new Trait("mythic", "Mythic")
     };
 
     public static final class GiftRecord {
         public final String kind;
+        public final String backdrop;
+        public final String pattern;
+        public final String model;
+        public final String attr;
         public final long from;
         public final long ts;
 
-        GiftRecord(String kind, long from, long ts) {
+        public GiftRecord(String kind, String backdrop, String pattern, String model, String attr, long from, long ts) {
             this.kind = kind;
+            this.backdrop = backdrop;
+            this.pattern = pattern;
+            this.model = model;
+            this.attr = attr;
             this.from = from;
             this.ts = ts;
+        }
+
+        public String key() {
+            return kind + "|" + backdrop + "|" + pattern + "|" + model + "|" + attr + "|" + from + "|" + ts;
+        }
+
+        public JSONObject toJson() {
+            final JSONObject object = new JSONObject();
+            try {
+                object.put("kind", kind);
+                object.put("backdrop", backdrop);
+                object.put("pattern", pattern);
+                object.put("model", model);
+                object.put("attr", attr);
+                object.put("from", from);
+                object.put("ts", ts);
+            } catch (Throwable ignore) {
+            }
+            return object;
+        }
+
+        static GiftRecord fromJson(JSONObject object) {
+            if (object == null) {
+                return null;
+            }
+            final String kind = object.optString("kind", "");
+            final GiftType type = byKind(kind);
+            if (type == null) {
+                return null;
+            }
+            return new GiftRecord(
+                    type.kind,
+                    backdropByKey(object.optString("backdrop", "")).key,
+                    patternByKey(object.optString("pattern", "")).key,
+                    modelByKey(object.optString("model", "")).key,
+                    attrByKey(object.optString("attr", "")).key,
+                    Math.max(0L, object.optLong("from", 0)),
+                    Math.max(0L, object.optLong("ts", 0))
+            );
         }
     }
 
@@ -140,12 +293,135 @@ public final class NoctaGifts {
         return null;
     }
 
+    public static Backdrop backdropByKey(String key) {
+        if (key != null) {
+            for (int a = 0; a < BACKDROPS.length; a++) {
+                if (BACKDROPS[a].key.equals(key)) {
+                    return BACKDROPS[a];
+                }
+            }
+        }
+        return BACKDROPS[0];
+    }
+
+    public static Pattern patternByKey(String key) {
+        if (key != null) {
+            for (int a = 0; a < PATTERNS.length; a++) {
+                if (PATTERNS[a].key.equals(key)) {
+                    return PATTERNS[a];
+                }
+            }
+        }
+        return PATTERNS[0];
+    }
+
+    public static Trait modelByKey(String key) {
+        if (key != null) {
+            for (int a = 0; a < MODELS.length; a++) {
+                if (MODELS[a].key.equals(key)) {
+                    return MODELS[a];
+                }
+            }
+        }
+        return MODELS[0];
+    }
+
+    public static Trait attrByKey(String key) {
+        if (key != null) {
+            for (int a = 0; a < ATTRS.length; a++) {
+                if (ATTRS[a].key.equals(key)) {
+                    return ATTRS[a];
+                }
+            }
+        }
+        return ATTRS[0];
+    }
+
     public static String giftName(GiftType type) {
-        return type == null ? "" : LocaleController.getString(type.nameRes);
+        return type == null ? "" : type.name;
     }
 
     public static String displayName(GiftType type) {
-        return type == null ? "" : type.emoji + " " + giftName(type);
+        return type == null ? "" : type.emoji + " " + type.name;
+    }
+
+    public static String backdropName(String key) {
+        return backdropByKey(key).name;
+    }
+
+    public static String patternName(String key) {
+        return patternByKey(key).name;
+    }
+
+    public static String modelName(String key) {
+        return modelByKey(key).name;
+    }
+
+    public static String attrName(String key) {
+        return attrByKey(key).name;
+    }
+
+    public static String shortTraits(GiftRecord record) {
+        if (record == null) {
+            return "";
+        }
+        return backdropName(record.backdrop) + " · " + patternName(record.pattern);
+    }
+
+    public static String describe(GiftRecord record) {
+        if (record == null) {
+            return "";
+        }
+        final GiftType type = byKind(record.kind);
+        final String name = type == null ? "Nocta NFT" : displayName(type);
+        return name + " · " + shortTraits(record);
+    }
+
+    public static String detailsText(GiftRecord record) {
+        if (record == null) {
+            return "";
+        }
+        final StringBuilder builder = new StringBuilder();
+        builder.append("Nocta NFT");
+        builder.append("\nBackdrop: ").append(backdropName(record.backdrop));
+        builder.append("\nPattern: ").append(patternName(record.pattern));
+        builder.append("\nModel: ").append(modelName(record.model));
+        builder.append("\nAttribute: ").append(attrName(record.attr));
+        if (record.from > 0) {
+            builder.append("\n").append(LocaleController.formatString(R.string.NoctaGiftsFrom, String.valueOf(record.from)));
+        }
+        return builder.toString();
+    }
+
+    public static TL_stars.starGiftAttributeBackdrop backdropAttribute(Backdrop backdrop) {
+        if (backdrop == null) {
+            backdrop = BACKDROPS[0];
+        }
+        final TL_stars.starGiftAttributeBackdrop attr = new TL_stars.starGiftAttributeBackdrop();
+        attr.name = backdrop.name;
+        attr.backdrop_id = Math.abs(backdrop.key.hashCode());
+        attr.center_color = backdrop.center;
+        attr.edge_color = backdrop.edge;
+        attr.pattern_color = backdrop.patternColor;
+        attr.text_color = backdrop.text;
+        attr.rarity = new TL_stars.TL_starGiftAttributeRarity();
+        return attr;
+    }
+
+    public static GiftRecord createRecord(String kind, String backdrop, String pattern, String model, String attr, long from) {
+        final GiftType type = byKind(kind);
+        if (type == null) {
+            return null;
+        }
+        return new GiftRecord(
+                type.kind,
+                backdropByKey(backdrop).key,
+                patternByKey(pattern).key,
+                modelByKey(model).key,
+                attrByKey(attr).key,
+                Math.max(0L, from),
+                System.currentTimeMillis()
+        );
     }
 
     public static long stars() {
@@ -158,8 +434,8 @@ public final class NoctaGifts {
         notifyChanged();
     }
 
-    public static List<String> ownedGifts() {
-        final ArrayList<String> list = new ArrayList<>();
+    public static List<GiftRecord> ownedRecords() {
+        final ArrayList<GiftRecord> list = new ArrayList<>();
         final String raw = ExteraConfig.getNoctaOwnedGifts();
         if (raw == null || raw.trim().isEmpty()) {
             return list;
@@ -167,9 +443,17 @@ public final class NoctaGifts {
         try {
             final JSONArray array = new JSONArray(raw);
             for (int a = 0; a < array.length(); a++) {
-                final String kind = array.optString(a, "");
-                if (byKind(kind) != null) {
-                    list.add(kind);
+                final Object item = array.opt(a);
+                if (item instanceof JSONObject) {
+                    final GiftRecord record = GiftRecord.fromJson((JSONObject) item);
+                    if (record != null) {
+                        list.add(record);
+                    }
+                } else if (item instanceof String) {
+                    final GiftType type = byKind((String) item);
+                    if (type != null) {
+                        list.add(new GiftRecord(type.kind, "midnight", "plain", "classic", "original", 0, 0));
+                    }
                 }
             }
         } catch (Throwable e) {
@@ -178,14 +462,52 @@ public final class NoctaGifts {
         return list;
     }
 
-    private static void saveOwned(List<String> list) {
+    private static void saveOwned(List<GiftRecord> list) {
         final JSONArray array = new JSONArray();
         if (list != null) {
             for (int a = 0; a < list.size(); a++) {
-                array.put(list.get(a));
+                final GiftRecord record = list.get(a);
+                if (record != null) {
+                    array.put(record.toJson());
+                }
             }
         }
         ExteraConfig.setNoctaOwnedGifts(array.toString());
+    }
+
+    public static void appendOwned(GiftRecord record) {
+        if (record == null) {
+            return;
+        }
+        synchronized (LOCK) {
+            final List<GiftRecord> list = ownedRecords();
+            list.add(record);
+            if (list.size() > MAX_GIFTS_PER_USER) {
+                while (list.size() > MAX_GIFTS_PER_USER) {
+                    list.remove(0);
+                }
+            }
+            saveOwned(list);
+        }
+        notifyChanged();
+    }
+
+    public static boolean consumeOwnedRecord(GiftRecord record) {
+        if (record == null) {
+            return false;
+        }
+        synchronized (LOCK) {
+            final List<GiftRecord> list = ownedRecords();
+            for (int a = 0; a < list.size(); a++) {
+                if (list.get(a).key().equals(record.key())) {
+                    list.remove(a);
+                    saveOwned(list);
+                    notifyChanged();
+                    return true;
+                }
+            }
+        }
+        return false;
     }
 
     public static int ownedCount(String kind) {
@@ -193,9 +515,9 @@ public final class NoctaGifts {
             return 0;
         }
         int count = 0;
-        final List<String> list = ownedGifts();
+        final List<GiftRecord> list = ownedRecords();
         for (int a = 0; a < list.size(); a++) {
-            if (kind.equals(list.get(a))) {
+            if (kind.equals(list.get(a).kind)) {
                 count++;
             }
         }
@@ -212,24 +534,12 @@ public final class NoctaGifts {
             return false;
         }
         ExteraConfig.setNoctaStars(balance - type.price);
-        final List<String> list = ownedGifts();
-        list.add(type.kind);
-        saveOwned(list);
-        notifyChanged();
-        return true;
-    }
-
-    public static boolean consumeOwned(String kind) {
-        final List<String> list = ownedGifts();
-        for (int a = 0; a < list.size(); a++) {
-            if (list.get(a).equals(kind)) {
-                list.remove(a);
-                saveOwned(list);
-                notifyChanged();
-                return true;
-            }
+        final GiftRecord record = createRecord(type.kind, null, null, null, null, 0);
+        if (record == null) {
+            return false;
         }
-        return false;
+        appendOwned(record);
+        return true;
     }
 
     public static boolean isFakePremium(long userId) {
@@ -297,17 +607,16 @@ public final class NoctaGifts {
                         continue;
                     }
                     final ArrayList<GiftRecord> list = new ArrayList<>();
+                    final Set<String> seen = new HashSet<>();
                     for (int a = 0; a < gifts.length(); a++) {
-                        final JSONObject object = gifts.optJSONObject(a);
-                        if (object == null) {
+                        final GiftRecord record = GiftRecord.fromJson(gifts.optJSONObject(a));
+                        if (record == null) {
                             continue;
                         }
-                        final String kind = object.optString("kind", "");
-                        if (byKind(kind) == null) {
-                            continue;
+                        if (seen.add(record.key())) {
+                            list.add(record);
+                            data.totalGifts++;
                         }
-                        list.add(new GiftRecord(kind, object.optLong("from", 0), object.optLong("ts", 0)));
-                        data.totalGifts++;
                     }
                     if (!list.isEmpty()) {
                         data.owners.put(ownerId, list);
@@ -338,19 +647,83 @@ public final class NoctaGifts {
         return data;
     }
 
+    public static void applyRemoteRecord(long toId, GiftRecord record) {
+        if (toId <= 0 || record == null) {
+            return;
+        }
+        synchronized (LOCK) {
+            try {
+                final String raw = ExteraConfig.getNoctaRemoteGifts();
+                JSONObject root = null;
+                if (raw != null && !raw.trim().isEmpty()) {
+                    try {
+                        root = new JSONObject(raw);
+                    } catch (Throwable ignore) {
+                        root = null;
+                    }
+                }
+                if (root == null) {
+                    root = new JSONObject();
+                    root.put("updated", 0);
+                    root.put("premium", new JSONArray());
+                    root.put("owners", new JSONObject());
+                    root.put("stars", new JSONObject());
+                }
+                JSONObject owners = root.optJSONObject("owners");
+                if (owners == null) {
+                    owners = new JSONObject();
+                    root.put("owners", owners);
+                }
+                final String key = String.valueOf(toId);
+                JSONArray list = owners.optJSONArray(key);
+                if (list == null) {
+                    list = new JSONArray();
+                    owners.put(key, list);
+                }
+                boolean exists = false;
+                for (int a = 0; a < list.length(); a++) {
+                    final GiftRecord item = GiftRecord.fromJson(list.optJSONObject(a));
+                    if (item != null && item.key().equals(record.key())) {
+                        exists = true;
+                        break;
+                    }
+                }
+                if (!exists) {
+                    list.put(record.toJson());
+                    while (list.length() > MAX_GIFTS_PER_USER) {
+                        list.remove(0);
+                    }
+                }
+                root.put("owners", owners);
+                if (!root.has("premium")) {
+                    root.put("premium", new JSONArray());
+                }
+                if (!root.has("stars")) {
+                    root.put("stars", new JSONObject());
+                }
+                root.put("updated", System.currentTimeMillis());
+                ExteraConfig.setNoctaRemoteGifts(root.toString());
+                cacheKey = null;
+                cacheData = null;
+            } catch (Throwable e) {
+                FileLog.e(e);
+            }
+        }
+        notifyChanged();
+    }
+
     public static int giftCount(long userId) {
         if (userId <= 0) {
             return 0;
         }
-        final List<GiftRecord> list = remote().owners.get(userId);
-        return list == null ? 0 : list.size();
+        return recordsFor(userId).size();
     }
 
     public static String summary(long userId) {
         if (userId <= 0) {
             return "";
         }
-        final List<GiftRecord> list = remote().owners.get(userId);
+        final List<GiftRecord> list = recordsFor(userId);
         if (list == null || list.isEmpty()) {
             return "";
         }
@@ -378,7 +751,7 @@ public final class NoctaGifts {
     }
 
     public static String listText(long userId) {
-        final List<GiftRecord> list = userId > 0 ? remote().owners.get(userId) : null;
+        final List<GiftRecord> list = userId > 0 ? recordsFor(userId) : null;
         if (list == null || list.isEmpty()) {
             return LocaleController.getString(R.string.NoctaGiftsOwnedEmpty);
         }
@@ -392,9 +765,10 @@ public final class NoctaGifts {
             if (builder.length() > 0) {
                 builder.append('\n');
             }
-            builder.append(type.emoji).append(' ').append(giftName(type));
+            builder.append(type.emoji).append(' ').append(type.name)
+                    .append(" · ").append(shortTraits(record));
             if (record.from > 0) {
-                builder.append(" \u2014 ")
+                builder.append(" — ")
                         .append(LocaleController.formatString(R.string.NoctaGiftsFrom, String.valueOf(record.from)));
             }
         }
@@ -406,20 +780,30 @@ public final class NoctaGifts {
         if (userId <= 0) {
             return result;
         }
+        final LinkedHashMap<String, GiftRecord> merged = new LinkedHashMap<>();
         final List<GiftRecord> remoteList = remote().owners.get(userId);
         if (remoteList != null) {
-            result.addAll(remoteList);
+            for (int a = 0; a < remoteList.size(); a++) {
+                final GiftRecord record = remoteList.get(a);
+                if (record != null) {
+                    merged.put(record.key(), record);
+                }
+            }
         }
         try {
             final long selfId = UserConfig.getInstance(UserConfig.selectedAccount).getClientUserId();
             if (userId == selfId) {
-                final List<String> owned = ownedGifts();
+                final List<GiftRecord> owned = ownedRecords();
                 for (int a = 0; a < owned.size(); a++) {
-                    result.add(new GiftRecord(owned.get(a), 0, 0));
+                    final GiftRecord record = owned.get(a);
+                    if (record != null && !merged.containsKey(record.key())) {
+                        merged.put(record.key(), record);
+                    }
                 }
             }
         } catch (Throwable ignore) {
         }
+        result.addAll(merged.values());
         return result;
     }
 
@@ -428,10 +812,42 @@ public final class NoctaGifts {
     }
 
     public static GiftType syntheticKind(TL_stars.SavedStarGift saved) {
-        if (!isSyntheticGift(saved)) {
+        if (!isSyntheticGift(saved) || saved.gift.slug == null) {
             return null;
         }
-        return byKind(saved.gift.slug);
+        String slug = saved.gift.slug;
+        final int cut = slug.indexOf('|');
+        if (cut >= 0) {
+            slug = slug.substring(0, cut);
+        }
+        return byKind(slug);
+    }
+
+    public static GiftRecord syntheticRecord(TL_stars.SavedStarGift saved) {
+        final GiftType type = syntheticKind(saved);
+        if (type == null) {
+            return null;
+        }
+        String backdrop = "midnight";
+        String pattern = "plain";
+        String model = "classic";
+        String attr = "original";
+        if (saved.gift.slug != null) {
+            final String[] parts = saved.gift.slug.split("\\|");
+            if (parts.length > 1) backdrop = parts[1];
+            if (parts.length > 2) pattern = parts[2];
+            if (parts.length > 3) model = parts[3];
+            if (parts.length > 4) attr = parts[4];
+        }
+        return new GiftRecord(
+                type.kind,
+                backdropByKey(backdrop).key,
+                patternByKey(pattern).key,
+                modelByKey(model).key,
+                attrByKey(attr).key,
+                Math.max(0L, saved.date),
+                0
+        );
     }
 
     public static TL_stars.SavedStarGift syntheticGift(int index, GiftRecord record) {
@@ -443,14 +859,19 @@ public final class NoctaGifts {
         gift.id = SYNTHETIC_ID_BASE - index;
         gift.gift_id = gift.id;
         gift.title = displayName(type);
-        gift.slug = type.kind;
+        gift.slug = type.kind + "|" + backdropByKey(record.backdrop).key
+                + "|" + patternByKey(record.pattern).key
+                + "|" + modelByKey(record.model).key
+                + "|" + attrByKey(record.attr).key;
         gift.num = index + 1;
         gift.stars = type.price;
         gift.limited = false;
+        gift.attributes = new ArrayList<>();
+        gift.attributes.add(backdropAttribute(backdropByKey(record.backdrop)));
         final TL_stars.TL_savedStarGift saved = new TL_stars.TL_savedStarGift();
         saved.gift = gift;
         saved.saved_id = gift.id;
-        saved.date = 0;
+        saved.date = (int) Math.max(0L, record.ts / 1000L);
         return saved;
     }
 
@@ -487,7 +908,7 @@ public final class NoctaGifts {
                         workers[a] = new Thread(new Runnable() {
                             @Override
                             public void run() {
-                                final String text = httpGet(mirror);
+                                final String text = httpGet(withCacheBuster(mirror));
                                 if (text != null && text.indexOf('{') >= 0) {
                                     bodies.add(text);
                                 }
@@ -538,6 +959,11 @@ public final class NoctaGifts {
         });
     }
 
+    private static String withCacheBuster(String url) {
+        final String suffix = "_=" + System.currentTimeMillis();
+        return url + (url.indexOf('?') >= 0 ? "&" : "?") + suffix;
+    }
+
     public static String publishPremium(String token, long userId, boolean enabled) {
         final String clean = token == null ? "" : token.trim();
         if (clean.isEmpty()) {
@@ -546,7 +972,7 @@ public final class NoctaGifts {
         if (userId <= 0) {
             return "bad user";
         }
-        for (int attempt = 0; attempt < 2; attempt++) {
+        for (int attempt = 0; attempt < 4; attempt++) {
             final RemoteFile file = fetchRemoteFile(clean);
             if (file == null) {
                 return "network";
@@ -582,6 +1008,7 @@ public final class NoctaGifts {
                 if (!error.equals("http 409") && !error.equals("http 422")) {
                     return error;
                 }
+                Thread.sleep(300L * (attempt + 1));
             } catch (Throwable e) {
                 FileLog.e(e);
                 return "json";
@@ -598,7 +1025,7 @@ public final class NoctaGifts {
         if (userId <= 0) {
             return "bad user";
         }
-        for (int attempt = 0; attempt < 2; attempt++) {
+        for (int attempt = 0; attempt < 4; attempt++) {
             final RemoteFile file = fetchRemoteFile(clean);
             if (file == null) {
                 return "network";
@@ -626,6 +1053,7 @@ public final class NoctaGifts {
                 if (!error.equals("http 409") && !error.equals("http 422")) {
                     return error;
                 }
+                Thread.sleep(300L * (attempt + 1));
             } catch (Throwable e) {
                 FileLog.e(e);
                 return "json";
@@ -634,18 +1062,18 @@ public final class NoctaGifts {
         return "http 409";
     }
 
-    public static String sendGift(String token, String kind, long fromId, long toId) {
+    public static String sendGiftDirect(String token, GiftRecord record, long fromId, long toId) {
         final String clean = token == null ? "" : token.trim();
         if (clean.isEmpty()) {
             return "no token";
         }
-        if (byKind(kind) == null) {
+        if (record == null || byKind(record.kind) == null) {
             return "bad gift";
         }
         if (toId <= 0) {
             return "bad user";
         }
-        for (int attempt = 0; attempt < 2; attempt++) {
+        for (int attempt = 0; attempt < 4; attempt++) {
             final RemoteFile file = fetchRemoteFile(clean);
             if (file == null) {
                 return "network";
@@ -663,13 +1091,23 @@ public final class NoctaGifts {
                     list = new JSONArray();
                     owners.put(key, list);
                 }
-                final JSONObject gift = new JSONObject();
-                gift.put("kind", kind);
-                gift.put("from", fromId);
-                gift.put("ts", System.currentTimeMillis());
-                list.put(gift);
-                while (list.length() > MAX_GIFTS_PER_USER) {
-                    list.remove(0);
+                boolean exists = false;
+                for (int a = 0; a < list.length(); a++) {
+                    final GiftRecord item = GiftRecord.fromJson(list.optJSONObject(a));
+                    if (item != null && item.key().equals(record.key())) {
+                        exists = true;
+                        break;
+                    }
+                }
+                if (!exists) {
+                    JSONObject gift = record.toJson();
+                    if (record.from <= 0 && fromId > 0) {
+                        gift.put("from", fromId);
+                    }
+                    list.put(gift);
+                    while (list.length() > MAX_GIFTS_PER_USER) {
+                        list.remove(0);
+                    }
                 }
                 root.put("owners", owners);
                 root.put("updated", System.currentTimeMillis());
@@ -686,6 +1124,7 @@ public final class NoctaGifts {
                 if (!error.equals("http 409") && !error.equals("http 422")) {
                     return error;
                 }
+                Thread.sleep(300L * (attempt + 1));
             } catch (Throwable e) {
                 FileLog.e(e);
                 return "json";
@@ -744,6 +1183,7 @@ public final class NoctaGifts {
                 cacheKey = null;
                 cacheData = null;
                 notifyChanged();
+                NoctaSync.pingUpdated("gifts");
                 return null;
             }
             return "http " + code;
