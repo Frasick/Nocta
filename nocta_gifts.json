@@ -1,5 +1,5 @@
 {
-  "updated": 1797427592817,
+  "updated": 1797427658000,
   "premium": [
     8028880492
   ],
@@ -89,6 +89,15 @@
         "attr": "original",
         "from": 8028880492,
         "ts": 1797427588248
+      },
+      {
+        "kind": "ginger_cookie",
+        "backdrop": "midnight",
+        "pattern": "plain",
+        "model": "classic",
+        "attr": "original",
+        "from": 8028880492,
+        "ts": 1797427655935
       }
     ],
     "7303820395": [
