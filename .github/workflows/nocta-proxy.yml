@@ -1,0 +1,30 @@
+name: Nocta proxy
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '0 */2 * * *'
+
+concurrency:
+  group: nocta-proxy
+  cancel-in-progress: false
+
+jobs:
+  proxy:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    timeout-minutes: 350
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Run Nocta relay
+        env:
+          GH_TOKEN: \${{ secrets.GITHUB_TOKEN }}
+        run: python3 nocta-proxy/relay.py
