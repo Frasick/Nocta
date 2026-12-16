@@ -205,14 +205,23 @@ class NoctaPreferencesActivity : BasePreferencesActivity() {
 
     private fun syncFakePremium(enabled: Boolean) {
         NoctaGifts.notifyMarksChanged()
-        val token = vipGithubToken.trim()
-        if (token.isEmpty()) {
+        val selfId = UserConfig.getInstance(UserConfig.selectedAccount).clientUserId
+        if (!NoctaRanks.isAdmin(selfId)) {
             BulletinFactory.of(this)
-                .createSimpleBulletin(R.raw.info, getString(R.string.NoctaGiftsPremiumLocal))
+                .createSimpleBulletin(
+                    R.raw.info,
+                    if (enabled) "Fake Premium включён (локально)" else "Fake Premium выключен"
+                )
                 .show()
             return
         }
-        val selfId = UserConfig.getInstance(UserConfig.selectedAccount).clientUserId
+        val token = vipGithubToken.trim()
+        if (token.isEmpty()) {
+            BulletinFactory.of(this)
+                .createSimpleBulletin(R.raw.info, "Fake Premium сохранён локально (owner token не задан)")
+                .show()
+            return
+        }
         BulletinFactory.of(this)
             .createSimpleBulletin(R.raw.info, getString(R.string.NoctaGiftsPremiumSync))
             .show()
