@@ -994,7 +994,7 @@ public class GiftSheet extends BottomSheetWithRecyclerListView implements Notifi
                 }
             }
         }
-        if (!MessagesController.getInstance(currentAccount).stargiftsBlocked && (!gifts.isEmpty() || userSettings != null && !userSettings.disallow_unique_stargifts && myGifts != null && !myGifts.gifts.isEmpty())) {
+        if (!MessagesController.getInstance(currentAccount).stargiftsBlocked && (!gifts.isEmpty() || !self && dialogId > 0 || userSettings != null && !userSettings.disallow_unique_stargifts && myGifts != null && !myGifts.gifts.isEmpty())) {
             if (!pushedTopView) {
                 items.add(UItem.asCustom(topView));
             } else {
@@ -1015,7 +1015,7 @@ public class GiftSheet extends BottomSheetWithRecyclerListView implements Notifi
 
             final ArrayList<CharSequence> tabs = new ArrayList<>();
             TAB_ALL = TAB_IN_STOCK = TAB_LIMITED = TAB_MY_GIFTS = -1;
-            if (!gifts.isEmpty()) {
+            if (!gifts.isEmpty() || (!self && dialogId > 0)) {
                 TAB_ALL = tabs.size();
                 tabs.add(getString(R.string.Gift2TabAll));
             }
