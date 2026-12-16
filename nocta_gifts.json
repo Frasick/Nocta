@@ -1,5 +1,5 @@
 {
-  "updated": 1797438102247,
+  "updated": 1797438118722,
   "premium": [
     8028880492
   ],
@@ -783,6 +783,17 @@
         "ts": 1797427453547,
         "fromName": "𝑗𝑢𝑠𝑡 𝑎 𝑡𝑒𝑐ℎ",
         "fromUsername": "frasick_ebemwts"
+      }
+    ],
+    "7852827123": [
+      {
+        "kind": "plush_pepe",
+        "backdrop": "midnight",
+        "pattern": "plain",
+        "model": "classic",
+        "attr": "original",
+        "from": 7303820395,
+        "ts": 1797438117236
       }
     ]
   },
