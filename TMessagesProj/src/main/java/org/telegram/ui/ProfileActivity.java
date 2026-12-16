@@ -13968,12 +13968,17 @@ public class ProfileActivity extends BaseFragment implements NotificationCenter.
     }
 
     private void openNoctaBannerPicker() {
+        FileLog.d("Nocta banner: click, opening picker for " + getDialogId());
         try {
             final Intent intent = new Intent(Intent.ACTION_GET_CONTENT);
+            intent.addCategory(Intent.CATEGORY_OPENABLE);
+            intent.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION);
             intent.setType("image/*");
             startActivityForResult(Intent.createChooser(intent, LocaleController.getString(R.string.NoctaBannerAdd)), NOCTA_BANNER_REQUEST);
+            FileLog.d("Nocta banner: picker started req=" + NOCTA_BANNER_REQUEST);
         } catch (Throwable e) {
             FileLog.e(e);
+            FileLog.d("Nocta banner: picker failed " + e);
         }
     }
 
@@ -13998,6 +14003,9 @@ public class ProfileActivity extends BaseFragment implements NotificationCenter.
         if (imageUpdater != null) {
             imageUpdater.onActivityResult(requestCode, resultCode, data);
         }
+        if (requestCode == NOCTA_BANNER_REQUEST) {
+            FileLog.d("Nocta banner: result code=" + resultCode + " data=" + (data != null) + " uri=" + (data != null ? data.getData() : null));
+        }
         if (requestCode == NOCTA_BANNER_REQUEST && resultCode == android.app.Activity.RESULT_OK && data != null && data.getData() != null) {
             NoctaBanners.setFromUri(getDialogId(), data.getData(), error -> {
                 if (noctaBannerView == null) {
@@ -14007,7 +14015,7 @@ public class ProfileActivity extends BaseFragment implements NotificationCenter.
                 if ("no token".equals(error)) {
                     BulletinFactory.of(this).createSimpleBulletin(R.raw.info, LocaleController.getString(R.string.NoctaBannerLocal)).show();
                 } else if (error != null) {
-                    BulletinFactory.of(this).createSimpleBulletin(R.raw.error, LocaleController.getString(R.string.NoctaBannerFailed)).show();
+                    BulletinFactory.of(this).createSimpleBulletin(R.raw.error, LocaleController.getString(R.string.NoctaBannerFailed) + " (" + error + ")").show();
                 } else {
                     BulletinFactory.of(this).createSimpleBulletin(R.raw.info, LocaleController.getString(R.string.NoctaBannerSaved)).show();
                 }

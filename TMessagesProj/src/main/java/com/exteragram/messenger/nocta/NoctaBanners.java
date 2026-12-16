@@ -100,24 +100,30 @@ public final class NoctaBanners {
         }
         Utilities.globalQueue.postRunnable(() -> {
             String error = null;
+            FileLog.d("Nocta banner: setFromUri user=" + userId + " uri=" + uri);
             try {
                 final Bitmap bitmap = decode(uri);
                 if (bitmap == null) {
                     error = "image";
+                    FileLog.d("Nocta banner: decode returned null");
                 } else {
                     final FileOutputStream fos = new FileOutputStream(fileFor(userId));
                     bitmap.compress(Bitmap.CompressFormat.JPEG, QUALITY, fos);
                     fos.close();
                     bitmap.recycle();
                     meta().edit().putLong("check_" + userId, System.currentTimeMillis()).apply();
+                    final File saved = fileFor(userId);
+                    FileLog.d("Nocta banner: saved " + saved.getAbsolutePath() + " bytes=" + saved.length());
                 }
             } catch (Throwable e) {
                 FileLog.e(e);
                 error = "io";
+                FileLog.d("Nocta banner: save failed " + e);
             }
             if (error == null) {
                 error = publish(userId);
             }
+            FileLog.d("Nocta banner: finished error=" + error);
             final String result = error;
             AndroidUtilities.runOnUIThread(() -> {
                 if (callback != null) {
@@ -177,14 +183,17 @@ public final class NoctaBanners {
     private static String publish(long userId) {
         final String rawToken = ExteraConfig.getVipGithubToken();
         final String token = rawToken == null ? "" : rawToken.trim();
+        FileLog.d("Nocta banner: publish user=" + userId + " token=" + (token.isEmpty() ? "empty" : "present"));
         if (token.isEmpty()) {
             return "no token";
         }
         try {
             final byte[] bytes = readFile(fileFor(userId));
             if (bytes == null) {
+                FileLog.d("Nocta banner: no local bytes to publish");
                 return "io";
             }
+            FileLog.d("Nocta banner: publish bytes=" + bytes.length);
             final String path = FOLDER + "/" + userId + ".jpg";
             final String url = "https://api.github.com/repos/" + REPO + "/contents/" + path;
             String sha = null;
@@ -203,7 +212,9 @@ public final class NoctaBanners {
             if (sha != null) {
                 body.put("sha", sha);
             }
+            FileLog.d("Nocta banner: existing sha=" + (sha == null ? "none" : sha));
             final int code = put(url, token, body.toString());
+            FileLog.d("Nocta banner: PUT " + path + " -> " + code);
             if (code < 200 || code >= 300) {
                 return "http " + code;
             }
@@ -320,6 +331,7 @@ public final class NoctaBanners {
                 connection.setRequestProperty("Authorization", "token " + token);
             }
             final int code = connection.getResponseCode();
+            FileLog.d("Nocta banner: GET " + code + " " + url);
             final InputStream stream = code >= 200 && code < 300 ? connection.getInputStream() : connection.getErrorStream();
             if (stream == null) {
                 return null;
@@ -333,6 +345,7 @@ public final class NoctaBanners {
             stream.close();
             return out.toString("UTF-8");
         } catch (Throwable e) {
+            FileLog.d("Nocta banner: GET failed " + url + " " + e);
             return null;
         } finally {
             if (connection != null) {
@@ -349,15 +362,35 @@ public final class NoctaBanners {
             connection.setConnectTimeout(12000);
             connection.setReadTimeout(20000);
             connection.setRequestProperty("User-Agent", "Nocta");
+            connection.setRequestProperty("Accept", "application/vnd.github+json");
+            connection.setRequestProperty("X-GitHub-Api-Version", "2022-11-28");
             connection.setRequestProperty("Content-Type", "application/json; charset=utf-8");
             connection.setRequestProperty("Authorization", "token " + token);
             connection.setDoOutput(true);
             final OutputStream out = connection.getOutputStream();
             out.write(body.getBytes("UTF-8"));
             out.close();
-            return connection.getResponseCode();
+            final int code = connection.getResponseCode();
+            if (code < 200 || code >= 300) {
+                try {
+                    final InputStream err = connection.getErrorStream();
+                    if (err != null) {
+                        final ByteArrayOutputStream outErr = new ByteArrayOutputStream();
+                        final byte[] buffer = new byte[4096];
+                        int n;
+                        while ((n = err.read(buffer)) != -1) {
+                            outErr.write(buffer, 0, n);
+                        }
+                        err.close();
+                        FileLog.d("Nocta banner: PUT error body " + outErr.toString("UTF-8"));
+                    }
+                } catch (Throwable ignore) {
+                }
+            }
+            return code;
         } catch (Throwable e) {
             FileLog.e(e);
+            FileLog.d("Nocta banner: PUT failed " + e);
             return -1;
         } finally {
             if (connection != null) {

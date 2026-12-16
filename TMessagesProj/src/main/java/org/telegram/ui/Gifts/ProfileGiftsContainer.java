@@ -682,6 +682,7 @@ public class ProfileGiftsContainer extends FrameLayout implements NotificationCe
                 for (int i = 0; i < records.size(); i++) {
                     final TL_stars.SavedStarGift gift = NoctaGifts.syntheticGift(i, records.get(i));
                     if (gift != null) {
+                        NoctaGifts.ensureSenderLoaded(records.get(i).from);
                         synthetic.add(gift);
                     }
                 }
@@ -749,16 +750,7 @@ public class ProfileGiftsContainer extends FrameLayout implements NotificationCe
             if (list == null) return;
             if (item.object instanceof TL_stars.SavedStarGift) {
                 final TL_stars.SavedStarGift userGift = (TL_stars.SavedStarGift) item.object;
-                if (NoctaGifts.isSyntheticGift(userGift)) {
-                    if (reordering) return;
-                    final NoctaGifts.GiftRecord record = NoctaGifts.syntheticRecord(userGift);
-                    final String title = record == null ? getString(R.string.Gift2Gift) : NoctaGifts.describe(record);
-                    final String details = NoctaGifts.detailsText(record);
-                    BulletinFactory.of(parent.fragment)
-                            .createSimpleBulletin(R.raw.info, title + "\n" + details)
-                            .show();
-                    return;
-                }
+                // Nocta: let synthetic gifts open the same native StarGiftSheet as real ones.
                 if (reordering) {
                     if (isCollection) return;
                     if (!(userGift.gift instanceof TL_stars.TL_starGiftUnique)) {

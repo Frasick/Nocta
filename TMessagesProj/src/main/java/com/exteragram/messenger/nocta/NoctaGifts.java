@@ -1015,19 +1015,48 @@ public final class NoctaGifts {
         gift.sticker = catalogDocument(type);
         gift.limited = false;
         gift.attributes = new ArrayList<>();
+        gift.attributes.add(backdropAttribute(backdropByKey(record.backdrop)));
         final TL_stars.TL_savedStarGift saved = new TL_stars.TL_savedStarGift();
         saved.gift = gift;
         saved.saved_id = gift.id;
         saved.date = (int) Math.max(0L, record.ts / 1000L);
-        // Nocta: without a sender the native gift cell draws a bare picture, so pass the
-        // real author through and let Telegram render the avatar and the nickname.
+        // Nocta: native gift cards expect the sender and the collectible backdrop,
+        // otherwise they draw just a bare picture.
+        saved.name_hidden = false;
         if (record.from > 0) {
             final TLRPC.TL_peerUser from = new TLRPC.TL_peerUser();
             from.user_id = record.from;
             saved.from_id = from;
+            saved.flags |= 2;
+            ensureSenderLoaded(record.from);
         }
-        saved.name_hidden = false;
         return saved;
+    }
+
+    private static final Set<Long> requestedSenders = new HashSet<>();
+
+    /** Makes sure the sender is in Telegram's user cache so the native card can show the avatar and name. */
+    public static void ensureSenderLoaded(long userId) {
+        if (userId <= 0) {
+            return;
+        }
+        try {
+            final MessagesController controller = MessagesController.getInstance(UserConfig.selectedAccount);
+            if (controller.getUser(userId) != null) {
+                return;
+            }
+            synchronized (requestedSenders) {
+                if (!requestedSenders.add(userId)) {
+                    return;
+                }
+                if (requestedSenders.size() > 256) {
+                    requestedSenders.clear();
+                    requestedSenders.add(userId);
+                }
+            }
+            controller.reloadUser(userId);
+        } catch (Throwable ignore) {
+        }
     }
 
     public static int remoteTotalGifts() {

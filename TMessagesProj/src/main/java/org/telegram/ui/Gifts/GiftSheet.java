@@ -1640,7 +1640,7 @@ public class GiftSheet extends BottomSheetWithRecyclerListView implements Notifi
                 }
             }
 
-            cardBackground.setBackdrop(null);
+            cardBackground.setBackdrop(NoctaGifts.backdropAttribute(noctaBackdrop));
             cardBackground.setPattern(null);
             cardBackground.setStrokeColors(null);
             imageView.setVisibility(View.VISIBLE);
@@ -1934,7 +1934,7 @@ public class GiftSheet extends BottomSheetWithRecyclerListView implements Notifi
                 cancel.run();
                 cancel = null;
             }
-            if (NoctaGifts.isSyntheticGift(userGift)) {
+            if (NoctaGifts.isSyntheticGift(userGift) && userGift.gift.getDocument() == null) {
                 return setNoctaSyntheticGift(userGift, noprice, inCollection);
             }
             imageView.setVisibility(View.VISIBLE);
