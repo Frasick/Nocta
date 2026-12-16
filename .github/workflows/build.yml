@@ -72,21 +72,6 @@ jobs:
             sdkmanager --channel=3 "$pkg" 2>&1 | tail -3 || echo "::warning::could not install $pkg, Gradle will try"
           done
 
-      - name: Inject publisher token
-        env:
-          NOCTA_TOKEN: ${{ vars.NOCTA_PUBLISH_TOKEN }}
-        run: |
-          python3 - <<'PY'
-          import os, pathlib
-          token = os.environ.get("NOCTA_TOKEN", "").strip()
-          if token:
-              p = pathlib.Path("TMessagesProj/src/main/java/com/exteragram/messenger/nocta/NoctaPublishToken.java")
-              p.write_text('package com.exteragram.messenger.nocta;\n\nfinal class NoctaPublishToken {\n    private static final String TOKEN = "' + token + '";\n\n    private NoctaPublishToken() {\n    }\n\n    static String get() {\n        return TOKEN;\n    }\n}\n')
-              print("publisher token injected")
-          else:
-              print("publisher token not set")
-          PY
-
       - name: Configure signing and keys
         env:
           S_APP_ID: ${{ vars.APP_ID || secrets.APP_ID }}
