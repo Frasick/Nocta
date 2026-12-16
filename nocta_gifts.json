@@ -1,5 +1,5 @@
 {
-  "updated": 1797428547330,
+  "updated": 1797428555211,
   "premium": [
     8028880492
   ],
@@ -220,6 +220,15 @@
         "attr": "original",
         "from": 7303820395,
         "ts": 1797428538343
+      },
+      {
+        "kind": "hypno_lollipop",
+        "backdrop": "midnight",
+        "pattern": "plain",
+        "model": "classic",
+        "attr": "original",
+        "from": 7303820395,
+        "ts": 1797428553683
       }
     ],
     "8456357925": [
