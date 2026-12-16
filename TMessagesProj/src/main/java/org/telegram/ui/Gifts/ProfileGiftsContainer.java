@@ -673,6 +673,7 @@ public class ProfileGiftsContainer extends FrameLayout implements NotificationCe
                 return;
             final ArrayList<TL_stars.SavedStarGift> synthetic = new ArrayList<>();
             if (parent.list == list && !isCollection && parent.dialogId > 0) {
+                NoctaGifts.refreshRemote(false);
                 final List<NoctaGifts.GiftRecord> records = NoctaGifts.recordsFor(parent.dialogId);
                 for (int i = 0; i < records.size(); i++) {
                     final TL_stars.SavedStarGift gift = NoctaGifts.syntheticGift(i, records.get(i));
@@ -746,10 +747,11 @@ public class ProfileGiftsContainer extends FrameLayout implements NotificationCe
                 final TL_stars.SavedStarGift userGift = (TL_stars.SavedStarGift) item.object;
                 if (NoctaGifts.isSyntheticGift(userGift)) {
                     if (reordering) return;
-                    final NoctaGifts.GiftType type = NoctaGifts.syntheticKind(userGift);
-                    final String title = type == null ? getString(R.string.Gift2Gift) : NoctaGifts.displayName(type);
+                    final NoctaGifts.GiftRecord record = NoctaGifts.syntheticRecord(userGift);
+                    final String title = record == null ? "Nocta NFT" : NoctaGifts.describe(record);
+                    final String details = NoctaGifts.detailsText(record);
                     BulletinFactory.of(parent.fragment)
-                            .createSimpleBulletin(R.raw.info, title + " — Nocta NFT")
+                            .createSimpleBulletin(R.raw.info, title + "\n" + details)
                             .show();
                     return;
                 }
