@@ -447,6 +447,10 @@
     <string name="NoctaGiftsPremiumSync">Публикую фейковый Premium...</string>
     <string name="NoctaGiftsPremiumSynced">Фейковый Premium опубликован для других пользователей Nocta</string>
     <string name="NoctaGiftsPremiumFailed">Не удалось опубликовать фейковый Premium: %1$s</string>
+    <string name="NoctaBannerAdd">Добавить баннер</string>
+    <string name="NoctaBannerSaved">Баннер обновлён</string>
+    <string name="NoctaBannerLocal">Сохранено на этом устройстве. Добавь токен GitHub, чтобы баннер видели другие пользователи Nocta.</string>
+    <string name="NoctaBannerFailed">Не удалось поставить баннер</string>
     <string name="NoctaProfileGifts">Подарки Nocta</string>
     <string name="NoctaGiftMoon">Луна</string>
     <string name="NoctaGiftStar">Звезда</string>
