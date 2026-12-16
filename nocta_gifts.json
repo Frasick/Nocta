@@ -1,8 +1,20 @@
 {
-  "updated": 1797383835861,
+  "updated": 1797390298477,
   "premium": [
     8028880492
   ],
-  "owners": {},
+  "owners": {
+    "8028880492": [
+      {
+        "kind": "plush_pepe",
+        "backdrop": "midnight",
+        "pattern": "plain",
+        "model": "classic",
+        "attr": "original",
+        "from": 8028880492,
+        "ts": 1797390297195
+      }
+    ]
+  },
   "stars": {}
 }
