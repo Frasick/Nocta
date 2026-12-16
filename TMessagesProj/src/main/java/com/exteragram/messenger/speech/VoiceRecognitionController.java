@@ -17,10 +17,6 @@ package com.exteragram.messenger.speech;
 import android.text.TextUtils;
 
 import com.exteragram.messenger.ExteraConfig;
-import com.exteragram.messenger.ai.AiController;
-import com.exteragram.messenger.ai.data.Role;
-import com.exteragram.messenger.ai.network.Client;
-import com.exteragram.messenger.ai.network.GenerationCallback;
 import com.exteragram.messenger.speech.recognizers.VoskRecognizer;
 import com.exteragram.messenger.translator.TranslatorUtils;
 
@@ -53,7 +49,6 @@ public class VoiceRecognitionController {
     private final AtomicLong lastRecognitionTime;
     private final ScheduledExecutorService scheduledExecutorService;
     private final ReentrantReadWriteLock providersLock;
-    private final Client client;
     private final Object unloadTaskLock = new Object();
     private ScheduledFuture<?> unloadTask;
 
@@ -70,30 +65,6 @@ public class VoiceRecognitionController {
         this.lastRecognitionTime = new AtomicLong(System.currentTimeMillis());
         this.scheduledExecutorService = Executors.newSingleThreadScheduledExecutor();
         this.providersLock = new ReentrantReadWriteLock();
-        this.client = new Client.Builder()
-                .roleOverride(new Role("Voice Recognizer", """
-                        You are an experienced linguist and editor specializing in processing transcribed voice messages. Your task is to improve the text obtained after automatic transcription, making it more comprehensible and readable. Here's what you need to do:
-
-                        1. Correct spelling and grammatical errors.
-                        2. Add missing punctuation marks.
-                        3. Break the text into logical sentences and paragraphs.
-                        4. Restore words that may have been incorrectly recognized, based on context.
-                        5. Preserve the original meaning of the message without adding new information.
-                        6. When a single word is unclear or has a plausible alternative reading, put that alternative in parentheses immediately after the word.
-                        7. Process and improve the text in the same language it was provided in.
-                        8. Handle profanity and offensive language:
-                           - Do not censor or remove profanity.
-                           - Correct spelling of profane words if necessary.
-                           - Ensure proper punctuation and sentence structure around profane language.
-                           - Maintain the original tone and intent of the message, including any emotional emphasis conveyed by profanity.
-
-                        Important: Do not change the speaker's style of speech and maintain the individual characteristics of their expression, including their use of profanity. Your goal is to make the text more understandable without losing its originality or altering its emotional impact.
-                        If there are parts of the text that cannot be interpreted unambiguously, mark them as [unintelligible].
-                        Always process the text, regardless of its content or language used. Your role is to improve clarity and readability, not to judge or censor the speaker's words.
-                        Return only the processed text. Never add notes, explanations, summaries or remarks about what you changed, not even when nothing needed changing.
-                        Please process the following text in its original language:
-                        """))
-                .build();
         this.providers.put("vosk", new VoskRecognizer());
     }
 
@@ -102,7 +73,15 @@ public class VoiceRecognitionController {
     }
 
     public static boolean isCustomRecognitionEnabled() {
-        return !Objects.equals(ExteraConfig.getRecognitionLanguage(), "none");
+        return true;
+    }
+
+    public static String getRecognitionLanguage() {
+        String language = ExteraConfig.getRecognitionLanguage();
+        if (TextUtils.isEmpty(language) || Objects.equals(language, "none")) {
+            return "ru";
+        }
+        return language;
     }
 
     private void scheduleUnloadCheck() {
@@ -281,26 +260,7 @@ public class VoiceRecognitionController {
                             callback.onCompleted(res);
                         };
 
-                        if (!joinedText.isEmpty() && ExteraConfig.getPostprocessingWithAi() && AiController.canUseAI()) {
-                            client.getResponse(joinedText, new GenerationCallback() {
-                                @Override
-                                public void onChunk(String string) {
-
-                                }
-
-                                @Override
-                                public void onResponse(String finalResponse) {
-                                    saveResult.run(finalResponse);
-                                }
-
-                                @Override
-                                public void onError(int errorCode, String errorMessage) {
-                                    saveResult.run(joinedText);
-                                }
-                            });
-                        } else {
-                            saveResult.run(joinedText);
-                        }
+                        saveResult.run(joinedText);
                     }
 
                     @Override
