@@ -398,7 +398,7 @@ var showReportButton by BooleanPref(true)
 var showGenerateButton by BooleanPref(true)
 var showDetailsButton by BooleanPref(false)
 var groupMessageMenu by BooleanPref(true)
-var recognitionLanguage by StringPref("none")
+var recognitionLanguage by StringPref("ru")
 var postprocessingWithAi by BooleanPref(false)
 
 var cameraType by EnumPref(if (SharedConfig.getDevicePerformanceClass() == SharedConfig.PERFORMANCE_CLASS_HIGH) CameraType.CAMERA_X else CameraType.CAMERA_1)
