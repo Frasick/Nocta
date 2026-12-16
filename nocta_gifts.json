@@ -1,5 +1,5 @@
 {
-  "updated": 1797442120692,
+  "updated": 1797449053557,
   "premium": [
     8028880492
   ],
@@ -543,6 +543,15 @@
         "attr": "original",
         "from": 8028880492,
         "ts": 1797434700451
+      },
+      {
+        "kind": "signet_ring",
+        "backdrop": "midnight",
+        "pattern": "plain",
+        "model": "classic",
+        "attr": "original",
+        "from": 8028880492,
+        "ts": 1797449051131
       }
     ],
     "7303820395": [
