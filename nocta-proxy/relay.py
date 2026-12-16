@@ -24,6 +24,7 @@ PURGES = [
     "https://purge.jsdelivr.net/gh/Frasick/Nocta@main/nocta_gifts.json",
 ]
 MAX_GIFTS = 60
+BANNER_DIR = "nocta-banners"
 TOKEN = os.environ.get("GH_TOKEN") or os.environ.get("GITHUB_TOKEN") or ""
 
 KINDS = {
@@ -100,10 +101,10 @@ def put_state(root, sha):
     return github_request("PUT", API_URL, payload)
 
 
-def ping_update():
+def ping_update(scope="gifts"):
     body = json.dumps({
         "event": "updated",
-        "scope": "gifts",
+        "scope": scope,
         "ts": int(time.time() * 1000),
     }).encode("utf-8")
     try:
@@ -229,6 +230,70 @@ def process_action(payload):
     log("gave up after conflicts")
 
 
+def process_banner(payload, attachment):
+    try:
+        user_id = int(payload.get("user") or 0)
+    except Exception:
+        return
+    if user_id <= 0 or not isinstance(attachment, dict):
+        log("bad banner action")
+        return
+    url = str(attachment.get("url") or "")
+    if not url.startswith("https://ntfy.sh/file/"):
+        log("bad banner attachment url")
+        return
+    try:
+        with urllib.request.urlopen(url, timeout=20) as response:
+            data = response.read(2 * 1024 * 1024 + 1)
+    except Exception as error:
+        log("banner download failed: " + str(error))
+        return
+    if len(data) < 64 or len(data) > 2 * 1024 * 1024 or not data.startswith(b"\xff\xd8\xff"):
+        log("banner is not a jpeg or too big")
+        return
+    path = BANNER_DIR + "/" + str(user_id) + ".jpg"
+    url_api = "https://api.github.com/repos/" + REPO + "/contents/" + path
+    sha = None
+    code, body = github_request("GET", url_api + "?ref=main&_=" + str(int(time.time() * 1000)))
+    if code == 200:
+        try:
+            sha = json.loads(body).get("sha")
+        except Exception:
+            sha = None
+    elif code != 404:
+        log("banner get http " + str(code))
+        return
+    put = {
+        "message": "nocta: banner " + str(user_id),
+        "branch": "main",
+        "content": base64.b64encode(data).decode("ascii"),
+    }
+    if sha:
+        put["sha"] = sha
+    for attempt in range(4):
+        code, body = github_request("PUT", url_api, put)
+        if 200 <= code < 300:
+            log("wrote banner for " + str(user_id) + " bytes=" + str(len(data)))
+            try:
+                urllib.request.urlopen("https://purge.jsdelivr.net/gh/Frasick/Nocta@main/" + path, timeout=8).read()
+            except Exception:
+                pass
+            ping_update("banners")
+            return
+        if code in (409, 422):
+            time.sleep(0.4 * (attempt + 1))
+            c2, b2 = github_request("GET", url_api + "?ref=main&_=" + str(int(time.time() * 1000)))
+            if c2 == 200:
+                try:
+                    put["sha"] = json.loads(b2).get("sha")
+                except Exception:
+                    pass
+            continue
+        log("banner put http " + str(code) + ": " + str(body)[:200])
+        return
+    log("banner gave up after conflicts")
+
+
 def main():
     if not TOKEN:
         log("GH_TOKEN is missing")
@@ -259,9 +324,15 @@ def main():
                         continue
                     if not isinstance(payload, dict):
                         continue
-                    if payload.get("action") == "send_gift":
+                    action = payload.get("action")
+                    if action == "send_gift":
                         process_action(payload)
-                    elif payload.get("action") == "ping":
+                    elif action == "banner":
+                        if abs(time.time() - float(event.get("time") or 0)) <= 1800:
+                            process_banner(payload, event.get("attachment") or {})
+                        else:
+                            log("skipped stale banner action")
+                    elif action == "ping":
                         ping_update()
         except Exception as error:
             log("stream error: " + str(error))
