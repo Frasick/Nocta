@@ -1087,7 +1087,7 @@ public final class NoctaGifts {
                 if (self != null && self.id == userId) {
                     user = self;
                 } else {
-                    final TLRPC.User stub = new TLRPC.User();
+                    final TLRPC.User stub = new TLRPC.TL_user();
                     stub.id = userId;
                     if (!cleanName.isEmpty()) {
                         stub.first_name = cleanName;
