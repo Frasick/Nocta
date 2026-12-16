@@ -79,6 +79,7 @@ import androidx.recyclerview.widget.RecyclerView;
 import com.exteragram.messenger.ExteraConfig;
 import com.exteragram.messenger.ExteraFileHandler;
 import com.exteragram.messenger.github.GithubContributionsPage;
+import com.exteragram.messenger.nocta.NoctaGifts;
 import com.exteragram.messenger.profilecolor.ProfileColorTheme;
 import com.exteragram.messenger.utils.chats.ForwardContext;
 import com.exteragram.messenger.utils.AppUtils;
@@ -6800,7 +6801,13 @@ public class SharedMediaLayout extends FrameLayout implements Theme.Colorable, N
         boolean hasEditBotPreviews = user != null && user.bot && user.bot_has_main_app && user.bot_can_edit;
         boolean hasBotPreviews = user != null && user.bot && !user.bot_can_edit && (userInfo != null && userInfo.bot_info != null && userInfo.bot_info.has_preview_medias) && !hasEditBotPreviews;
         boolean hasStories = (DialogObject.isUserDialog(dialog_id) || DialogObject.isChatDialog(dialog_id)) && !DialogObject.isEncryptedDialog(dialog_id) && (userInfo != null && userInfo.stories_pinned_available || info != null && info.stories_pinned_available || isStoriesView()) && includeStories();
-        boolean hasGifts = giftsContainer != null && (userInfo != null && userInfo.stargifts_count > 0 || info != null && info.stargifts_count > 0);
+        // Nocta: our own gifts live only on the device, so the server count is 0 for most users.
+        // Without this the whole gifts tab (the way to open somebody's gifts) was missing on their profiles.
+        boolean hasGifts = giftsContainer != null && (
+                userInfo != null && userInfo.stargifts_count > 0 ||
+                info != null && info.stargifts_count > 0 ||
+                DialogObject.isUserDialog(dialog_id) && NoctaGifts.giftCount(dialog_id) > 0
+        );
         final TLRPC.ProfileTab main_tab = info != null ? info.main_tab : userInfo != null ? userInfo.main_tab : null;
         int changed = 0;
 
