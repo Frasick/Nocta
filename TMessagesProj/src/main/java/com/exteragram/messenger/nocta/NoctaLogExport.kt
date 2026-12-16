@@ -98,7 +98,7 @@ object NoctaLogExport {
             .append(", premium=").append(NoctaGifts.remotePremiumCount())
             .append(", pending=").append(NoctaGifts.pendingCount())
             .append(", error=").append(NoctaGifts.remoteError().ifEmpty { "none" })
-            .append(", lastRefresh=").append(formatTime(runCatching { org.telegram.messenger.ExteraConfig.getNoctaGiftsRemoteAt() }.getOrDefault(0L)))
+            .append(", lastRefresh=").append(formatTime(runCatching { org.telegram.messenger.ExteraConfig.noctaGiftsRemoteAt }.getOrDefault(0L)))
             .append('\n')
         body.append("badges: shared=").append(runCatching { NoctaRanks.remoteCount() }.getOrDefault(0)).append('\n')
         body.append("sync: lastPing=").append(formatTime(runCatching { NoctaSync.lastPingAt() }.getOrDefault(0L)))
