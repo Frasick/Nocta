@@ -171,6 +171,7 @@ public class ProfileActionsView extends View {
     public static final int KEY_EDIT_INFO = 16;
     public static final int KEY_SETTINGS = 17;
     public static final int KEY_OPEN_CHANNEL = 18;
+    public static final int KEY_NOCTA_BANNER = 19;
 
     private boolean isApplying;
     private boolean isNotificationsEnabled;
@@ -915,6 +916,15 @@ public class ProfileActionsView extends View {
     public void addSettings() {
         final Action action = new Action(ActionButton.SETTINGS);
         action.key = KEY_SETTINGS;
+        actions.add(action);
+    }
+
+    /** Nocta: a fourth card next to photo/edit/settings for the profile banner. */
+    public void addNoctaBanner() {
+        final Action action = new Action();
+        action.key = KEY_NOCTA_BANNER;
+        action.setText(getString(R.string.NoctaBannerAdd));
+        action.updateDrawable(false, R.drawable.nocta_banner_24);
         actions.add(action);
     }
 
