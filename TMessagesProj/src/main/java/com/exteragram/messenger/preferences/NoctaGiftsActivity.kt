@@ -71,14 +71,14 @@ class NoctaGiftsActivity : BasePreferencesActivity() {
                 uButton(
                     100 + index,
                     type.emoji + " " + type.name,
-                    value = type.price.toString() + " ⭐",
+                    value = type.price.toString() + " â­",
                     linkAlias = "noctaGiftBuy_" + type.kind
                 )
             )
         }
         items.add(
             UItem.asShadow(
-                "Нажмите на подарок, выберите фон/backdrop, узор/pattern, модель и атрибут — NFT выдаётся сразу."
+                "ÐÐ°Ð¶Ð¼Ð¸ÑÐµ Ð½Ð° Ð¿Ð¾Ð´Ð°ÑÐ¾Ðº, Ð²ÑÐ±ÐµÑÐ¸ÑÐµ ÑÐ¾Ð½/backdrop, ÑÐ·Ð¾Ñ/pattern, Ð¼Ð¾Ð´ÐµÐ»Ñ Ð¸ Ð°ÑÑÐ¸Ð±ÑÑ â NFT Ð²ÑÐ´Ð°ÑÑÑÑ ÑÑÐ°Ð·Ñ."
             )
         )
 
@@ -102,7 +102,7 @@ class NoctaGiftsActivity : BasePreferencesActivity() {
         }
         items.add(
             UItem.asShadow(
-                "NFT видны в профиле всем пользователям Nocta. Получение и отправка работают через мини-прокси без GitHub-токена."
+                "NFT Ð²Ð¸Ð´Ð½Ñ Ð² Ð¿ÑÐ¾ÑÐ¸Ð»Ðµ Ð²ÑÐµÐ¼ Ð¿Ð¾Ð»ÑÐ·Ð¾Ð²Ð°ÑÐµÐ»ÑÐ¼ Nocta. ÐÐ¾Ð»ÑÑÐµÐ½Ð¸Ðµ Ð¸ Ð¾ÑÐ¿ÑÐ°Ð²ÐºÐ° ÑÐ°Ð±Ð¾ÑÐ°ÑÑ ÑÐµÑÐµÐ· Ð¼Ð¸Ð½Ð¸-Ð¿ÑÐ¾ÐºÑÐ¸ Ð±ÐµÐ· GitHub-ÑÐ¾ÐºÐµÐ½Ð°."
             )
         )
 
@@ -218,15 +218,15 @@ class NoctaGiftsActivity : BasePreferencesActivity() {
                 GradientDrawable.Orientation.TL_BR,
                 intArrayOf(bd.center, bd.edge)
             )
-            drawable.cornerRadius = AndroidUtilities.dp(16f)
+            drawable.cornerRadius = AndroidUtilities.dp(16f).toFloat()
             preview.background = drawable
             preview.setTextColor(bd.text)
             val glyph = if (pat.glyph.isEmpty()) "" else pat.glyph + "  "
-            preview.text = type.emoji + "\n" + glyph + type.name + "\n" + bd.name + " · " + pat.name + "\n" + model.name + " · " + attr.name
-            backdropRow.text = "Фон / Backdrop: " + bd.name
-            patternRow.text = "Узор / Pattern: " + pat.name
-            modelRow.text = "Модель / Model: " + model.name
-            attrRow.text = "Атрибут / Attribute: " + attr.name
+            preview.text = type.emoji + "\n" + glyph + type.name + "\n" + bd.name + " Â· " + pat.name + "\n" + model.name + " Â· " + attr.name
+            backdropRow.text = "Ð¤Ð¾Ð½ / Backdrop: " + bd.name
+            patternRow.text = "Ð£Ð·Ð¾Ñ / Pattern: " + pat.name
+            modelRow.text = "ÐÐ¾Ð´ÐµÐ»Ñ / Model: " + model.name
+            attrRow.text = "ÐÑÑÐ¸Ð±ÑÑ / Attribute: " + attr.name
         }
 
         backdropRow.setOnClickListener {
@@ -257,11 +257,11 @@ class NoctaGiftsActivity : BasePreferencesActivity() {
         }
 
         val builder = AlertDialog.Builder(currentContext, resourceProvider).apply {
-            setTitle("Создать NFT: " + type.name)
+            setTitle("Ð¡Ð¾Ð·Ð´Ð°ÑÑ NFT: " + type.name)
             makeCustomMaxHeight()
             setView(container)
             setWidth(AndroidUtilities.dp(300f))
-            setPositiveButton("Получить") { _, _ ->
+            setPositiveButton("ÐÐ¾Ð»ÑÑÐ¸ÑÑ") { _, _ ->
                 val bd = NoctaGifts.BACKDROPS[backdropIndex]
                 val pat = NoctaGifts.PATTERNS[patternIndex]
                 val model = NoctaGifts.MODELS[modelIndex]
@@ -291,7 +291,7 @@ class NoctaGiftsActivity : BasePreferencesActivity() {
         BulletinFactory.of(this)
             .createSimpleBulletin(
                 R.raw.info,
-                "Получено: " + NoctaGifts.displayName(type) + " · " + NoctaGifts.shortTraits(record)
+                "ÐÐ¾Ð»ÑÑÐµÐ½Ð¾: " + NoctaGifts.displayName(type) + " Â· " + NoctaGifts.shortTraits(record)
             )
             .show()
         publishGift(record, selfId, selfId, null, null)
@@ -330,7 +330,7 @@ class NoctaGiftsActivity : BasePreferencesActivity() {
                     BulletinFactory.of(this@NoctaGiftsActivity)
                         .createSimpleBulletin(
                             R.raw.info,
-                            "Синхронизация: " + finalError + ". Сохранено локально."
+                            "Ð¡Ð¸Ð½ÑÑÐ¾Ð½Ð¸Ð·Ð°ÑÐ¸Ñ: " + finalError + ". Ð¡Ð¾ÑÑÐ°Ð½ÐµÐ½Ð¾ Ð»Ð¾ÐºÐ°Ð»ÑÐ½Ð¾."
                         )
                         .show()
                 }
