@@ -1,5 +1,5 @@
 {
-  "updated": 1797435093098,
+  "updated": 1797435121702,
   "premium": [
     8028880492
   ],
@@ -358,6 +358,15 @@
         "ts": 1797393173831,
         "fromName": "𝑗𝑢𝑠𝑡 𝑎 𝑡𝑒𝑐ℎ",
         "fromUsername": "frasick_ebemwts"
+      },
+      {
+        "kind": "durovs_cap",
+        "backdrop": "midnight",
+        "pattern": "plain",
+        "model": "classic",
+        "attr": "original",
+        "from": 8028880492,
+        "ts": 1797435118396
       }
     ],
     "6164360053": [
