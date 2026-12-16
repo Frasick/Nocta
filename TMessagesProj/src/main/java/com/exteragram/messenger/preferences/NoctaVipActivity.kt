@@ -55,6 +55,7 @@ class NoctaVipActivity : BasePreferencesActivity() {
     override fun getTitle(): String = getString(R.string.NoctaVip)
 
     override fun fillItems(items: ArrayList<UItem>, adapter: UniversalAdapter) {
+        NoctaRanks.refreshRemote(false)
         items.add(UItem.asHeader(getString(R.string.NoctaVip)))
         if (!isOwner) {
             items.add(UItem.asShadow(getString(R.string.NoctaVipOnlyAdmin)))
@@ -263,7 +264,12 @@ class NoctaVipActivity : BasePreferencesActivity() {
 
     private fun autoPublish() {
         val token = vipGithubToken.trim()
-        if (token.isEmpty()) return
+        if (token.isEmpty()) {
+            BulletinFactory.of(this)
+                .createSimpleBulletin(R.raw.info, getString(R.string.NoctaVipNoToken))
+                .show()
+            return
+        }
         Thread({
             val error = NoctaRanks.publish(token)
             AndroidUtilities.runOnUIThread {
