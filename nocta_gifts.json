@@ -1,5 +1,5 @@
 {
-  "updated": 1797434552834,
+  "updated": 1797434558670,
   "premium": [
     8028880492
   ],
@@ -300,6 +300,15 @@
         "attr": "original",
         "from": 8028880492,
         "ts": 1797434551057
+      },
+      {
+        "kind": "bunny_muffin",
+        "backdrop": "lavender",
+        "pattern": "plain",
+        "model": "classic",
+        "attr": "original",
+        "from": 8028880492,
+        "ts": 1797434556800
       }
     ],
     "8456357925": [
