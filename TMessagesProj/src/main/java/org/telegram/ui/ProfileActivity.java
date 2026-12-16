@@ -10408,6 +10408,7 @@ public class ProfileActivity extends BaseFragment implements NotificationCenter.
         updateProfileData(true);
 
         updateNoctaBanner();
+        NoctaBanners.setCurrentProfile(getDialogId());
         NoctaBanners.refreshFor(getDialogId(), false, this::updateNoctaBanner);
 
         nowPlayingHandler.postDelayed(nowPlayingRunnable, NOW_PLAYING_THRESHOLD);
@@ -10459,6 +10460,7 @@ public class ProfileActivity extends BaseFragment implements NotificationCenter.
         if (sharedMediaLayout != null) {
             sharedMediaLayout.onPause();
         }
+        NoctaBanners.setCurrentProfile(0);
     }
 
 
