@@ -1019,6 +1019,10 @@ public final class NoctaGifts {
         saved.gift = gift;
         saved.saved_id = gift.id;
         saved.date = (int) Math.max(0L, record.ts / 1000L);
+        // Nocta: without a sender the native gift cell draws a bare picture, so pass the
+        // real author through and let Telegram render the avatar and the nickname.
+        saved.from_id = record.from > 0 ? record.from : 0;
+        saved.name_hidden = false;
         return saved;
     }
 
