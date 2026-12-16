@@ -1,5 +1,5 @@
 {
-  "updated": 1797437811713,
+  "updated": 1797438046089,
   "premium": [
     8028880492
   ],
@@ -591,6 +591,15 @@
         "ts": 1797405597781,
         "fromName": "𝑗𝑢𝑠𝑡 𝑎 𝑡𝑒𝑐ℎ",
         "fromUsername": "frasick_ebemwts"
+      },
+      {
+        "kind": "diamond_ring",
+        "backdrop": "midnight",
+        "pattern": "plain",
+        "model": "classic",
+        "attr": "original",
+        "from": 8028880492,
+        "ts": 1797438043861
       }
     ],
     "8515541872": [
