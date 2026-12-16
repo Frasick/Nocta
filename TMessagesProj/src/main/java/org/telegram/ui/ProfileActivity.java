@@ -143,6 +143,7 @@ import com.exteragram.messenger.api.ApiController;
 import com.exteragram.messenger.api.db.ExteraDatabase;
 import com.exteragram.messenger.api.dto.BadgeDTO;
 import com.exteragram.messenger.badges.BadgesController;
+import com.exteragram.messenger.nocta.NoctaBanners;
 import com.exteragram.messenger.export.ui.ExportActivity;
 import com.exteragram.messenger.export.ui.ExportUiHelper;
 import com.exteragram.messenger.github.GithubContributions;
@@ -481,6 +482,9 @@ public class ProfileActivity extends BaseFragment implements NotificationCenter.
     private ProfileGooeyView avatarGooey;
     private ProfileStoriesView storyView;
     public ProfileGiftsView giftsView;
+    private ImageView noctaBannerView;
+    private TextView noctaBannerButton;
+    private static final int NOCTA_BANNER_REQUEST = 5193;
 
     private View scrimView = null;
     private Paint scrimPaint = new Paint(Paint.ANTI_ALIAS_FLAG) {
@@ -6061,6 +6065,24 @@ public class ProfileActivity extends BaseFragment implements NotificationCenter.
         avatarContainer2.addView(storyView, LayoutHelper.createFrame(LayoutHelper.MATCH_PARENT, LayoutHelper.MATCH_PARENT));
         giftsView = new ProfileGiftsView(context, currentAccount, getDialogId(), avatarContainer, avatarImage, resourcesProvider);
         avatarContainer2.addView(giftsView, 0, LayoutHelper.createFrame(LayoutHelper.MATCH_PARENT, LayoutHelper.MATCH_PARENT));
+
+        noctaBannerView = new ImageView(context);
+        noctaBannerView.setScaleType(ImageView.ScaleType.CENTER_CROP);
+        avatarContainer2.addView(noctaBannerView, 0, LayoutHelper.createFrame(LayoutHelper.MATCH_PARENT, 150, Gravity.TOP));
+
+        noctaBannerButton = new TextView(context);
+        noctaBannerButton.setText(LocaleController.getString(R.string.NoctaBannerAdd));
+        noctaBannerButton.setTextSize(TypedValue.COMPLEX_UNIT_DIP, 12);
+        noctaBannerButton.setTypeface(AndroidUtilities.bold());
+        noctaBannerButton.setTextColor(0xFFFFFFFF);
+        noctaBannerButton.setGravity(Gravity.CENTER);
+        noctaBannerButton.setPadding(dp(12), dp(7), dp(12), dp(7));
+        noctaBannerButton.setBackground(Theme.createRoundRectDrawable(dp(14), 0x66000000));
+        noctaBannerButton.setOnClickListener(v -> openNoctaBannerPicker());
+        avatarContainer2.addView(noctaBannerButton, LayoutHelper.createFrame(LayoutHelper.WRAP_CONTENT, LayoutHelper.WRAP_CONTENT, Gravity.TOP | Gravity.RIGHT, 0, dp(64), dp(12), 0));
+        noctaBannerButton.setVisibility(userId != 0 && userId == getUserConfig().getClientUserId() ? View.VISIBLE : View.GONE);
+
+        updateNoctaBanner();
         updateProfileData(true);
 
         writeButton = new RLottieImageView(context);
@@ -10348,6 +10370,9 @@ public class ProfileActivity extends BaseFragment implements NotificationCenter.
 
         updateProfileData(true);
 
+        updateNoctaBanner();
+        NoctaBanners.refreshRemote(false, this::updateNoctaBanner);
+
         nowPlayingHandler.postDelayed(nowPlayingRunnable, NOW_PLAYING_THRESHOLD);
 
         fixLayout();
@@ -13942,11 +13967,45 @@ public class ProfileActivity extends BaseFragment implements NotificationCenter.
         }
     }
 
+    private void openNoctaBannerPicker() {
+        try {
+            final Intent intent = new Intent(Intent.ACTION_GET_CONTENT);
+            intent.setType("image/*");
+            startActivityForResult(Intent.createChooser(intent, LocaleController.getString(R.string.NoctaBannerAdd)), NOCTA_BANNER_REQUEST);
+        } catch (Throwable e) {
+            FileLog.e(e);
+        }
+    }
+
+    private void updateNoctaBanner() {
+        if (noctaBannerView == null) {
+            return;
+        }
+        final Bitmap bitmap = NoctaBanners.load(getDialogId());
+        noctaBannerView.setImageBitmap(bitmap);
+        noctaBannerView.setVisibility(bitmap != null ? View.VISIBLE : View.GONE);
+    }
+
     @Override
     public void onActivityResultFragment(int requestCode, int resultCode, Intent data) {
         super.onActivityResultFragment(requestCode, resultCode, data);
         if (imageUpdater != null) {
             imageUpdater.onActivityResult(requestCode, resultCode, data);
+        }
+        if (requestCode == NOCTA_BANNER_REQUEST && resultCode == android.app.Activity.RESULT_OK && data != null && data.getData() != null) {
+            NoctaBanners.setFromUri(getDialogId(), data.getData(), error -> {
+                if (noctaBannerView == null) {
+                    return;
+                }
+                updateNoctaBanner();
+                if ("no token".equals(error)) {
+                    BulletinFactory.of(this).createSimpleBulletin(R.raw.info, LocaleController.getString(R.string.NoctaBannerLocal)).show();
+                } else if (error != null) {
+                    BulletinFactory.of(this).createSimpleBulletin(R.raw.error, LocaleController.getString(R.string.NoctaBannerFailed)).show();
+                } else {
+                    BulletinFactory.of(this).createSimpleBulletin(R.raw.info, LocaleController.getString(R.string.NoctaBannerSaved)).show();
+                }
+            });
         }
     }
 
