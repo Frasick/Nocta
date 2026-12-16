@@ -69,7 +69,6 @@ public final class NoctaProxy {
             connection.setRequestMethod("POST");
             connection.setDoOutput(true);
             connection.setRequestProperty("Content-Type", "application/json; charset=utf-8");
-            connection.setRequestProperty("Cache", "no");
             connection.setRequestProperty("Firebase", "no");
             final OutputStream output = connection.getOutputStream();
             output.write(body.getBytes("UTF-8"));
