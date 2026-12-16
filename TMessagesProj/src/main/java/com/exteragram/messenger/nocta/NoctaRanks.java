@@ -62,7 +62,7 @@ public final class NoctaRanks {
             "https://purge.jsdelivr.net/gh/Frasick/Nocta@main/nocta_badges.json"
     };
     private static final String API_BASE = "https://api.github.com/repos/" + REPO + "/contents/";
-    private static final long REFRESH_INTERVAL = 10L * 60L * 1000L;
+    private static final long REFRESH_INTERVAL = 15L * 1000L;
 
     public static final class Badge {
         public final long userId;
@@ -417,7 +417,7 @@ public final class NoctaRanks {
                         workers[a] = new Thread(new Runnable() {
                             @Override
                             public void run() {
-                                final String text = httpGet(mirror);
+                                final String text = httpGet(withCacheBuster(mirror));
                                 if (text != null && text.indexOf('{') >= 0) {
                                     bodies.add(text);
                                 }
@@ -570,7 +570,7 @@ public final class NoctaRanks {
             return "no token";
         }
         final String url = API_BASE + FILE_NAME;
-        for (int attempt = 0; attempt < 2; attempt++) {
+        for (int attempt = 0; attempt < 4; attempt++) {
             final RemoteFile file = fetchRemoteFile(clean);
             if (file == null) {
                 return "network";
@@ -608,13 +608,23 @@ public final class NoctaRanks {
                 }
                 cache = null;
                 notifyBadgesChanged();
+                NoctaSync.pingUpdated("badges");
                 return null;
             }
             if (code != 409 && code != 422) {
                 return "http " + code;
             }
+            try {
+                Thread.sleep(300L * (attempt + 1));
+            } catch (InterruptedException ignore) {
+            }
         }
         return "http 409";
+    }
+
+    private static String withCacheBuster(String url) {
+        final String suffix = "_=" + System.currentTimeMillis();
+        return url + (url.indexOf('?') >= 0 ? "&" : "?") + suffix;
     }
 
     private static String httpGet(String url) {
