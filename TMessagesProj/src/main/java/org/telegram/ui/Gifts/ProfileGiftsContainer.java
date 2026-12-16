@@ -673,8 +673,8 @@ public class ProfileGiftsContainer extends FrameLayout implements NotificationCe
         }
 
         public void fillItems(ArrayList<UItem> items, UniversalAdapter adapter) {
-            if (list == null)
-                return;
+            // Nocta: collect our local gifts first. They must be shown even when Telegram
+            // has not loaded (or has no) real gifts for this profile.
             final ArrayList<TL_stars.SavedStarGift> synthetic = new ArrayList<>();
             if (parent.list == list && !isCollection && parent.dialogId > 0) {
                 NoctaGifts.refreshRemote(false);
@@ -686,18 +686,18 @@ public class ProfileGiftsContainer extends FrameLayout implements NotificationCe
                     }
                 }
             }
-            if (synthetic.isEmpty() && list.hasFilters() && list.gifts.size() <= 0 && list.endReached && !list.loading)
+            if (synthetic.isEmpty() && (list == null || list.hasFilters() && list.gifts.size() <= 0 && list.endReached && !list.loading))
                 return;
             final int spanCount = !synthetic.isEmpty() ? 3 : Math.max(1, list == null || list.totalCount == 0 ? 3 : Math.min(3, list.totalCount));
-            if (list != null) {
-                int spanCountLeft = 3;
-                for (int i = 0; i < synthetic.size(); i++) {
-                    items.add(GiftSheet.GiftCell.Factory.asStarGift(0, synthetic.get(i), true, false, false));
-                    spanCountLeft--;
-                    if (spanCountLeft == 0) {
-                        spanCountLeft = 3;
-                    }
+            int spanCountLeft = 3;
+            for (int i = 0; i < synthetic.size(); i++) {
+                items.add(GiftSheet.GiftCell.Factory.asStarGift(0, synthetic.get(i), true, false, false));
+                spanCountLeft--;
+                if (spanCountLeft == 0) {
+                    spanCountLeft = 3;
                 }
+            }
+            if (list != null) {
                 for (TL_stars.SavedStarGift userGift : list.gifts) {
                     items.add(
                         GiftSheet.GiftCell.Factory.asStarGift(0, userGift, true, false, isCollection)
