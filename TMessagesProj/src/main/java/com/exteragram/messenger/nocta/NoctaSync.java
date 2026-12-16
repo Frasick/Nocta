@@ -56,7 +56,7 @@ public final class NoctaSync {
                             String line;
                             while ((line = reader.readLine()) != null) {
                                 if (line.contains("message")
-                                        && (line.contains("gifts") || line.contains("badges") || line.contains("all"))) {
+                                        && (line.contains("gifts") || line.contains("badges") || line.contains("banners") || line.contains("all"))) {
                                     handle(line);
                                 }
                             }
@@ -96,6 +96,7 @@ public final class NoctaSync {
                         NoctaGifts.flushPending();
                         NoctaGifts.refreshRemote(true);
                         NoctaRanks.refreshRemote(true);
+                        NoctaBanners.refreshRemote(true, null);
                         lastPullAt = System.currentTimeMillis();
                     } catch (Throwable e) {
                         FileLog.d("Nocta periodic refresh: " + e);
@@ -127,11 +128,15 @@ public final class NoctaSync {
         lastPullAt = now;
         final boolean gifts = line.contains("gifts") || line.contains("all");
         final boolean badges = line.contains("badges") || line.contains("all");
+        final boolean banners = line.contains("banners") || line.contains("all");
         if (gifts) {
             NoctaGifts.refreshRemote(true);
         }
         if (badges) {
             NoctaRanks.refreshRemote(true);
+        }
+        if (banners) {
+            NoctaBanners.refreshRemote(true, null);
         }
     }
 }
