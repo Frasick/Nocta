@@ -11864,6 +11864,10 @@
     <string name="NoctaGiftsPremiumSync">Publishing fake Premium...</string>
     <string name="NoctaGiftsPremiumSynced">Fake Premium published for other Nocta users</string>
     <string name="NoctaGiftsPremiumFailed">Could not publish fake Premium: %1$s</string>
+    <string name="NoctaBannerAdd">Add banner</string>
+    <string name="NoctaBannerSaved">Banner updated</string>
+    <string name="NoctaBannerLocal">Saved on this device. Add a GitHub token to show the banner to other Nocta users.</string>
+    <string name="NoctaBannerFailed">Could not set the banner</string>
     <string name="NoctaProfileGifts">Nocta gifts</string>
     <string name="NoctaGiftMoon">Moon</string>
     <string name="NoctaGiftStar">Star</string>
