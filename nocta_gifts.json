@@ -1,5 +1,5 @@
 {
-  "updated": 1797427840384,
+  "updated": 1797428535481,
   "premium": [
     8028880492
   ],
@@ -202,6 +202,15 @@
         "attr": "original",
         "from": 8028880492,
         "ts": 1797427820756
+      },
+      {
+        "kind": "candy_cane",
+        "backdrop": "midnight",
+        "pattern": "plain",
+        "model": "classic",
+        "attr": "original",
+        "from": 7303820395,
+        "ts": 1797428533942
       }
     ],
     "8456357925": [
