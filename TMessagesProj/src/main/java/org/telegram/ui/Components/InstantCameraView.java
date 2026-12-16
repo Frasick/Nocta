@@ -400,7 +400,7 @@ public class InstantCameraView extends InstantCameraViewBase implements Notifica
         noctaExtraBarBackground.setColor(0x66000000);
         noctaExtraBarBackground.setCornerRadius(dp(22));
         noctaEffectsBarExtra.setBackground(noctaExtraBarBackground);
-        addView(noctaEffectsBarExtra, LayoutHelper.createFrame(LayoutHelper.WRAP_CONTENT, 44, Gravity.CENTER_HORIZONTAL | Gravity.BOTTOM, 0, 58, 0, 8));
+        addView(noctaEffectsBarExtra, LayoutHelper.createFrame(LayoutHelper.WRAP_CONTENT, 44, Gravity.CENTER_HORIZONTAL | Gravity.BOTTOM, 0, 0, 0, 58));
         noctaAddExtraEffectButton("\uD83D\uDD95", R.string.NoctaEffectFingers, NoctaRoundEffects.FINGERS);
         noctaAddExtraEffectButton("\uD83D\uDE02", R.string.NoctaEffectLaugh, NoctaRoundEffects.LAUGH);
         noctaAddExtraEffectButton("\uD83D\uDCA9", R.string.NoctaEffectPoop, NoctaRoundEffects.POOP);
