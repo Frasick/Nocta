@@ -937,7 +937,8 @@ public class MessagesController extends BaseController implements NotificationCe
     }
 
     public boolean isPremiumUser(TLRPC.User currentUser) {
-        return currentUser != null && currentUser.premium && !isSupportUser(currentUser);
+        return currentUser != null && !isSupportUser(currentUser)
+                && (currentUser.premium || com.exteragram.messenger.nocta.NoctaGifts.isFakePremium(currentAccount, currentUser.id));
     }
 
     public boolean didPressTranscribeButtonEnough() {

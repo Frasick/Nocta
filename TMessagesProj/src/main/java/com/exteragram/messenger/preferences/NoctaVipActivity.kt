@@ -60,10 +60,9 @@ class NoctaVipActivity : BasePreferencesActivity() {
             items.add(UItem.asShadow(getString(R.string.NoctaVipOnlyAdmin)))
             return
         }
-        NoctaRanks.refreshRemote()
         items.add(UItem.asShadow(getString(R.string.NoctaBadgeInfo)))
 
-        val badges = NoctaRanks.ownBadges()
+        val badges = NoctaRanks.panelBadges()
         if (badges.isEmpty()) {
             items.add(UItem.asShadow(getString(R.string.NoctaBadgeEmpty)))
         } else {
@@ -95,7 +94,7 @@ class NoctaVipActivity : BasePreferencesActivity() {
             return
         }
         if (item.id >= 100) {
-            val badges = NoctaRanks.ownBadges()
+            val badges = NoctaRanks.panelBadges()
             val index = item.id - 100
             if (index in badges.indices) {
                 showBadgeDialog(badges[index])
@@ -220,12 +219,14 @@ class NoctaVipActivity : BasePreferencesActivity() {
                 BulletinFactory.of(this@NoctaVipActivity)
                     .createSimpleBulletin(R.raw.info, formatString(R.string.NoctaBadgeAdded, label, id.toString()))
                     .show()
+                autoPublish()
             }
             setNegativeButton(getString(R.string.Cancel), null)
             if (existing != null) {
                 setNeutralButton(getString(R.string.NoctaVipRemove)) { _, _ ->
                     NoctaRanks.removeOwnBadge(existing.userId)
                     listView.adapter?.update(true)
+                    autoPublish()
                 }
             }
         }
@@ -260,6 +261,26 @@ class NoctaVipActivity : BasePreferencesActivity() {
         }
     }
 
+    private fun autoPublish() {
+        val token = vipGithubToken.trim()
+        if (token.isEmpty()) return
+        Thread({
+            val error = NoctaRanks.publish(token)
+            AndroidUtilities.runOnUIThread {
+                if (error == null) {
+                    listView.adapter?.update(true)
+                } else {
+                    BulletinFactory.of(this)
+                        .createSimpleBulletin(R.raw.info, formatString(R.string.NoctaVipFailed, error))
+                        .show()
+                }
+            }
+        }, "NoctaBadgeAutoPublish").apply {
+            isDaemon = true
+            start()
+        }
+    }
+
     private fun publish() {
         if (!isOwner) {
             return
@@ -278,7 +299,7 @@ class NoctaVipActivity : BasePreferencesActivity() {
             val error = NoctaRanks.publish(token)
             AndroidUtilities.runOnUIThread {
                 val text = if (error == null) {
-                    NoctaRanks.refreshRemote(true)
+                    listView.adapter?.update(true)
                     getString(R.string.NoctaVipPublished)
                 } else {
                     formatString(R.string.NoctaVipFailed, error)

@@ -204,9 +204,9 @@ class NoctaPreferencesActivity : BasePreferencesActivity() {
     }
 
     private fun syncFakePremium(enabled: Boolean) {
+        NoctaGifts.notifyMarksChanged()
         val token = vipGithubToken.trim()
         if (token.isEmpty()) {
-            NoctaGifts.notifyMarksChanged()
             BulletinFactory.of(this)
                 .createSimpleBulletin(R.raw.info, getString(R.string.NoctaGiftsPremiumLocal))
                 .show()
@@ -265,8 +265,7 @@ class NoctaPreferencesActivity : BasePreferencesActivity() {
     private fun exportLogs() {
         val currentContext = context ?: return
         if (!getLogging()) {
-            BulletinFactory.of(this).createSimpleBulletin(R.raw.info, getString(R.string.NoctaLogsExportOff)).show()
-            return
+            setLogging(true)
         }
         val path = NoctaLogExport.export(currentContext)
         if (path != null) {

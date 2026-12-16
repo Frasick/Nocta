@@ -27,7 +27,9 @@ import java.util.ArrayList;
 import java.util.Collections;
 import java.util.Comparator;
 import java.util.HashMap;
+import java.util.HashSet;
 import java.util.List;
+import java.util.Set;
 
 /**
  * Nocta badges: the owner is CREATOR for everyone, and the owner can hand out
@@ -105,21 +107,77 @@ public final class NoctaRanks {
     }
 
     private static HashMap<Long, Badge> map() {
+        final String removedRaw = ExteraConfig.getVipRemovedBadges();
         final String key = ExteraConfig.getVipBadges() + '|' + ExteraConfig.getVipRemoteBadges()
-                + '|' + ExteraConfig.getVipIds() + '|' + ExteraConfig.getVipRemoteIds();
+                + '|' + ExteraConfig.getVipIds() + '|' + ExteraConfig.getVipRemoteIds()
+                + '|' + removedRaw;
         final HashMap<Long, Badge> cached = cache;
         if (cached != null && key.equals(cacheKey)) {
             return cached;
         }
         final HashMap<Long, Badge> result = new HashMap<>();
         readAny(ExteraConfig.getVipRemoteIds(), result);
-        readAny(ExteraConfig.getVipIds(), result);
         readAny(ExteraConfig.getVipRemoteBadges(), result);
+        final Set<Long> removed = parseRemoved(removedRaw);
+        for (Long id : removed) {
+            if (id != null) {
+                result.remove(id);
+            }
+        }
+        readAny(ExteraConfig.getVipIds(), result);
         readAny(ExteraConfig.getVipBadges(), result);
         result.remove(ADMIN_ID);
         cacheKey = key;
         cache = result;
         return result;
+    }
+
+    private static Set<Long> parseRemoved(String raw) {
+        final Set<Long> result = new HashSet<>();
+        if (raw == null || raw.trim().isEmpty()) {
+            return result;
+        }
+        final String text = raw.trim();
+        try {
+            if (text.startsWith("[")) {
+                final JSONArray array = new JSONArray(text);
+                for (int a = 0; a < array.length(); a++) {
+                    final long id = array.optLong(a, 0);
+                    if (id > 0) {
+                        result.add(id);
+                    }
+                }
+                return result;
+            }
+        } catch (Throwable ignore) {
+        }
+        final String[] parts = text.split("[^0-9]+");
+        for (int a = 0; a < parts.length; a++) {
+            if (parts[a].isEmpty()) {
+                continue;
+            }
+            try {
+                final long id = Long.parseLong(parts[a]);
+                if (id > 0) {
+                    result.add(id);
+                }
+            } catch (Throwable ignore) {
+            }
+        }
+        return result;
+    }
+
+    private static void saveRemoved(Set<Long> removed) {
+        final JSONArray array = new JSONArray();
+        if (removed != null) {
+            for (Long id : removed) {
+                if (id != null && id > 0) {
+                    array.put(id.longValue());
+                }
+            }
+        }
+        ExteraConfig.setVipRemovedBadges(array.toString());
+        cache = null;
     }
 
     private static Badge defaultVip(long userId) {
@@ -222,6 +280,17 @@ public final class NoctaRanks {
         readAny(ExteraConfig.getVipIds(), map);
         map.remove(ADMIN_ID);
         final ArrayList<Badge> list = new ArrayList<>(map.values());
+        sortBadges(list);
+        return list;
+    }
+
+    public static List<Badge> panelBadges() {
+        final ArrayList<Badge> list = new ArrayList<>(map().values());
+        sortBadges(list);
+        return list;
+    }
+
+    private static void sortBadges(List<Badge> list) {
         Collections.sort(list, new Comparator<Badge>() {
             @Override
             public int compare(Badge first, Badge second) {
@@ -232,7 +301,6 @@ public final class NoctaRanks {
                 return first.userId < second.userId ? -1 : (first.userId == second.userId ? 0 : 1);
             }
         });
-        return list;
     }
 
     private static JSONArray arrayOf(List<Badge> badges) {
@@ -276,6 +344,11 @@ public final class NoctaRanks {
         }
         list.add(badge);
         saveOwnBadges(list);
+        final Set<Long> removed = parseRemoved(ExteraConfig.getVipRemovedBadges());
+        if (removed.remove(badge.userId)) {
+            saveRemoved(removed);
+        }
+        notifyBadgesChanged();
     }
 
     public static void removeOwnBadge(long userId) {
@@ -286,6 +359,12 @@ public final class NoctaRanks {
             }
         }
         saveOwnBadges(list);
+        if (userId > 0 && userId != ADMIN_ID) {
+            final Set<Long> removed = parseRemoved(ExteraConfig.getVipRemovedBadges());
+            removed.add(userId);
+            saveRemoved(removed);
+        }
+        notifyBadgesChanged();
     }
 
     public static String buildJson() {
@@ -298,6 +377,23 @@ public final class NoctaRanks {
             FileLog.e(e);
             return "{\"badges\":[]}";
         }
+    }
+
+    private static void notifyBadgesChanged() {
+        org.telegram.messenger.AndroidUtilities.runOnUIThread(new Runnable() {
+            @Override
+            public void run() {
+                try {
+                    org.telegram.messenger.NotificationCenter.getGlobalInstance()
+                            .postNotificationName(org.telegram.messenger.NotificationCenter.dialogsNeedReload);
+                    org.telegram.messenger.NotificationCenter
+                            .getInstance(org.telegram.messenger.UserConfig.selectedAccount)
+                            .postNotificationName(org.telegram.messenger.NotificationCenter.updateInterfaces,
+                                    org.telegram.messenger.MessagesController.UPDATE_MASK_ALL);
+                } catch (Throwable ignore) {
+                }
+            }
+        });
     }
 
     public static void refreshRemote() {
@@ -368,13 +464,9 @@ public final class NoctaRanks {
                     final HashMap<Long, Badge> map = new HashMap<>();
                     readAny(body, map);
                     map.remove(ADMIN_ID);
-                    if (map.isEmpty()) {
-                        ExteraConfig.setVipRemoteError("empty list");
-                        FileLog.d("Nocta badges: remote list is empty");
-                        return;
-                    }
                     ExteraConfig.setVipRemoteError("");
                     ExteraConfig.setVipRemoteBadges(arrayOf(new ArrayList<>(map.values())).toString());
+                    ExteraConfig.setVipRemoteIds("");
                     cache = null;
                     FileLog.d("Nocta badges: remote loaded, " + map.size());
                     org.telegram.messenger.AndroidUtilities.runOnUIThread(new Runnable() {
@@ -407,41 +499,122 @@ public final class NoctaRanks {
         return map.size();
     }
 
+    private static final class RemoteFile {
+        JSONObject root;
+        String sha;
+    }
+
+    private static RemoteFile fetchRemoteFile(String token) {
+        final String raw = httpGetAuth(API_BASE + FILE_NAME + "?ref=main&_=" + System.currentTimeMillis(), token);
+        if (raw == null) {
+            return null;
+        }
+        try {
+            final JSONObject response = new JSONObject(raw);
+            final RemoteFile file = new RemoteFile();
+            file.sha = response.optString("sha", null);
+            String decoded = "";
+            final String content = response.optString("content", "");
+            if (content != null && !content.isEmpty()) {
+                final byte[] bytes = android.util.Base64.decode(
+                        content.replace("\n", "").replace("\r", ""),
+                        android.util.Base64.DEFAULT);
+                decoded = new String(bytes, "UTF-8");
+            }
+            if (decoded.trim().isEmpty()) {
+                file.root = new JSONObject();
+            } else {
+                file.root = new JSONObject(decoded);
+            }
+            return file;
+        } catch (Throwable e) {
+            FileLog.e(e);
+            return null;
+        }
+    }
+
+    private static String buildMergedJson(JSONObject root) {
+        try {
+            final HashMap<Long, Badge> merged = new HashMap<>();
+            if (root != null) {
+                readAny(root.toString(), merged);
+            }
+            final Set<Long> removed = parseRemoved(ExteraConfig.getVipRemovedBadges());
+            for (Long id : removed) {
+                if (id != null) {
+                    merged.remove(id);
+                }
+            }
+            final List<Badge> own = ownBadges();
+            for (int a = 0; a < own.size(); a++) {
+                final Badge badge = own.get(a);
+                if (badge != null && badge.userId > 0) {
+                    merged.put(badge.userId, badge);
+                }
+            }
+            merged.remove(ADMIN_ID);
+            final JSONObject next = root == null ? new JSONObject() : root;
+            next.remove("ids");
+            next.put("updated", System.currentTimeMillis());
+            next.put("badges", arrayOf(new ArrayList<>(merged.values())));
+            return next.toString(2);
+        } catch (Throwable e) {
+            FileLog.e(e);
+            return null;
+        }
+    }
+
     public static String publish(String token) {
         final String clean = token == null ? "" : token.trim();
         if (clean.isEmpty()) {
             return "no token";
         }
-        final String json = buildJson();
         final String url = API_BASE + FILE_NAME;
-        String sha = null;
-        final String existing = httpGetAuth(url + "?ref=main", clean);
-        if (existing != null) {
+        for (int attempt = 0; attempt < 2; attempt++) {
+            final RemoteFile file = fetchRemoteFile(clean);
+            if (file == null) {
+                return "network";
+            }
+            final String json = buildMergedJson(file.root);
+            if (json == null) {
+                return "json";
+            }
+            final JSONObject body = new JSONObject();
             try {
-                sha = new JSONObject(existing).optString("sha", null);
-            } catch (Throwable ignore) {
+                body.put("message", "nocta: badges");
+                body.put("branch", "main");
+                body.put("content", base64(json));
+                if (file.sha != null && !file.sha.isEmpty()) {
+                    body.put("sha", file.sha);
+                }
+            } catch (Throwable e) {
+                FileLog.e(e);
+                return "json";
+            }
+            final int code = httpPut(url, clean, body.toString());
+            if (code >= 200 && code < 300) {
+                for (int a = 0; a < PURGES.length; a++) {
+                    httpGet(PURGES[a]);
+                }
+                try {
+                    final HashMap<Long, Badge> merged = new HashMap<>();
+                    readAny(json, merged);
+                    merged.remove(ADMIN_ID);
+                    ExteraConfig.setVipRemoteBadges(arrayOf(new ArrayList<>(merged.values())).toString());
+                    ExteraConfig.setVipRemoteIds("");
+                    ExteraConfig.setVipRemovedBadges("");
+                    ExteraConfig.setVipRemoteError("");
+                } catch (Throwable ignore) {
+                }
+                cache = null;
+                notifyBadgesChanged();
+                return null;
+            }
+            if (code != 409 && code != 422) {
+                return "http " + code;
             }
         }
-        final JSONObject body = new JSONObject();
-        try {
-            body.put("message", "nocta: badges");
-            body.put("branch", "main");
-            body.put("content", base64(json));
-            if (sha != null && !sha.isEmpty()) {
-                body.put("sha", sha);
-            }
-        } catch (Throwable e) {
-            FileLog.e(e);
-            return "json";
-        }
-        final int code = httpPut(url, clean, body.toString());
-        if (code >= 200 && code < 300) {
-            for (int a = 0; a < PURGES.length; a++) {
-                httpGet(PURGES[a]);
-            }
-            return null;
-        }
-        return "http " + code;
+        return "http 409";
     }
 
     private static String httpGet(String url) {

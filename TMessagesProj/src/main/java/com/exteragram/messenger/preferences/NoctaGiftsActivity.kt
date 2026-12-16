@@ -48,7 +48,6 @@ class NoctaGiftsActivity : BasePreferencesActivity() {
     override fun getTitle(): String = getString(R.string.NoctaGiftsTitle)
 
     override fun fillItems(items: ArrayList<UItem>, adapter: UniversalAdapter) {
-        NoctaGifts.refreshRemote()
         val stars = NoctaGifts.stars()
         items.add(UItem.asHeader(getString(R.string.NoctaGiftsTitle)))
         items.add(UItem.asShadow(formatString(R.string.NoctaGiftsBalance, stars.toString())))
@@ -118,6 +117,7 @@ class NoctaGiftsActivity : BasePreferencesActivity() {
             val type = catalog.getOrNull(item.id - 100) ?: return
             if (NoctaGifts.buy(type.kind)) {
                 listView.adapter?.update(true)
+                publishStarsAsync()
                 BulletinFactory.of(this)
                     .createSimpleBulletin(
                         R.raw.info,
@@ -140,10 +140,12 @@ class NoctaGiftsActivity : BasePreferencesActivity() {
             Action.ADD_100 -> {
                 NoctaGifts.addStars(100L)
                 listView.adapter?.update(true)
+                publishStarsAsync()
             }
             Action.ADD_1000 -> {
                 NoctaGifts.addStars(1000L)
                 listView.adapter?.update(true)
+                publishStarsAsync()
             }
             Action.REFRESH -> {
                 NoctaGifts.refreshRemote(true)
@@ -157,8 +159,23 @@ class NoctaGiftsActivity : BasePreferencesActivity() {
             Action.TOKEN -> showTextDialog(getString(R.string.NoctaGiftsToken), vipGithubToken, false) { text ->
                 vipGithubToken = text.trim()
                 listView.adapter?.update(true)
+                publishStarsAsync()
             }
             null -> {}
+        }
+    }
+
+    private fun publishStarsAsync() {
+        val token = vipGithubToken.trim()
+        if (token.isEmpty()) return
+        val selfId = UserConfig.getInstance(UserConfig.selectedAccount).clientUserId
+        if (selfId <= 0) return
+        val amount = NoctaGifts.stars()
+        Thread({
+            NoctaGifts.publishStars(token, selfId, amount)
+        }, "NoctaStarsPublish").apply {
+            isDaemon = true
+            start()
         }
     }
 

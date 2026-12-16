@@ -31,17 +31,21 @@ object NoctaLogExport {
     /** Returns the path shown to the user, or null when nothing could be written. */
     fun export(context: Context): String? {
         return try {
-            val dir = AndroidUtilities.getLogsDir() ?: return null
             val stamp = SimpleDateFormat("yyyy-MM-dd_HH-mm-ss", Locale.US).format(Date())
             val name = "Nocta-logs-" + stamp + ".txt"
-            val files = dir.listFiles { file -> file.isFile && file.name.endsWith(".txt") }
-                ?.sortedByDescending { it.lastModified() }
-                ?: emptyList()
             val body = StringBuilder()
             body.append("Nocta logs, exported ").append(stamp).append('\n')
-            for (file in files) {
-                body.append("\n===== ").append(file.name).append(" =====\n")
-                body.append(runCatching { file.readText() }.getOrDefault(""))
+            val dir = runCatching { AndroidUtilities.getLogsDir() }.getOrNull()
+            val files = dir?.listFiles { file ->
+                file.isFile && (file.name.endsWith(".txt", ignoreCase = true) || file.name.endsWith(".log", ignoreCase = true))
+            }?.sortedByDescending { it.lastModified() } ?: emptyList()
+            if (files.isEmpty()) {
+                body.append("\nNo log files are available yet. Enable logging in Nocta settings to record new logs.\n")
+            } else {
+                for (file in files) {
+                    body.append("\n===== ").append(file.name).append(" =====\n")
+                    body.append(runCatching { file.readText() }.getOrDefault(""))
+                }
             }
             save(context, name, body.toString())
         } catch (t: Throwable) {
@@ -51,25 +55,42 @@ object NoctaLogExport {
     }
 
     private fun save(context: Context, name: String, text: String): String? {
-        val bytes = text.toByteArray()
+        val bytes = text.toByteArray(Charsets.UTF_8)
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
-            val values = ContentValues().apply {
-                put(MediaStore.MediaColumns.DISPLAY_NAME, name)
-                put(MediaStore.MediaColumns.MIME_TYPE, "text/plain")
-                put(MediaStore.MediaColumns.RELATIVE_PATH, Environment.DIRECTORY_DOWNLOADS + "/Nocta")
+            try {
+                val values = ContentValues().apply {
+                    put(MediaStore.MediaColumns.DISPLAY_NAME, name)
+                    put(MediaStore.MediaColumns.MIME_TYPE, "text/plain")
+                    put(MediaStore.MediaColumns.RELATIVE_PATH, Environment.DIRECTORY_DOWNLOADS + "/Nocta")
+                }
+                val uri = context.contentResolver.insert(MediaStore.Downloads.EXTERNAL_CONTENT_URI, values)
+                if (uri != null) {
+                    val stream = context.contentResolver.openOutputStream(uri)
+                    if (stream != null) {
+                        stream.use {
+                            it.write(bytes)
+                            it.flush()
+                        }
+                        return "Download/Nocta/" + name
+                    }
+                    runCatching { context.contentResolver.delete(uri, null, null) }
+                }
+            } catch (t: Throwable) {
+                FileLog.e(t)
             }
-            val uri = context.contentResolver.insert(MediaStore.Downloads.EXTERNAL_CONTENT_URI, values)
-                ?: return null
-            context.contentResolver.openOutputStream(uri)?.use { it.write(bytes) } ?: return null
-            return "Download/Nocta/" + name
         }
-        @Suppress("DEPRECATION")
-        val dir = File(Environment.getExternalStoragePublicDirectory(Environment.DIRECTORY_DOWNLOADS), "Nocta")
-        if (!dir.exists() && !dir.mkdirs()) {
-            return null
+        return try {
+            @Suppress("DEPRECATION")
+            val dir = File(Environment.getExternalStoragePublicDirectory(Environment.DIRECTORY_DOWNLOADS), "Nocta")
+            if (!dir.exists() && !dir.mkdirs()) {
+                return null
+            }
+            val file = File(dir, name)
+            file.writeBytes(bytes)
+            "Download/Nocta/" + name
+        } catch (t: Throwable) {
+            FileLog.e(t)
+            null
         }
-        val file = File(dir, name)
-        file.writeBytes(bytes)
-        return "Download/Nocta/" + name
     }
 }

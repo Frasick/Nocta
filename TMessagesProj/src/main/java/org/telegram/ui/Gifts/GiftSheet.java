@@ -62,6 +62,7 @@ import com.android.billingclient.api.BillingClient;
 import com.android.billingclient.api.ProductDetails;
 import com.android.billingclient.api.QueryProductDetailsParams;
 import com.exteragram.messenger.ExteraConfig;
+import com.exteragram.messenger.nocta.NoctaGifts;
 
 import org.telegram.messenger.AndroidUtilities;
 import org.telegram.messenger.BillingController;
@@ -1112,6 +1113,7 @@ public class GiftSheet extends BottomSheetWithRecyclerListView implements Notifi
 
         private final TextView titleView;
         private final TextView subtitleView;
+        private final TextView noctaEmojiView;
         private final FrameLayout priceLayout;
         private final StarsBackgroundView priceBackground;
         private final TextView priceView;
@@ -1138,6 +1140,12 @@ public class GiftSheet extends BottomSheetWithRecyclerListView implements Notifi
             imageView = new BackupImageView(context);
             imageView.getImageReceiver().setAutoRepeat(0);
             card.addView(imageView, imageViewLayoutParams = LayoutHelper.createFrame(80, 80, Gravity.CENTER, 0, 12, 0, 12));
+
+            noctaEmojiView = new TextView(context);
+            noctaEmojiView.setGravity(Gravity.CENTER);
+            noctaEmojiView.setTextSize(TypedValue.COMPLEX_UNIT_DIP, 40);
+            noctaEmojiView.setVisibility(View.GONE);
+            card.addView(noctaEmojiView, LayoutHelper.createFrame(LayoutHelper.MATCH_PARENT, 80, Gravity.TOP | Gravity.CENTER_HORIZONTAL, 0, 8, 0, 0));
 
             lockView = new PremiumLockIconView(context, PremiumLockIconView.TYPE_GIFT_LOCK, resourcesProvider);
             lockView.setImageReceiver(imageView.getImageReceiver());
@@ -1600,6 +1608,9 @@ public class GiftSheet extends BottomSheetWithRecyclerListView implements Notifi
             cardBackground.setBackdrop(null);
             cardBackground.setPattern(null);
             cardBackground.setStrokeColors(null);
+            imageView.setVisibility(View.VISIBLE);
+            noctaEmojiView.setVisibility(View.GONE);
+            priceLayout.setVisibility(View.VISIBLE);
             titleView.setText(LocaleController.formatPluralString("Gift2Months", months));
             subtitleView.setText(getString(R.string.TelegramPremiumShort));
             titleView.setVisibility(View.VISIBLE);
@@ -1689,6 +1700,9 @@ public class GiftSheet extends BottomSheetWithRecyclerListView implements Notifi
                 cancel = null;
             }
 
+            imageView.setVisibility(View.VISIBLE);
+            noctaEmojiView.setVisibility(View.GONE);
+            priceLayout.setVisibility(View.VISIBLE);
             setSticker(gift.getDocument(), gift);
             final TL_stars.starGiftAttributeBackdrop backdrop = findAttribute(gift.attributes, TL_stars.starGiftAttributeBackdrop.class);
             cardBackground.setBackdrop(backdrop);
@@ -1820,11 +1834,61 @@ public class GiftSheet extends BottomSheetWithRecyclerListView implements Notifi
 
         private TL_stars.SavedStarGift lastUserGift;
 
+        private boolean setNoctaSyntheticGift(TL_stars.SavedStarGift userGift, boolean noprice, boolean inCollection) {
+            final NoctaGifts.GiftType type = NoctaGifts.syntheticKind(userGift);
+            setSticker(null, userGift);
+            imageView.setVisibility(View.GONE);
+            noctaEmojiView.setVisibility(View.VISIBLE);
+            noctaEmojiView.setText(type == null ? "🎁" : type.emoji);
+            cardBackground.setBackdrop(null);
+            cardBackground.setPattern(null);
+            cardBackground.setStrokeColors(null);
+            titleView.setText(type == null ? getString(R.string.Gift2Gift) : NoctaGifts.giftName(type));
+            titleView.setVisibility(View.VISIBLE);
+            subtitleView.setText("Nocta NFT");
+            subtitleView.setVisibility(View.VISIBLE);
+            imageView.setTranslationY(0);
+            lockView.setVisibility(View.GONE);
+            pinView.setVisibility(View.GONE);
+            avatarView.setVisibility(View.GONE);
+            tonOnlySaleView.setVisibility(View.GONE);
+            chanceTextView.setVisibility(View.GONE);
+            starsPriceView.setVisibility(View.GONE);
+            priceLayout.setVisibility(View.GONE);
+            lastTier = null;
+            final TL_stars.SavedStarGift oldUserGift = this.userGift;
+            this.premiumTier = null;
+            this.gift = null;
+            this.giftMine = false;
+            this.userGift = userGift;
+            this.allowResaleInGifts = false;
+            this.inResalePage = false;
+            this.inCollection = false;
+            this.inCrafting = false;
+            this.title = null;
+            this.subtitle = null;
+            lastUserGift = userGift;
+            setPinned(false, false);
+            ribbon.setVisibility(View.VISIBLE);
+            setRibbonColorKey(Theme.key_gift_ribbon);
+            ribbon.setStrokeColor(0);
+            ribbonStrokeThemed = false;
+            ribbon.setBackdrop(null);
+            ribbon.setText("NFT", false);
+            return oldUserGift != null && oldUserGift.gift != null && oldUserGift.gift.id == userGift.gift.id;
+        }
+
         public boolean setStarsGift(TL_stars.SavedStarGift userGift, boolean noprice, boolean inCollection) {
             if (cancel != null) {
                 cancel.run();
                 cancel = null;
             }
+            if (NoctaGifts.isSyntheticGift(userGift)) {
+                return setNoctaSyntheticGift(userGift, noprice, inCollection);
+            }
+            imageView.setVisibility(View.VISIBLE);
+            noctaEmojiView.setVisibility(View.GONE);
+            priceLayout.setVisibility(View.VISIBLE);
 
             setSticker(userGift.gift.getDocument(), userGift);
             final TL_stars.starGiftAttributeBackdrop backdrop = findAttribute(userGift.gift.attributes, TL_stars.starGiftAttributeBackdrop.class);

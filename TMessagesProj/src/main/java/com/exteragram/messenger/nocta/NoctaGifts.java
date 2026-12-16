@@ -15,6 +15,8 @@ import com.exteragram.messenger.ExteraConfig;
 
 import org.json.JSONArray;
 import org.json.JSONObject;
+import org.telegram.tgnet.tl.TL_stars;
+import org.telegram.ui.Stars.StarsController;
 import org.telegram.messenger.AndroidUtilities;
 import org.telegram.messenger.FileLog;
 import org.telegram.messenger.LocaleController;
@@ -64,6 +66,7 @@ public final class NoctaGifts {
     private static final String API_BASE = "https://api.github.com/repos/" + REPO + "/contents/";
     private static final long REFRESH_INTERVAL = 3L * 60L * 1000L;
     private static final int MAX_GIFTS_PER_USER = 60;
+    private static final long SYNTHETIC_ID_BASE = -7000000000000000000L;
 
     public static final class GiftType {
         public final String kind;
@@ -105,6 +108,7 @@ public final class NoctaGifts {
     private static final class RemoteData {
         final Set<Long> premium = new HashSet<>();
         final HashMap<Long, List<GiftRecord>> owners = new HashMap<>();
+        final HashMap<Long, Long> stars = new HashMap<>();
         long updated;
         int totalGifts;
     }
@@ -151,6 +155,7 @@ public final class NoctaGifts {
     public static void addStars(long amount) {
         final long next = ExteraConfig.getNoctaStars() + amount;
         ExteraConfig.setNoctaStars(Math.max(0L, next));
+        notifyChanged();
     }
 
     public static List<String> ownedGifts() {
@@ -210,6 +215,7 @@ public final class NoctaGifts {
         final List<String> list = ownedGifts();
         list.add(type.kind);
         saveOwned(list);
+        notifyChanged();
         return true;
     }
 
@@ -219,6 +225,7 @@ public final class NoctaGifts {
             if (list.get(a).equals(kind)) {
                 list.remove(a);
                 saveOwned(list);
+                notifyChanged();
                 return true;
             }
         }
@@ -226,11 +233,15 @@ public final class NoctaGifts {
     }
 
     public static boolean isFakePremium(long userId) {
+        return isFakePremium(UserConfig.selectedAccount, userId);
+    }
+
+    public static boolean isFakePremium(int account, long userId) {
         if (userId <= 0) {
             return false;
         }
         try {
-            final long selfId = UserConfig.getInstance(UserConfig.selectedAccount).getClientUserId();
+            final long selfId = UserConfig.getInstance(account).getClientUserId();
             if (userId == selfId) {
                 return ExteraConfig.getNoctaFakePremium();
             }
@@ -303,6 +314,24 @@ public final class NoctaGifts {
                     }
                 }
             }
+            final JSONObject starsObj = root.optJSONObject("stars");
+            if (starsObj != null) {
+                final Iterator<String> starKeys = starsObj.keys();
+                while (starKeys.hasNext()) {
+                    final String key = starKeys.next();
+                    long id;
+                    try {
+                        id = Long.parseLong(key);
+                    } catch (Throwable ignore) {
+                        continue;
+                    }
+                    if (id <= 0) {
+                        continue;
+                    }
+                    data.stars.put(id, Math.max(0L, starsObj.optLong(key, 0)));
+                    data.totalGifts++;
+                }
+            }
         } catch (Throwable e) {
             FileLog.d("Nocta gifts: bad remote json, " + e);
         }
@@ -370,6 +399,59 @@ public final class NoctaGifts {
             }
         }
         return builder.toString();
+    }
+
+    public static List<GiftRecord> recordsFor(long userId) {
+        final ArrayList<GiftRecord> result = new ArrayList<>();
+        if (userId <= 0) {
+            return result;
+        }
+        final List<GiftRecord> remoteList = remote().owners.get(userId);
+        if (remoteList != null) {
+            result.addAll(remoteList);
+        }
+        try {
+            final long selfId = UserConfig.getInstance(UserConfig.selectedAccount).getClientUserId();
+            if (userId == selfId) {
+                final List<String> owned = ownedGifts();
+                for (int a = 0; a < owned.size(); a++) {
+                    result.add(new GiftRecord(owned.get(a), 0, 0));
+                }
+            }
+        } catch (Throwable ignore) {
+        }
+        return result;
+    }
+
+    public static boolean isSyntheticGift(TL_stars.SavedStarGift saved) {
+        return saved != null && saved.gift != null && saved.gift.id <= SYNTHETIC_ID_BASE;
+    }
+
+    public static GiftType syntheticKind(TL_stars.SavedStarGift saved) {
+        if (!isSyntheticGift(saved)) {
+            return null;
+        }
+        return byKind(saved.gift.slug);
+    }
+
+    public static TL_stars.SavedStarGift syntheticGift(int index, GiftRecord record) {
+        final GiftType type = record == null ? null : byKind(record.kind);
+        if (type == null) {
+            return null;
+        }
+        final TL_stars.TL_starGift gift = new TL_stars.TL_starGift();
+        gift.id = SYNTHETIC_ID_BASE - index;
+        gift.gift_id = gift.id;
+        gift.title = displayName(type);
+        gift.slug = type.kind;
+        gift.num = index + 1;
+        gift.stars = type.price;
+        gift.limited = false;
+        final TL_stars.TL_savedStarGift saved = new TL_stars.TL_savedStarGift();
+        saved.gift = gift;
+        saved.saved_id = gift.id;
+        saved.date = 0;
+        return saved;
     }
 
     public static int remoteTotalGifts() {
@@ -490,6 +572,53 @@ public final class NoctaGifts {
                 if (!root.has("owners")) {
                     root.put("owners", new JSONObject());
                 }
+                if (!root.has("stars")) {
+                    root.put("stars", new JSONObject());
+                }
+                final String error = putRoot(clean, root, file.sha);
+                if (error == null) {
+                    return null;
+                }
+                if (!error.equals("http 409") && !error.equals("http 422")) {
+                    return error;
+                }
+            } catch (Throwable e) {
+                FileLog.e(e);
+                return "json";
+            }
+        }
+        return "http 409";
+    }
+
+    public static String publishStars(String token, long userId, long amount) {
+        final String clean = token == null ? "" : token.trim();
+        if (clean.isEmpty()) {
+            return "no token";
+        }
+        if (userId <= 0) {
+            return "bad user";
+        }
+        for (int attempt = 0; attempt < 2; attempt++) {
+            final RemoteFile file = fetchRemoteFile(clean);
+            if (file == null) {
+                return "network";
+            }
+            try {
+                final JSONObject root = file.root;
+                JSONObject stars = root.optJSONObject("stars");
+                if (stars == null) {
+                    stars = new JSONObject();
+                    root.put("stars", stars);
+                }
+                stars.put(String.valueOf(userId), Math.max(0L, amount));
+                root.put("stars", stars);
+                root.put("updated", System.currentTimeMillis());
+                if (!root.has("premium")) {
+                    root.put("premium", new JSONArray());
+                }
+                if (!root.has("owners")) {
+                    root.put("owners", new JSONObject());
+                }
                 final String error = putRoot(clean, root, file.sha);
                 if (error == null) {
                     return null;
@@ -547,6 +676,9 @@ public final class NoctaGifts {
                 if (!root.has("premium")) {
                     root.put("premium", new JSONArray());
                 }
+                if (!root.has("stars")) {
+                    root.put("stars", new JSONObject());
+                }
                 final String error = putRoot(clean, root, file.sha);
                 if (error == null) {
                     return null;
@@ -582,6 +714,7 @@ public final class NoctaGifts {
                 file.root.put("updated", 0);
                 file.root.put("premium", new JSONArray());
                 file.root.put("owners", new JSONObject());
+                file.root.put("stars", new JSONObject());
             } else {
                 file.root = new JSONObject(decoded);
             }
@@ -629,9 +762,26 @@ public final class NoctaGifts {
             @Override
             public void run() {
                 try {
+                    final int account = UserConfig.selectedAccount;
                     NotificationCenter.getGlobalInstance().postNotificationName(NotificationCenter.dialogsNeedReload);
-                    NotificationCenter.getInstance(UserConfig.selectedAccount)
-                            .postNotificationName(NotificationCenter.updateInterfaces, MessagesController.UPDATE_MASK_NAME);
+                    NotificationCenter.getInstance(account)
+                            .postNotificationName(NotificationCenter.updateInterfaces, MessagesController.UPDATE_MASK_ALL);
+                    MessagesController.getInstance(account).updatePremium(UserConfig.getInstance(account).isPremium());
+                    NotificationCenter.getInstance(account)
+                            .postNotificationName(NotificationCenter.currentUserPremiumStatusChanged);
+                    NotificationCenter.getGlobalInstance()
+                            .postNotificationName(NotificationCenter.premiumStatusChangedGlobal);
+                    for (int a = 0; a < UserConfig.MAX_ACCOUNT_COUNT; a++) {
+                        try {
+                            if (UserConfig.getInstance(a).isClientActivated()) {
+                                StarsController.getInstance(a).updateBalance(
+                                        TL_stars.StarsAmount.ofStars(ExteraConfig.getNoctaStars()));
+                            }
+                        } catch (Throwable ignore) {
+                        }
+                    }
+                    NotificationCenter.getInstance(account)
+                            .postNotificationName(NotificationCenter.starBalanceUpdated);
                 } catch (Throwable ignore) {
                 }
             }

@@ -84,14 +84,11 @@ public final class NoctaMarks {
     }
 
     public static boolean premiumFor(MessageObject object) {
-        if (object == null || object.messageOwner == null) {
-            return false;
-        }
-        return NoctaGifts.isFakePremium(senderIdOf(object));
+        return false;
     }
 
     public static boolean premiumForDialog(long dialogId) {
-        return dialogId > 0 && NoctaGifts.isFakePremium(dialogId);
+        return false;
     }
 
     private static String labelOf(NoctaRanks.Badge badge) {
@@ -137,17 +134,7 @@ public final class NoctaMarks {
     }
 
     public static float marksWidth(NoctaRanks.Badge badge, boolean premium) {
-        float width = 0f;
-        if (badge != null) {
-            width += badgeWidth(badge);
-        }
-        if (premium) {
-            if (width > 0f) {
-                width += AndroidUtilities.dp(3);
-            }
-            width += badgeWidth(PREM_BADGE);
-        }
-        return width;
+        return badgeWidth(badge);
     }
 
     private static float widthOf(String label) {
@@ -184,16 +171,8 @@ public final class NoctaMarks {
     }
 
     public static void drawMarks(Canvas canvas, float x, float centerY, NoctaRanks.Badge badge, boolean premium, float alpha) {
-        float left = x;
         if (badge != null) {
-            drawBadge(canvas, left, centerY, badge, alpha);
-            left += badgeWidth(badge);
-        }
-        if (premium) {
-            if (badge != null) {
-                left += AndroidUtilities.dp(3);
-            }
-            drawBadge(canvas, left, centerY, PREM_BADGE, alpha);
+            drawBadge(canvas, x, centerY, badge, alpha);
         }
     }
 

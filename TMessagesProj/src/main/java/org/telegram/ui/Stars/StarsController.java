@@ -199,6 +199,23 @@ public class StarsController {
     }
 
     public TL_stars.StarsAmount getBalance(boolean withMinus, Runnable loaded, boolean force) {
+        if (!ton) {
+            final TL_stars.StarsAmount fake = TL_stars.StarsAmount.ofStars(
+                    com.exteragram.messenger.nocta.NoctaGifts.stars());
+            final boolean changed = !balanceLoaded || !fake.equals(balance);
+            balance = fake;
+            minus = 0;
+            balanceLoaded = true;
+            balanceLoading = false;
+            lastBalanceLoaded = System.currentTimeMillis();
+            if (changed) {
+                NotificationCenter.getInstance(currentAccount).postNotificationName(NotificationCenter.starBalanceUpdated);
+            }
+            if (loaded != null) {
+                loaded.run();
+            }
+            return balance;
+        }
         if ((!balanceLoaded || System.currentTimeMillis() - lastBalanceLoaded > 1000 * 60) && !balanceLoading || force) {
             balanceLoading = true;
             TL_stars.TL_payments_getStarsStatus req = new TL_stars.TL_payments_getStarsStatus();
@@ -292,6 +309,18 @@ public class StarsController {
     }
 
     public void updateBalance(TL_stars.StarsAmount balance) {
+        if (!ton) {
+            final TL_stars.StarsAmount fake = TL_stars.StarsAmount.ofStars(
+                    com.exteragram.messenger.nocta.NoctaGifts.stars());
+            final boolean changed = !balanceLoaded || !this.balance.equals(fake) || this.minus != 0;
+            this.balance = fake;
+            this.minus = 0;
+            balanceLoaded = true;
+            if (changed) {
+                NotificationCenter.getInstance(currentAccount).postNotificationName(NotificationCenter.starBalanceUpdated);
+            }
+            return;
+        }
         if (!this.balance.equals(balance)) {
             this.balance = balance;
             this.minus = 0;
@@ -303,7 +332,7 @@ public class StarsController {
     }
 
     public boolean balanceAvailable() {
-        return balanceLoaded;
+        return !ton || balanceLoaded;
     }
 
     private boolean optionsLoading, optionsLoaded;

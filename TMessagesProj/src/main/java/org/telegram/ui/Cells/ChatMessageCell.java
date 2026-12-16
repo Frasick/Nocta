@@ -18309,7 +18309,8 @@ public class ChatMessageCell extends BaseCell implements SeekBar.SeekBarDelegate
                 return emojiStatusId;
             } else if (badge != null) {
                 return badge;
-            } else if ((authorUser == currentUser || widePostsEmbeddedProfileAvatar) && authorUser.premium) {
+            } else if ((authorUser == currentUser || widePostsEmbeddedProfileAvatar)
+                    && (authorUser.premium || com.exteragram.messenger.nocta.NoctaGifts.isFakePremium(currentAccount, authorUser.id))) {
                 return ContextCompat.getDrawable(ApplicationLoader.applicationContext, R.drawable.msg_premium_liststar).mutate();
             }
         } else if (feedDisplayChannel != null) {
@@ -21208,14 +21209,24 @@ public class ChatMessageCell extends BaseCell implements SeekBar.SeekBarDelegate
             if (nameLayout != null) {
                 final NoctaRanks.Badge noctaBadge = NoctaMarks.badgeFor(currentMessageObject);
                 final boolean noctaPremium = NoctaMarks.premiumFor(currentMessageObject);
-                if (noctaBadge != null || noctaPremium) {
+                final float noctaMarksWidth = NoctaMarks.marksWidth(noctaBadge, noctaPremium);
+                if ((noctaBadge != null || noctaPremium) && noctaMarksWidth > 0f) {
                     final float noctaTextWidth = Math.min(nameLayout.getLineWidth(0), nameLayout.getWidth());
                     float noctaBadgeX = nx + noctaTextWidth + dp(5);
                     if (drawNameStatus && currentNameStatusDrawable != null) {
                         // premium emoji status is painted right after the name
                         noctaBadgeX = Math.max(noctaBadgeX, nx + nameOffsetX + nameStatusOffsetX + dp(24));
                     }
-                    if (noctaBadgeX + NoctaMarks.marksWidth(noctaBadge, noctaPremium) <= getMeasuredWidth()) {
+                    if (adminLayout != null && !isCompactMode()) {
+                        final float adminLeft = end - dp(11) - adminLayout.getLineWidth(0)
+                                - (adminLayoutIsAdmin ? dp(6) : 0);
+                        noctaBadgeX = Math.min(noctaBadgeX, adminLeft - dp(4) - noctaMarksWidth);
+                        final float minLeft = nx + nameOffsetX;
+                        if (noctaBadgeX < minLeft) {
+                            noctaBadgeX = minLeft;
+                        }
+                    }
+                    if (noctaBadgeX + noctaMarksWidth <= getMeasuredWidth()) {
                         NoctaMarks.drawMarks(canvas, noctaBadgeX, ny + nameLayout.getHeight() / 2f, noctaBadge, noctaPremium, nameContentAlpha * alpha);
                     }
                 }

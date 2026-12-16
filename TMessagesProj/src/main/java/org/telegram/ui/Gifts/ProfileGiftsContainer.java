@@ -53,6 +53,7 @@ import androidx.recyclerview.widget.ItemTouchHelper;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
+import com.exteragram.messenger.nocta.NoctaGifts;
 import com.exteragram.messenger.profilecolor.ProfileColorTheme;
 
 import org.telegram.messenger.AndroidUtilities;
@@ -117,6 +118,7 @@ import org.telegram.ui.Stories.recorder.ButtonWithCounterView;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.HashSet;
+import java.util.List;
 import java.util.Objects;
 
 import me.vkryl.android.animator.BoolAnimator;
@@ -457,12 +459,14 @@ public class ProfileGiftsContainer extends FrameLayout implements NotificationCe
         protected void onAttachedToWindow() {
             super.onAttachedToWindow();
             NotificationCenter.getInstance(currentAccount).addWeakObserver(this, NotificationCenter.starUserGiftsLoaded);
+            NotificationCenter.getInstance(currentAccount).addWeakObserver(this, NotificationCenter.starBalanceUpdated);
         }
 
         @Override
         protected void onDetachedFromWindow() {
             super.onDetachedFromWindow();
             NotificationCenter.getInstance(currentAccount).removeObserver(this, NotificationCenter.starUserGiftsLoaded);
+            NotificationCenter.getInstance(currentAccount).removeObserver(this, NotificationCenter.starBalanceUpdated);
         }
 
         @Override
@@ -475,6 +479,8 @@ public class ProfileGiftsContainer extends FrameLayout implements NotificationCe
                 if (list != null && isAttachedToWindow() && (!listView.canScrollVertically(1) || isLoadingVisible())) {
                     list.load();
                 }
+            } else if (id == NotificationCenter.starBalanceUpdated) {
+                update(true);
             }
         }
 
@@ -665,9 +671,19 @@ public class ProfileGiftsContainer extends FrameLayout implements NotificationCe
         public void fillItems(ArrayList<UItem> items, UniversalAdapter adapter) {
             if (list == null)
                 return;
-            if (list.hasFilters() && list.gifts.size() <= 0 && list.endReached && !list.loading)
+            final ArrayList<TL_stars.SavedStarGift> synthetic = new ArrayList<>();
+            if (parent.list == list && !isCollection && parent.dialogId > 0) {
+                final List<NoctaGifts.GiftRecord> records = NoctaGifts.recordsFor(parent.dialogId);
+                for (int i = 0; i < records.size(); i++) {
+                    final TL_stars.SavedStarGift gift = NoctaGifts.syntheticGift(i, records.get(i));
+                    if (gift != null) {
+                        synthetic.add(gift);
+                    }
+                }
+            }
+            if (synthetic.isEmpty() && list.hasFilters() && list.gifts.size() <= 0 && list.endReached && !list.loading)
                 return;
-            final int spanCount = Math.max(1, list == null || list.totalCount == 0 ? 3 : Math.min(3, list.totalCount));
+            final int spanCount = !synthetic.isEmpty() ? 3 : Math.max(1, list == null || list.totalCount == 0 ? 3 : Math.min(3, list.totalCount));
             if (list != null) {
                 int spanCountLeft = 3;
                 for (TL_stars.SavedStarGift userGift : list.gifts) {
@@ -675,6 +691,13 @@ public class ProfileGiftsContainer extends FrameLayout implements NotificationCe
                         GiftSheet.GiftCell.Factory.asStarGift(0, userGift, true, false, isCollection)
                             .setReordering(reordering && (list == parent.list ? userGift.pinned_to_top : true))
                     );
+                    spanCountLeft--;
+                    if (spanCountLeft == 0) {
+                        spanCountLeft = 3;
+                    }
+                }
+                for (int i = 0; i < synthetic.size(); i++) {
+                    items.add(GiftSheet.GiftCell.Factory.asStarGift(0, synthetic.get(i), true, false, false));
                     spanCountLeft--;
                     if (spanCountLeft == 0) {
                         spanCountLeft = 3;
@@ -721,6 +744,15 @@ public class ProfileGiftsContainer extends FrameLayout implements NotificationCe
             if (list == null) return;
             if (item.object instanceof TL_stars.SavedStarGift) {
                 final TL_stars.SavedStarGift userGift = (TL_stars.SavedStarGift) item.object;
+                if (NoctaGifts.isSyntheticGift(userGift)) {
+                    if (reordering) return;
+                    final NoctaGifts.GiftType type = NoctaGifts.syntheticKind(userGift);
+                    final String title = type == null ? getString(R.string.Gift2Gift) : NoctaGifts.displayName(type);
+                    BulletinFactory.of(parent.fragment)
+                            .createSimpleBulletin(R.raw.info, title + " — Nocta NFT")
+                            .show();
+                    return;
+                }
                 if (reordering) {
                     if (isCollection) return;
                     if (!(userGift.gift instanceof TL_stars.TL_starGiftUnique)) {
@@ -778,6 +810,7 @@ public class ProfileGiftsContainer extends FrameLayout implements NotificationCe
             if (view instanceof GiftSheet.GiftCell && item.object instanceof TL_stars.SavedStarGift) {
                 final GiftSheet.GiftCell cell = (GiftSheet.GiftCell) view;
                 final TL_stars.SavedStarGift savedStarGift = (TL_stars.SavedStarGift) item.object;
+                if (NoctaGifts.isSyntheticGift(savedStarGift)) return false;
                 final ItemOptions o = ItemOptions.makeOptions(parent.fragment, view, true);
                 parent.currentMenu = o;
                 if (parent.collections.isMine() && (isCollection || parent.collections.getCollections().size() > 0 || true)) {

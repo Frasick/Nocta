@@ -100,7 +100,8 @@ public class PreferencesUtils {
             "loadMonitorEnabled",
             "loadMonitorCpuPercent",
             "freezeMonitorEnabled",
-            "freezeMonitorThresholdMs"
+            "freezeMonitorThresholdMs",
+            "vipGithubToken"
     );
     private static final BackupItem[] extraExteraKeys = new BackupItem[]{
             new BackupItem("bottomNavigationBarMode", Integer.class),
