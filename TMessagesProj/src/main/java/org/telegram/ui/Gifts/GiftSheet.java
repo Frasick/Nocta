@@ -1148,6 +1148,7 @@ public class GiftSheet extends BottomSheetWithRecyclerListView implements Notifi
         private final TextView starsPriceView;
 
         private Runnable cancel;
+        private Runnable noctaCatalogCancel;
 
         public GiftCell(Context context, int currentAccount, Theme.ResourcesProvider resourcesProvider) {
             super(context);
@@ -1878,12 +1879,17 @@ public class GiftSheet extends BottomSheetWithRecyclerListView implements Notifi
         private TL_stars.SavedStarGift lastUserGift;
 
         private boolean setNoctaSyntheticGift(TL_stars.SavedStarGift userGift, boolean noprice, boolean inCollection) {
+            if (noctaCatalogCancel != null) {
+                noctaCatalogCancel.run();
+                noctaCatalogCancel = null;
+            }
             final NoctaGifts.GiftType type = NoctaGifts.syntheticKind(userGift);
             final NoctaGifts.GiftRecord record = NoctaGifts.syntheticRecord(userGift);
             final NoctaGifts.Backdrop noctaBackdrop = NoctaGifts.backdropByKey(record == null ? null : record.backdrop);
             final NoctaGifts.Pattern noctaPattern = NoctaGifts.patternByKey(record == null ? null : record.pattern);
             final TLRPC.Document noctaDocument = type == null ? null : NoctaGifts.catalogDocument(type);
             if (noctaDocument != null) {
+                userGift.gift.sticker = noctaDocument;
                 setSticker(noctaDocument, userGift);
                 imageView.setVisibility(View.VISIBLE);
                 noctaEmojiView.setVisibility(View.GONE);
@@ -1896,6 +1902,22 @@ public class GiftSheet extends BottomSheetWithRecyclerListView implements Notifi
                 imageView.setVisibility(View.GONE);
                 noctaEmojiView.setVisibility(View.VISIBLE);
                 noctaEmojiView.setText(type == null ? "🎁" : type.emoji);
+                if (type != null) {
+                    noctaCatalogCancel = NotificationCenter.getInstance(currentAccount).listen(this, NotificationCenter.starGiftsLoaded, args -> {
+                        final TLRPC.Document loaded = NoctaGifts.catalogDocument(type);
+                        if (loaded != null) {
+                            userGift.gift.sticker = loaded;
+                            setSticker(loaded, userGift);
+                            imageView.setVisibility(View.VISIBLE);
+                            noctaEmojiView.setVisibility(View.GONE);
+                            imageViewLayoutParams.gravity = Gravity.CENTER;
+                            imageViewLayoutParams.topMargin = 0;
+                            imageViewLayoutParams.bottomMargin = 0;
+                            imageView.setLayoutParams(imageViewLayoutParams);
+                            noctaCatalogCancel = null;
+                        }
+                    });
+                }
             }
             noctaPatternView.setVisibility(View.GONE);
             cardBackground.setBackdrop(NoctaGifts.backdropAttribute(noctaBackdrop));
@@ -1933,6 +1955,10 @@ public class GiftSheet extends BottomSheetWithRecyclerListView implements Notifi
             if (cancel != null) {
                 cancel.run();
                 cancel = null;
+            }
+            if (noctaCatalogCancel != null) {
+                noctaCatalogCancel.run();
+                noctaCatalogCancel = null;
             }
             if (NoctaGifts.isSyntheticGift(userGift) && userGift.gift.getDocument() == null) {
                 return setNoctaSyntheticGift(userGift, noprice, inCollection);
@@ -2325,6 +2351,15 @@ public class GiftSheet extends BottomSheetWithRecyclerListView implements Notifi
             ribbonStrokeThemed = false;
             ribbon.setBackdrop(findAttribute(gift.attributes, TL_stars.starGiftAttributeBackdrop.class));
             ribbon.setText(formatString(R.string.Gift2Limited1OfRibbon, AndroidUtilities.formatWholeNumber(total, 0)), true);
+        }
+
+        @Override
+        protected void onDetachedFromWindow() {
+            super.onDetachedFromWindow();
+            if (noctaCatalogCancel != null) {
+                noctaCatalogCancel.run();
+                noctaCatalogCancel = null;
+            }
         }
 
         public static class Factory extends UItem.UItemFactory<GiftCell> {
