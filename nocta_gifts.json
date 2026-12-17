@@ -1,5 +1,5 @@
 {
-  "updated": 1797499027700,
+  "updated": 1797499030123,
   "premium": [
     8028880492
   ],
@@ -722,6 +722,15 @@
         "attr": "original",
         "from": 8028880492,
         "ts": 1797496252697
+      },
+      {
+        "kind": "toy_bear",
+        "backdrop": "midnight",
+        "pattern": "plain",
+        "model": "classic",
+        "attr": "original",
+        "from": 8028880492,
+        "ts": 1797498618138
       }
     ],
     "8515541872": [
