@@ -863,6 +863,18 @@ public final class NoctaGifts {
         return gift != null && gift.id <= SYNTHETIC_ID_BASE;
     }
 
+    public static GiftType syntheticKind(TL_stars.StarGift gift) {
+        if (!isSyntheticGift(gift) || gift.slug == null) {
+            return null;
+        }
+        String slug = gift.slug;
+        final int cut = slug.indexOf('|');
+        if (cut >= 0) {
+            slug = slug.substring(0, cut);
+        }
+        return byKind(slug);
+    }
+
     /** Rebuilds a sendable record from a synthetic catalog gift shown in the picker. */
     public static GiftRecord recordFromSyntheticGift(TL_stars.StarGift gift, long from) {
         if (!isSyntheticGift(gift) || gift.slug == null) {
@@ -939,6 +951,7 @@ public final class NoctaGifts {
     }
 
     private static long lastCatalogEnsure;
+    private static long lastCatalogRetry;
 
     /** Requests Telegram's real star gift catalog when it has not been loaded yet. */
     public static void ensureCatalogLoaded() {
@@ -975,6 +988,13 @@ public final class NoctaGifts {
             }
             if (document == null) {
                 document = findCatalogDocument(controller.birthdaySortedGifts, type);
+            }
+            if (document == null) {
+                final long now = System.currentTimeMillis();
+                if (controller.gifts.isEmpty() && now - lastCatalogRetry > 15000L) {
+                    lastCatalogRetry = now;
+                    controller.invalidateStarGifts();
+                }
             }
             return document;
         } catch (Throwable ignore) {
