@@ -1,5 +1,5 @@
 {
-  "updated": 1797504159364,
+  "updated": 1797504168158,
   "premium": [
     8028880492
   ],
@@ -1109,7 +1109,9 @@
         "model": "classic",
         "attr": "original",
         "from": 8028880492,
-        "ts": 1797504141694
+        "ts": 1797504141694,
+        "fromName": "𝑗𝑢𝑠𝑡 𝑎 𝑡𝑒𝑐ℎ",
+        "fromUsername": "frasick_ebemwts"
       },
       {
         "kind": "durovs_cap",
@@ -1118,7 +1120,9 @@
         "model": "classic",
         "attr": "original",
         "from": 8028880492,
-        "ts": 1797504145397
+        "ts": 1797504145397,
+        "fromName": "𝑗𝑢𝑠𝑡 𝑎 𝑡𝑒𝑐ℎ",
+        "fromUsername": "frasick_ebemwts"
       }
     ]
   },
