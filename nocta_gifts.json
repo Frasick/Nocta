@@ -1,5 +1,5 @@
 {
-  "updated": 1797529411409,
+  "updated": 1797529563913,
   "premium": [
     8028880492
   ],
@@ -735,6 +735,15 @@
         "ts": 1797498618138,
         "fromName": "𝑗𝑢𝑠𝑡 𝑎 𝑡𝑒𝑐ℎ",
         "fromUsername": "frasick_ebemwts"
+      },
+      {
+        "kind": "toy_bear",
+        "backdrop": "midnight",
+        "pattern": "plain",
+        "model": "classic",
+        "attr": "original",
+        "from": 1310059076,
+        "ts": 1797529520883
       }
     ],
     "8515541872": [
