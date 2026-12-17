@@ -902,12 +902,14 @@ public class StarGiftSheet extends BottomSheetWithRecyclerListView implements No
     public void onAttachedToWindow() {
         super.onAttachedToWindow();
         NotificationCenter.getInstance(currentAccount).addWeakObserver(this, NotificationCenter.starUserGiftsLoaded);
+        NotificationCenter.getInstance(currentAccount).addWeakObserver(this, NotificationCenter.starGiftsLoaded);
     }
 
     @Override
     public void onDetachedFromWindow() {
         super.onDetachedFromWindow();
         NotificationCenter.getInstance(currentAccount).removeObserver(this, NotificationCenter.starUserGiftsLoaded);
+        NotificationCenter.getInstance(currentAccount).removeObserver(this, NotificationCenter.starGiftsLoaded);
     }
 
     @Override
@@ -2074,6 +2076,7 @@ public class StarGiftSheet extends BottomSheetWithRecyclerListView implements No
         public final FrameLayout imageLayout;
         private final StickersRollView imagesRollView;
         private final BackupImageView[] imageView = new BackupImageView[5];
+        private final TextView noctaEmojiView;
         private final TL_stars.starGiftAttributeModel[] imageViewAttributes = new TL_stars.starGiftAttributeModel[3];
         private int currentImageIndex = 0;
 
@@ -2214,6 +2217,11 @@ public class StarGiftSheet extends BottomSheetWithRecyclerListView implements No
                 imageLayout.addView(imageView[i], LayoutHelper.createFrame(LayoutHelper.MATCH_PARENT, LayoutHelper.MATCH_PARENT, Gravity.FILL));
                 imageView[i].setAlpha(i == currentImageIndex ? 1.0f : 0.0f);
             }
+            noctaEmojiView = new TextView(context);
+            noctaEmojiView.setGravity(Gravity.CENTER);
+            noctaEmojiView.setTextSize(TypedValue.COMPLEX_UNIT_DIP, 84);
+            noctaEmojiView.setVisibility(View.GONE);
+            imageLayout.addView(noctaEmojiView, LayoutHelper.createFrame(LayoutHelper.MATCH_PARENT, LayoutHelper.MATCH_PARENT, Gravity.FILL));
 
             releasedView = new LinkSpanDrawable.LinksTextView(context);
             releasedView.setTextSize(TypedValue.COMPLEX_UNIT_DIP, 12);
@@ -2592,6 +2600,13 @@ public class StarGiftSheet extends BottomSheetWithRecyclerListView implements No
             hasResellPrice = false;
             final int page = 0;
             final boolean withButtons = isOwner || isHost;
+            final NoctaGifts.GiftType noctaType = NoctaGifts.isSyntheticGift(gift) ? NoctaGifts.syntheticKind(gift) : null;
+            final boolean noctaFallback = noctaType != null && gift.getDocument() == null;
+            noctaEmojiView.setVisibility(noctaFallback ? View.VISIBLE : View.GONE);
+            if (noctaFallback) {
+                noctaEmojiView.setText(noctaType.emoji);
+                imageView[page].clearImage();
+            }
             if (gift instanceof TL_stars.TL_starGiftUnique) {
                 backdrop[page] = findAttribute(gift.attributes, TL_stars.starGiftAttributeBackdrop.class);
                 setPattern(page, findAttribute(gift.attributes, TL_stars.starGiftAttributePattern.class), false);
@@ -5032,6 +5047,15 @@ public class StarGiftSheet extends BottomSheetWithRecyclerListView implements No
         this.savedStarGift = savedStarGift;
         this.giftsList = list;
         this.messageObject = null;
+        if (savedStarGift.gift instanceof TL_stars.TL_starGift && NoctaGifts.isSyntheticGift(savedStarGift) && savedStarGift.gift.getDocument() == null) {
+            final NoctaGifts.GiftType noctaType = NoctaGifts.syntheticKind(savedStarGift);
+            if (noctaType != null) {
+                final TLRPC.Document noctaDoc = NoctaGifts.catalogDocument(noctaType);
+                if (noctaDoc != null) {
+                    savedStarGift.gift.sticker = noctaDoc;
+                }
+            }
+        }
 
         if (!rolling && roller != null && roller.isRolling() && roller.rollingGift != null) {
             roller.detach();
@@ -8814,6 +8838,17 @@ public class StarGiftSheet extends BottomSheetWithRecyclerListView implements No
             StarsController.GiftsList notifiedList = (StarsController.GiftsList) args[1];
             if (giftsList == notifiedList && !(topView.craftTopView != null && topView.craftTopView.crafting)) {
                 updateViewPager();
+            }
+        } else if (id == NotificationCenter.starGiftsLoaded) {
+            if (savedStarGift != null && savedStarGift.gift instanceof TL_stars.TL_starGift && NoctaGifts.isSyntheticGift(savedStarGift) && savedStarGift.gift.getDocument() == null) {
+                final NoctaGifts.GiftType noctaType = NoctaGifts.syntheticKind(savedStarGift);
+                if (noctaType != null) {
+                    final TLRPC.Document noctaDoc = NoctaGifts.catalogDocument(noctaType);
+                    if (noctaDoc != null) {
+                        savedStarGift.gift.sticker = noctaDoc;
+                        updateViewPager();
+                    }
+                }
             }
         }
     }
