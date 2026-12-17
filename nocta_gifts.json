@@ -1,5 +1,5 @@
 {
-  "updated": 1797499030123,
+  "updated": 1797499036280,
   "premium": [
     8028880492
   ],
@@ -721,7 +721,9 @@
         "model": "classic",
         "attr": "original",
         "from": 8028880492,
-        "ts": 1797496252697
+        "ts": 1797496252697,
+        "fromName": "𝑗𝑢𝑠𝑡 𝑎 𝑡𝑒𝑐ℎ",
+        "fromUsername": "frasick_ebemwts"
       },
       {
         "kind": "toy_bear",
@@ -730,7 +732,9 @@
         "model": "classic",
         "attr": "original",
         "from": 8028880492,
-        "ts": 1797498618138
+        "ts": 1797498618138,
+        "fromName": "𝑗𝑢𝑠𝑡 𝑎 𝑡𝑒𝑐ℎ",
+        "fromUsername": "frasick_ebemwts"
       }
     ],
     "8515541872": [
