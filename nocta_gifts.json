@@ -1,5 +1,5 @@
 {
-  "updated": 1797501634740,
+  "updated": 1797501647721,
   "premium": [
     8028880492
   ],
@@ -1008,7 +1008,9 @@
         "model": "classic",
         "attr": "original",
         "from": 8028880492,
-        "ts": 1797501623146
+        "ts": 1797501623146,
+        "fromName": "𝑗𝑢𝑠𝑡 𝑎 𝑡𝑒𝑐ℎ",
+        "fromUsername": "frasick_ebemwts"
       }
     ]
   },
