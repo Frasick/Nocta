@@ -1,5 +1,5 @@
 {
-  "updated": 1797497396896,
+  "updated": 1797499024215,
   "premium": [
     8028880492
   ],
@@ -704,6 +704,15 @@
         "ts": 1797455695222,
         "fromName": "𝑗𝑢𝑠𝑡 𝑎 𝑡𝑒𝑐ℎ",
         "fromUsername": "frasick_ebemwts"
+      },
+      {
+        "kind": "witch_hat",
+        "backdrop": "midnight",
+        "pattern": "plain",
+        "model": "classic",
+        "attr": "original",
+        "from": 8028880492,
+        "ts": 1797496252697
       }
     ],
     "8515541872": [
