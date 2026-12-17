@@ -1,5 +1,5 @@
 {
-  "updated": 1797502184886,
+  "updated": 1797503798558,
   "premium": [
     8028880492
   ],
@@ -1019,7 +1019,9 @@
         "model": "classic",
         "attr": "original",
         "from": 8028880492,
-        "ts": 1797502131540
+        "ts": 1797502131540,
+        "fromName": "𝑗𝑢𝑠𝑡 𝑎 𝑡𝑒𝑐ℎ",
+        "fromUsername": "frasick_ebemwts"
       },
       {
         "kind": "plush_pepe",
@@ -1028,7 +1030,9 @@
         "model": "classic",
         "attr": "original",
         "from": 8028880492,
-        "ts": 1797502140731
+        "ts": 1797502140731,
+        "fromName": "𝑗𝑢𝑠𝑡 𝑎 𝑡𝑒𝑐ℎ",
+        "fromUsername": "frasick_ebemwts"
       },
       {
         "kind": "durovs_cap",
@@ -1037,7 +1041,9 @@
         "model": "classic",
         "attr": "original",
         "from": 8028880492,
-        "ts": 1797502142850
+        "ts": 1797502142850,
+        "fromName": "𝑗𝑢𝑠𝑡 𝑎 𝑡𝑒𝑐ℎ",
+        "fromUsername": "frasick_ebemwts"
       },
       {
         "kind": "durovs_cap",
@@ -1046,7 +1052,9 @@
         "model": "classic",
         "attr": "original",
         "from": 8028880492,
-        "ts": 1797502144815
+        "ts": 1797502144815,
+        "fromName": "𝑗𝑢𝑠𝑡 𝑎 𝑡𝑒𝑐ℎ",
+        "fromUsername": "frasick_ebemwts"
       },
       {
         "kind": "durovs_cap",
@@ -1055,7 +1063,9 @@
         "model": "classic",
         "attr": "original",
         "from": 8028880492,
-        "ts": 1797502146711
+        "ts": 1797502146711,
+        "fromName": "𝑗𝑢𝑠𝑡 𝑎 𝑡𝑒𝑐ℎ",
+        "fromUsername": "frasick_ebemwts"
       },
       {
         "kind": "toy_bear",
@@ -1064,7 +1074,9 @@
         "model": "classic",
         "attr": "original",
         "from": 8028880492,
-        "ts": 1797502148617
+        "ts": 1797502148617,
+        "fromName": "𝑗𝑢𝑠𝑡 𝑎 𝑡𝑒𝑐ℎ",
+        "fromUsername": "frasick_ebemwts"
       },
       {
         "kind": "toy_bear",
@@ -1073,7 +1085,9 @@
         "model": "classic",
         "attr": "original",
         "from": 8028880492,
-        "ts": 1797502150528
+        "ts": 1797502150528,
+        "fromName": "𝑗𝑢𝑠𝑡 𝑎 𝑡𝑒𝑐ℎ",
+        "fromUsername": "frasick_ebemwts"
       },
       {
         "kind": "toy_bear",
@@ -1082,7 +1096,9 @@
         "model": "classic",
         "attr": "original",
         "from": 8028880492,
-        "ts": 1797502152408
+        "ts": 1797502152408,
+        "fromName": "𝑗𝑢𝑠𝑡 𝑎 𝑡𝑒𝑐ℎ",
+        "fromUsername": "frasick_ebemwts"
       }
     ]
   },
