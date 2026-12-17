@@ -85,47 +85,53 @@ public final class NoctaGifts {
         public final String emoji;
         public final String name;
         public final int price;
+        public final long catalogId;
 
         GiftType(String kind, String emoji, String name, int price) {
+            this(kind, emoji, name, price, 0L);
+        }
+
+        GiftType(String kind, String emoji, String name, int price, long catalogId) {
             this.kind = kind;
             this.emoji = emoji;
             this.name = name;
             this.price = price;
+            this.catalogId = catalogId;
         }
     }
 
     /** Real Telegram collectible gift names, with emoji fallback artwork. */
     public static final GiftType[] CATALOG = {
-            new GiftType("plush_pepe", "🐸", "Plush Pepe", 250),
-            new GiftType("durovs_cap", "🧢", "Durov's Cap", 300),
-            new GiftType("heart_locket", "💝", "Heart Locket", 400),
-            new GiftType("signet_ring", "💍", "Signet Ring", 500),
-            new GiftType("swiss_watch", "⌚", "Swiss Watch", 600),
-            new GiftType("toy_bear", "🧸", "Toy Bear", 700),
-            new GiftType("bunny_muffin", "🐰", "Bunny Muffin", 800),
-            new GiftType("nail_bracelet", "💅", "Nail Bracelet", 900),
-            new GiftType("diamond_ring", "💎", "Diamond Ring", 1200),
-            new GiftType("crystal_ball", "🔮", "Crystal Ball", 1400),
-            new GiftType("santa_hat", "🎅", "Santa Hat", 1600),
-            new GiftType("electric_skull", "💀", "Electric Skull", 1800),
-            new GiftType("skull_flower", "🌺", "Skull Flower", 2000),
-            new GiftType("jack_in_the_box", "🃏", "Jack-in-the-Box", 2200),
-            new GiftType("spiced_wine", "🍷", "Spiced Wine", 2500),
-            new GiftType("desk_calendar", "📅", "Desk Calendar", 2800),
-            new GiftType("jester_hat", "🎭", "Jester Hat", 3000),
-            new GiftType("cupid_charm", "🏹", "Cupid Charm", 3500),
-            new GiftType("kissed_frog", "🐸", "Kissed Frog", 4000),
-            new GiftType("astral_shard", "🌌", "Astral Shard", 4500),
-            new GiftType("hypno_lollipop", "🍭", "Hypno Lollipop", 5000),
-            new GiftType("snow_globe", "❄️", "Snow Globe", 5500),
-            new GiftType("witch_hat", "🧙", "Witch Hat", 6000),
-            new GiftType("mad_pumpkins", "🎃", "Mad Pumpkins", 6500),
-            new GiftType("perfume_bottle", "🧴", "Perfume Bottle", 7000),
-            new GiftType("eternal_candle", "🕯️", "Eternal Candle", 7500),
-            new GiftType("berries", "🍓", "Berries", 8000),
-            new GiftType("ginger_cookie", "🍪", "Ginger Cookie", 8500),
-            new GiftType("star_notepad", "📒", "Star Notepad", 9000),
-            new GiftType("candy_cane", "🍬", "Candy Cane", 9500)
+            new GiftType("plush_pepe", "🐸", "Plush Pepe", 250, 5936013938331222567L),
+            new GiftType("durovs_cap", "🧢", "Durov's Cap", 300, 5915521180483191380L),
+            new GiftType("heart_locket", "💝", "Heart Locket", 400, 5868455043362980631L),
+            new GiftType("signet_ring", "💍", "Signet Ring", 500, 5936085638515261992L),
+            new GiftType("swiss_watch", "⌚", "Swiss Watch", 600, 5936043693864651359L),
+            new GiftType("toy_bear", "🧸", "Toy Bear", 700, 5868220813026526561L),
+            new GiftType("bunny_muffin", "🐰", "Bunny Muffin", 800, 5935936766358847989L),
+            new GiftType("nail_bracelet", "💅", "Nail Bracelet", 900, 5870720080265871962L),
+            new GiftType("diamond_ring", "💎", "Diamond Ring", 1200, 5868503709637411929L),
+            new GiftType("crystal_ball", "🔮", "Crystal Ball", 1400, 5841336413697606412L),
+            new GiftType("santa_hat", "🎅", "Santa Hat", 1600, 5983471780763796287L),
+            new GiftType("electric_skull", "💀", "Electric Skull", 1800, 5846192273657692751L),
+            new GiftType("skull_flower", "🌺", "Skull Flower", 2000, 5839038009193792264L),
+            new GiftType("jack_in_the_box", "🃏", "Jack-in-the-Box", 2200, 6005659564635063386L),
+            new GiftType("spiced_wine", "🍷", "Spiced Wine", 2500, 5913442287462908725L),
+            new GiftType("desk_calendar", "📅", "Desk Calendar", 2800, 5782988952268964995L),
+            new GiftType("jester_hat", "🎭", "Jester Hat", 3000, 5933590374185435592L),
+            new GiftType("cupid_charm", "🏹", "Cupid Charm", 3500, 5868561433997870501L),
+            new GiftType("kissed_frog", "🐸", "Kissed Frog", 4000, 5845776576658015084L),
+            new GiftType("astral_shard", "🌌", "Astral Shard", 4500, 5933629604416717361L),
+            new GiftType("hypno_lollipop", "🍭", "Hypno Lollipop", 5000, 5825895989088617224L),
+            new GiftType("snow_globe", "❄️", "Snow Globe", 5500, 5981132629905245483L),
+            new GiftType("witch_hat", "🧙", "Witch Hat", 6000, 5821384757304362229L),
+            new GiftType("mad_pumpkins", "🎃", "Mad Pumpkin", 6500, 5841632504448025405L),
+            new GiftType("perfume_bottle", "🧴", "Perfume Bottle", 7000, 5913517067138499193L),
+            new GiftType("eternal_candle", "🕯️", "Eternal Candle", 7500, 5821205665758053411L),
+            new GiftType("berries", "🍓", "Berry Box", 8000, 5882252952218894938L),
+            new GiftType("ginger_cookie", "🍪", "Ginger Cookie", 8500, 5983484377902875708L),
+            new GiftType("star_notepad", "📒", "Star Notepad", 9000, 5936017773737018241L),
+            new GiftType("candy_cane", "🍬", "Candy Cane", 9500, 6003373314888696650L),
     };
 
     public static final class Backdrop {
@@ -964,6 +970,7 @@ public final class NoctaGifts {
                 final long now = System.currentTimeMillis();
                 if (now - lastCatalogEnsure > 20000L) {
                     lastCatalogEnsure = now;
+                    FileLog.d("NoctaGifts: requesting gift catalog");
                     controller.loadStarGifts();
                 }
             }
@@ -990,9 +997,11 @@ public final class NoctaGifts {
                 document = findCatalogDocument(controller.birthdaySortedGifts, type);
             }
             if (document == null) {
+                logCatalogMiss(type, controller);
                 final long now = System.currentTimeMillis();
                 if (controller.gifts.isEmpty() && now - lastCatalogRetry > 15000L) {
                     lastCatalogRetry = now;
+                    FileLog.d("NoctaGifts: retrying empty gift catalog");
                     controller.invalidateStarGifts();
                 }
             }
@@ -1006,6 +1015,19 @@ public final class NoctaGifts {
         if (list == null || list.isEmpty()) {
             return null;
         }
+        if (type.catalogId != 0L) {
+            for (int a = 0; a < list.size(); a++) {
+                final TL_stars.StarGift item = list.get(a);
+                if (item == null || item.id != type.catalogId) {
+                    continue;
+                }
+                final TLRPC.Document document = item.getDocument();
+                if (document != null) {
+                    logCatalogResolved(type, item, "id");
+                    return document;
+                }
+            }
+        }
         final String wantedName = normalizeCatalogName(type.name);
         final String wantedKind = normalizeCatalogName(type.kind);
         for (int a = 0; a < list.size(); a++) {
@@ -1018,14 +1040,50 @@ public final class NoctaGifts {
                 candidate = item.slug;
             }
             final String normalized = normalizeCatalogName(candidate);
-            if (normalized.equals(wantedName) || normalized.equals(wantedKind)) {
+            if (!normalized.isEmpty() && (normalized.equals(wantedName) || normalized.equals(wantedKind))) {
                 final TLRPC.Document document = item.getDocument();
                 if (document != null) {
+                    logCatalogResolved(type, item, "title");
                     return document;
                 }
             }
         }
         return null;
+    }
+
+    private static final Set<String> catalogLogged = new HashSet<>();
+    private static long lastCatalogLog;
+
+    private static void logCatalogResolved(GiftType type, TL_stars.StarGift item, String via) {
+        if (catalogLogged.add("hit:" + type.kind + ":" + via)) {
+            FileLog.d("NoctaGifts: catalog hit kind=" + type.kind + " via=" + via
+                    + " id=" + item.id + " title=" + item.title);
+        }
+    }
+
+    private static void logCatalogMiss(GiftType type, StarsController controller) {
+        final String key = "miss:" + type.kind + ":" + controller.giftsLoaded + ":" + controller.giftsLoading
+                + ":" + controller.gifts.size() + ":" + controller.giftsHash;
+        final long now = System.currentTimeMillis();
+        if (!catalogLogged.add(key) && now - lastCatalogLog < 30000L) {
+            return;
+        }
+        lastCatalogLog = now;
+        final StringBuilder sample = new StringBuilder();
+        for (int a = 0; a < controller.gifts.size() && a < 6; a++) {
+            final TL_stars.StarGift item = controller.gifts.get(a);
+            if (item == null) {
+                continue;
+            }
+            if (sample.length() > 0) {
+                sample.append("; ");
+            }
+            sample.append(item.id).append('=').append(item.title)
+                    .append(" doc=").append(item.getDocument() != null);
+        }
+        FileLog.d("NoctaGifts: catalog miss kind=" + type.kind + " catalogId=" + type.catalogId
+                + " loaded=" + controller.giftsLoaded + " loading=" + controller.giftsLoading
+                + " size=" + controller.gifts.size() + " sample=[" + sample + "]");
     }
 
     private static String normalizeCatalogName(String value) {
