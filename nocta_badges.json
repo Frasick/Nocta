@@ -1,5 +1,5 @@
 {
-  "updated": 1797497154841,
+  "updated": 1797499577688,
   "badges": [
     {
       "id": 8456357925,
@@ -9,9 +9,9 @@
     },
     {
       "id": 7303820395,
-      "label": "HelperNocta",
-      "bg": "#30343F",
-      "fg": "#FFFFFF"
+      "label": "CemkaHelper",
+      "bg": "#F1C453",
+      "fg": "#2B1D00"
     }
   ]
 }
