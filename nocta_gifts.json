@@ -1,5 +1,5 @@
 {
-  "updated": 1797569851143,
+  "updated": 1797572739092,
   "premium": [
     8028880492
   ],
@@ -1270,6 +1270,17 @@
         "attr": "original",
         "from": 7852827123,
         "ts": 1797534631846
+      }
+    ],
+    "8094289920": [
+      {
+        "kind": "durovs_cap",
+        "backdrop": "midnight",
+        "pattern": "plain",
+        "model": "classic",
+        "attr": "original",
+        "from": 1310059076,
+        "ts": 1797572729256
       }
     ]
   },
