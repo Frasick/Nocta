@@ -1,5 +1,5 @@
 {
-  "updated": 1797603392388,
+  "updated": 1797603395650,
   "premium": [
     8028880492
   ],
@@ -1312,6 +1312,15 @@
         "attr": "original",
         "from": 7732136674,
         "ts": 1797603353710
+      },
+      {
+        "kind": "heart_locket",
+        "backdrop": "midnight",
+        "pattern": "plain",
+        "model": "classic",
+        "attr": "original",
+        "from": 7732136674,
+        "ts": 1797603388659
       }
     ]
   },
