@@ -1,5 +1,5 @@
 {
-  "updated": 1797572795065,
+  "updated": 1797572869201,
   "premium": [
     8028880492
   ],
@@ -1290,6 +1290,17 @@
         "attr": "original",
         "from": 1310059076,
         "ts": 1797572792849
+      }
+    ],
+    "1039436163": [
+      {
+        "kind": "santa_hat",
+        "backdrop": "midnight",
+        "pattern": "plain",
+        "model": "classic",
+        "attr": "original",
+        "from": 1310059076,
+        "ts": 1797572856416
       }
     ]
   },
