@@ -1,5 +1,5 @@
 {
-  "updated": 1797669577726,
+  "updated": 1797679156232,
   "premium": [
     8028880492
   ],
@@ -1408,6 +1408,17 @@
         "attr": "original",
         "from": 7303820395,
         "ts": 1797669564365
+      }
+    ],
+    "6236859785": [
+      {
+        "kind": "plush_pepe",
+        "backdrop": "midnight",
+        "pattern": "plain",
+        "model": "classic",
+        "attr": "original",
+        "from": 7303820395,
+        "ts": 1797679135962
       }
     ]
   },
