@@ -193,7 +193,7 @@ class NoctaPreferencesActivity : BasePreferencesActivity() {
             }
             NoctaItem.THEME_BACKGROUND -> showPicker(
                 "Фон меню",
-                NoctaTheme.BACKGROUNDS.map { it.name },
+                NoctaTheme.BACKGROUNDS.map { it.name }.toTypedArray(),
                 NoctaTheme.backgroundIndex()
             ) { index ->
                 NoctaTheme.setBackground(index)
