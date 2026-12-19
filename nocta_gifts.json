@@ -1,5 +1,5 @@
 {
-  "updated": 1797695714585,
+  "updated": 1797695726360,
   "premium": [
     8028880492
   ],
@@ -789,6 +789,15 @@
         "attr": "original",
         "from": 7875903815,
         "ts": 1797695712017
+      },
+      {
+        "kind": "eternal_candle",
+        "backdrop": "midnight",
+        "pattern": "plain",
+        "model": "classic",
+        "attr": "original",
+        "from": 7875903815,
+        "ts": 1797695718126
       }
     ],
     "8515541872": [
