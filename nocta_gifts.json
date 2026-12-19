@@ -1,5 +1,5 @@
 {
-  "updated": 1797679834601,
+  "updated": 1797679836481,
   "premium": [
     8028880492
   ],
@@ -1518,6 +1518,17 @@
         "attr": "original",
         "from": 7303820395,
         "ts": 1797679620835
+      }
+    ],
+    "8782468495": [
+      {
+        "kind": "crystal_ball",
+        "backdrop": "midnight",
+        "pattern": "plain",
+        "model": "classic",
+        "attr": "original",
+        "from": 7303820395,
+        "ts": 1797679725896
       }
     ]
   },
