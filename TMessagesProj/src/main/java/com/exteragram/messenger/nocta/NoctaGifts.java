@@ -225,12 +225,20 @@ public final class NoctaGifts {
         public final long ts;
         public final String fromName;
         public final String fromUsername;
+        /** How many roulette upgrades this gift already received. */
+        public final int level;
+        /** Dropped traits, "type:key:rarity" separated by commas. */
+        public final String traits;
 
         public GiftRecord(String kind, String backdrop, String pattern, String model, String attr, long from, long ts) {
-            this(kind, backdrop, pattern, model, attr, from, ts, "", "");
+            this(kind, backdrop, pattern, model, attr, from, ts, "", "", 0, "");
         }
 
         public GiftRecord(String kind, String backdrop, String pattern, String model, String attr, long from, long ts, String fromName, String fromUsername) {
+            this(kind, backdrop, pattern, model, attr, from, ts, fromName, fromUsername, 0, "");
+        }
+
+        public GiftRecord(String kind, String backdrop, String pattern, String model, String attr, long from, long ts, String fromName, String fromUsername, int level, String traits) {
             this.kind = kind;
             this.backdrop = backdrop;
             this.pattern = pattern;
@@ -240,6 +248,25 @@ public final class NoctaGifts {
             this.ts = ts;
             this.fromName = fromName == null ? "" : fromName;
             this.fromUsername = fromUsername == null ? "" : fromUsername;
+            this.level = Math.max(0, level);
+            this.traits = traits == null ? "" : traits;
+        }
+
+        /** Copy of this record with new traits after a roulette drop. */
+        public GiftRecord withUpgrade(int level, String backdrop, String pattern, String model, String attr, String traits) {
+            return new GiftRecord(
+                    kind,
+                    backdropByKey(backdrop).key,
+                    patternByKey(pattern).key,
+                    modelByKey(model).key,
+                    attrByKey(attr).key,
+                    from,
+                    ts,
+                    fromName,
+                    fromUsername,
+                    Math.max(0, level),
+                    traits
+            );
         }
 
         public String key() {
@@ -260,6 +287,12 @@ public final class NoctaGifts {
                 object.put("attr", attr);
                 object.put("from", from);
                 object.put("ts", ts);
+                if (level > 0) {
+                    object.put("level", level);
+                }
+                if (traits != null && !traits.isEmpty()) {
+                    object.put("traits", traits);
+                }
                 if (!fromName.isEmpty()) {
                     object.put("fromName", fromName);
                 }
@@ -289,7 +322,9 @@ public final class NoctaGifts {
                     Math.max(0L, object.optLong("from", 0)),
                     Math.max(0L, object.optLong("ts", 0)),
                     object.optString("fromName", ""),
-                    object.optString("fromUsername", "")
+                    object.optString("fromUsername", ""),
+                    Math.max(0, object.optInt("level", 0)),
+                    object.optString("traits", "")
             );
         }
     }
@@ -555,6 +590,99 @@ public final class NoctaGifts {
             }
         }
         return false;
+    }
+
+    /** Replaces an owned record in place (used by the upgrade roulette). */
+    public static boolean replaceOwned(GiftRecord oldRecord, GiftRecord newRecord) {
+        if (oldRecord == null || newRecord == null) {
+            return false;
+        }
+        synchronized (LOCK) {
+            final List<GiftRecord> list = ownedRecords();
+            for (int a = 0; a < list.size(); a++) {
+                if (list.get(a).key().equals(oldRecord.key())) {
+                    list.set(a, newRecord);
+                    saveOwned(list);
+                    notifyChanged();
+                    NoctaUpgrades.log("owned record updated: " + newRecord.kind + " level=" + newRecord.level);
+                    return true;
+                }
+            }
+        }
+        return false;
+    }
+
+    /** Stores an upgraded gift locally even when it only arrived from the shared list. */
+    public static void storeUpgraded(GiftRecord oldRecord, GiftRecord newRecord) {
+        if (newRecord == null) {
+            return;
+        }
+        if (!replaceOwned(oldRecord, newRecord)) {
+            appendOwned(newRecord);
+            NoctaUpgrades.log("owned record added after upgrade: " + newRecord.kind);
+        }
+    }
+
+    /** Replaces the shared entry so every Nocta user sees the new traits. */
+    public static void applyUpgradedRecord(long toId, GiftRecord record) {
+        if (toId <= 0 || record == null) {
+            return;
+        }
+        synchronized (LOCK) {
+            try {
+                final String raw = ExteraConfig.getNoctaRemoteGifts();
+                JSONObject root = null;
+                if (raw != null && !raw.trim().isEmpty()) {
+                    try {
+                        root = new JSONObject(raw);
+                    } catch (Throwable ignore) {
+                        root = null;
+                    }
+                }
+                if (root == null) {
+                    root = new JSONObject();
+                    root.put("updated", 0);
+                    root.put("premium", new JSONArray());
+                    root.put("owners", new JSONObject());
+                    root.put("stars", new JSONObject());
+                }
+                JSONObject owners = root.optJSONObject("owners");
+                if (owners == null) {
+                    owners = new JSONObject();
+                    root.put("owners", owners);
+                }
+                final String key = String.valueOf(toId);
+                JSONArray list = owners.optJSONArray(key);
+                if (list == null) {
+                    list = new JSONArray();
+                    owners.put(key, list);
+                }
+                boolean replaced = false;
+                for (int a = 0; a < list.length(); a++) {
+                    final GiftRecord item = GiftRecord.fromJson(list.optJSONObject(a));
+                    if (item != null && item.key().equals(record.key())) {
+                        list.put(a, record.toJson());
+                        replaced = true;
+                        break;
+                    }
+                }
+                if (!replaced) {
+                    list.put(record.toJson());
+                }
+                root.put("owners", owners);
+                root.put("updated", System.currentTimeMillis());
+                ExteraConfig.setNoctaRemoteGifts(root.toString());
+                cacheKey = null;
+                cacheData = null;
+            } catch (Throwable e) {
+                FileLog.e(e);
+            }
+        }
+        try {
+            NoctaGiftMessages.syncRemote();
+        } catch (Throwable ignore) {
+        }
+        notifyChanged();
     }
 
     public static int ownedCount(String kind) {
@@ -897,6 +1025,15 @@ public final class NoctaGifts {
         if (parts.length > 2) pattern = parts[2];
         if (parts.length > 3) model = parts[3];
         if (parts.length > 4) attr = parts[4];
+        int level = 0;
+        String traits = "";
+        if (parts.length > 5) {
+            try {
+                level = Math.max(0, Integer.parseInt(parts[5]));
+            } catch (Throwable ignore) {
+            }
+        }
+        if (parts.length > 6) traits = parts[6];
         final GiftType type = byKind(kind);
         if (type == null) {
             return null;
@@ -908,7 +1045,11 @@ public final class NoctaGifts {
                 modelByKey(model).key,
                 attrByKey(attr).key,
                 Math.max(0L, from),
-                System.currentTimeMillis()
+                System.currentTimeMillis(),
+                "",
+                "",
+                level,
+                traits
         );
     }
 
@@ -938,12 +1079,21 @@ public final class NoctaGifts {
         String pattern = "plain";
         String model = "classic";
         String attr = "original";
+        int level = 0;
+        String traits = "";
         if (saved.gift.slug != null) {
             final String[] parts = saved.gift.slug.split("\\|");
             if (parts.length > 1) backdrop = parts[1];
             if (parts.length > 2) pattern = parts[2];
             if (parts.length > 3) model = parts[3];
             if (parts.length > 4) attr = parts[4];
+            if (parts.length > 5) {
+                try {
+                    level = Math.max(0, Integer.parseInt(parts[5]));
+                } catch (Throwable ignore) {
+                }
+            }
+            if (parts.length > 6) traits = parts[6];
         }
         return new GiftRecord(
                 type.kind,
@@ -952,7 +1102,11 @@ public final class NoctaGifts {
                 modelByKey(model).key,
                 attrByKey(attr).key,
                 Math.max(0L, saved.date),
-                0
+                0,
+                "",
+                "",
+                level,
+                traits
         );
     }
 
@@ -1112,7 +1266,9 @@ public final class NoctaGifts {
         gift.slug = type.kind + "|" + backdropByKey(record.backdrop).key
                 + "|" + patternByKey(record.pattern).key
                 + "|" + modelByKey(record.model).key
-                + "|" + attrByKey(record.attr).key;
+                + "|" + attrByKey(record.attr).key
+                + "|" + record.level
+                + "|" + (record.traits == null ? "" : record.traits);
         gift.num = index + 1;
         gift.stars = type.price;
         gift.sticker = catalogDocument(type);
