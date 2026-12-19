@@ -104,6 +104,18 @@ object NoctaLogExport {
         body.append("badges: shared=").append(runCatching { NoctaRanks.remoteCount() }.getOrDefault(0)).append('\n')
         body.append("sync: lastPing=").append(formatTime(runCatching { NoctaSync.lastPingAt() }.getOrDefault(0L)))
             .append(", lastPull=").append(formatTime(runCatching { NoctaSync.lastPullAt() }.getOrDefault(0L))).append('\n')
+        body.append("theme: lite=").append(if (NoctaTheme.isLite()) "on" else "off")
+            .append(", accent=").append(NoctaTheme.accentName())
+            .append(", card=").append(NoctaTheme.cardName())
+            .append(", background=").append(NoctaTheme.background().name)
+            .append('\n')
+        body.append("gifts: owned=").append(NoctaGifts.ownedRecords().size)
+            .append(", noctaStars=").append(NoctaGifts.stars())
+            .append(", maxCells=").append(NoctaTheme.giftCellLimit()).append('\n')
+        val upgradeLog = runCatching { com.exteragram.messenger.ExteraConfig.getNoctaUpgradeLog() }.getOrDefault("")
+        if (!upgradeLog.isNullOrEmpty()) {
+            body.append("\n===== upgrade log =====\n").append(upgradeLog).append('\n')
+        }
     }
 
     private fun contextPackage(): String {
