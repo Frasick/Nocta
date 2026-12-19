@@ -62,6 +62,7 @@ import androidx.camera.core.Preview;
 import androidx.core.graphics.ColorUtils;
 import androidx.media3.exoplayer.ExoPlayer;
 
+import com.exteragram.messenger.nocta.NoctaTheme;
 import com.exteragram.messenger.ExteraConfig;
 import com.exteragram.messenger.camera.CameraDebugUtils;
 import com.exteragram.messenger.camera.CameraXSession;
@@ -449,10 +450,6 @@ public class InstantCameraView extends InstantCameraViewBase implements Notifica
                 return;
             }
 
-            flipAnimationInProgress = true;
-            ValueAnimator valueAnimator = ValueAnimator.ofFloat(0, 1f);
-            valueAnimator.setDuration(450);
-            valueAnimator.setInterpolator(CubicBezierInterpolator.EASE_OUT_QUINT);
             final boolean[] didSwap = new boolean[1];
             Runnable doSwap = () -> {
                 if (bothCameras && ExteraConfig.getCameraType() != CameraType.CAMERA_X) {
@@ -461,8 +458,18 @@ public class InstantCameraView extends InstantCameraViewBase implements Notifica
                     switchCameraX();
                 }
             };
-            cameraContainer.setCameraDistance(cameraContainer.getMeasuredHeight() * 8f);
-            textureOverlayView.setCameraDistance(textureOverlayView.getMeasuredHeight() * 8f);
+            if (!NoctaTheme.animations()) {
+                // Nocta Lite: switch the round camera instantly.
+                doSwap.run();
+                return;
+            }
+            final boolean toFront = !isFrontface;
+            flipAnimationInProgress = true;
+            ValueAnimator valueAnimator = ValueAnimator.ofFloat(0, 1f);
+            valueAnimator.setDuration(460);
+            valueAnimator.setInterpolator(CubicBezierInterpolator.EASE_OUT_QUINT);
+            cameraContainer.setCameraDistance(Math.max(1, cameraContainer.getMeasuredHeight()) * 8f);
+            textureOverlayView.setCameraDistance(Math.max(1, textureOverlayView.getMeasuredHeight()) * 8f);
             valueAnimator.addUpdateListener(new ValueAnimator.AnimatorUpdateListener() {
                 @Override
                 public void onAnimationUpdate(ValueAnimator valueAnimator) {
@@ -471,10 +478,17 @@ public class InstantCameraView extends InstantCameraViewBase implements Notifica
                         didSwap[0] = true;
                         doSwap.run();
                     }
-                    float rotation = p < 0.5f ? p : p - 1f;
-                    rotation *= 180;
+                    // Nocta: iOS-style flip in the direction of the target camera
+                    // with a subtle scale dip; frames stay untouched (no quality loss).
+                    float progress = p < 0.5f ? p : p - 1f;
+                    float rotation = progress * 180f * (toFront ? 1f : -1f);
                     cameraContainer.setRotationY(rotation);
                     textureOverlayView.setRotationY(rotation);
+                    float dip = 1f - 0.06f * (float) Math.sin(p * Math.PI);
+                    cameraContainer.setScaleX(dip);
+                    cameraContainer.setScaleY(dip);
+                    textureOverlayView.setScaleX(dip);
+                    textureOverlayView.setScaleY(dip);
                 }
             });
             valueAnimator.addListener(new AnimatorListenerAdapter() {
@@ -487,11 +501,16 @@ public class InstantCameraView extends InstantCameraViewBase implements Notifica
                     }
                     cameraContainer.setRotationY(0f);
                     textureOverlayView.setRotationY(0f);
+                    cameraContainer.setScaleX(1f);
+                    cameraContainer.setScaleY(1f);
+                    textureOverlayView.setScaleX(1f);
+                    textureOverlayView.setScaleY(1f);
                     flipAnimationInProgress = false;
                     invalidate();
                 }
             });
             valueAnimator.start();
+            NoctaTheme.log("round camera flip to=" + (toFront ? "front" : "back"));
         });
 
         flashButton = new FlashViews.ImageViewInvertable(context);
