@@ -1,5 +1,5 @@
 {
-  "updated": 1797693616164,
+  "updated": 1797693636603,
   "premium": [
     8028880492
   ],
@@ -854,6 +854,15 @@
         "attr": "original",
         "from": 7303820395,
         "ts": 1797693613672
+      },
+      {
+        "kind": "astral_shard",
+        "backdrop": "midnight",
+        "pattern": "plain",
+        "model": "classic",
+        "attr": "original",
+        "from": 7303820395,
+        "ts": 1797693634153
       }
     ],
     "7004840508": [
