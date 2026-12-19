@@ -16,6 +16,8 @@ import android.os.Build
 import android.os.Environment
 import android.provider.MediaStore
 import com.exteragram.messenger.noctaGiftsRemoteAt
+import com.exteragram.messenger.nocta.NoctaGifts
+import com.exteragram.messenger.nocta.NoctaTheme
 import org.telegram.messenger.AndroidUtilities
 import org.telegram.messenger.ApplicationLoader
 import org.telegram.messenger.BuildConfig
