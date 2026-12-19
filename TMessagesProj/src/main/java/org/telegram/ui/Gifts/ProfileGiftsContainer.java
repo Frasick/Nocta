@@ -1,5 +1,7 @@
 package org.telegram.ui.Gifts;
 
+import com.exteragram.messenger.nocta.NoctaGifts;
+import com.exteragram.messenger.nocta.NoctaUpgradeDialog;
 import static org.telegram.messenger.AndroidUtilities.dp;
 import static org.telegram.messenger.AndroidUtilities.ilerp;
 import static org.telegram.messenger.AndroidUtilities.lerp;
@@ -774,6 +776,17 @@ public class ProfileGiftsContainer extends FrameLayout implements NotificationCe
                         listView.scrollToPosition(0);
                     }
                 } else {
+                    // Nocta: tapping a synthetic NFT gift opens its upgrade roulette.
+                    if (NoctaGifts.isSyntheticGift(userGift)) {
+                        final NoctaGifts.GiftRecord noctaRecord = NoctaGifts.syntheticRecord(userGift);
+                        final long noctaSelfId = UserConfig.getInstance(currentAccount).getClientUserId();
+                        final long noctaOwnerId = userGift.gift.owner_id == null ? 0 : DialogObject.getPeerDialogId(userGift.gift.owner_id);
+                        if (noctaRecord != null) {
+                            final boolean noctaMine = noctaOwnerId == 0 || noctaOwnerId == noctaSelfId;
+                            NoctaUpgradeDialog.show(getContext(), currentAccount, noctaRecord, noctaMine, () -> update(true));
+                            return;
+                        }
+                    }
                     new StarGiftSheet(getContext(), currentAccount, parent.dialogId, overlayResourcesProvider)
                         .setOnGiftUpdatedListener(() -> {
                             update(false);
