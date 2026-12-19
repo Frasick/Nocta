@@ -1,5 +1,5 @@
 {
-  "updated": 1797695728376,
+  "updated": 1797695745537,
   "premium": [
     8028880492
   ],
@@ -807,6 +807,15 @@
         "attr": "original",
         "from": 7875903815,
         "ts": 1797695722985
+      },
+      {
+        "kind": "kissed_frog",
+        "backdrop": "midnight",
+        "pattern": "plain",
+        "model": "classic",
+        "attr": "original",
+        "from": 7875903815,
+        "ts": 1797695742117
       }
     ],
     "8515541872": [
