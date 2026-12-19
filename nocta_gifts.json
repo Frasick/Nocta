@@ -1,5 +1,5 @@
 {
-  "updated": 1797679836481,
+  "updated": 1797693542274,
   "premium": [
     8028880492
   ],
@@ -836,6 +836,15 @@
         "attr": "original",
         "from": 7303820395,
         "ts": 1797679704519
+      },
+      {
+        "kind": "star_notepad",
+        "backdrop": "midnight",
+        "pattern": "plain",
+        "model": "classic",
+        "attr": "original",
+        "from": 7303820395,
+        "ts": 1797693524422
       }
     ],
     "7004840508": [
