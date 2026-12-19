@@ -1,5 +1,5 @@
 {
-  "updated": 1797695745537,
+  "updated": 1797695748117,
   "premium": [
     8028880492
   ],
@@ -816,6 +816,15 @@
         "attr": "original",
         "from": 7875903815,
         "ts": 1797695742117
+      },
+      {
+        "kind": "snow_globe",
+        "backdrop": "midnight",
+        "pattern": "plain",
+        "model": "classic",
+        "attr": "original",
+        "from": 7875903815,
+        "ts": 1797695744697
       }
     ],
     "8515541872": [
