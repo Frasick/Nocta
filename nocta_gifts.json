@@ -1,5 +1,5 @@
 {
-  "updated": 1797679832501,
+  "updated": 1797679834601,
   "premium": [
     8028880492
   ],
@@ -827,6 +827,15 @@
         "attr": "original",
         "from": 7303820395,
         "ts": 1797679661630
+      },
+      {
+        "kind": "diamond_ring",
+        "backdrop": "midnight",
+        "pattern": "plain",
+        "model": "classic",
+        "attr": "original",
+        "from": 7303820395,
+        "ts": 1797679704519
       }
     ],
     "7004840508": [
