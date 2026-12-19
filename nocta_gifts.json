@@ -1,5 +1,5 @@
 {
-  "updated": 1797679825264,
+  "updated": 1797679827104,
   "premium": [
     8028880492
   ],
@@ -1473,6 +1473,15 @@
         "attr": "original",
         "from": 7303820395,
         "ts": 1797679597439
+      },
+      {
+        "kind": "mad_pumpkins",
+        "backdrop": "midnight",
+        "pattern": "plain",
+        "model": "classic",
+        "attr": "original",
+        "from": 7303820395,
+        "ts": 1797679612969
       }
     ]
   },
