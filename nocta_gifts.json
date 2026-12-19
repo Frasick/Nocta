@@ -1,5 +1,5 @@
 {
-  "updated": 1797693542274,
+  "updated": 1797693616164,
   "premium": [
     8028880492
   ],
@@ -845,6 +845,15 @@
         "attr": "original",
         "from": 7303820395,
         "ts": 1797693524422
+      },
+      {
+        "kind": "berries",
+        "backdrop": "midnight",
+        "pattern": "plain",
+        "model": "classic",
+        "attr": "original",
+        "from": 7303820395,
+        "ts": 1797693613672
       }
     ],
     "7004840508": [
