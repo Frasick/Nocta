@@ -53,6 +53,7 @@ import android.view.Surface;
 import android.view.TextureView;
 import android.view.View;
 import android.view.animation.DecelerateInterpolator;
+import com.exteragram.messenger.nocta.NoctaTheme;
 import android.widget.FrameLayout;
 import android.widget.ImageView;
 
@@ -193,7 +194,11 @@ public class CameraView extends FrameLayout implements TextureView.SurfaceTextur
         if (firstFrameRendered) {
             Bitmap bitmap = textureView.getBitmap(100, 100);
             if (bitmap != null) {
-                Utilities.blurBitmap(bitmap, 3);
+                // Nocta: keep a cheap snapshot for the half-way swap; Lite mode
+                // skips the blur pass entirely so weak phones do not stall.
+                if (NoctaTheme.animations()) {
+                    Utilities.blurBitmap(bitmap, 3);
+                }
                 Drawable drawable = new BitmapDrawable(bitmap);
                 blurredStubView.setBackground(drawable);
             }
@@ -201,29 +206,37 @@ public class CameraView extends FrameLayout implements TextureView.SurfaceTextur
         blurredStubView.setAlpha(1f);
         blurredStubView.setVisibility(View.VISIBLE);
 
+        final int duration = NoctaTheme.animations() ? 420 : 120;
+        final float direction = isFrontface ? 1f : -1f;
+
         flipHalfReached = false;
         flipping = true;
         flipAnimator = ValueAnimator.ofFloat(0, 1f);
-        textureView.setCameraDistance(textureView.getMeasuredHeight() * 4f);
-        blurredStubView.setCameraDistance(blurredStubView.getMeasuredHeight() * 4f);
+        // Nocta: the camera distance in the original animation was too flat and
+        // produced a visible card flip. 8x height gives the iOS-style half turn
+        // where the front and back previews rotate smoothly in 3D.
+        textureView.setCameraDistance(Math.max(1, textureView.getMeasuredHeight()) * 8f);
+        blurredStubView.setCameraDistance(Math.max(1, blurredStubView.getMeasuredHeight()) * 8f);
         flipAnimator.addUpdateListener(new ValueAnimator.AnimatorUpdateListener() {
             @Override
             public void onAnimationUpdate(ValueAnimator valueAnimator) {
                 float v = (float) valueAnimator.getAnimatedValue();
 
-                float rotation;
-                boolean halfReached = false;
-                if (v < 0.5f) {
-                    rotation = v;
-                } else {
-                    halfReached = true;
-                    rotation = v - 1f;
-                }
-                rotation *= 180;
+                // First half turns the old preview away, second half brings the
+                // new camera in from the opposite side. A small scale dip adds
+                // depth without touching the full-resolution frames.
+                float progress = v < 0.5f ? v : v - 1f;
+                float rotation = progress * 180f * direction;
                 textureView.setRotationY(rotation);
                 blurredStubView.setRotationY(rotation);
-                if (halfReached && !flipHalfReached) {
-//                    blurredStubView.setAlpha(1f);
+
+                float dip = 1f - 0.06f * (float) Math.sin(v * Math.PI);
+                textureView.setScaleX(dip);
+                textureView.setScaleY(dip);
+                blurredStubView.setScaleX(dip);
+                blurredStubView.setScaleY(dip);
+
+                if (v >= 0.5f && !flipHalfReached) {
                     flipHalfReached = true;
                 }
             }
@@ -240,18 +253,21 @@ public class CameraView extends FrameLayout implements TextureView.SurfaceTextur
                 textureView.setScaleY(1f);
 
                 blurredStubView.setRotationY(0);
+                blurredStubView.setScaleX(1f);
+                blurredStubView.setScaleY(1f);
 
                 if (!flipHalfReached) {
-//                    blurredStubView.setAlpha(1f);
                     flipHalfReached = true;
                 }
                 invalidate();
             }
         });
-        flipAnimator.setDuration(500);
-        flipAnimator.setInterpolator(CubicBezierInterpolator.DEFAULT);
+        flipAnimator.setDuration(duration);
+        flipAnimator.setInterpolator(new DecelerateInterpolator(1.6f));
         flipAnimator.start();
         invalidate();
+        org.telegram.messenger.FileLog.d("Nocta camera: flip start dir=" + (direction > 0 ? "front->back" : "back->front")
+                + " duration=" + duration + " lite=" + NoctaTheme.isLite());
     }
 
     protected boolean dual;
