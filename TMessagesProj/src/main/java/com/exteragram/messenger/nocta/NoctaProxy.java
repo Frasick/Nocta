@@ -48,6 +48,23 @@ public final class NoctaProxy {
         }
     }
 
+    /** Tells the relay to replace an already shared gift with its upgraded copy. */
+    public static String upgradeGift(long ownerId, JSONObject gift) {
+        if (ownerId <= 0 || gift == null) {
+            return "bad user";
+        }
+        try {
+            final JSONObject root = new JSONObject();
+            root.put("v", 1);
+            root.put("action", "upgrade_gift");
+            root.put("owner", ownerId);
+            root.put("gift", gift);
+            return post(ACTION_TOPIC, root.toString());
+        } catch (Throwable e) {
+            return "json";
+        }
+    }
+
     public static boolean pingUpdated(String scope) {
         try {
             final JSONObject root = new JSONObject();
