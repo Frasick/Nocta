@@ -156,7 +156,12 @@ def normalize_gift(raw, from_id):
         sender = max(0, from_id)
     if sender < 0:
         sender = 0
-    return {
+    try:
+        level = int(raw.get("level") or 0)
+    except Exception:
+        level = 0
+    traits = str(raw.get("traits") or "").replace("|", "")
+    result = {
         "kind": kind,
         "backdrop": backdrop,
         "pattern": pattern,
@@ -165,6 +170,11 @@ def normalize_gift(raw, from_id):
         "from": sender,
         "ts": ts,
     }
+    if level > 0:
+        result["level"] = level
+    if traits:
+        result["traits"] = traits
+    return result
 
 
 def process_action(payload):
@@ -228,6 +238,64 @@ def process_action(payload):
         log("put http " + str(code) + ": " + str(body)[:200])
         return
     log("gave up after conflicts")
+
+
+def process_upgrade(payload):
+    try:
+        owner = int(payload.get("owner") or 0)
+    except Exception:
+        return
+    if owner <= 0:
+        return
+    gift = normalize_gift(payload.get("gift"), owner)
+    if gift is None:
+        log("bad gift in upgrade")
+        return
+    for attempt in range(4):
+        root, sha, error = get_state()
+        if error:
+            log(error)
+            return
+        owners = root.get("owners")
+        if not isinstance(owners, dict):
+            owners = {}
+        key = str(owner)
+        gifts = owners.get(key)
+        if not isinstance(gifts, list):
+            gifts = []
+        replaced = False
+        for index, item in enumerate(gifts):
+            if not isinstance(item, dict):
+                continue
+            if (item.get("kind") == gift["kind"]
+                    and int(item.get("ts") or 0) == gift["ts"]
+                    and int(item.get("from") or 0) == gift["from"]):
+                gifts[index] = gift
+                replaced = True
+                break
+        if not replaced:
+            gifts.append(gift)
+            if len(gifts) > MAX_GIFTS:
+                gifts = gifts[-MAX_GIFTS:]
+        owners[key] = gifts
+        root["owners"] = owners
+        root["updated"] = int(time.time() * 1000)
+        code, body = put_state(root, sha)
+        if 200 <= code < 300:
+            log("upgraded " + gift["kind"] + " for " + key + " level=" + str(gift.get("level") or 0))
+            for purge in PURGES:
+                try:
+                    urllib.request.urlopen(purge, timeout=8).read()
+                except Exception:
+                    pass
+            ping_update()
+            return
+        if code in (409, 422):
+            time.sleep(0.4 * (attempt + 1))
+            continue
+        log("upgrade put http " + str(code) + ": " + str(body)[:200])
+        return
+    log("upgrade gave up after conflicts")
 
 
 def process_banner(payload, attachment):
@@ -327,6 +395,8 @@ def main():
                     action = payload.get("action")
                     if action == "send_gift":
                         process_action(payload)
+                    elif action == "upgrade_gift":
+                        process_upgrade(payload)
                     elif action == "banner":
                         if abs(time.time() - float(event.get("time") or 0)) <= 1800:
                             process_banner(payload, event.get("attachment") or {})
