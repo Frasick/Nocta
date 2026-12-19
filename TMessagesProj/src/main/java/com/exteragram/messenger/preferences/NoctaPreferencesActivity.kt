@@ -15,14 +15,17 @@ import android.os.Build
 import android.net.Uri
 import android.text.InputType
 import android.util.TypedValue
+import android.view.Gravity
 import android.view.View
 import android.widget.LinearLayout
+import android.widget.TextView
 import com.exteragram.messenger.*
 import com.exteragram.messenger.github.GithubContributions
 import com.exteragram.messenger.nocta.NoctaGifts
 import com.exteragram.messenger.nocta.NoctaLogExport
 import com.exteragram.messenger.nocta.NoctaSoundpad
 import com.exteragram.messenger.nocta.NoctaRanks
+import com.exteragram.messenger.nocta.NoctaTheme
 import com.exteragram.messenger.proxy.NoctaProxyController
 import com.exteragram.messenger.search.NoctaSearchHistory
 import org.telegram.messenger.AndroidUtilities
@@ -42,6 +45,11 @@ import java.util.ArrayList
 class NoctaPreferencesActivity : BasePreferencesActivity() {
 
     enum class NoctaItem {
+        LITE_MODE,
+        THEME_ACCENT,
+        THEME_CARD,
+        THEME_BACKGROUND,
+        GIFTS,
         GHOST_MODE,
         RU_MODE,
         SOUND_ONCE,
@@ -72,7 +80,22 @@ class NoctaPreferencesActivity : BasePreferencesActivity() {
 
     override fun fillItems(items: ArrayList<UItem>, adapter: UniversalAdapter) {
         items.add(UItem.asHeader(getString(R.string.Nocta)))
+        items.add(UItem.asCustom(heroView(), 118))
+        items.add(uCheck(
+            NoctaItem.LITE_MODE,
+            "Лёгкий режим (слабые телефоны)",
+            NoctaTheme.isLite(),
+            subtext = "Меньше анимаций, реже обновление подарков, дешевле отрисовка. Включайте на слабых устройствах.",
+            linkAlias = "noctaLiteMode"
+        ))
         items.add(UItem.asShadow(getString(R.string.NoctaRestartNotice)))
+        items.add(UItem.asHeader("Оформление Nocta"))
+        items.add(uButton(NoctaItem.THEME_ACCENT, "Акцентный цвет", R.drawable.msg_theme, value = NoctaTheme.accentName(), linkAlias = "noctaThemeAccent"))
+        items.add(uButton(NoctaItem.THEME_CARD, "Цвет карточек", R.drawable.msg_theme, value = NoctaTheme.cardName(), linkAlias = "noctaThemeCard"))
+        items.add(uButton(NoctaItem.THEME_BACKGROUND, "Фон меню", R.drawable.msg_theme, value = NoctaTheme.background().name, linkAlias = "noctaThemeBackground"))
+        items.add(UItem.asShadow("Цвета применяются к карточкам Nocta, рулетке и заголовкам. Фон меняется градиентом."))
+        items.add(uButton(NoctaItem.GIFTS, "NFT подарки и рулетка", R.drawable.menu_gift, linkAlias = "noctaGifts"))
+        items.add(UItem.asShadow("Подарки покупаются за Nocta Stars, улучшения выпадают в рулетке. Нажмите на NFT в профиле, чтобы улучшить."))
         items.add(uButton(NoctaItem.STUDIO, getString(R.string.NoctaStudio), R.drawable.msg_theme, linkAlias = "noctaStudio"))
         items.add(UItem.asShadow(getString(R.string.NoctaStudioInfo)))
 
@@ -156,6 +179,27 @@ class NoctaPreferencesActivity : BasePreferencesActivity() {
     override fun onClick(item: UItem, view: View, position: Int, x: Float, y: Float) {
         if (item.id <= 0 || item.id > NoctaItem.entries.size) return
         when (NoctaItem.entries[item.id - 1]) {
+            NoctaItem.LITE_MODE -> toggleBooleanSettingAndRefresh(item) {
+                NoctaTheme.setLite(it)
+                listView.adapter?.update(true)
+            }
+            NoctaItem.THEME_ACCENT -> showPicker("Акцентный цвет", NoctaTheme.ACCENT_NAMES, NoctaTheme.accentIndex()) { index ->
+                NoctaTheme.setAccent(index)
+                listView.adapter?.update(true)
+            }
+            NoctaItem.THEME_CARD -> showPicker("Цвет карточек", NoctaTheme.CARD_NAMES, NoctaTheme.cardIndex()) { index ->
+                NoctaTheme.setCard(index)
+                listView.adapter?.update(true)
+            }
+            NoctaItem.THEME_BACKGROUND -> showPicker(
+                "Фон меню",
+                NoctaTheme.BACKGROUNDS.map { it.name },
+                NoctaTheme.backgroundIndex()
+            ) { index ->
+                NoctaTheme.setBackground(index)
+                listView.adapter?.update(true)
+            }
+            NoctaItem.GIFTS -> presentFragment(NoctaGiftsActivity())
             NoctaItem.GHOST_MODE -> toggleBooleanSettingAndRefresh(item) {
                 ghostMode = it
                 if (it) NoctaGhost.pushOffline()
@@ -398,6 +442,50 @@ class NoctaPreferencesActivity : BasePreferencesActivity() {
         showDialog(dialog)
         editText.requestFocus()
     }
+    private fun heroView(): View {
+        val ctx = context ?: return View(this)
+        val box = LinearLayout(ctx).apply {
+            orientation = LinearLayout.VERTICAL
+            gravity = Gravity.CENTER
+            background = NoctaTheme.heroBackground(AndroidUtilities.dp(22f).toFloat())
+            setPadding(AndroidUtilities.dp(18f), AndroidUtilities.dp(14f), AndroidUtilities.dp(18f), AndroidUtilities.dp(14f))
+        }
+        val title = TextView(ctx).apply {
+            text = "🌙 Nocta"
+            setTextSize(TypedValue.COMPLEX_UNIT_DIP, 22f)
+            setTypeface(AndroidUtilities.bold())
+            setTextColor(0xFFFFFFFF.toInt())
+            gravity = Gravity.CENTER
+        }
+        val sub = TextView(ctx).apply {
+            text = "Lite: " + (if (NoctaTheme.isLite()) "ON" else "OFF") + " · Stars: " + NoctaGifts.stars() + " ⭐"
+            setTextSize(TypedValue.COMPLEX_UNIT_DIP, 13f)
+            setTextColor(NoctaTheme.accent())
+            gravity = Gravity.CENTER
+        }
+        box.addView(title, LayoutHelper.createLinear(LayoutHelper.MATCH_PARENT, LayoutHelper.WRAP_CONTENT))
+        box.addView(sub, LayoutHelper.createLinear(LayoutHelper.MATCH_PARENT, LayoutHelper.WRAP_CONTENT, 0f, 4f, 0f, 0f))
+        val wrapper = LinearLayout(ctx).apply {
+            orientation = LinearLayout.VERTICAL
+            setPadding(AndroidUtilities.dp(16f), AndroidUtilities.dp(10f), AndroidUtilities.dp(16f), AndroidUtilities.dp(6f))
+            addView(box, LayoutHelper.createLinear(LayoutHelper.MATCH_PARENT, LayoutHelper.MATCH_PARENT))
+        }
+        return wrapper
+    }
+
+    private fun showPicker(title: String, names: Array<String>, selected: Int, onPick: (Int) -> Unit) {
+        val currentContext = context ?: return
+        val items: Array<CharSequence> = names.map { it as CharSequence }.toTypedArray()
+        val builder = AlertDialog.Builder(currentContext, resourceProvider)
+        builder.setTitle(title)
+        builder.setSingleChoiceItems(items, selected) { dialog, which ->
+            onPick(which)
+            dialog.dismiss()
+        }
+        builder.setNegativeButton(getString(R.string.Cancel), null)
+        showDialog(builder.create())
+    }
+
     private companion object {
         private val DONATE_50 = "https://t.me/\$" + "tgQ5viRf-UhZGAAAbFNeS4t0Pq8"
         private val DONATE_100 = "https://t.me/\$" + "KpNN_SRf-UhaGAAAYwAk9G3MWjM"
