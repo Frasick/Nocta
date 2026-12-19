@@ -1387,6 +1387,8 @@ public final class NoctaGifts {
     }
 
     public static void refreshRemote(boolean force) {
+        NoctaTheme.log("refreshRemote force=" + force + " lite=" + NoctaTheme.isLite()
+                + " stars=" + stars() + " owned=" + ownedRecords().size());
         final long now = System.currentTimeMillis();
         if (!force && now - ExteraConfig.getNoctaGiftsRemoteAt() < NoctaTheme.giftsRefreshMs()) {
             return;
