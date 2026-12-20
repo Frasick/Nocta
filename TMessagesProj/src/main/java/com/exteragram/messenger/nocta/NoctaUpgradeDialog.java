@@ -18,7 +18,6 @@ import android.graphics.drawable.GradientDrawable;
 import android.util.TypedValue;
 import android.view.Gravity;
 import android.view.animation.DecelerateInterpolator;
-import android.widget.Button;
 import android.widget.LinearLayout;
 import android.widget.TextView;
 
@@ -73,7 +72,7 @@ public final class NoctaUpgradeDialog {
         final TextView reelView;
         final TextView resultView;
         AlertDialog dialog;
-        Button spinButton;
+        TextView spinButton;
         boolean spinning;
 
         Session(Context context, int account, NoctaGifts.GiftRecord record, boolean canUpgrade, Runnable onChanged) {
@@ -128,7 +127,7 @@ public final class NoctaUpgradeDialog {
             builder.setNegativeButton("Закрыть", null);
             dialog = builder.create();
             dialog.setOnShowListener(d -> {
-                spinButton = dialog.getButton(DialogInterface.BUTTON_POSITIVE);
+                spinButton = (TextView) dialog.getButton(DialogInterface.BUTTON_POSITIVE);
                 if (canUpgrade) {
                     spinButton.setOnClickListener(v -> spin());
                 } else {
