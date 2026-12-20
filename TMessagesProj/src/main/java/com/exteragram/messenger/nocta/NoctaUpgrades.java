@@ -288,7 +288,7 @@ public final class NoctaUpgrades {
         if (TYPE_BACKDROP.equals(type)) {
             final NoctaGiftAssets.Backdrop backdrop = NoctaGiftAssets.findBackdrop(key);
             if (backdrop != null) {
-                return new Drop(type, backdrop.key, backdrop.name, 1f);
+                return new Drop(type, backdrop.key, backdrop.name, rarity, 1f);
             }
             final NoctaGifts.Backdrop legacy = NoctaGifts.backdropByKey(key);
             return new Drop(type, legacy.key, legacy.name, rarity, 1f);

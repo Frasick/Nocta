@@ -304,7 +304,7 @@ public final class NoctaGiftAssets {
                             key,
                             slugOf(key),
                             row.optString(1, ""),
-                            permille(row.optNumber(2, 10)),
+                            permille(row.optInt(2, 10)),
                             row.optString(4, ""),
                             row.optString(3, "")
                     );
@@ -345,7 +345,7 @@ public final class NoctaGiftAssets {
                             key,
                             slugOf(key),
                             row.optString(1, ""),
-                            permille(row.optNumber(2, 2)),
+                            permille(row.optInt(2, 2)),
                             row.optString(4, ""),
                             row.optString(3, "")
                     );
@@ -385,7 +385,7 @@ public final class NoctaGiftAssets {
                     if (backdrop == null) {
                         continue;
                     }
-                    final BackdropEntry entry = new BackdropEntry(backdrop, pair.length() > 1 ? permille(pair.optNumber(1, 10)) : 10);
+                    final BackdropEntry entry = new BackdropEntry(backdrop, pair.length() > 1 ? permille(pair.optInt(1, 10)) : 10);
                     gift.backdrops.add(entry);
                     gift.backdropByKey.put(slug, entry);
                 }

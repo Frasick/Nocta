@@ -413,7 +413,11 @@ public final class NoctaNftSheet {
         private final String text;
 
         AvatarCircle(int color) {
-            paint.setColor(Color.blendARGB(color, 0xFF000000, 0.25f));
+            paint.setColor(Color.rgb(
+                    (int) (Color.red(color) * 0.75f),
+                    (int) (Color.green(color) * 0.75f),
+                    (int) (Color.blue(color) * 0.75f)
+            ));
             textPaint.setColor(0xFFFFFFFF);
             textPaint.setTypeface(AndroidUtilities.bold());
             textPaint.setTextAlign(Paint.Align.CENTER);

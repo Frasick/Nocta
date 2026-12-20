@@ -584,15 +584,15 @@ public final class NoctaGifts {
         final NoctaGiftAssets.Model model = NoctaGiftAssets.resolveModel(record.kind, record.model);
         builder.append("\nBackdrop: ").append(backdropName(record.backdrop));
         if (backdrop != null) {
-            builder.append(" · ").append(NoctaGiftAssets.percent(backdrop.rarity));
+            builder.append(" · ").append(NoctaGiftAssets.percent(backdrop.rarity()));
         }
         builder.append("\nPattern: ").append(patternName(record.pattern));
         if (pattern != null) {
-            builder.append(" · ").append(NoctaGiftAssets.percent(pattern.rarity));
+            builder.append(" · ").append(NoctaGiftAssets.percent(pattern.rarity()));
         }
         builder.append("\nModel: ").append(modelName(record.model));
         if (model != null) {
-            builder.append(" · ").append(NoctaGiftAssets.percent(model.rarity));
+            builder.append(" · ").append(NoctaGiftAssets.percent(model.rarity()));
         }
         builder.append("\nAttribute: ").append(attrName(record.attr));
         builder.append("\nCollectible: #").append(record.collectibleNumber);
