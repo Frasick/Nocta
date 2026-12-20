@@ -701,6 +701,15 @@ public class StarGiftSheet extends BottomSheetWithRecyclerListView implements No
         actionView.prepareBlur(parentDecorView);
     }
 
+    /** Adds the Nocta “Upgrade” action to the standard gift sheet. */
+    public StarGiftSheet setNoctaUpgradeListener(Runnable listener) {
+        noctaUpgradeListener = listener;
+        if (noctaUpgradeButton != null) {
+            noctaUpgradeButton.setVisibility(listener == null ? View.GONE : View.VISIBLE);
+        }
+        return this;
+    }
+
     @Override
     public void onThemeColorsChanged() {
         super.onThemeColorsChanged();
@@ -1769,16 +1778,8 @@ public class StarGiftSheet extends BottomSheetWithRecyclerListView implements No
         }
 
         private float dimAlpha = 0;
-        /** Adds the Nocta “Upgrade” action to the standard gift sheet. */
-    public StarGiftSheet setNoctaUpgradeListener(Runnable listener) {
-        noctaUpgradeListener = listener;
-        if (noctaUpgradeButton != null) {
-            noctaUpgradeButton.setVisibility(listener == null ? View.GONE : View.VISIBLE);
-        }
-        return this;
-    }
 
-    public void setDimAlpha(float dimAlpha) {
+        public void setDimAlpha(float dimAlpha) {
             if ((int) (0xFF * dimAlpha) != (int) (0xFF * this.dimAlpha)) {
                 this.dimAlpha = dimAlpha;
                 invalidate();

@@ -1908,14 +1908,14 @@ public class GiftSheet extends BottomSheetWithRecyclerListView implements Notifi
         private TL_stars.SavedStarGift lastUserGift;
 
         private boolean setNoctaSyntheticGift(TL_stars.SavedStarGift userGift, boolean noprice, boolean inCollection) {
-            final boolean noctaNft = record != null && record.isUpgraded && record.level > 0;
-            noctaSquare = noctaNft;
             if (noctaCatalogCancel != null) {
                 noctaCatalogCancel.run();
                 noctaCatalogCancel = null;
             }
             final NoctaGifts.GiftType type = NoctaGifts.syntheticKind(userGift);
             final NoctaGifts.GiftRecord record = NoctaGifts.syntheticRecord(userGift);
+            final boolean noctaNft = record != null && record.isUpgraded && record.level > 0;
+            noctaSquare = noctaNft;
             final NoctaGifts.Backdrop noctaBackdrop = NoctaGifts.backdropByKey(record == null ? null : record.backdrop);
             final NoctaGifts.Pattern noctaPattern = NoctaGifts.patternByKey(record == null ? null : record.pattern);
             final TLRPC.Document noctaDocument = type == null ? null : NoctaGifts.catalogDocument(type);
