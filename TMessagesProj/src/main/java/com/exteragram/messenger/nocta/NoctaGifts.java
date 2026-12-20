@@ -377,15 +377,52 @@ public final class NoctaGifts {
     private NoctaGifts() {
     }
 
-    public static GiftType[] catalog() {
-        return CATALOG;
-    }
+    private static volatile GiftType[] allCatalog;
 
+    public static GiftType[] catalog() {
+        GiftType[] cached = allCatalog;
+        if (cached != null) {
+            return cached;
+        }
+        synchronized (NoctaGifts.class) {
+            if (allCatalog != null) {
+                return allCatalog;
+            }
+            final ArrayList<GiftType> full = new ArrayList<>();
+            Collections.addAll(full, CATALOG);
+            final HashSet<String> known = new HashSet<>();
+            for (int a = 0; a < CATALOG.length; a++) {
+                known.add(CATALOG[a].kind);
+            }
+            for (NoctaGiftAssets.Gift asset : NoctaGiftAssets.allGifts()) {
+                if (asset == null || asset.id == null || asset.id.isEmpty() || known.contains(asset.kind)) {
+                    continue;
+                }
+                long id = 0L;
+                try {
+                    id = Long.parseLong(asset.id);
+                } catch (Throwable ignore) {
+                    continue;
+                }
+                if (id == 0L) {
+                    continue;
+                }
+                final String name = asset.name.isEmpty() ? asset.kind : asset.name;
+                final int price = Math.max(250, Math.min(10000, 250 + Math.abs(asset.kind.hashCode()) % 40 * 250));
+                full.add(new GiftType(asset.kind, "🎁", name, price, id));
+                known.add(asset.kind);
+            }
+            cached = full.toArray(new GiftType[0]);
+            allCatalog = cached;
+            return cached;
+        }
+    }
     /** Plain catalog records used by the real-looking gift picker. */
     public static List<GiftRecord> sendCatalog() {
         final ArrayList<GiftRecord> list = new ArrayList<>();
-        for (int a = 0; a < CATALOG.length; a++) {
-            final GiftType type = CATALOG[a];
+        final GiftType[] all = catalog();
+        for (int a = 0; a < all.length; a++) {
+            final GiftType type = all[a];
             final String backdrop = NoctaGiftAssets.defaultBackdropKey(type.kind);
             final String pattern = NoctaGiftAssets.defaultPatternKey(type.kind);
             final String model = NoctaGiftAssets.defaultModelKey(type.kind);
@@ -406,9 +443,10 @@ public final class NoctaGifts {
         if (kind == null) {
             return null;
         }
-        for (int a = 0; a < CATALOG.length; a++) {
-            if (CATALOG[a].kind.equals(kind)) {
-                return CATALOG[a];
+        final GiftType[] all = catalog();
+        for (int a = 0; a < all.length; a++) {
+            if (all[a].kind.equals(kind)) {
+                return all[a];
             }
         }
         return null;
@@ -1122,6 +1160,9 @@ public final class NoctaGifts {
         String traits = "";
         boolean upgraded = false;
         long number = 0L;
+        String fromName = "";
+        String fromUsername = "";
+        long ts = 0L;
         final String[] parts = gift.slug.split("\\|", -1);
         if (parts.length > 0) kind = parts[0];
         if (parts.length > 1) backdrop = parts[1];
@@ -1142,6 +1183,14 @@ public final class NoctaGifts {
             }
         }
         if (parts.length > 8) upgraded = "1".equals(parts[8]);
+        if (parts.length > 9) fromName = parts[9];
+        if (parts.length > 10) fromUsername = parts[10];
+        if (parts.length > 11) {
+            try {
+                ts = Math.max(0L, Long.parseLong(parts[11]));
+            } catch (Throwable ignore) {
+            }
+        }
         final GiftType type = byKind(kind);
         if (type == null) {
             return null;
@@ -1153,9 +1202,9 @@ public final class NoctaGifts {
                 resolveModelKey(type.kind, model),
                 attrByKey(attr).key,
                 Math.max(0L, from),
-                System.currentTimeMillis(),
-                "",
-                "",
+                ts > 0 ? ts : System.currentTimeMillis(),
+                fromName,
+                fromUsername,
                 level,
                 traits,
                 upgraded,
@@ -1193,6 +1242,9 @@ public final class NoctaGifts {
         String traits = "";
         boolean upgraded = false;
         long number = 0L;
+        String fromName = "";
+        String fromUsername = "";
+        long ts = 0L;
         if (saved.gift.slug != null) {
             final String[] parts = saved.gift.slug.split("\\|", -1);
             if (parts.length > 1) backdrop = parts[1];
@@ -1213,6 +1265,14 @@ public final class NoctaGifts {
                 }
             }
             if (parts.length > 8) upgraded = "1".equals(parts[8]);
+        if (parts.length > 9) fromName = parts[9];
+        if (parts.length > 10) fromUsername = parts[10];
+        if (parts.length > 11) {
+            try {
+                ts = Math.max(0L, Long.parseLong(parts[11]));
+            } catch (Throwable ignore) {
+            }
+        }
         }
         return new GiftRecord(
                 type.kind,
@@ -1221,9 +1281,9 @@ public final class NoctaGifts {
                 resolveModelKey(type.kind, model),
                 attrByKey(attr).key,
                 Math.max(0L, saved.date),
-                0,
-                "",
-                "",
+                ts,
+                fromName,
+                fromUsername,
                 level,
                 traits,
                 upgraded,
@@ -1394,7 +1454,10 @@ public final class NoctaGifts {
                 + "|" + record.level
                 + "|" + (record.traits == null ? "" : record.traits)
                 + "|" + record.collectibleNumber
-                + "|" + (record.isUpgraded ? "1" : "0");
+                + "|" + (record.isUpgraded ? "1" : "0")
+                + "|" + (record.fromName == null ? "" : record.fromName.replace('|', ' '))
+                + "|" + (record.fromUsername == null ? "" : record.fromUsername.replace('|', ' '))
+                + "|" + record.ts;
         gift.num = record.collectibleNumber > 0 && record.collectibleNumber < Integer.MAX_VALUE
                 ? (int) record.collectibleNumber : index + 1;
         gift.stars = type.price;

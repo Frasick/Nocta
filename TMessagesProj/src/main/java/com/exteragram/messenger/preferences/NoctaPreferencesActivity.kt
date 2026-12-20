@@ -86,6 +86,7 @@ class NoctaPreferencesActivity : BasePreferencesActivity() {
             "Лёгкий режим (слабые телефоны)",
             NoctaTheme.isLite(),
             subtext = "Меньше анимаций, реже обновление подарков, дешевле отрисовка. Включайте на слабых устройствах.",
+            icon = R.drawable.msg_theme,
             linkAlias = "noctaLiteMode"
         ))
         items.add(UItem.asShadow(getString(R.string.NoctaRestartNotice)))
@@ -99,10 +100,10 @@ class NoctaPreferencesActivity : BasePreferencesActivity() {
         items.add(uButton(NoctaItem.STUDIO, getString(R.string.NoctaStudio), R.drawable.msg_theme, linkAlias = "noctaStudio"))
         items.add(UItem.asShadow(getString(R.string.NoctaStudioInfo)))
 
-        items.add(uCheck(NoctaItem.GHOST_MODE, getString(R.string.GhostMode), ghostMode, linkAlias = "ghostMode"))
+        items.add(uCheck(NoctaItem.GHOST_MODE, getString(R.string.GhostMode), ghostMode, icon = R.drawable.msg_contacts, linkAlias = "ghostMode"))
         items.add(UItem.asShadow(getString(R.string.GhostModeInfo)))
 
-        items.add(uCheck(NoctaItem.RU_MODE, getString(R.string.RuMode), ruMode, linkAlias = "ruMode"))
+        items.add(uCheck(NoctaItem.RU_MODE, getString(R.string.RuMode), ruMode, icon = R.drawable.msg_fave, linkAlias = "ruMode"))
         items.add(UItem.asShadow(getString(R.string.RuModeInfo)))
 
         items.add(uCheck(NoctaItem.SOUND_ONCE, getString(R.string.NoctaSoundOnce), alertsOnce, linkAlias = "noctaSoundOnce"))
@@ -159,7 +160,7 @@ class NoctaPreferencesActivity : BasePreferencesActivity() {
         items.add(UItem.asShadow(getString(R.string.NoctaSoundpadInfo)))
 
         items.add(UItem.asHeader(getString(R.string.NoctaDeveloper)))
-        items.add(uCheck(NoctaItem.LOGS, getString(R.string.NoctaLogs), getLogging(), linkAlias = "noctaLogs"))
+        items.add(uCheck(NoctaItem.LOGS, getString(R.string.NoctaLogs), getLogging(), icon = R.drawable.msg_bot, linkAlias = "noctaLogs"))
         items.add(uButton(NoctaItem.LOGS_EXPORT, getString(R.string.NoctaLogsExport), linkAlias = "noctaLogsExport"))
         items.add(UItem.asShadow(getString(R.string.NoctaLogsInfo)))
 

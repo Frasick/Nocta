@@ -353,7 +353,7 @@ class MainPreferencesActivity : BasePreferencesActivity(), NotificationCenter.No
         val source = findChat(COMMUNITY_SOURCE_USERNAME) ?: return
         if (chatFull.id == source.id || chatFull.id == source.linked_community_id) {
             findCommunity()?.let { if (chatFull.id == source.id) loadCommunityInfo(it) }
-            listView.adapter?.update(true)
+            if (::listView.isInitialized) listView.adapter?.update(true)
         }
     }
 
@@ -383,7 +383,7 @@ class MainPreferencesActivity : BasePreferencesActivity(), NotificationCenter.No
         communityRequested = true
         if (findChannel() == null) {
             messagesController.userNameResolver.resolve(CHANNEL_USERNAME) { _ ->
-                if (findChannel() != null) listView.adapter?.update(true)
+                if (findChannel() != null) if (::listView.isInitialized) listView.adapter?.update(true)
             }
         }
         val source = findChat(COMMUNITY_SOURCE_USERNAME)
@@ -394,7 +394,7 @@ class MainPreferencesActivity : BasePreferencesActivity(), NotificationCenter.No
         messagesController.userNameResolver.resolve(COMMUNITY_SOURCE_USERNAME) { _ ->
             val resolved = findChat(COMMUNITY_SOURCE_USERNAME) ?: return@resolve
             requestCommunity(resolved)
-            listView.adapter?.update(true)
+            if (::listView.isInitialized) listView.adapter?.update(true)
         }
     }
 

@@ -11,7 +11,6 @@ package com.exteragram.messenger.nocta;
 
 import android.content.Context;
 import android.graphics.Bitmap;
-import android.graphics.BitmapShader;
 import android.graphics.Canvas;
 import android.graphics.LinearGradient;
 import android.graphics.Matrix;
@@ -36,9 +35,10 @@ import org.telegram.ui.Components.RLottieDrawable;
 import java.io.File;
 
 /**
- * A real Telegram Star Gift card: radial gradient from the official
- * center/edge colors, the official pattern bitmap tinted with pattern_color,
- * the real .tgs model played by Telegram's RLottie and the collectible #N.
+ * The real Telegram Star Gift card: exact radial gradient from the official
+ * center/edge HEX colors, a fine scatter of the official pattern icons tinted
+ * with pattern_color around the model, the real .tgs model played through
+ * RLottie and the collectible number in the corner.
  */
 public class NoctaGiftCardView extends View implements Drawable.Callback {
 
@@ -53,7 +53,6 @@ public class NoctaGiftCardView extends View implements Drawable.Callback {
     private final TextPaint titlePaint = new TextPaint(Paint.ANTI_ALIAS_FLAG);
     private final TextPaint subtitlePaint = new TextPaint(Paint.ANTI_ALIAS_FLAG);
     private final TextPaint badgeTextPaint = new TextPaint(Paint.ANTI_ALIAS_FLAG);
-    private final TextPaint emojiPaint = new TextPaint(Paint.ANTI_ALIAS_FLAG);
 
     private NoctaGifts.GiftRecord record;
     private NoctaGiftAssets.Model model;
@@ -61,47 +60,34 @@ public class NoctaGiftCardView extends View implements Drawable.Callback {
     private NoctaGiftAssets.BackdropEntry backdropEntry;
 
     private Bitmap background;
+    private Bitmap patternBitmap;
+    private Bitmap[] scatterIcons;
+    private float[] scatterX;
+    private float[] scatterY;
     private RLottieDrawable lottie;
-    private String lottieKey;
+    private String loadedModelKey;
+    private String loadedPatternKey;
     private boolean compact;
     private boolean animated = true;
     private boolean attached;
+    private int generation;
 
     public NoctaGiftCardView(Context context) {
         super(context);
         setWillNotDraw(false);
         titlePaint.setColor(0xFFFFFFFF);
         titlePaint.setTypeface(AndroidUtilities.bold());
-        subtitlePaint.setColor(0xCCFFFFFF);
+        subtitlePaint.setColor(0xDFFFFFFF);
         badgeTextPaint.setColor(0xFFFFFFFF);
         badgeTextPaint.setTypeface(AndroidUtilities.bold());
-        emojiPaint.setTextAlign(Paint.Align.CENTER);
         setClickable(false);
         setFocusable(false);
-    }
-
-    public NoctaGiftViewState getState() {
-        return new NoctaGiftViewState(record, model, pattern, backdropEntry);
-    }
-
-    public static final class NoctaGiftViewState {
-        public final NoctaGifts.GiftRecord record;
-        public final NoctaGiftAssets.Model model;
-        public final NoctaGiftAssets.Pattern pattern;
-        public final NoctaGiftAssets.BackdropEntry backdrop;
-
-        NoctaGiftViewState(NoctaGifts.GiftRecord record, NoctaGiftAssets.Model model,
-                           NoctaGiftAssets.Pattern pattern, NoctaGiftAssets.BackdropEntry backdrop) {
-            this.record = record;
-            this.model = model;
-            this.pattern = pattern;
-            this.backdrop = backdrop;
-        }
     }
 
     public void setCompact(boolean compact) {
         if (this.compact != compact) {
             this.compact = compact;
+            rebuildBackground();
             invalidate();
         }
     }
@@ -117,48 +103,92 @@ public class NoctaGiftCardView extends View implements Drawable.Callback {
 
     public void setRecord(NoctaGifts.GiftRecord record) {
         this.record = record;
-        String newModelKey = null;
+        generation++;
         if (record != null) {
             backdropEntry = NoctaGiftAssets.resolveBackdrop(record.kind, record.backdrop);
             pattern = NoctaGiftAssets.resolvePattern(record.kind, record.pattern);
             model = NoctaGiftAssets.resolveModel(record.kind, record.model);
-            if (model != null && !TextUtils.isEmpty(model.file)) {
-                newModelKey = model.file;
-            }
         } else {
             backdropEntry = null;
             pattern = null;
             model = null;
         }
-        if (newModelKey == null) {
-            releaseLottie();
-        } else if (!newModelKey.equals(lottieKey)) {
-            releaseLottie();
-            loadLottie(newModelKey);
-        }
         rebuildBackground();
+        loadModelAsync(model);
+        loadPatternAsync(pattern);
         invalidate();
     }
 
-    private void loadLottie(String filePath) {
-        try {
-            final File file = NoctaGiftAssets.modelFile(filePath);
+    private void loadModelAsync(final NoctaGiftAssets.Model target) {
+        final int token = generation;
+        final String identity = target == null ? null : (target.file.isEmpty() ? target.bundled : target.file);
+        if (identity == null || identity.isEmpty()) {
+            releaseLottie();
+            return;
+        }
+        if (identity.equals(loadedModelKey) && lottie != null) {
+            return;
+        }
+        final Thread thread = new Thread(() -> {
+            final File file = NoctaGiftAssets.modelFile(target);
             if (file == null || file.length() <= 0) {
                 return;
             }
-            final RLottieDrawable drawable = new RLottieDrawable(file, null, 256, 256, null, false, null, 0, false);
-            drawable.setAutoRepeat(1);
-            drawable.setCallback(this);
-            lottie = drawable;
-            lottieKey = filePath;
-            if (animated && attached) {
-                startLottie();
-            }
-        } catch (Throwable e) {
-            FileLog.e(e);
-            lottie = null;
-            lottieKey = null;
+            post(() -> {
+                if (token != generation || !attachedView()) {
+                    return;
+                }
+                try {
+                    releaseLottie();
+                    final RLottieDrawable drawable = new RLottieDrawable(file, null, 256, 256, null, false, null, 0, false);
+                    drawable.setAutoRepeat(1);
+                    drawable.setCallback(this);
+                    lottie = drawable;
+                    loadedModelKey = identity;
+                    if (animated && attached) {
+                        startLottie();
+                    }
+                    invalidate();
+                } catch (Throwable e) {
+                    FileLog.e(e);
+                }
+            });
+        }, "NoctaCardModel");
+        thread.setDaemon(true);
+        thread.start();
+    }
+
+    private void loadPatternAsync(final NoctaGiftAssets.Pattern target) {
+        final int token = generation;
+        final String identity = target == null ? null : (target.file.isEmpty() ? target.bundled : target.file);
+        if (identity == null || identity.isEmpty()) {
+            patternBitmap = null;
+            return;
         }
+        if (identity.equals(loadedPatternKey) && patternBitmap != null) {
+            return;
+        }
+        final Thread thread = new Thread(() -> {
+            final Bitmap bitmap = NoctaGiftAssets.patternBitmap(target);
+            if (bitmap == null) {
+                return;
+            }
+            post(() -> {
+                if (token != generation || !attachedView()) {
+                    return;
+                }
+                patternBitmap = bitmap;
+                loadedPatternKey = identity;
+                prepareScatter();
+                invalidate();
+            });
+        }, "NoctaCardPattern");
+        thread.setDaemon(true);
+        thread.start();
+    }
+
+    private boolean attachedView() {
+        return getWindowVisibility() != GONE;
     }
 
     private void releaseLottie() {
@@ -171,15 +201,21 @@ public class NoctaGiftCardView extends View implements Drawable.Callback {
             }
             lottie = null;
         }
-        lottieKey = null;
+        loadedModelKey = null;
     }
 
     public void release() {
+        generation++;
         releaseLottie();
-        if (background != null) {
+        if (background != null && !background.isRecycled()) {
             background.recycle();
-            background = null;
         }
+        background = null;
+        patternBitmap = null;
+        scatterIcons = null;
+        scatterX = null;
+        scatterY = null;
+        loadedPatternKey = null;
     }
 
     private void startLottie() {
@@ -228,17 +264,15 @@ public class NoctaGiftCardView extends View implements Drawable.Callback {
         if (w <= 0 || h <= 0) {
             return;
         }
-        if (background != null) {
+        if (background != null && !background.isRecycled()) {
             background.recycle();
-            background = null;
         }
+        background = null;
         int centerColor = 0xFF1B2A4A;
         int edgeColor = 0xFF070B18;
-        int patternColor = 0xFFFFFFFF;
         if (backdropEntry != null && backdropEntry.backdrop != null) {
             centerColor = backdropEntry.backdrop.center;
             edgeColor = backdropEntry.backdrop.edge;
-            patternColor = backdropEntry.backdrop.patternColor;
         }
         try {
             final Bitmap bitmap = Bitmap.createBitmap(w, h, Bitmap.Config.ARGB_8888);
@@ -257,37 +291,84 @@ public class NoctaGiftCardView extends View implements Drawable.Callback {
                     Shader.TileMode.CLAMP
             );
             fillPaint.setShader(gradient);
+            fillPaint.setColorFilter(null);
             canvas.drawRect(0f, 0f, w, h, fillPaint);
-
-            if (pattern != null && !TextUtils.isEmpty(pattern.file)) {
-                final Bitmap patternBitmap = NoctaGiftAssets.patternBitmap(pattern.file);
-                if (patternBitmap != null && !patternBitmap.isRecycled()) {
-                    final Matrix matrix = new Matrix();
-                    final float scale = (w * 0.96f) / patternBitmap.getWidth();
-                    matrix.setScale(scale, scale);
-                    matrix.postTranslate(w * 0.02f, h * 0.02f);
-                    final BitmapShader shader = new BitmapShader(patternBitmap, Shader.TileMode.REPEAT, Shader.TileMode.REPEAT);
-                    shader.setLocalMatrix(matrix);
-                    patternPaint.setShader(shader);
-                    patternPaint.setColorFilter(new PorterDuffColorFilter(patternColor, PorterDuff.Mode.SRC_IN));
-                    patternPaint.setAlpha(128);
-                    canvas.drawRect(0f, 0f, w, h, patternPaint);
-                }
-            }
+            fillPaint.setShader(null);
 
             final LinearGradient shade = new LinearGradient(
-                    0f, h * 0.52f, 0f, h,
-                    new int[]{0x00000000, 0x99000000},
+                    0f, h * 0.5f, 0f, h,
+                    new int[]{0x00000000, 0xB3000000},
                     new float[]{0f, 1f},
                     Shader.TileMode.CLAMP
             );
             shadePaint.setShader(shade);
-            canvas.drawRect(0f, h * 0.52f, w, h, shadePaint);
+            canvas.drawRect(0f, h * 0.5f, w, h, shadePaint);
+            shadePaint.setShader(null);
             canvas.restore();
             background = bitmap;
+            prepareScatter();
         } catch (Throwable e) {
             FileLog.e(e);
         }
+    }
+
+    private void prepareScatter() {
+        if (scatterIcons != null) {
+            for (Bitmap icon : scatterIcons) {
+                if (icon != null && !icon.isRecycled() && icon != patternBitmap) {
+                    icon.recycle();
+                }
+            }
+        }
+        scatterIcons = null;
+        scatterX = null;
+        scatterY = null;
+        final int w = getWidth();
+        final int h = getHeight();
+        if (w <= 0 || h <= 0 || patternBitmap == null || patternBitmap.isRecycled()) {
+            return;
+        }
+        final float min = Math.min(w, h);
+        final int count = compact ? 8 : 11;
+        final float ring = min * (compact ? 0.36f : 0.35f);
+        final int iconSize = Math.max(AndroidUtilities.dp(compact ? 15 : 20), (int) (min * (compact ? 0.14f : 0.15f)));
+        final float cx = w * 0.5f;
+        final float cy = h * (compact ? 0.42f : 0.40f);
+        final Matrix matrix = new Matrix();
+        final Bitmap[] icons = new Bitmap[count];
+        final float[] xs = new float[count];
+        final float[] ys = new float[count];
+        for (int a = 0; a < count; a++) {
+            final double angle = (Math.PI * 2.0 * a) / count - Math.PI * 0.5 + (a % 2 == 0 ? 0.09 : -0.08);
+            final float jitter = min * ((a % 3 == 0) ? 0.015f : -0.01f);
+            xs[a] = cx + (float) (Math.cos(angle) * (ring + jitter)) - iconSize * 0.5f;
+            ys[a] = cy + (float) (Math.sin(angle) * (ring + jitter)) - iconSize * 0.5f;
+            matrix.reset();
+            matrix.setScale((float) iconSize / patternBitmap.getWidth(), (float) iconSize / patternBitmap.getHeight());
+            icons[a] = Bitmap.createBitmap(patternBitmap, 0, 0, patternBitmap.getWidth(), patternBitmap.getHeight(), matrix, false);
+        }
+        scatterIcons = icons;
+        scatterX = xs;
+        scatterY = ys;
+    }
+
+    private void drawPatternScatter(Canvas canvas, int w, int h) {
+        if (scatterIcons == null || scatterX == null || scatterY == null) {
+            return;
+        }
+        int patternColor = 0xFFFFFFFF;
+        if (backdropEntry != null && backdropEntry.backdrop != null) {
+            patternColor = backdropEntry.backdrop.patternColor;
+        }
+        patternPaint.setColorFilter(new PorterDuffColorFilter(patternColor, PorterDuff.Mode.SRC_IN));
+        patternPaint.setAlpha(compact ? 190 : 205);
+        for (int a = 0; a < scatterIcons.length; a++) {
+            if (scatterIcons[a] != null && !scatterIcons[a].isRecycled()) {
+                canvas.drawBitmap(scatterIcons[a], scatterX[a], scatterY[a], patternPaint);
+            }
+        }
+        patternPaint.setColorFilter(null);
+        patternPaint.setAlpha(255);
     }
 
     private String getDisplayName() {
@@ -313,12 +394,14 @@ public class NoctaGiftCardView extends View implements Drawable.Callback {
             canvas.drawBitmap(background, 0f, 0f, bitmapPaint);
         }
 
+        drawPatternScatter(canvas, w, h);
+
         boolean drewModel = false;
         if (lottie != null) {
             try {
-                final float size = Math.min(w, h) * (compact ? 0.6f : 0.64f);
+                final float size = Math.min(w, h) * (compact ? 0.58f : 0.6f);
                 final int left = (int) ((w - size) * 0.5f);
-                final int top = (int) (h * 0.11f);
+                final int top = (int) (h * (compact ? 0.16f : 0.14f));
                 lottie.setBounds(left, top, left + (int) size, top + (int) size);
                 lottie.draw(canvas);
                 drewModel = true;
@@ -328,10 +411,11 @@ public class NoctaGiftCardView extends View implements Drawable.Callback {
         if (!drewModel) {
             final NoctaGifts.GiftType type = record == null ? null : NoctaGifts.byKind(record.kind);
             final String emoji = type == null ? "🎁" : type.emoji;
-            emojiPaint.setTextSize(Math.min(w, h) * (compact ? 0.42f : 0.46f));
-            final Paint.FontMetrics fm = emojiPaint.getFontMetrics();
-            final float baseline = h * 0.48f - (fm.ascent + fm.descent) * 0.5f;
-            canvas.drawText(emoji, w * 0.5f, baseline, emojiPaint);
+            final TextPaint paint = new TextPaint(Paint.ANTI_ALIAS_FLAG);
+            paint.setTextAlign(Paint.Align.CENTER);
+            paint.setTextSize(Math.min(w, h) * 0.48f);
+            final Paint.FontMetrics fm = paint.getFontMetrics();
+            canvas.drawText(emoji, w * 0.5f, h * 0.46f - (fm.ascent + fm.descent) * 0.5f, paint);
         }
 
         final int number = record == null ? 0 : (int) Math.min(Integer.MAX_VALUE, record.collectibleNumber);
@@ -347,39 +431,18 @@ public class NoctaGiftCardView extends View implements Drawable.Callback {
             final float badgeH = (fm.descent - fm.ascent) + padV * 2f;
             final float left = AndroidUtilities.dp(compact ? 5 : 8);
             final float top = AndroidUtilities.dp(compact ? 5 : 8);
-            badgePaint.setColor(0x99000000);
+            badgePaint.setColor(0xAA000000);
             canvas.drawRoundRect(left, top, left + badgeW, top + badgeH, badgeH * 0.5f, badgeH * 0.5f, badgePaint);
-            final float baseline = top + padV - fm.ascent;
-            canvas.drawText(label, left + padH, baseline, badgeTextPaint);
+            canvas.drawText(label, left + padH, top + padV - fm.ascent, badgeTextPaint);
         }
 
-        if (compact) {
-            final String name = getDisplayName();
-            if (!TextUtils.isEmpty(name)) {
-                final float textSize = AndroidUtilities.dp(11);
-                titlePaint.setTextSize(textSize);
-                titlePaint.setTextAlign(Paint.Align.CENTER);
-                final float maxWidth = w - AndroidUtilities.dp(10);
-                final CharSequence clipped = TextUtils.ellipsize(name, titlePaint, maxWidth, TextUtils.TruncateAt.END);
-                canvas.drawText(clipped, 0, clipped.length(), w * 0.5f, h - AndroidUtilities.dp(7), titlePaint);
-            }
-        } else if (record != null) {
-            final String name = getDisplayName();
-            final float titleSize = AndroidUtilities.dp(15);
-            final float subtitleSize = AndroidUtilities.dp(11);
-            titlePaint.setTextSize(titleSize);
+        final String name = getDisplayName();
+        if (!TextUtils.isEmpty(name)) {
+            titlePaint.setTextSize(AndroidUtilities.dp(compact ? 11 : 15));
             titlePaint.setTextAlign(Paint.Align.CENTER);
-            subtitlePaint.setTextSize(subtitleSize);
-            subtitlePaint.setTextAlign(Paint.Align.CENTER);
-            final float maxWidth = w - AndroidUtilities.dp(20);
-            final String subtitle = (model == null ? "" : model.name)
-                    + (backdropEntry == null || backdropEntry.backdrop == null ? "" : " · " + backdropEntry.backdrop.name)
-                    + (pattern == null ? "" : " · " + pattern.name);
-            final float bottom = h - AndroidUtilities.dp(10);
-            final CharSequence clippedSub = TextUtils.ellipsize(subtitle, subtitlePaint, maxWidth, TextUtils.TruncateAt.END);
-            canvas.drawText(clippedSub, 0, clippedSub.length(), w * 0.5f, bottom, subtitlePaint);
-            final CharSequence clippedName = TextUtils.ellipsize(name, titlePaint, maxWidth, TextUtils.TruncateAt.END);
-            canvas.drawText(clippedName, 0, clippedName.length(), w * 0.5f, bottom - subtitleSize - AndroidUtilities.dp(3), titlePaint);
+            final float maxWidth = w - AndroidUtilities.dp(10);
+            final CharSequence clipped = TextUtils.ellipsize(name, titlePaint, maxWidth, TextUtils.TruncateAt.END);
+            canvas.drawText(clipped, 0, clipped.length(), w * 0.5f, h - AndroidUtilities.dp(compact ? 7 : 10), titlePaint);
         }
     }
 
@@ -397,8 +460,7 @@ public class NoctaGiftCardView extends View implements Drawable.Callback {
     @Override
     public void scheduleDrawable(Drawable who, Runnable what, long when) {
         if (who == lottie && what != null) {
-            final long delay = Math.max(0L, when - SystemClock.uptimeMillis());
-            postDelayed(what, delay);
+            postDelayed(what, Math.max(0L, when - SystemClock.uptimeMillis()));
         }
     }
 

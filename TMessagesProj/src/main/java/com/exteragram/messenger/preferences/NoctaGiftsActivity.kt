@@ -165,7 +165,7 @@ class NoctaGiftsActivity : BasePreferencesActivity() {
         val canUpgrade = record.from == 0L || record.from == selfId
         NoctaUpgradeDialog.show(context, account, record, canUpgrade, Runnable {
             listView.adapter?.update(true)
-        })
+        }, this)
     }
 
     private fun heroView(): View {
@@ -296,6 +296,7 @@ class NoctaGiftsActivity : BasePreferencesActivity() {
             val finalError = error
             AndroidUtilities.runOnUIThread {
                 if (finalError == null) {
+                    NoctaProxy.pingUpdated("gifts")
                     listView.adapter?.update(true)
                     if (successText != null) {
                         BulletinFactory.of(this@NoctaGiftsActivity)

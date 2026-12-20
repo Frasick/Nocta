@@ -1144,6 +1144,7 @@ public class GiftSheet extends BottomSheetWithRecyclerListView implements Notifi
         private final TextView noctaEmojiView;
         private final TextView noctaPatternView;
         private final NoctaGiftCardView noctaCardView;
+        private boolean noctaSquare;
         private final FrameLayout priceLayout;
         private final StarsBackgroundView priceBackground;
         private final TextView priceView;
@@ -1213,7 +1214,12 @@ public class GiftSheet extends BottomSheetWithRecyclerListView implements Notifi
             priceLayout = new FrameLayout(context) {
                 @Override
                 protected void onMeasure(int widthMeasureSpec, int heightMeasureSpec) {
-                    super.onMeasure(widthMeasureSpec, heightMeasureSpec);
+                    if (noctaSquare) {
+                        final int width = MeasureSpec.getSize(widthMeasureSpec);
+                        super.onMeasure(widthMeasureSpec, MeasureSpec.makeMeasureSpec(width, MeasureSpec.EXACTLY));
+                    } else {
+                        super.onMeasure(widthMeasureSpec, heightMeasureSpec);
+                    }
                     priceBackground.measure(
                         MeasureSpec.makeMeasureSpec(getMeasuredWidth(), MeasureSpec.EXACTLY),
                         MeasureSpec.makeMeasureSpec(getMeasuredHeight(), MeasureSpec.EXACTLY)
@@ -1296,6 +1302,7 @@ public class GiftSheet extends BottomSheetWithRecyclerListView implements Notifi
                 noctaCardView.setVisibility(View.GONE);
                 noctaCardView.release();
             }
+            noctaSquare = false;
         }
 
         @Override
@@ -1896,6 +1903,7 @@ public class GiftSheet extends BottomSheetWithRecyclerListView implements Notifi
         private TL_stars.SavedStarGift lastUserGift;
 
         private boolean setNoctaSyntheticGift(TL_stars.SavedStarGift userGift, boolean noprice, boolean inCollection) {
+            noctaSquare = true;
             if (noctaCatalogCancel != null) {
                 noctaCatalogCancel.run();
                 noctaCatalogCancel = null;
