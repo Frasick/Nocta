@@ -210,10 +210,36 @@ public final class NoctaUpgrades {
         } else if (TYPE_ATTR.equals(drop.type)) {
             attr = drop.key;
         }
-        final String traits = record.traits == null || record.traits.isEmpty()
-                ? drop.token()
-                : record.traits + "," + drop.token();
-        return record.withUpgrade(record.level + 1, backdrop, pattern, model, attr, traits);
+        // A roulette drop replaces the old attribute instead of piling up new ones,
+        // so the card always shows the model/pattern/backdrop that actually won.
+        final StringBuilder traits = new StringBuilder();
+        final NoctaGiftAssets.Model wonModel = NoctaGiftAssets.resolveModel(record.kind, model);
+        if (wonModel != null) {
+            appendTrait(traits, TYPE_MODEL, wonModel.key, tierForChance(wonModel.rarity()));
+        }
+        final NoctaGiftAssets.Pattern wonPattern = NoctaGiftAssets.resolvePattern(record.kind, pattern);
+        if (wonPattern != null) {
+            appendTrait(traits, TYPE_PATTERN, wonPattern.key, tierForChance(wonPattern.rarity()));
+        }
+        final NoctaGiftAssets.BackdropEntry wonBackdrop = NoctaGiftAssets.resolveBackdrop(record.kind, backdrop);
+        if (wonBackdrop != null && wonBackdrop.backdrop != null) {
+            appendTrait(traits, TYPE_BACKDROP, wonBackdrop.backdrop.key, tierForChance(wonBackdrop.rarity()));
+        }
+        final NoctaGifts.Trait wonAttr = NoctaGifts.attrByKey(attr);
+        if (wonAttr != null) {
+            appendTrait(traits, TYPE_ATTR, wonAttr.key, COMMON);
+        }
+        return record.withUpgrade(record.level + 1, backdrop, pattern, model, attr, traits.toString());
+    }
+
+    private static void appendTrait(StringBuilder builder, String type, String key, int rarity) {
+        if (builder == null || type == null || key == null) {
+            return;
+        }
+        if (builder.length() > 0) {
+            builder.append(',');
+        }
+        builder.append(type).append(':').append(key).append(':').append(rarity);
     }
 
     private static Drop withKindChance(String kind, Drop drop) {

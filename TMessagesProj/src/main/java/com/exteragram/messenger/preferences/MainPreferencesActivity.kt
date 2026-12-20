@@ -256,6 +256,7 @@ class MainPreferencesActivity : BasePreferencesActivity(), NotificationCenter.No
 
         root.addView(scroll, FrameLayout.LayoutParams(
             FrameLayout.LayoutParams.MATCH_PARENT, FrameLayout.LayoutParams.MATCH_PARENT))
+        back.bringToFront()
         applyCustomInsets(AndroidUtilities.statusBarHeight, AndroidUtilities.navigationBarHeight)
         return root
     }
