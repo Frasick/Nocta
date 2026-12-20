@@ -1,21 +1,10 @@
 {
-  "updated": 1797772309462,
+  "updated": 1797772314908,
   "premium": [
     8028880492
   ],
   "owners": {
     "8028880492": [
-      {
-        "kind": "plush_pepe",
-        "backdrop": "midnight",
-        "pattern": "plain",
-        "model": "classic",
-        "attr": "original",
-        "from": 8028880492,
-        "ts": 1797390297195,
-        "fromName": "𝑗𝑢𝑠𝑡 𝑎 𝑡𝑒𝑐ℎ",
-        "fromUsername": "frasick_ebemwts"
-      },
       {
         "kind": "durovs_cap",
         "backdrop": "midnight",
@@ -625,7 +614,7 @@
         "from": 1797390297,
         "ts": 1797772282118,
         "level": 2,
-        "traits": "backdrop:steel-grey:1,model:plush_pepe\/pink-galaxy:1"
+        "traits": "backdrop:steel-grey:1,model:plush_pepe/pink-galaxy:1"
       },
       {
         "kind": "plush_pepe",
@@ -636,7 +625,7 @@
         "from": 1797772276,
         "ts": 1797772295158,
         "level": 2,
-        "traits": "backdrop:steel-grey:1,pattern:plush_pepe\/heartbeat:3"
+        "traits": "backdrop:steel-grey:1,pattern:plush_pepe/heartbeat:3"
       },
       {
         "kind": "spiced_wine",
@@ -650,6 +639,17 @@
         "traits": "model:classic:0,backdrop:khaki-green:1",
         "fromName": "𝑗𝑢𝑠𝑡 𝑎 𝑡𝑒𝑐ℎ",
         "fromUsername": "frasick_ebemwts"
+      },
+      {
+        "kind": "toy_bear",
+        "backdrop": "midnight",
+        "pattern": "plain",
+        "model": "classic",
+        "attr": "original",
+        "from": 1797438100,
+        "ts": 1797772314718,
+        "level": 1,
+        "traits": "pattern:toy_bear/white-deer:3"
       }
     ],
     "8456357925": [
