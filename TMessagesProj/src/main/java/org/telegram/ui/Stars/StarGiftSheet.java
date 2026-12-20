@@ -222,6 +222,8 @@ public class StarGiftSheet extends BottomSheetWithRecyclerListView implements No
     private final TableView tableView;
     private final LinkSpanDrawable.LinksTextView afterTableTextView;
     private final ButtonWithCounterView button;
+    private TextView noctaUpgradeButton;
+    private Runnable noctaUpgradeListener;
     private final FrameLayout buttonContainer;
     private final LinkSpanDrawable.LinksTextView underButtonLinkTextView;
     private final FrameLayout underButtonContainer;
@@ -636,8 +638,28 @@ public class StarGiftSheet extends BottomSheetWithRecyclerListView implements No
         final FrameLayout.LayoutParams buttonLayoutParams = LayoutHelper.createFrame(LayoutHelper.MATCH_PARENT, 48, Gravity.FILL, 0, 12, 0, 12);
         buttonLayoutParams.leftMargin = backgroundPaddingLeft + dp(14);
         buttonLayoutParams.rightMargin = backgroundPaddingLeft + dp(14);
+        buttonLayoutParams.gravity = Gravity.BOTTOM | Gravity.FILL_HORIZONTAL;
+        buttonLayoutParams.topMargin = 0;
         buttonContainer.addView(button, buttonLayoutParams);
-        container.addView(buttonContainer, LayoutHelper.createFrame(LayoutHelper.MATCH_PARENT, 12 + 48 + 12, Gravity.BOTTOM | Gravity.FILL_HORIZONTAL));
+
+        noctaUpgradeButton = new TextView(context);
+        noctaUpgradeButton.setText("Улучшить подарок");
+        noctaUpgradeButton.setTextSize(TypedValue.COMPLEX_UNIT_DIP, 14);
+        noctaUpgradeButton.setTypeface(AndroidUtilities.bold());
+        noctaUpgradeButton.setTextColor(0xFFFFFFFF);
+        noctaUpgradeButton.setGravity(Gravity.CENTER);
+        noctaUpgradeButton.setBackground(Theme.createRoundRectDrawable(dp(20), 0xFF3D6BFF));
+        noctaUpgradeButton.setVisibility(View.GONE);
+        noctaUpgradeButton.setOnClickListener(v -> {
+            if (noctaUpgradeListener != null) {
+                noctaUpgradeListener.run();
+                dismiss();
+            }
+        });
+        buttonContainer.addView(noctaUpgradeButton, LayoutHelper.createFrame(
+                LayoutHelper.MATCH_PARENT, 40, Gravity.TOP | Gravity.FILL_HORIZONTAL,
+                backgroundPaddingLeft + dp(14), 8, backgroundPaddingLeft + dp(14), 0));
+        container.addView(buttonContainer, LayoutHelper.createFrame(LayoutHelper.MATCH_PARENT, 12 + 48 + 8 + 40 + 12, Gravity.BOTTOM | Gravity.FILL_HORIZONTAL));
 
         underButtonContainer = new FrameLayout(context);
         ThemeBind.backgroundColor(underButtonContainer, Theme.key_dialogBackground, resourcesProvider);
@@ -1747,7 +1769,16 @@ public class StarGiftSheet extends BottomSheetWithRecyclerListView implements No
         }
 
         private float dimAlpha = 0;
-        public void setDimAlpha(float dimAlpha) {
+        /** Adds the Nocta “Upgrade” action to the standard gift sheet. */
+    public StarGiftSheet setNoctaUpgradeListener(Runnable listener) {
+        noctaUpgradeListener = listener;
+        if (noctaUpgradeButton != null) {
+            noctaUpgradeButton.setVisibility(listener == null ? View.GONE : View.VISIBLE);
+        }
+        return this;
+    }
+
+    public void setDimAlpha(float dimAlpha) {
             if ((int) (0xFF * dimAlpha) != (int) (0xFF * this.dimAlpha)) {
                 this.dimAlpha = dimAlpha;
                 invalidate();

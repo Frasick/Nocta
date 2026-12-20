@@ -538,9 +538,6 @@ public final class NoctaGiftAssets {
                     }
                 }
             }
-            if (model == null) {
-                model = findModel(key);
-            }
             if (model != null) {
                 return model;
             }
@@ -566,9 +563,6 @@ public final class NoctaGiftAssets {
                         break;
                     }
                 }
-            }
-            if (pattern == null) {
-                pattern = findPattern(key);
             }
             if (pattern != null) {
                 return pattern;

@@ -783,7 +783,14 @@ public class ProfileGiftsContainer extends FrameLayout implements NotificationCe
                         final long noctaOwnerId = userGift.gift.owner_id == null ? 0 : DialogObject.getPeerDialogId(userGift.gift.owner_id);
                         if (noctaRecord != null) {
                             final boolean noctaMine = noctaOwnerId == 0 || noctaOwnerId == noctaSelfId;
-                            NoctaUpgradeDialog.show(getContext(), currentAccount, noctaRecord, noctaMine, () -> update(true), parent.fragment);
+                            if (noctaRecord.isUpgraded && noctaRecord.level > 0) {
+                                NoctaUpgradeDialog.show(getContext(), currentAccount, noctaRecord, noctaMine, () -> update(true), parent.fragment);
+                            } else {
+                                final StarGiftSheet plainSheet = new StarGiftSheet(getContext(), currentAccount, parent.dialogId, overlayResourcesProvider);
+                                plainSheet.setNoctaUpgradeListener(() ->
+                                        NoctaUpgradeDialog.show(getContext(), currentAccount, noctaRecord, noctaMine, () -> update(true), parent.fragment));
+                                plainSheet.setOnGiftUpdatedListener(() -> update(false));
+                            }
                             return;
                         }
                     }

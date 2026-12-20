@@ -1908,7 +1908,8 @@ public class GiftSheet extends BottomSheetWithRecyclerListView implements Notifi
         private TL_stars.SavedStarGift lastUserGift;
 
         private boolean setNoctaSyntheticGift(TL_stars.SavedStarGift userGift, boolean noprice, boolean inCollection) {
-            noctaSquare = true;
+            final boolean noctaNft = record != null && record.isUpgraded && record.level > 0;
+            noctaSquare = noctaNft;
             if (noctaCatalogCancel != null) {
                 noctaCatalogCancel.run();
                 noctaCatalogCancel = null;
@@ -1950,7 +1951,11 @@ public class GiftSheet extends BottomSheetWithRecyclerListView implements Notifi
                 }
             }
             noctaPatternView.setVisibility(View.GONE);
-            cardBackground.setBackdrop(NoctaGifts.backdropAttribute(noctaBackdrop));
+            if (noctaNft) {
+                cardBackground.setBackdrop(NoctaGifts.backdropAttribute(noctaBackdrop));
+            } else {
+                cardBackground.setBackdrop(null);
+            }
             cardBackground.setPattern(null);
             cardBackground.setStrokeColors(null);
             titleView.setVisibility(View.GONE);
@@ -1958,7 +1963,24 @@ public class GiftSheet extends BottomSheetWithRecyclerListView implements Notifi
             imageView.setTranslationY(0);
             lockView.setVisibility(View.GONE);
             pinView.setVisibility(View.GONE);
-            avatarView.setVisibility(View.GONE);
+            if (noctaNft) {
+                avatarView.setVisibility(View.GONE);
+            } else {
+                NoctaGifts.ensureSenderLoaded(record);
+                final long senderId = DialogObject.getPeerDialogId(userGift.from_id);
+                if (senderId > 0) {
+                    final TLRPC.User sender = MessagesController.getInstance(currentAccount).getUser(senderId);
+                    if (sender != null) {
+                        avatarDrawable.setInfo(sender);
+                        avatarView.setForUserOrChat(sender, avatarDrawable);
+                        avatarView.setVisibility(View.VISIBLE);
+                    } else {
+                        avatarView.setVisibility(View.GONE);
+                    }
+                } else {
+                    avatarView.setVisibility(View.GONE);
+                }
+            }
             tonOnlySaleView.setVisibility(View.GONE);
             chanceTextView.setVisibility(View.GONE);
             starsPriceView.setVisibility(View.GONE);
@@ -1978,11 +2000,13 @@ public class GiftSheet extends BottomSheetWithRecyclerListView implements Notifi
             lastUserGift = userGift;
             setPinned(false, false);
             ribbon.setVisibility(View.GONE);
-            if (noctaCardView != null && record != null) {
+            if (noctaCardView != null && noctaNft) {
                 noctaCardView.setCompact(true);
                 noctaCardView.setRecord(record);
                 noctaCardView.setVisibility(View.VISIBLE);
                 noctaCardView.bringToFront();
+            } else {
+                hideNoctaCard();
             }
             return oldUserGift != null && oldUserGift.gift != null && oldUserGift.gift.id == userGift.gift.id;
         }

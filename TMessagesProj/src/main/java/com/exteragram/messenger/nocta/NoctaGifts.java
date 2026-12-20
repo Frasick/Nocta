@@ -756,6 +756,7 @@ public final class NoctaGifts {
             appendOwned(newRecord);
             NoctaUpgrades.log("owned record added after upgrade: " + newRecord.kind);
         }
+        NoctaGiftMessages.updateUpgraded(oldRecord, newRecord);
     }
 
     /** Replaces the shared entry so every Nocta user sees the new traits. */
@@ -1440,6 +1441,7 @@ public final class NoctaGifts {
         if (type == null) {
             return null;
         }
+        final boolean upgraded = record.isUpgraded && record.level > 0;
         final String backdropKey = resolveBackdropKey(type.kind, record.backdrop);
         final String patternKey = resolvePatternKey(type.kind, record.pattern);
         final String modelKey = resolveModelKey(type.kind, record.model);
@@ -1453,18 +1455,20 @@ public final class NoctaGifts {
                 + "|" + attrByKey(record.attr).key
                 + "|" + record.level
                 + "|" + (record.traits == null ? "" : record.traits)
-                + "|" + record.collectibleNumber
-                + "|" + (record.isUpgraded ? "1" : "0")
+                + "|" + (upgraded ? record.collectibleNumber : 0L)
+                + "|" + (upgraded ? "1" : "0")
                 + "|" + (record.fromName == null ? "" : record.fromName.replace('|', ' '))
                 + "|" + (record.fromUsername == null ? "" : record.fromUsername.replace('|', ' '))
                 + "|" + record.ts;
-        gift.num = record.collectibleNumber > 0 && record.collectibleNumber < Integer.MAX_VALUE
+        gift.num = upgraded && record.collectibleNumber > 0 && record.collectibleNumber < Integer.MAX_VALUE
                 ? (int) record.collectibleNumber : index + 1;
         gift.stars = type.price;
         gift.sticker = catalogDocument(type);
         gift.limited = false;
         gift.attributes = new ArrayList<>();
-        gift.attributes.add(backdropAttribute(backdropByKey(backdropKey)));
+        if (upgraded) {
+            gift.attributes.add(backdropAttribute(backdropByKey(backdropKey)));
+        }
         final TL_stars.TL_savedStarGift saved = new TL_stars.TL_savedStarGift();
         saved.gift = gift;
         saved.saved_id = gift.id;

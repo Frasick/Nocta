@@ -54,6 +54,12 @@ public class NoctaGiftMessages {
         long from;
         long to;
         boolean out;
+        int level;
+        String traits;
+        boolean upgraded;
+        long number;
+        String fromName;
+        String fromUsername;
 
         JSONObject toJson() {
             final JSONObject object = new JSONObject();
@@ -69,6 +75,12 @@ public class NoctaGiftMessages {
                 object.put("from", from);
                 object.put("to", to);
                 object.put("out", out);
+                object.put("level", level);
+                object.put("traits", traits == null ? "" : traits);
+                object.put("upgraded", upgraded);
+                object.put("number", number);
+                object.put("fromName", fromName == null ? "" : fromName);
+                object.put("fromUsername", fromUsername == null ? "" : fromUsername);
             } catch (Throwable ignore) {
             }
             return object;
@@ -90,6 +102,12 @@ public class NoctaGiftMessages {
             e.from = object.optLong("from", 0);
             e.to = object.optLong("to", 0);
             e.out = object.optBoolean("out", false);
+            e.level = object.optInt("level", 0);
+            e.traits = object.optString("traits", "");
+            e.upgraded = object.optBoolean("upgraded", false);
+            e.number = object.optLong("number", 0);
+            e.fromName = object.optString("fromName", "");
+            e.fromUsername = object.optString("fromUsername", "");
             if (e.dialog == 0 || e.mid == 0 || e.kind == null || e.kind.isEmpty()) {
                 return null;
             }
@@ -209,6 +227,12 @@ public class NoctaGiftMessages {
         e.from = record.from > 0 ? record.from : UserConfig.getInstance(UserConfig.selectedAccount).getClientUserId();
         e.to = outgoing ? dialogId : UserConfig.getInstance(UserConfig.selectedAccount).getClientUserId();
         e.out = outgoing;
+        e.level = record.level;
+        e.traits = record.traits;
+        e.upgraded = record.isUpgraded;
+        e.number = record.collectibleNumber;
+        e.fromName = record.fromName;
+        e.fromUsername = record.fromUsername;
         entries.add(e);
         return true;
     }
@@ -222,6 +246,42 @@ public class NoctaGiftMessages {
         return -id;
     }
 
+    /** Keeps locally stored gift messages in sync with a completed upgrade. */
+    public static void updateUpgraded(NoctaGifts.GiftRecord oldRecord, NoctaGifts.GiftRecord newRecord) {
+        if (oldRecord == null || newRecord == null) {
+            return;
+        }
+        synchronized (LOCK) {
+            ensureLoaded();
+            boolean changed = false;
+            for (int a = 0; a < entries.size(); a++) {
+                final Entry e = entries.get(a);
+                if (e == null || !e.kind.equals(oldRecord.kind) || e.from != oldRecord.from) {
+                    continue;
+                }
+                if (Math.abs(e.date * 1000L - oldRecord.ts) > 2000L && oldRecord.ts > 0) {
+                    continue;
+                }
+                e.backdrop = newRecord.backdrop;
+                e.pattern = newRecord.pattern;
+                e.model = newRecord.model;
+                e.attr = newRecord.attr;
+                e.level = newRecord.level;
+                e.traits = newRecord.traits;
+                e.upgraded = newRecord.isUpgraded || newRecord.level > 0;
+                e.number = newRecord.collectibleNumber;
+                e.fromName = newRecord.fromName;
+                e.fromUsername = newRecord.fromUsername;
+                changed = true;
+            }
+            if (changed) {
+                version++;
+                save();
+                FileLog.d("Nocta gift messages: upgraded records updated");
+            }
+        }
+    }
+
     private static TLRPC.Message build(Entry e) {
         try {
             final NoctaGifts.GiftRecord record = new NoctaGifts.GiftRecord(
@@ -231,7 +291,13 @@ public class NoctaGiftMessages {
                     e.model,
                     e.attr,
                     e.from,
-                    (long) e.date * 1000L
+                    (long) e.date * 1000L,
+                    e.fromName,
+                    e.fromUsername,
+                    e.level,
+                    e.traits == null ? "" : e.traits,
+                    e.upgraded || e.level > 0,
+                    e.number
             );
             final TL_stars.SavedStarGift saved = NoctaGifts.syntheticGift(0, record);
             final TLRPC.TL_messageService message = new TLRPC.TL_messageService();
