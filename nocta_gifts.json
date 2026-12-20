@@ -1,5 +1,5 @@
 {
-  "updated": 1797792226810,
+  "updated": 1797792229089,
   "premium": [
     8028880492
   ],
@@ -452,7 +452,7 @@
         "from": 1797428538,
         "ts": 1797428538343,
         "level": 1,
-        "traits": "pattern:durovs_cap/bottlenose:4"
+        "traits": "model:durovs_cap/patriot:1"
       },
       {
         "kind": "toy_bear",
