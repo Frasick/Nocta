@@ -1,5 +1,5 @@
 {
-  "updated": 1797765622303,
+  "updated": 1797765624637,
   "premium": [
     8028880492
   ],
@@ -475,6 +475,17 @@
         "ts": 1797765622162,
         "level": 1,
         "traits": "model:classic:0"
+      },
+      {
+        "kind": "durovs_cap",
+        "backdrop": "midnight",
+        "pattern": "plain",
+        "model": "classic",
+        "attr": "mythic",
+        "from": 1797393043,
+        "ts": 1797765624389,
+        "level": 2,
+        "traits": "model:classic:0,attr:mythic:2"
       }
     ],
     "8456357925": [
