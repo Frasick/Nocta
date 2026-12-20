@@ -1,19 +1,10 @@
 {
-  "updated": 1797792207397,
+  "updated": 1797792209579,
   "premium": [
     8028880492
   ],
   "owners": {
     "8028880492": [
-      {
-        "kind": "heart_locket",
-        "backdrop": "midnight",
-        "pattern": "plain",
-        "model": "classic",
-        "attr": "original",
-        "from": 7303820395,
-        "ts": 1797437807972
-      },
       {
         "kind": "toy_bear",
         "backdrop": "midnight",
@@ -678,6 +669,17 @@
         "ts": 1797792206997,
         "level": 1,
         "traits": "backdrop:aquamarine:2"
+      },
+      {
+        "kind": "durovs_cap",
+        "backdrop": "midnight",
+        "pattern": "plain",
+        "model": "classic",
+        "attr": "mythic",
+        "from": 8028880492,
+        "ts": 1797792209177,
+        "level": 4,
+        "traits": "model:classic:0,attr:mythic:2,model:crafted:2,backdrop:silver-blue:1"
       }
     ],
     "8456357925": [
