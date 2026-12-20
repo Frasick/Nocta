@@ -1,19 +1,10 @@
 {
-  "updated": 1797792202708,
+  "updated": 1797792204887,
   "premium": [
     8028880492
   ],
   "owners": {
     "8028880492": [
-      {
-        "kind": "durovs_cap",
-        "backdrop": "midnight",
-        "pattern": "plain",
-        "model": "classic",
-        "attr": "original",
-        "from": 7303820395,
-        "ts": 1797437796315
-      },
       {
         "kind": "plush_pepe",
         "backdrop": "midnight",
@@ -674,6 +665,17 @@
         "ts": 1797792202317,
         "level": 4,
         "traits": "model:classic:0,model:epic:1,model:rare:2,backdrop:candy:3"
+      },
+      {
+        "kind": "plush_pepe",
+        "backdrop": "candy",
+        "pattern": "plain",
+        "model": "rare",
+        "attr": "original",
+        "from": 1797390297,
+        "ts": 1797792204485,
+        "level": 5,
+        "traits": "model:classic:0,model:epic:1,model:rare:2,backdrop:candy:3,backdrop:candy:3"
       }
     ],
     "8456357925": [
