@@ -1,19 +1,10 @@
 {
-  "updated": 1797789273633,
+  "updated": 1797789282983,
   "premium": [
     8028880492
   ],
   "owners": {
     "8028880492": [
-      {
-        "kind": "candy_cane",
-        "backdrop": "midnight",
-        "pattern": "plain",
-        "model": "classic",
-        "attr": "original",
-        "from": 7303820395,
-        "ts": 1797428533942
-      },
       {
         "kind": "durovs_cap",
         "backdrop": "midnight",
@@ -660,6 +651,17 @@
         "ts": 1797434540343,
         "level": 1,
         "traits": "pattern:toy_bear/hearts:3"
+      },
+      {
+        "kind": "bunny_muffin",
+        "backdrop": "lavender",
+        "pattern": "plain",
+        "model": "classic",
+        "attr": "original",
+        "from": 1797434556,
+        "ts": 1797434556800,
+        "level": 1,
+        "traits": "pattern:bunny_muffin/broken-heart:2"
       }
     ],
     "8456357925": [
