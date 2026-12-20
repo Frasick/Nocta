@@ -1285,6 +1285,8 @@ public class GiftSheet extends BottomSheetWithRecyclerListView implements Notifi
             noctaCardView.setCompact(true);
             noctaCardView.setVisibility(View.GONE);
             noctaCardView.setImportantForAccessibility(IMPORTANT_FOR_ACCESSIBILITY_NO);
+            noctaCardView.setOnClickListener(v -> GiftCell.this.performClick());
+            noctaCardView.setOnLongClickListener(v -> GiftCell.this.performLongClick());
             card.addView(noctaCardView, LayoutHelper.createFrame(LayoutHelper.MATCH_PARENT, LayoutHelper.MATCH_PARENT));
 
             setImportantForAccessibility(IMPORTANT_FOR_ACCESSIBILITY_YES);
@@ -1963,23 +1965,19 @@ public class GiftSheet extends BottomSheetWithRecyclerListView implements Notifi
             imageView.setTranslationY(0);
             lockView.setVisibility(View.GONE);
             pinView.setVisibility(View.GONE);
-            if (noctaNft) {
-                avatarView.setVisibility(View.GONE);
-            } else {
-                NoctaGifts.ensureSenderLoaded(record);
-                final long senderId = DialogObject.getPeerDialogId(userGift.from_id);
-                if (senderId > 0) {
-                    final TLRPC.User sender = MessagesController.getInstance(currentAccount).getUser(senderId);
-                    if (sender != null) {
-                        avatarDrawable.setInfo(sender);
-                        avatarView.setForUserOrChat(sender, avatarDrawable);
-                        avatarView.setVisibility(View.VISIBLE);
-                    } else {
-                        avatarView.setVisibility(View.GONE);
-                    }
+            NoctaGifts.ensureSenderLoaded(record);
+            final long senderId = DialogObject.getPeerDialogId(userGift.from_id);
+            if (senderId > 0) {
+                final TLRPC.User sender = MessagesController.getInstance(currentAccount).getUser(senderId);
+                if (sender != null) {
+                    avatarDrawable.setInfo(sender);
+                    avatarView.setForUserOrChat(sender, avatarDrawable);
+                    avatarView.setVisibility(View.VISIBLE);
                 } else {
                     avatarView.setVisibility(View.GONE);
                 }
+            } else {
+                avatarView.setVisibility(View.GONE);
             }
             tonOnlySaleView.setVisibility(View.GONE);
             chanceTextView.setVisibility(View.GONE);

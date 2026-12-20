@@ -223,10 +223,10 @@ class MainPreferencesActivity : BasePreferencesActivity(), NotificationCenter.No
             val row = NoctaUi.makeRow(context, text, iconRes, false) { click() }
             linksCard.addView(row, NoctaUi.rowParams())
         }
-        addLink("GitHub", R.drawable.ic_nocta_cat) {
+        addLink("GitHub", R.drawable.ic_nocta_github) {
             Browser.openUrl(parentActivity, "https://github.com/" + GITHUB_USERNAME)
         }
-        addLink("Telegram", R.drawable.ic_nocta_cat_red) {
+        addLink("Telegram", R.drawable.ic_nocta_telegram) {
             Browser.openUrl(parentActivity, "https://t.me/NoctaTelegram")
         }
         addLink(getString(R.string.Crowdin), R.drawable.msg_translate) {
@@ -298,7 +298,7 @@ class MainPreferencesActivity : BasePreferencesActivity(), NotificationCenter.No
         items.add(
             CommunityCardCell.Factory.of(
                 PreferenceItem.COMMUNITY.id,
-                context?.getDrawable(R.drawable.ic_nocta_cat),
+                context?.getDrawable(R.drawable.ic_nocta_github),
                 "GitHub",
                 "@$GITHUB_USERNAME · github.com/$GITHUB_USERNAME"
             ).setLinkAlias("community", this)
@@ -306,7 +306,7 @@ class MainPreferencesActivity : BasePreferencesActivity(), NotificationCenter.No
         items.add(
             CommunityCardCell.Factory.of(
                 PreferenceItem.NOCTA_TELEGRAM.id,
-                context?.getDrawable(R.drawable.ic_nocta_cat_red),
+                context?.getDrawable(R.drawable.ic_nocta_telegram),
                 "Telegram",
                 "t.me/NoctaTelegram"
             ).setLinkAlias("noctaTelegram", this)

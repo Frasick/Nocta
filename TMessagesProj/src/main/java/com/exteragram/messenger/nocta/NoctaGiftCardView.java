@@ -436,13 +436,17 @@ public class NoctaGiftCardView extends View implements Drawable.Callback {
             canvas.drawText(label, left + padH, top + padV - fm.ascent, badgeTextPaint);
         }
 
-        final String name = getDisplayName();
-        if (!TextUtils.isEmpty(name)) {
-            titlePaint.setTextSize(AndroidUtilities.dp(compact ? 11 : 15));
-            titlePaint.setTextAlign(Paint.Align.CENTER);
-            final float maxWidth = w - AndroidUtilities.dp(10);
-            final CharSequence clipped = TextUtils.ellipsize(name, titlePaint, maxWidth, TextUtils.TruncateAt.END);
-            canvas.drawText(clipped, 0, clipped.length(), w * 0.5f, h - AndroidUtilities.dp(compact ? 7 : 10), titlePaint);
+        // The profile grid shows no text labels under the cards, only the #N badge
+        // and the sender avatar. The enlarged card in the sheet keeps its title.
+        if (!compact) {
+            final String name = getDisplayName();
+            if (!TextUtils.isEmpty(name)) {
+                titlePaint.setTextSize(AndroidUtilities.dp(15));
+                titlePaint.setTextAlign(Paint.Align.CENTER);
+                final float maxWidth = w - AndroidUtilities.dp(10);
+                final CharSequence clipped = TextUtils.ellipsize(name, titlePaint, maxWidth, TextUtils.TruncateAt.END);
+                canvas.drawText(clipped, 0, clipped.length(), w * 0.5f, h - AndroidUtilities.dp(10), titlePaint);
+            }
         }
     }
 

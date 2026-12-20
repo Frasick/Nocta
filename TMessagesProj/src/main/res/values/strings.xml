@@ -11833,7 +11833,7 @@
     <string name="NoctaVisual">Visual</string>
     <string name="NoctaVisualOpen">Nocta gifts and Stars</string>
     <string name="NoctaFakePremium">Fake Telegram Premium</string>
-    <string name="NoctaVisualInfo">Visual-only features: fake NFT gifts, Nocta Stars and fake Premium. They never touch your real Telegram stars, gifts or subscription; only people who also use Nocta see them. Logs are available to everyone in the developer section above.</string>
+    <string name="NoctaVisualInfo">Visual-only feature: fake Telegram Premium. It never touches your real Telegram subscription; only people who also use Nocta see it.</string>
     <string name="NoctaFakePremiumInfo">Shows a purple PREM pill next to the name in chats, dialogs and profiles, only for Nocta users. Badges and PREM are drawn side by side with a gap, so they never cover each other or Telegram status icons.</string>
     <string name="NoctaGiftsTitle">Nocta gifts and Stars</string>
     <string name="NoctaGiftsBalance">Nocta Stars balance: %1$s</string>

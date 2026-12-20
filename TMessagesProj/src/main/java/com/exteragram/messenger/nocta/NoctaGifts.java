@@ -259,16 +259,19 @@ public final class NoctaGifts {
             this.level = Math.max(0, level);
             this.traits = traits == null ? "" : traits;
             this.isUpgraded = isUpgraded || this.level > 0;
-            this.collectibleNumber = collectibleNumber > 0 ? collectibleNumber : fallbackNumber(kind, from, ts, this.level);
+            this.collectibleNumber = collectibleNumber > 0 ? collectibleNumber : fallbackNumber(kind, backdrop, pattern, model, from, ts, this.level);
         }
 
-        private static long fallbackNumber(String kind, long from, long ts, int level) {
-            final String seed = (kind == null ? "gift" : kind) + "|" + from + "|" + ts + "|" + level;
-            long hash = seed.hashCode();
-            if (hash == Integer.MIN_VALUE) {
-                hash = 0;
+        private static long fallbackNumber(String kind, String backdrop, String pattern, String model, long from, long ts, int level) {
+            final String seed = (kind == null ? "gift" : kind) + "|" + (backdrop == null ? "" : backdrop)
+                    + "|" + (pattern == null ? "" : pattern) + "|" + (model == null ? "" : model)
+                    + "|" + from + "|" + ts + "|" + level;
+            long hash = 0xcbf29ce484222325L;
+            for (int a = 0; a < seed.length(); a++) {
+                hash ^= seed.charAt(a);
+                hash *= 0x100000001b3L;
             }
-            return 100000L + Math.abs(hash) % 9000000L;
+            return 1000000L + Math.abs(hash % 9000000L);
         }
 
         /** Copy of this record with new traits after a roulette drop. */

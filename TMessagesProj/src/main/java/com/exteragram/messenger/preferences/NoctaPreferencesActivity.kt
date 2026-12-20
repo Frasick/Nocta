@@ -70,7 +70,6 @@ class NoctaPreferencesActivity : BasePreferencesActivity() {
         DONATE_100,
         DONATE_500,
         DONATE_1000,
-        VISUAL,
         FAKE_PREMIUM;
 
         val id: Int = ordinal + 1
@@ -172,7 +171,6 @@ class NoctaPreferencesActivity : BasePreferencesActivity() {
         items.add(UItem.asShadow(getString(R.string.NoctaDonateInfo)))
 
         items.add(UItem.asHeader(getString(R.string.NoctaVisual)))
-        items.add(uButton(NoctaItem.VISUAL, getString(R.string.NoctaVisualOpen), R.drawable.menu_gift, linkAlias = "noctaVisual"))
         items.add(uCheck(NoctaItem.FAKE_PREMIUM, getString(R.string.NoctaFakePremium), noctaFakePremium, linkAlias = "noctaFakePremium"))
         items.add(UItem.asShadow(getString(R.string.NoctaVisualInfo)))
     }
@@ -240,7 +238,6 @@ class NoctaPreferencesActivity : BasePreferencesActivity() {
             NoctaItem.DONATE_100 -> openDonateLink(DONATE_100)
             NoctaItem.DONATE_500 -> openDonateLink(DONATE_500)
             NoctaItem.DONATE_1000 -> openDonateLink(DONATE_1000)
-            NoctaItem.VISUAL -> presentFragment(NoctaGiftsActivity())
             NoctaItem.FAKE_PREMIUM -> toggleBooleanSettingAndRefresh(item) {
                 noctaFakePremium = it
                 syncFakePremium(it)
