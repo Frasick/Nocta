@@ -229,16 +229,24 @@ public final class NoctaGifts {
         public final int level;
         /** Dropped traits, "type:key:rarity" separated by commas. */
         public final String traits;
+        /** True once this gift was upgraded into a unique collectible. */
+        public final boolean isUpgraded;
+        /** Stable collectible number shown on the card as #N. */
+        public final long collectibleNumber;
 
         public GiftRecord(String kind, String backdrop, String pattern, String model, String attr, long from, long ts) {
-            this(kind, backdrop, pattern, model, attr, from, ts, "", "", 0, "");
+            this(kind, backdrop, pattern, model, attr, from, ts, "", "", 0, "", false, 0L);
         }
 
         public GiftRecord(String kind, String backdrop, String pattern, String model, String attr, long from, long ts, String fromName, String fromUsername) {
-            this(kind, backdrop, pattern, model, attr, from, ts, fromName, fromUsername, 0, "");
+            this(kind, backdrop, pattern, model, attr, from, ts, fromName, fromUsername, 0, "", false, 0L);
         }
 
         public GiftRecord(String kind, String backdrop, String pattern, String model, String attr, long from, long ts, String fromName, String fromUsername, int level, String traits) {
+            this(kind, backdrop, pattern, model, attr, from, ts, fromName, fromUsername, level, traits, level > 0, 0L);
+        }
+
+        public GiftRecord(String kind, String backdrop, String pattern, String model, String attr, long from, long ts, String fromName, String fromUsername, int level, String traits, boolean isUpgraded, long collectibleNumber) {
             this.kind = kind;
             this.backdrop = backdrop;
             this.pattern = pattern;
@@ -250,22 +258,35 @@ public final class NoctaGifts {
             this.fromUsername = fromUsername == null ? "" : fromUsername;
             this.level = Math.max(0, level);
             this.traits = traits == null ? "" : traits;
+            this.isUpgraded = isUpgraded || this.level > 0;
+            this.collectibleNumber = collectibleNumber > 0 ? collectibleNumber : fallbackNumber(kind, from, ts, this.level);
+        }
+
+        private static long fallbackNumber(String kind, long from, long ts, int level) {
+            final String seed = (kind == null ? "gift" : kind) + "|" + from + "|" + ts + "|" + level;
+            long hash = seed.hashCode();
+            if (hash == Integer.MIN_VALUE) {
+                hash = 0;
+            }
+            return 100000L + Math.abs(hash) % 9000000L;
         }
 
         /** Copy of this record with new traits after a roulette drop. */
         public GiftRecord withUpgrade(int level, String backdrop, String pattern, String model, String attr, String traits) {
             return new GiftRecord(
                     kind,
-                    backdropByKey(backdrop).key,
-                    patternByKey(pattern).key,
-                    modelByKey(model).key,
+                    resolveBackdropKey(kind, backdrop),
+                    resolvePatternKey(kind, pattern),
+                    resolveModelKey(kind, model),
                     attrByKey(attr).key,
                     from,
                     ts,
                     fromName,
                     fromUsername,
                     Math.max(0, level),
-                    traits
+                    traits,
+                    true,
+                    collectibleNumber
             );
         }
 
@@ -293,6 +314,12 @@ public final class NoctaGifts {
                 if (traits != null && !traits.isEmpty()) {
                     object.put("traits", traits);
                 }
+                if (isUpgraded) {
+                    object.put("isUpgraded", true);
+                }
+                if (collectibleNumber > 0) {
+                    object.put("number", collectibleNumber);
+                }
                 if (!fromName.isEmpty()) {
                     object.put("fromName", fromName);
                 }
@@ -315,16 +342,18 @@ public final class NoctaGifts {
             }
             return new GiftRecord(
                     type.kind,
-                    backdropByKey(object.optString("backdrop", "")).key,
-                    patternByKey(object.optString("pattern", "")).key,
-                    modelByKey(object.optString("model", "")).key,
+                    resolveBackdropKey(type.kind, object.optString("backdrop", "")),
+                    resolvePatternKey(type.kind, object.optString("pattern", "")),
+                    resolveModelKey(type.kind, object.optString("model", "")),
                     attrByKey(object.optString("attr", "")).key,
                     Math.max(0L, object.optLong("from", 0)),
                     Math.max(0L, object.optLong("ts", 0)),
                     object.optString("fromName", ""),
                     object.optString("fromUsername", ""),
                     Math.max(0, object.optInt("level", 0)),
-                    object.optString("traits", "")
+                    object.optString("traits", ""),
+                    object.optBoolean("isUpgraded", false),
+                    object.optLong("number", 0L)
             );
         }
     }
@@ -357,7 +386,18 @@ public final class NoctaGifts {
         final ArrayList<GiftRecord> list = new ArrayList<>();
         for (int a = 0; a < CATALOG.length; a++) {
             final GiftType type = CATALOG[a];
-            list.add(new GiftRecord(type.kind, "midnight", "plain", "classic", "original", 0, 0));
+            final String backdrop = NoctaGiftAssets.defaultBackdropKey(type.kind);
+            final String pattern = NoctaGiftAssets.defaultPatternKey(type.kind);
+            final String model = NoctaGiftAssets.defaultModelKey(type.kind);
+            list.add(new GiftRecord(
+                    type.kind,
+                    backdrop == null ? backdropByKey(null).key : backdrop,
+                    pattern == null ? patternByKey(null).key : pattern,
+                    model == null ? modelByKey(null).key : model,
+                    "original",
+                    0,
+                    0
+            ));
         }
         return list;
     }
@@ -375,6 +415,10 @@ public final class NoctaGifts {
     }
 
     public static Backdrop backdropByKey(String key) {
+        final NoctaGiftAssets.Backdrop real = NoctaGiftAssets.findBackdrop(key);
+        if (real != null) {
+            return new Backdrop(real.key, real.name, real.center, real.edge, real.patternColor, real.text);
+        }
         if (key != null) {
             for (int a = 0; a < BACKDROPS.length; a++) {
                 if (BACKDROPS[a].key.equals(key)) {
@@ -386,6 +430,10 @@ public final class NoctaGifts {
     }
 
     public static Pattern patternByKey(String key) {
+        final NoctaGiftAssets.Pattern real = NoctaGiftAssets.findPattern(key);
+        if (real != null) {
+            return new Pattern(real.key, real.name, "");
+        }
         if (key != null) {
             for (int a = 0; a < PATTERNS.length; a++) {
                 if (PATTERNS[a].key.equals(key)) {
@@ -397,6 +445,10 @@ public final class NoctaGifts {
     }
 
     public static Trait modelByKey(String key) {
+        final NoctaGiftAssets.Model real = NoctaGiftAssets.findModel(key);
+        if (real != null) {
+            return new Trait(real.key, real.name);
+        }
         if (key != null) {
             for (int a = 0; a < MODELS.length; a++) {
                 if (MODELS[a].key.equals(key)) {
@@ -405,6 +457,30 @@ public final class NoctaGifts {
             }
         }
         return MODELS[0];
+    }
+
+    private static String resolveBackdropKey(String kind, String key) {
+        final NoctaGiftAssets.BackdropEntry entry = NoctaGiftAssets.resolveBackdrop(kind, key);
+        if (entry != null && entry.backdrop != null) {
+            return entry.backdrop.key;
+        }
+        return backdropByKey(key).key;
+    }
+
+    private static String resolvePatternKey(String kind, String key) {
+        final NoctaGiftAssets.Pattern pattern = NoctaGiftAssets.resolvePattern(kind, key);
+        if (pattern != null) {
+            return pattern.key;
+        }
+        return patternByKey(key).key;
+    }
+
+    private static String resolveModelKey(String kind, String key) {
+        final NoctaGiftAssets.Model model = NoctaGiftAssets.resolveModel(kind, key);
+        if (model != null) {
+            return model.key;
+        }
+        return modelByKey(key).key;
     }
 
     public static Trait attrByKey(String key) {
@@ -465,10 +541,23 @@ public final class NoctaGifts {
         final StringBuilder builder = new StringBuilder();
         final GiftType type = byKind(record.kind);
         builder.append(type == null ? "Gift" : displayName(type));
+        final NoctaGiftAssets.BackdropEntry backdrop = NoctaGiftAssets.resolveBackdrop(record.kind, record.backdrop);
+        final NoctaGiftAssets.Pattern pattern = NoctaGiftAssets.resolvePattern(record.kind, record.pattern);
+        final NoctaGiftAssets.Model model = NoctaGiftAssets.resolveModel(record.kind, record.model);
         builder.append("\nBackdrop: ").append(backdropName(record.backdrop));
+        if (backdrop != null) {
+            builder.append(" · ").append(NoctaGiftAssets.percent(backdrop.rarity));
+        }
         builder.append("\nPattern: ").append(patternName(record.pattern));
+        if (pattern != null) {
+            builder.append(" · ").append(NoctaGiftAssets.percent(pattern.rarity));
+        }
         builder.append("\nModel: ").append(modelName(record.model));
+        if (model != null) {
+            builder.append(" · ").append(NoctaGiftAssets.percent(model.rarity));
+        }
         builder.append("\nAttribute: ").append(attrName(record.attr));
+        builder.append("\nCollectible: #").append(record.collectibleNumber);
         if (record.from > 0) {
             builder.append("\n").append(LocaleController.formatString(R.string.NoctaGiftsFrom, String.valueOf(record.from)));
         }
@@ -497,9 +586,9 @@ public final class NoctaGifts {
         }
         return new GiftRecord(
                 type.kind,
-                backdropByKey(backdrop).key,
-                patternByKey(pattern).key,
-                modelByKey(model).key,
+                resolveBackdropKey(type.kind, backdrop),
+                resolvePatternKey(type.kind, pattern),
+                resolveModelKey(type.kind, model),
                 attrByKey(attr).key,
                 Math.max(0L, from),
                 System.currentTimeMillis()
@@ -534,7 +623,15 @@ public final class NoctaGifts {
                 } else if (item instanceof String) {
                     final GiftType type = byKind((String) item);
                     if (type != null) {
-                        list.add(new GiftRecord(type.kind, "midnight", "plain", "classic", "original", 0, 0));
+                        list.add(new GiftRecord(
+                                type.kind,
+                                resolveBackdropKey(type.kind, null),
+                                resolvePatternKey(type.kind, null),
+                                resolveModelKey(type.kind, null),
+                                "original",
+                                0,
+                                0
+                        ));
                     }
                 }
             }
@@ -660,7 +757,9 @@ public final class NoctaGifts {
                 boolean replaced = false;
                 for (int a = 0; a < list.length(); a++) {
                     final GiftRecord item = GiftRecord.fromJson(list.optJSONObject(a));
-                    if (item != null && item.key().equals(record.key())) {
+                    if (item != null && (item.key().equals(record.key())
+                            || (item.kind.equals(record.kind) && item.from == record.from
+                            && item.ts == record.ts && record.level >= item.level))) {
                         list.put(a, record.toJson());
                         replaced = true;
                         break;
@@ -1015,18 +1114,20 @@ public final class NoctaGifts {
             return null;
         }
         String kind = gift.slug;
-        String backdrop = "midnight";
-        String pattern = "plain";
-        String model = "classic";
+        String backdrop = null;
+        String pattern = null;
+        String model = null;
         String attr = "original";
-        final String[] parts = gift.slug.split("\\|");
+        int level = 0;
+        String traits = "";
+        boolean upgraded = false;
+        long number = 0L;
+        final String[] parts = gift.slug.split("\\|", -1);
         if (parts.length > 0) kind = parts[0];
         if (parts.length > 1) backdrop = parts[1];
         if (parts.length > 2) pattern = parts[2];
         if (parts.length > 3) model = parts[3];
         if (parts.length > 4) attr = parts[4];
-        int level = 0;
-        String traits = "";
         if (parts.length > 5) {
             try {
                 level = Math.max(0, Integer.parseInt(parts[5]));
@@ -1034,22 +1135,31 @@ public final class NoctaGifts {
             }
         }
         if (parts.length > 6) traits = parts[6];
+        if (parts.length > 7) {
+            try {
+                number = Math.max(0L, Long.parseLong(parts[7]));
+            } catch (Throwable ignore) {
+            }
+        }
+        if (parts.length > 8) upgraded = "1".equals(parts[8]);
         final GiftType type = byKind(kind);
         if (type == null) {
             return null;
         }
         return new GiftRecord(
                 type.kind,
-                backdropByKey(backdrop).key,
-                patternByKey(pattern).key,
-                modelByKey(model).key,
+                resolveBackdropKey(type.kind, backdrop),
+                resolvePatternKey(type.kind, pattern),
+                resolveModelKey(type.kind, model),
                 attrByKey(attr).key,
                 Math.max(0L, from),
                 System.currentTimeMillis(),
                 "",
                 "",
                 level,
-                traits
+                traits,
+                upgraded,
+                number
         );
     }
 
@@ -1075,14 +1185,16 @@ public final class NoctaGifts {
         if (type == null) {
             return null;
         }
-        String backdrop = "midnight";
-        String pattern = "plain";
-        String model = "classic";
+        String backdrop = null;
+        String pattern = null;
+        String model = null;
         String attr = "original";
         int level = 0;
         String traits = "";
+        boolean upgraded = false;
+        long number = 0L;
         if (saved.gift.slug != null) {
-            final String[] parts = saved.gift.slug.split("\\|");
+            final String[] parts = saved.gift.slug.split("\\|", -1);
             if (parts.length > 1) backdrop = parts[1];
             if (parts.length > 2) pattern = parts[2];
             if (parts.length > 3) model = parts[3];
@@ -1094,19 +1206,28 @@ public final class NoctaGifts {
                 }
             }
             if (parts.length > 6) traits = parts[6];
+            if (parts.length > 7) {
+                try {
+                    number = Math.max(0L, Long.parseLong(parts[7]));
+                } catch (Throwable ignore) {
+                }
+            }
+            if (parts.length > 8) upgraded = "1".equals(parts[8]);
         }
         return new GiftRecord(
                 type.kind,
-                backdropByKey(backdrop).key,
-                patternByKey(pattern).key,
-                modelByKey(model).key,
+                resolveBackdropKey(type.kind, backdrop),
+                resolvePatternKey(type.kind, pattern),
+                resolveModelKey(type.kind, model),
                 attrByKey(attr).key,
                 Math.max(0L, saved.date),
                 0,
                 "",
                 "",
                 level,
-                traits
+                traits,
+                upgraded,
+                number
         );
     }
 
@@ -1259,22 +1380,28 @@ public final class NoctaGifts {
         if (type == null) {
             return null;
         }
+        final String backdropKey = resolveBackdropKey(type.kind, record.backdrop);
+        final String patternKey = resolvePatternKey(type.kind, record.pattern);
+        final String modelKey = resolveModelKey(type.kind, record.model);
         final TL_stars.TL_starGift gift = new TL_stars.TL_starGift();
         gift.id = SYNTHETIC_ID_BASE - index;
         gift.gift_id = gift.id;
         gift.title = displayName(type);
-        gift.slug = type.kind + "|" + backdropByKey(record.backdrop).key
-                + "|" + patternByKey(record.pattern).key
-                + "|" + modelByKey(record.model).key
+        gift.slug = type.kind + "|" + backdropKey
+                + "|" + patternKey
+                + "|" + modelKey
                 + "|" + attrByKey(record.attr).key
                 + "|" + record.level
-                + "|" + (record.traits == null ? "" : record.traits);
-        gift.num = index + 1;
+                + "|" + (record.traits == null ? "" : record.traits)
+                + "|" + record.collectibleNumber
+                + "|" + (record.isUpgraded ? "1" : "0");
+        gift.num = record.collectibleNumber > 0 && record.collectibleNumber < Integer.MAX_VALUE
+                ? (int) record.collectibleNumber : index + 1;
         gift.stars = type.price;
         gift.sticker = catalogDocument(type);
         gift.limited = false;
         gift.attributes = new ArrayList<>();
-        gift.attributes.add(backdropAttribute(backdropByKey(record.backdrop)));
+        gift.attributes.add(backdropAttribute(backdropByKey(backdropKey)));
         final TL_stars.TL_savedStarGift saved = new TL_stars.TL_savedStarGift();
         saved.gift = gift;
         saved.saved_id = gift.id;
@@ -1890,14 +2017,18 @@ public final class NoctaGifts {
         final String selfUsername = selfUser == null || selfUser.username == null ? "" : selfUser.username;
         final GiftRecord outgoing = new GiftRecord(
                 record.kind,
-                backdropByKey(record.backdrop).key,
-                patternByKey(record.pattern).key,
-                modelByKey(record.model).key,
+                resolveBackdropKey(record.kind, record.backdrop),
+                resolvePatternKey(record.kind, record.pattern),
+                resolveModelKey(record.kind, record.model),
                 attrByKey(record.attr).key,
                 selfId,
                 System.currentTimeMillis(),
                 selfName,
-                selfUsername
+                selfUsername,
+                record.level,
+                record.traits,
+                record.isUpgraded,
+                record.collectibleNumber
         );
         NoctaGiftMessages.add(toId, outgoing, true);
         applyRemoteRecord(toId, outgoing);

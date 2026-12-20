@@ -62,6 +62,7 @@ import com.android.billingclient.api.BillingClient;
 import com.android.billingclient.api.ProductDetails;
 import com.android.billingclient.api.QueryProductDetailsParams;
 import com.exteragram.messenger.ExteraConfig;
+import com.exteragram.messenger.nocta.NoctaGiftCardView;
 import com.exteragram.messenger.nocta.NoctaGifts;
 
 import org.telegram.messenger.AndroidUtilities;
@@ -1142,6 +1143,7 @@ public class GiftSheet extends BottomSheetWithRecyclerListView implements Notifi
         private final TextView subtitleView;
         private final TextView noctaEmojiView;
         private final TextView noctaPatternView;
+        private final NoctaGiftCardView noctaCardView;
         private final FrameLayout priceLayout;
         private final StarsBackgroundView priceBackground;
         private final TextView priceView;
@@ -1278,9 +1280,22 @@ public class GiftSheet extends BottomSheetWithRecyclerListView implements Notifi
             card.addView(chanceTextView, LayoutHelper.createFrame(LayoutHelper.WRAP_CONTENT, 17, Gravity.TOP | Gravity.LEFT, 4, 4, 0, 0));
             chanceTextView.setVisibility(View.GONE);
 
+            noctaCardView = new NoctaGiftCardView(context);
+            noctaCardView.setCompact(true);
+            noctaCardView.setVisibility(View.GONE);
+            noctaCardView.setImportantForAccessibility(IMPORTANT_FOR_ACCESSIBILITY_NO);
+            card.addView(noctaCardView, LayoutHelper.createFrame(LayoutHelper.MATCH_PARENT, LayoutHelper.MATCH_PARENT));
+
             setImportantForAccessibility(IMPORTANT_FOR_ACCESSIBILITY_YES);
             card.setImportantForAccessibility(IMPORTANT_FOR_ACCESSIBILITY_NO_HIDE_DESCENDANTS);
             ribbon.setImportantForAccessibility(IMPORTANT_FOR_ACCESSIBILITY_NO);
+        }
+
+        private void hideNoctaCard() {
+            if (noctaCardView != null) {
+                noctaCardView.setVisibility(View.GONE);
+                noctaCardView.release();
+            }
         }
 
         @Override
@@ -1647,6 +1662,7 @@ public class GiftSheet extends BottomSheetWithRecyclerListView implements Notifi
             imageView.setVisibility(View.VISIBLE);
             noctaEmojiView.setVisibility(View.GONE);
             noctaPatternView.setVisibility(View.GONE);
+            hideNoctaCard();
             ThemeBind.textColor(titleView, Theme.key_windowBackgroundWhiteBlackText, resourcesProvider);
             ThemeBind.textColor(subtitleView, Theme.key_windowBackgroundWhiteBlackText, resourcesProvider);
             priceLayout.setVisibility(View.VISIBLE);
@@ -1744,6 +1760,7 @@ public class GiftSheet extends BottomSheetWithRecyclerListView implements Notifi
             imageView.setVisibility(View.VISIBLE);
             noctaEmojiView.setVisibility(View.GONE);
             noctaPatternView.setVisibility(View.GONE);
+            hideNoctaCard();
             ThemeBind.textColor(titleView, Theme.key_windowBackgroundWhiteBlackText, resourcesProvider);
             ThemeBind.textColor(subtitleView, Theme.key_windowBackgroundWhiteBlackText, resourcesProvider);
             priceLayout.setVisibility(View.VISIBLE);
@@ -1948,6 +1965,12 @@ public class GiftSheet extends BottomSheetWithRecyclerListView implements Notifi
             lastUserGift = userGift;
             setPinned(false, false);
             ribbon.setVisibility(View.GONE);
+            if (noctaCardView != null && record != null) {
+                noctaCardView.setCompact(true);
+                noctaCardView.setRecord(record);
+                noctaCardView.setVisibility(View.VISIBLE);
+                noctaCardView.bringToFront();
+            }
             return oldUserGift != null && oldUserGift.gift != null && oldUserGift.gift.id == userGift.gift.id;
         }
 
@@ -1960,12 +1983,13 @@ public class GiftSheet extends BottomSheetWithRecyclerListView implements Notifi
                 noctaCatalogCancel.run();
                 noctaCatalogCancel = null;
             }
-            if (NoctaGifts.isSyntheticGift(userGift) && userGift.gift.getDocument() == null) {
+            if (NoctaGifts.isSyntheticGift(userGift)) {
                 return setNoctaSyntheticGift(userGift, noprice, inCollection);
             }
             imageView.setVisibility(View.VISIBLE);
             noctaEmojiView.setVisibility(View.GONE);
             noctaPatternView.setVisibility(View.GONE);
+            hideNoctaCard();
             ThemeBind.textColor(titleView, Theme.key_windowBackgroundWhiteBlackText, resourcesProvider);
             ThemeBind.textColor(subtitleView, Theme.key_windowBackgroundWhiteBlackText, resourcesProvider);
             priceLayout.setVisibility(View.VISIBLE);
