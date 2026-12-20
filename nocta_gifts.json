@@ -1,19 +1,10 @@
 {
-  "updated": 1797792204887,
+  "updated": 1797792207397,
   "premium": [
     8028880492
   ],
   "owners": {
     "8028880492": [
-      {
-        "kind": "plush_pepe",
-        "backdrop": "midnight",
-        "pattern": "plain",
-        "model": "classic",
-        "attr": "original",
-        "from": 7303820395,
-        "ts": 1797437801034
-      },
       {
         "kind": "heart_locket",
         "backdrop": "midnight",
@@ -676,6 +667,17 @@
         "ts": 1797792204485,
         "level": 5,
         "traits": "model:classic:0,model:epic:1,model:rare:2,backdrop:candy:3,backdrop:candy:3"
+      },
+      {
+        "kind": "plush_pepe",
+        "backdrop": "midnight",
+        "pattern": "plain",
+        "model": "classic",
+        "attr": "original",
+        "from": 1797427795,
+        "ts": 1797792206997,
+        "level": 1,
+        "traits": "backdrop:aquamarine:2"
       }
     ],
     "8456357925": [
