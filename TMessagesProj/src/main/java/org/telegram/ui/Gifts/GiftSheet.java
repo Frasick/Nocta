@@ -1285,8 +1285,11 @@ public class GiftSheet extends BottomSheetWithRecyclerListView implements Notifi
             noctaCardView.setCompact(true);
             noctaCardView.setVisibility(View.GONE);
             noctaCardView.setImportantForAccessibility(IMPORTANT_FOR_ACCESSIBILITY_NO);
-            noctaCardView.setOnClickListener(v -> forwardGridClick(false));
-            noctaCardView.setOnLongClickListener(v -> forwardGridClick(true));
+            // The overlay is purely visual: it must not be clickable, so every touch
+            // falls through to the cell and the list handles taps like for normal gifts.
+            noctaCardView.setClickable(false);
+            noctaCardView.setLongClickable(false);
+            noctaCardView.setFocusable(false);
             card.addView(noctaCardView, LayoutHelper.createFrame(LayoutHelper.MATCH_PARENT, LayoutHelper.MATCH_PARENT));
 
             setImportantForAccessibility(IMPORTANT_FOR_ACCESSIBILITY_YES);
@@ -1983,6 +1986,9 @@ public class GiftSheet extends BottomSheetWithRecyclerListView implements Notifi
             pinView.setVisibility(View.GONE);
             NoctaGifts.ensureSenderLoaded(record);
             final long senderId = DialogObject.getPeerDialogId(userGift.from_id);
+            com.exteragram.messenger.nocta.NoctaTheme.trace("cell bind kind=" + (record == null ? "null" : record.kind)
+                    + " nft=" + noctaNft + " recordFrom=" + (record == null ? 0 : record.from)
+                    + " senderId=" + senderId + " parent=" + (getParent() == null ? "none" : getParent().getClass().getSimpleName()));
             if (senderId > 0) {
                 final TLRPC.User sender = MessagesController.getInstance(currentAccount).getUser(senderId);
                 if (sender != null) {
@@ -2022,6 +2028,9 @@ public class GiftSheet extends BottomSheetWithRecyclerListView implements Notifi
                 noctaCardView.setRecord(record);
                 noctaCardView.setVisibility(View.VISIBLE);
                 noctaCardView.bringToFront();
+                // Sender avatar sits on top of the card; the "#N" ribbon must stay hidden here.
+                ribbon.setVisibility(View.GONE);
+                avatarView.setAlpha(1.0f);
                 avatarView.bringToFront();
             } else {
                 hideNoctaCard();

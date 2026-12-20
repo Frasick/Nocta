@@ -41,6 +41,9 @@ import java.util.zip.ZipOutputStream
  */
 object NoctaLogExport {
 
+    /** Bump on every release so exported logs say which Nocta build produced them. */
+    private const val NOCTA_BUILD = "117"
+
     /** Returns the path shown to the user, or null when nothing could be written. */
     fun export(context: Context): String? {
         return try {
@@ -115,6 +118,11 @@ object NoctaLogExport {
         body.append("gifts: owned=").append(NoctaGifts.ownedRecords().size)
             .append(", noctaStars=").append(NoctaGifts.stars())
             .append(", maxCells=").append(NoctaTheme.giftCellLimit()).append('\n')
+        body.append("nocta build: ").append(NOCTA_BUILD).append('\n')
+        val trace = runCatching { NoctaTheme.traceDump() }.getOrDefault("")
+        if (trace.isNotEmpty()) {
+            body.append("\n===== nocta trace (gift cells, taps) =====\n").append(trace).append('\n')
+        }
         val upgradeLog = runCatching { noctaUpgradeLog }.getOrDefault("")
         if (!upgradeLog.isNullOrEmpty()) {
             body.append("\n===== upgrade log =====\n").append(upgradeLog).append('\n')

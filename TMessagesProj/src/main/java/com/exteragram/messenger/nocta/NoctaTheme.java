@@ -166,4 +166,28 @@ public final class NoctaTheme {
         } catch (Throwable ignore) {
         }
     }
+
+    private static final java.util.ArrayDeque<String> TRACE = new java.util.ArrayDeque<>();
+
+    /** Always-on in-memory trace (last 200 lines); the log export prints it even when file logging is off. */
+    public static void trace(String message) {
+        synchronized (TRACE) {
+            if (TRACE.size() >= 200) {
+                TRACE.pollFirst();
+            }
+            TRACE.addLast(new java.text.SimpleDateFormat("HH:mm:ss.SSS", java.util.Locale.US)
+                    .format(new java.util.Date()) + " " + message);
+        }
+        log(message);
+    }
+
+    public static String traceDump() {
+        synchronized (TRACE) {
+            final StringBuilder sb = new StringBuilder();
+            for (String line : TRACE) {
+                sb.append(line).append('\n');
+            }
+            return sb.toString();
+        }
+    }
 }

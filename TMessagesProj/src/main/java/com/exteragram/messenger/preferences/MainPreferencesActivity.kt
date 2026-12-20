@@ -384,6 +384,7 @@ class MainPreferencesActivity : BasePreferencesActivity(), NotificationCenter.No
         communityRequested = true
         if (findChannel() == null) {
             messagesController.userNameResolver.resolve(CHANNEL_USERNAME) { _ ->
+                if (listView == null || listView.adapter == null) return@resolve
                 if (findChannel() != null) refreshList()
             }
         }
@@ -393,6 +394,7 @@ class MainPreferencesActivity : BasePreferencesActivity(), NotificationCenter.No
             return
         }
         messagesController.userNameResolver.resolve(COMMUNITY_SOURCE_USERNAME) { _ ->
+            if (listView == null || listView.adapter == null) return@resolve
             val resolved = findChat(COMMUNITY_SOURCE_USERNAME) ?: return@resolve
             requestCommunity(resolved)
             refreshList()
