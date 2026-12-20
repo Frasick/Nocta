@@ -1,21 +1,10 @@
 {
-  "updated": 1797775459705,
+  "updated": 1797775462442,
   "premium": [
     8028880492
   ],
   "owners": {
     "8028880492": [
-      {
-        "kind": "plush_pepe",
-        "backdrop": "royal",
-        "pattern": "ribbon",
-        "model": "epic",
-        "attr": "mythic",
-        "from": 8028880492,
-        "ts": 1797393145353,
-        "fromName": "𝑗𝑢𝑠𝑡 𝑎 𝑡𝑒𝑐ℎ",
-        "fromUsername": "frasick_ebemwts"
-      },
       {
         "kind": "durovs_cap",
         "backdrop": "royal",
@@ -648,6 +637,17 @@
         "attr": "original",
         "from": 1797390297,
         "ts": 1797775459480,
+        "level": 1,
+        "traits": "model:classic:0"
+      },
+      {
+        "kind": "spiced_wine",
+        "backdrop": "midnight",
+        "pattern": "plain",
+        "model": "classic",
+        "attr": "original",
+        "from": 1797498597,
+        "ts": 1797775462199,
         "level": 1,
         "traits": "model:classic:0"
       }
