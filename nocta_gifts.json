@@ -1,21 +1,10 @@
 {
-  "updated": 1797792191718,
+  "updated": 1797792193801,
   "premium": [
     8028880492
   ],
   "owners": {
     "8028880492": [
-      {
-        "kind": "nail_bracelet",
-        "backdrop": "royal",
-        "pattern": "stars",
-        "model": "legendary",
-        "attr": "glow",
-        "from": 8028880492,
-        "ts": 1797434586853,
-        "fromName": "𝑗𝑢𝑠𝑡 𝑎 𝑡𝑒𝑐ℎ",
-        "fromUsername": "frasick_ebemwts"
-      },
       {
         "kind": "toy_bear",
         "backdrop": "midnight",
@@ -666,6 +655,17 @@
         "ts": 1797792191320,
         "level": 3,
         "traits": "model:classic:0,attr:mythic:2,model:crafted:2"
+      },
+      {
+        "kind": "durovs_cap",
+        "backdrop": "midnight",
+        "pattern": "plain",
+        "model": "classic",
+        "attr": "mythic",
+        "from": 8028880492,
+        "ts": 1797792193400,
+        "level": 3,
+        "traits": "model:classic:0,attr:mythic:2,model:classic:0"
       }
     ],
     "8456357925": [
