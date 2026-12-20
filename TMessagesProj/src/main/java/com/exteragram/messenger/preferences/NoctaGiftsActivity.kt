@@ -169,7 +169,7 @@ class NoctaGiftsActivity : BasePreferencesActivity() {
     }
 
     private fun heroView(): View {
-        val ctx = context ?: return View(this)
+        val ctx = context ?: parentActivity
         val box = LinearLayout(ctx).apply {
             orientation = LinearLayout.VERTICAL
             gravity = Gravity.CENTER
