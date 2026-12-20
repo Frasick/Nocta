@@ -1,19 +1,10 @@
 {
-  "updated": 1797789322579,
+  "updated": 1797789350057,
   "premium": [
     8028880492
   ],
   "owners": {
     "8028880492": [
-      {
-        "kind": "hypno_lollipop",
-        "backdrop": "midnight",
-        "pattern": "plain",
-        "model": "classic",
-        "attr": "original",
-        "from": 7303820395,
-        "ts": 1797428553683
-      },
       {
         "kind": "toy_bear",
         "backdrop": "gold",
@@ -664,6 +655,17 @@
         "ts": 1797428538343,
         "level": 1,
         "traits": "pattern:durovs_cap/bottlenose:4"
+      },
+      {
+        "kind": "toy_bear",
+        "backdrop": "midnight",
+        "pattern": "plain",
+        "model": "classic",
+        "attr": "original",
+        "from": 1797434551,
+        "ts": 1797434551057,
+        "level": 1,
+        "traits": "model:toy_bear/pineapple:1"
       }
     ],
     "8456357925": [
