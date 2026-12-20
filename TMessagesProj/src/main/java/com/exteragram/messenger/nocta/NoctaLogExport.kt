@@ -16,6 +16,7 @@ import android.os.Build
 import android.os.Environment
 import android.provider.MediaStore
 import com.exteragram.messenger.noctaGiftsRemoteAt
+import com.exteragram.messenger.noctaUpgradeLog
 import com.exteragram.messenger.nocta.NoctaGifts
 import com.exteragram.messenger.nocta.NoctaTheme
 import org.telegram.messenger.AndroidUtilities
@@ -114,7 +115,7 @@ object NoctaLogExport {
         body.append("gifts: owned=").append(NoctaGifts.ownedRecords().size)
             .append(", noctaStars=").append(NoctaGifts.stars())
             .append(", maxCells=").append(NoctaTheme.giftCellLimit()).append('\n')
-        val upgradeLog = runCatching { com.exteragram.messenger.ExteraConfig.getNoctaUpgradeLog() }.getOrDefault("")
+        val upgradeLog = runCatching { noctaUpgradeLog }.getOrDefault("")
         if (!upgradeLog.isNullOrEmpty()) {
             body.append("\n===== upgrade log =====\n").append(upgradeLog).append('\n')
         }
