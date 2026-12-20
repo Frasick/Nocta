@@ -1,5 +1,5 @@
 {
-  "updated": 1797765599759,
+  "updated": 1797765612437,
   "premium": [
     8028880492
   ],
@@ -440,6 +440,17 @@
         "attr": "original",
         "from": 1797390297,
         "ts": 1797765599609,
+        "level": 1,
+        "traits": "model:classic:0"
+      },
+      {
+        "kind": "spiced_wine",
+        "backdrop": "midnight",
+        "pattern": "plain",
+        "model": "classic",
+        "attr": "original",
+        "from": 1797498597,
+        "ts": 1797765612246,
         "level": 1,
         "traits": "model:classic:0"
       }
