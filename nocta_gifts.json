@@ -1,19 +1,10 @@
 {
-  "updated": 1797792193801,
+  "updated": 1797792196230,
   "premium": [
     8028880492
   ],
   "owners": {
     "8028880492": [
-      {
-        "kind": "toy_bear",
-        "backdrop": "midnight",
-        "pattern": "plain",
-        "model": "classic",
-        "attr": "original",
-        "from": 8456357925,
-        "ts": 1797435091936
-      },
       {
         "kind": "candy_cane",
         "backdrop": "midnight",
@@ -666,6 +657,17 @@
         "ts": 1797792193400,
         "level": 3,
         "traits": "model:classic:0,attr:mythic:2,model:classic:0"
+      },
+      {
+        "kind": "plush_pepe",
+        "backdrop": "midnight",
+        "pattern": "plain",
+        "model": "classic",
+        "attr": "original",
+        "from": 1797390297,
+        "ts": 1797792195654,
+        "level": 1,
+        "traits": "model:classic:0"
       }
     ],
     "8456357925": [
