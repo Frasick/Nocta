@@ -1,5 +1,5 @@
 {
-  "updated": 1797789314523,
+  "updated": 1797789322579,
   "premium": [
     8028880492
   ],
@@ -663,7 +663,7 @@
         "from": 1797428538,
         "ts": 1797428538343,
         "level": 1,
-        "traits": "model:durovs_cap/patriot:1"
+        "traits": "pattern:durovs_cap/bottlenose:4"
       }
     ],
     "8456357925": [
