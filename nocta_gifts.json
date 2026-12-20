@@ -1,5 +1,5 @@
 {
-  "updated": 1797768701449,
+  "updated": 1797768703318,
   "premium": [
     8028880492
   ],
@@ -556,6 +556,17 @@
         "ts": 1797768701152,
         "level": 4,
         "traits": "model:classic:0,model:epic:1,model:rare:2,backdrop:candy:3"
+      },
+      {
+        "kind": "plush_pepe",
+        "backdrop": "candy",
+        "pattern": "plain",
+        "model": "rare",
+        "attr": "original",
+        "from": 1797390297,
+        "ts": 1797768703112,
+        "level": 5,
+        "traits": "model:classic:0,model:epic:1,model:rare:2,backdrop:candy:3,backdrop:candy:3"
       }
     ],
     "8456357925": [
