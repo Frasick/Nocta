@@ -1,21 +1,10 @@
 {
-  "updated": 1797804522346,
+  "updated": 1797804524102,
   "premium": [
     8028880492
   ],
   "owners": {
     "8028880492": [
-      {
-        "kind": "durovs_cap",
-        "backdrop": "midnight",
-        "pattern": "plain",
-        "model": "classic",
-        "attr": "mythic",
-        "from": 1797393043,
-        "ts": 1797775468837,
-        "level": 2,
-        "traits": "model:classic:0,attr:mythic:2"
-      },
       {
         "kind": "durovs_cap",
         "backdrop": "midnight",
@@ -688,6 +677,17 @@
         "ts": 1797804522097,
         "level": 2,
         "traits": "model:classic:0,backdrop:khaki-green:1"
+      },
+      {
+        "kind": "toy_bear",
+        "backdrop": "midnight",
+        "pattern": "plain",
+        "model": "classic",
+        "attr": "original",
+        "from": 1797438100,
+        "ts": 1797804523810,
+        "level": 1,
+        "traits": "pattern:toy_bear/white-deer:3"
       }
     ],
     "8456357925": [
