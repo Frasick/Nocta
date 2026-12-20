@@ -1,5 +1,5 @@
 {
-  "updated": 1797772257481,
+  "updated": 1797772260142,
   "premium": [
     8028880492
   ],
@@ -588,7 +588,9 @@
         "from": 8028880492,
         "ts": 1797772257233,
         "level": 4,
-        "traits": "model:classic:0,attr:mythic:2,model:crafted:2,backdrop:silver-blue:1"
+        "traits": "model:classic:0,attr:mythic:2,model:crafted:2,backdrop:silver-blue:1",
+        "fromName": "𝑗𝑢𝑠𝑡 𝑎 𝑡𝑒𝑐ℎ",
+        "fromUsername": "frasick_ebemwts"
       }
     ],
     "8456357925": [
