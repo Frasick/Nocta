@@ -1285,8 +1285,8 @@ public class GiftSheet extends BottomSheetWithRecyclerListView implements Notifi
             noctaCardView.setCompact(true);
             noctaCardView.setVisibility(View.GONE);
             noctaCardView.setImportantForAccessibility(IMPORTANT_FOR_ACCESSIBILITY_NO);
-            noctaCardView.setOnClickListener(v -> GiftCell.this.performClick());
-            noctaCardView.setOnLongClickListener(v -> GiftCell.this.performLongClick());
+            noctaCardView.setOnClickListener(v -> forwardGridClick(false));
+            noctaCardView.setOnLongClickListener(v -> forwardGridClick(true));
             card.addView(noctaCardView, LayoutHelper.createFrame(LayoutHelper.MATCH_PARENT, LayoutHelper.MATCH_PARENT));
 
             setImportantForAccessibility(IMPORTANT_FOR_ACCESSIBILITY_YES);
@@ -1423,6 +1423,22 @@ public class GiftSheet extends BottomSheetWithRecyclerListView implements Notifi
             } else {
                 super.onMeasure(widthMeasureSpec, heightMeasureSpec);
             }
+        }
+
+        private boolean forwardGridClick(boolean longClick) {
+            final android.view.ViewParent parent = getParent();
+            if (parent instanceof RecyclerListView) {
+                final RecyclerListView list = (RecyclerListView) parent;
+                final int position = list.getChildAdapterPosition(this);
+                if (position >= 0) {
+                    if (longClick) {
+                        return list.longClickItem(this, position);
+                    }
+                    list.clickItem(this, position);
+                    return true;
+                }
+            }
+            return longClick ? performLongClick() : performClick();
         }
 
         public void removeImage() {
@@ -1972,10 +1988,13 @@ public class GiftSheet extends BottomSheetWithRecyclerListView implements Notifi
                 if (sender != null) {
                     avatarDrawable.setInfo(sender);
                     avatarView.setForUserOrChat(sender, avatarDrawable);
-                    avatarView.setVisibility(View.VISIBLE);
                 } else {
-                    avatarView.setVisibility(View.GONE);
+                    avatarDrawable.setInfo(record.from,
+                            record.fromName == null ? "" : record.fromName,
+                            record.fromUsername == null ? "" : record.fromUsername);
+                    avatarView.setImageDrawable(avatarDrawable);
                 }
+                avatarView.setVisibility(View.VISIBLE);
             } else {
                 avatarView.setVisibility(View.GONE);
             }
@@ -2003,6 +2022,7 @@ public class GiftSheet extends BottomSheetWithRecyclerListView implements Notifi
                 noctaCardView.setRecord(record);
                 noctaCardView.setVisibility(View.VISIBLE);
                 noctaCardView.bringToFront();
+                avatarView.bringToFront();
             } else {
                 hideNoctaCard();
             }

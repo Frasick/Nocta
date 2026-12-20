@@ -419,7 +419,8 @@ public class NoctaGiftCardView extends View implements Drawable.Callback {
         }
 
         final int number = record == null ? 0 : (int) Math.min(Integer.MAX_VALUE, record.collectibleNumber);
-        if (number > 0) {
+        // Compact profile cells show the sender avatar in this corner instead of the number.
+        if (!compact && number > 0) {
             final float textSize = AndroidUtilities.dp(compact ? 10 : 12);
             badgeTextPaint.setTextSize(textSize);
             final String label = "#" + number;
