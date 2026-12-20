@@ -1214,12 +1214,7 @@ public class GiftSheet extends BottomSheetWithRecyclerListView implements Notifi
             priceLayout = new FrameLayout(context) {
                 @Override
                 protected void onMeasure(int widthMeasureSpec, int heightMeasureSpec) {
-                    if (noctaSquare) {
-                        final int width = MeasureSpec.getSize(widthMeasureSpec);
-                        super.onMeasure(widthMeasureSpec, MeasureSpec.makeMeasureSpec(width, MeasureSpec.EXACTLY));
-                    } else {
-                        super.onMeasure(widthMeasureSpec, heightMeasureSpec);
-                    }
+                    super.onMeasure(widthMeasureSpec, heightMeasureSpec);
                     priceBackground.measure(
                         MeasureSpec.makeMeasureSpec(getMeasuredWidth(), MeasureSpec.EXACTLY),
                         MeasureSpec.makeMeasureSpec(getMeasuredHeight(), MeasureSpec.EXACTLY)
@@ -1415,6 +1410,16 @@ public class GiftSheet extends BottomSheetWithRecyclerListView implements Notifi
                     if (animated) ribbon.setTextAnimated(text, true);
                     else ribbon.setText(text, true);
                 }
+            }
+        }
+
+        @Override
+        protected void onMeasure(int widthMeasureSpec, int heightMeasureSpec) {
+            if (noctaSquare && MeasureSpec.getMode(widthMeasureSpec) == MeasureSpec.EXACTLY) {
+                final int width = MeasureSpec.getSize(widthMeasureSpec);
+                super.onMeasure(widthMeasureSpec, MeasureSpec.makeMeasureSpec(width, MeasureSpec.EXACTLY));
+            } else {
+                super.onMeasure(widthMeasureSpec, heightMeasureSpec);
             }
         }
 

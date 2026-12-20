@@ -783,7 +783,7 @@ public class ProfileGiftsContainer extends FrameLayout implements NotificationCe
                         final long noctaOwnerId = userGift.gift.owner_id == null ? 0 : DialogObject.getPeerDialogId(userGift.gift.owner_id);
                         if (noctaRecord != null) {
                             final boolean noctaMine = noctaOwnerId == 0 || noctaOwnerId == noctaSelfId;
-                            NoctaUpgradeDialog.show(getContext(), currentAccount, noctaRecord, noctaMine, () -> update(true), this);
+                            NoctaUpgradeDialog.show(getContext(), currentAccount, noctaRecord, noctaMine, () -> update(true), fragment);
                             return;
                         }
                     }
