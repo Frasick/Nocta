@@ -1,19 +1,10 @@
 {
-  "updated": 1797792198409,
+  "updated": 1797792200484,
   "premium": [
     8028880492
   ],
   "owners": {
     "8028880492": [
-      {
-        "kind": "jack_in_the_box",
-        "backdrop": "midnight",
-        "pattern": "plain",
-        "model": "classic",
-        "attr": "original",
-        "from": 7303820395,
-        "ts": 1797437351877
-      },
       {
         "kind": "crystal_ball",
         "backdrop": "midnight",
@@ -670,6 +661,17 @@
         "ts": 1797792198016,
         "level": 2,
         "traits": "model:classic:0,model:epic:1"
+      },
+      {
+        "kind": "plush_pepe",
+        "backdrop": "midnight",
+        "pattern": "plain",
+        "model": "rare",
+        "attr": "original",
+        "from": 1797390297,
+        "ts": 1797792200093,
+        "level": 3,
+        "traits": "model:classic:0,model:epic:1,model:rare:2"
       }
     ],
     "8456357925": [
