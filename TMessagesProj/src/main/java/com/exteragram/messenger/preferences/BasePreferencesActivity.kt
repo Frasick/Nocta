@@ -75,7 +75,18 @@ abstract class BasePreferencesActivity : BaseFragment() {
     private var pinnedHeaderAnimator: ValueAnimator? = null
     private var topInset = AndroidUtilities.statusBarHeight
 
+    protected open fun useCustomLayout(): Boolean = false
+
+    protected open fun createCustomView(context: Context): View? = null
+
     override fun createView(context: Context): View {
+        if (useCustomLayout()) {
+            val custom = createCustomView(context)
+            if (custom != null) {
+                fragmentView = custom
+                return custom
+            }
+        }
         initializeOptionStrings()
 
         actionBar.apply {
@@ -183,7 +194,9 @@ abstract class BasePreferencesActivity : BaseFragment() {
 
     override fun onResume() {
         super.onResume()
-        listView.adapter?.update(false)
+        if (::listView.isInitialized) {
+            listView.adapter?.update(false)
+        }
         Bulletin.addDelegate(this, object : Bulletin.Delegate {
             override fun getTopOffset(tag: Int): Int =
                 AndroidUtilities.statusBarHeight + ActionBar.getCurrentActionBarHeight() + getPinnedHeaderOffset()
@@ -339,6 +352,9 @@ abstract class BasePreferencesActivity : BaseFragment() {
     override fun isSupportEdgeToEdge(): Boolean = true
 
     override fun onInsets(left: Int, top: Int, right: Int, bottom: Int) {
+        if (!::listView.isInitialized) {
+            return
+        }
         topInset = top
         listView.apply {
             setPadding(0, getListTopPadding(top) + getPinnedHeaderOffset(), 0, bottom)

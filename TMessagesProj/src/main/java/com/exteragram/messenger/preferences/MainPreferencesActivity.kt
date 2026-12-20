@@ -15,18 +15,34 @@
 package com.exteragram.messenger.preferences
 
 import android.content.Context
+import android.graphics.Outline
+import android.graphics.drawable.GradientDrawable
+import android.os.Build
+import android.util.TypedValue
+import android.view.Gravity
 import android.view.HapticFeedbackConstants
 import android.view.View
+import android.view.ViewOutlineProvider
+import android.widget.FrameLayout
+import android.widget.ImageView
+import android.widget.LinearLayout
+import android.widget.ScrollView
+import android.widget.TextView
+import androidx.core.content.ContextCompat
+import androidx.core.content.pm.PackageInfoCompat
 import com.exteragram.messenger.plugins.PluginsController
 import com.exteragram.messenger.plugins.ui.PluginsActivity
 import com.exteragram.messenger.preferences.appearance.AppearancePreferencesActivity
 import com.exteragram.messenger.preferences.chats.ChatsPreferencesActivity
 import com.exteragram.messenger.preferences.components.CommunityCardCell
 import com.exteragram.messenger.preferences.components.HeaderSettingsCell
+import com.exteragram.messenger.nocta.NoctaBackdropView
+import com.exteragram.messenger.nocta.NoctaUi
 import com.exteragram.messenger.useSystemIconShape
 import com.exteragram.messenger.utils.addIf
 import com.exteragram.messenger.utils.system.VibratorUtils
 import org.telegram.messenger.AndroidUtilities
+import org.telegram.messenger.ApplicationLoader
 import org.telegram.messenger.BuildVars
 import org.telegram.messenger.LocaleController.formatPluralString
 import org.telegram.messenger.LocaleController.getString
@@ -64,9 +80,185 @@ class MainPreferencesActivity : BasePreferencesActivity(), NotificationCenter.No
 
     private lateinit var headerSettingsCell: HeaderSettingsCell
     private var communityRequested = false
+    private var customContent: LinearLayout? = null
+    private var customBack: View? = null
 
     override fun getTitle(): String = getString(R.string.Preferences)
     override fun needHideTitle(): Boolean = true
+
+    override fun useCustomLayout(): Boolean = true
+
+    override fun isLightStatusBar(): Boolean = false
+
+    override fun onInsets(left: Int, top: Int, right: Int, bottom: Int) {
+        if (customContent != null) {
+            applyCustomInsets(top, bottom)
+        } else {
+            super.onInsets(left, top, right, bottom)
+        }
+    }
+
+    private fun applyCustomInsets(top: Int, bottom: Int) {
+        val content = customContent ?: return
+        content.setPadding(NoctaUi.dp(14f), top + NoctaUi.dp(70f), NoctaUi.dp(14f), NoctaUi.dp(120f) + bottom)
+        val backLp = customBack?.layoutParams as? FrameLayout.LayoutParams
+        if (backLp != null) {
+            backLp.topMargin = top + NoctaUi.dp(10f)
+            customBack?.layoutParams = backLp
+        }
+    }
+
+    override fun createCustomView(context: Context): View {
+        val root = FrameLayout(context)
+        root.addView(NoctaBackdropView(context), FrameLayout.LayoutParams(
+            FrameLayout.LayoutParams.MATCH_PARENT, FrameLayout.LayoutParams.MATCH_PARENT))
+
+        val scroll = ScrollView(context)
+        scroll.isFillViewport = true
+        scroll.overScrollMode = View.OVER_SCROLL_NEVER
+        scroll.isVerticalScrollBarEnabled = false
+        scroll.clipToPadding = false
+
+        val content = LinearLayout(context)
+        content.orientation = LinearLayout.VERTICAL
+        content.gravity = Gravity.CENTER_HORIZONTAL
+        customContent = content
+        scroll.addView(content, FrameLayout.LayoutParams(
+            FrameLayout.LayoutParams.MATCH_PARENT, FrameLayout.LayoutParams.WRAP_CONTENT))
+
+        val icon = ImageView(context)
+        try {
+            icon.setImageDrawable(context.packageManager.getApplicationIcon(context.packageName))
+        } catch (t: Throwable) {
+            icon.setImageResource(R.drawable.ic_nocta_foreground)
+            icon.setBackgroundColor(ContextCompat.getColor(context, R.color.ic_nocta_background))
+        }
+        icon.scaleType = ImageView.ScaleType.CENTER_CROP
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.LOLLIPOP) {
+            icon.outlineProvider = object : ViewOutlineProvider() {
+                override fun getOutline(view: View, outline: Outline) {
+                    outline.setRoundRect(0, 0, view.width, view.height, NoctaUi.dp(24f).toFloat())
+                }
+            }
+            icon.clipToOutline = true
+        }
+        content.addView(icon, LinearLayout.LayoutParams(NoctaUi.dp(92f), NoctaUi.dp(92f)))
+
+        val title = TextView(context)
+        title.text = getString(R.string.exteraAppName)
+        title.setTextSize(TypedValue.COMPLEX_UNIT_DIP, 32f)
+        title.typeface = AndroidUtilities.bold()
+        title.setTextColor(0xFFFFFFFF.toInt())
+        title.gravity = Gravity.CENTER
+        title.includeFontPadding = false
+        val titleLp = LinearLayout.LayoutParams(
+            LinearLayout.LayoutParams.WRAP_CONTENT, LinearLayout.LayoutParams.WRAP_CONTENT)
+        titleLp.topMargin = NoctaUi.dp(16f)
+        content.addView(title, titleLp)
+
+        val versionText = try {
+            val appContext = ApplicationLoader.applicationContext
+            val info = appContext.packageManager.getPackageInfo(appContext.packageName, 0)
+            BuildVars.BUILD_VERSION_STRING + " (" + PackageInfoCompat.getLongVersionCode(info) + ")"
+        } catch (t: Throwable) {
+            BuildVars.BUILD_VERSION_STRING
+        }
+        val version = TextView(context)
+        version.text = versionText
+        version.setTextSize(TypedValue.COMPLEX_UNIT_DIP, 16f)
+        version.setTextColor(0xFF9FB4FF.toInt())
+        version.gravity = Gravity.CENTER
+        version.includeFontPadding = false
+        val versionLp = LinearLayout.LayoutParams(
+            LinearLayout.LayoutParams.WRAP_CONTENT, LinearLayout.LayoutParams.WRAP_CONTENT)
+        versionLp.topMargin = NoctaUi.dp(6f)
+        content.addView(version, versionLp)
+
+        val section = NoctaUi.makeSectionLabel(context, getString(R.string.Categories))
+        val sectionLp = LinearLayout.LayoutParams(
+            LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT)
+        sectionLp.topMargin = NoctaUi.dp(30f)
+        sectionLp.bottomMargin = NoctaUi.dp(12f)
+        sectionLp.leftMargin = NoctaUi.dp(10f)
+        content.addView(section, sectionLp)
+
+        val card = NoctaUi.makeCard(context)
+        fun addRow(text: CharSequence, iconRes: Int, highlighted: Boolean, click: () -> Unit) {
+            val row = NoctaUi.makeRow(context, text, iconRes, highlighted) { click() }
+            card.addView(row, NoctaUi.rowParams())
+        }
+        addRow(getString(R.string.Nocta), R.drawable.ic_nocta_row, true) {
+            presentFragment(NoctaPreferencesActivity())
+        }
+        addRow(getString(R.string.General), R.drawable.msg_media, false) {
+            presentFragment(GeneralPreferencesActivity())
+        }
+        addRow(getString(R.string.Appearance), R.drawable.msg_theme, false) {
+            presentFragment(AppearancePreferencesActivity())
+        }
+        addRow(getString(R.string.SearchAllChatsShort), R.drawable.msg_discussion, false) {
+            presentFragment(ChatsPreferencesActivity())
+        }
+        if (PluginsController.isPluginEngineSupported()) {
+            addRow(getString(R.string.Plugins), R.drawable.msg_plugins, false) {
+                presentFragment(PluginsActivity())
+            }
+        }
+        addRow(getString(R.string.LocalOther), R.drawable.msg_fave, false) {
+            presentFragment(OtherPreferencesActivity())
+        }
+        content.addView(card, LinearLayout.LayoutParams(
+            LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT))
+
+        val linksSection = NoctaUi.makeSectionLabel(context, getString(R.string.Links))
+        val linksSectionLp = LinearLayout.LayoutParams(
+            LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT)
+        linksSectionLp.topMargin = NoctaUi.dp(22f)
+        linksSectionLp.bottomMargin = NoctaUi.dp(12f)
+        linksSectionLp.leftMargin = NoctaUi.dp(10f)
+        content.addView(linksSection, linksSectionLp)
+
+        val linksCard = NoctaUi.makeCard(context)
+        fun addLink(text: CharSequence, iconRes: Int, click: () -> Unit) {
+            val row = NoctaUi.makeRow(context, text, iconRes, false) { click() }
+            linksCard.addView(row, NoctaUi.rowParams())
+        }
+        addLink("GitHub", R.drawable.ic_nocta_cat) {
+            Browser.openUrl(parentActivity, "https://github.com/" + GITHUB_USERNAME)
+        }
+        addLink("Telegram", R.drawable.ic_nocta_cat_red) {
+            Browser.openUrl(parentActivity, "https://t.me/NoctaTelegram")
+        }
+        addLink(getString(R.string.Crowdin), R.drawable.msg_translate) {
+            Browser.openUrl(parentActivity, "https://crowdin.com/project/exteralocales")
+        }
+        addLink(getString(R.string.SourceCode), R.drawable.msg_delete) {
+            Browser.openUrl(parentActivity, "https://github.com/exteraSquad/exteraGram")
+        }
+        content.addView(linksCard, LinearLayout.LayoutParams(
+            LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT))
+
+        val back = FrameLayout(context)
+        back.background = NoctaUi.circle(0x99101830.toInt(), 0x26FFFFFF)
+        val backIcon = ImageView(context)
+        backIcon.setImageResource(R.drawable.ic_ab_back)
+        backIcon.setColorFilter(0xFFFFFFFF.toInt())
+        backIcon.scaleType = ImageView.ScaleType.CENTER_INSIDE
+        backIcon.setPadding(NoctaUi.dp(11f), NoctaUi.dp(11f), NoctaUi.dp(11f), NoctaUi.dp(11f))
+        back.addView(backIcon, FrameLayout.LayoutParams(
+            FrameLayout.LayoutParams.MATCH_PARENT, FrameLayout.LayoutParams.MATCH_PARENT))
+        back.setOnClickListener { finishFragment() }
+        customBack = back
+        val backLp = FrameLayout.LayoutParams(NoctaUi.dp(44f), NoctaUi.dp(44f), Gravity.TOP or Gravity.START)
+        backLp.leftMargin = NoctaUi.dp(16f)
+        backLp.topMargin = NoctaUi.dp(10f)
+        root.addView(back, backLp)
+
+        root.addView(scroll, FrameLayout.LayoutParams(
+            FrameLayout.LayoutParams.MATCH_PARENT, FrameLayout.LayoutParams.MATCH_PARENT))
+        applyCustomInsets(AndroidUtilities.statusBarHeight, AndroidUtilities.navigationBarHeight)
+        return root
+    }
 
     override fun onFragmentCreate(): Boolean {
         notificationCenter.addWeakObserver(this, NotificationCenter.chatInfoDidLoad)
@@ -81,6 +273,8 @@ class MainPreferencesActivity : BasePreferencesActivity(), NotificationCenter.No
     override fun createView(context: Context): View {
         headerSettingsCell = HeaderSettingsCell(context)
         fragmentView = super.createView(context)
+        actionBar.visibility = View.GONE
+        actionBar.setAddToContainer(false)
         if (parentLayout?.isRightLayout == true) actionBar.setBackButtonImage(R.drawable.ic_ab_close)
         requestCommunity()
         return fragmentView

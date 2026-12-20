@@ -23,7 +23,7 @@ import org.telegram.messenger.FileLog;
 public final class NoctaTheme {
 
     public static final int[] ACCENTS = {
-            0xFF7E6BFF, 0xFF3AA0FF, 0xFF19C37D, 0xFFFF9F1C,
+            0xFF5B7CFF, 0xFF3AA0FF, 0xFF19C37D, 0xFFFF9F1C,
             0xFFFF4D6D, 0xFF00C2C7, 0xFFF1C453, 0xFFB86BFF
     };
     public static final String[] ACCENT_NAMES = {
