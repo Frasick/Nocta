@@ -1,23 +1,10 @@
 {
-  "updated": 1797804503841,
+  "updated": 1797804506024,
   "premium": [
     8028880492
   ],
   "owners": {
     "8028880492": [
-      {
-        "kind": "durovs_cap",
-        "backdrop": "midnight",
-        "pattern": "plain",
-        "model": "classic",
-        "attr": "mythic",
-        "from": 8028880492,
-        "ts": 1797772263182,
-        "level": 5,
-        "traits": "model:classic:0,attr:mythic:2,model:crafted:2,backdrop:silver-blue:1,backdrop:pacific-cyan:1",
-        "fromName": "𝑗𝑢𝑠𝑡 𝑎 𝑡𝑒𝑐ℎ",
-        "fromUsername": "frasick_ebemwts"
-      },
       {
         "kind": "plush_pepe",
         "backdrop": "midnight",
@@ -38,7 +25,7 @@
         "from": 1797390297,
         "ts": 1797772282118,
         "level": 2,
-        "traits": "backdrop:steel-grey:1,model:plush_pepe\/pink-galaxy:1"
+        "traits": "backdrop:steel-grey:1,model:plush_pepe/pink-galaxy:1"
       },
       {
         "kind": "plush_pepe",
@@ -49,7 +36,7 @@
         "from": 1797772276,
         "ts": 1797772295158,
         "level": 2,
-        "traits": "backdrop:steel-grey:1,pattern:plush_pepe\/heartbeat:3"
+        "traits": "backdrop:steel-grey:1,pattern:plush_pepe/heartbeat:3"
       },
       {
         "kind": "spiced_wine",
@@ -73,7 +60,7 @@
         "from": 1797438100,
         "ts": 1797772314718,
         "level": 1,
-        "traits": "pattern:toy_bear\/white-deer:3"
+        "traits": "pattern:toy_bear/white-deer:3"
       },
       {
         "kind": "plush_pepe",
@@ -268,7 +255,7 @@
         "from": 1797390297,
         "ts": 1797775491605,
         "level": 2,
-        "traits": "backdrop:steel-grey:1,model:plush_pepe\/pink-galaxy:1"
+        "traits": "backdrop:steel-grey:1,model:plush_pepe/pink-galaxy:1"
       },
       {
         "kind": "plush_pepe",
@@ -279,7 +266,7 @@
         "from": 1797772276,
         "ts": 1797775493477,
         "level": 2,
-        "traits": "backdrop:steel-grey:1,pattern:plush_pepe\/heartbeat:3"
+        "traits": "backdrop:steel-grey:1,pattern:plush_pepe/heartbeat:3"
       },
       {
         "kind": "spiced_wine",
@@ -303,7 +290,7 @@
         "from": 1797438100,
         "ts": 1797775497209,
         "level": 1,
-        "traits": "pattern:toy_bear\/white-deer:3"
+        "traits": "pattern:toy_bear/white-deer:3"
       },
       {
         "kind": "toy_bear",
@@ -314,7 +301,7 @@
         "from": 1797434540,
         "ts": 1797434540343,
         "level": 1,
-        "traits": "pattern:toy_bear\/hearts:3"
+        "traits": "pattern:toy_bear/hearts:3"
       },
       {
         "kind": "bunny_muffin",
@@ -325,7 +312,7 @@
         "from": 1797434556,
         "ts": 1797434556800,
         "level": 1,
-        "traits": "pattern:bunny_muffin\/broken-heart:2"
+        "traits": "pattern:bunny_muffin/broken-heart:2"
       },
       {
         "kind": "durovs_cap",
@@ -336,7 +323,7 @@
         "from": 1797428538,
         "ts": 1797428538343,
         "level": 1,
-        "traits": "pattern:durovs_cap\/bottlenose:4"
+        "traits": "pattern:durovs_cap/bottlenose:4"
       },
       {
         "kind": "toy_bear",
@@ -347,7 +334,7 @@
         "from": 1797434551,
         "ts": 1797434551057,
         "level": 1,
-        "traits": "model:toy_bear\/pineapple:1"
+        "traits": "model:toy_bear/pineapple:1"
       },
       {
         "kind": "plush_pepe",
@@ -542,7 +529,7 @@
         "from": 1797390297,
         "ts": 1797792215813,
         "level": 2,
-        "traits": "backdrop:steel-grey:1,model:plush_pepe\/pink-galaxy:1"
+        "traits": "backdrop:steel-grey:1,model:plush_pepe/pink-galaxy:1"
       },
       {
         "kind": "plush_pepe",
@@ -553,7 +540,7 @@
         "from": 1797772276,
         "ts": 1797792217947,
         "level": 2,
-        "traits": "backdrop:steel-grey:1,pattern:plush_pepe\/heartbeat:3"
+        "traits": "backdrop:steel-grey:1,pattern:plush_pepe/heartbeat:3"
       },
       {
         "kind": "spiced_wine",
@@ -577,7 +564,7 @@
         "from": 1797438100,
         "ts": 1797792222135,
         "level": 1,
-        "traits": "pattern:toy_bear\/white-deer:3"
+        "traits": "pattern:toy_bear/white-deer:3"
       },
       {
         "kind": "ginger_cookie",
@@ -692,6 +679,17 @@
         "ts": 1797804502103,
         "level": 2,
         "traits": "model:classic:0,model:epic:1"
+      },
+      {
+        "kind": "plush_pepe",
+        "backdrop": "midnight",
+        "pattern": "plain",
+        "model": "rare",
+        "attr": "original",
+        "from": 1797390297,
+        "ts": 1797804503864,
+        "level": 3,
+        "traits": "model:classic:0,model:epic:1,model:rare:2"
       }
     ],
     "8456357925": [
