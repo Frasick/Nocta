@@ -1,5 +1,5 @@
 {
-  "updated": 1797772260142,
+  "updated": 1797772263373,
   "premium": [
     8028880492
   ],
@@ -591,6 +591,17 @@
         "traits": "model:classic:0,attr:mythic:2,model:crafted:2,backdrop:silver-blue:1",
         "fromName": "𝑗𝑢𝑠𝑡 𝑎 𝑡𝑒𝑐ℎ",
         "fromUsername": "frasick_ebemwts"
+      },
+      {
+        "kind": "durovs_cap",
+        "backdrop": "midnight",
+        "pattern": "plain",
+        "model": "classic",
+        "attr": "mythic",
+        "from": 8028880492,
+        "ts": 1797772263182,
+        "level": 5,
+        "traits": "model:classic:0,attr:mythic:2,model:crafted:2,backdrop:silver-blue:1,backdrop:pacific-cyan:1"
       }
     ],
     "8456357925": [
