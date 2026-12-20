@@ -1,19 +1,10 @@
 {
-  "updated": 1797789282983,
+  "updated": 1797789314523,
   "premium": [
     8028880492
   ],
   "owners": {
     "8028880492": [
-      {
-        "kind": "durovs_cap",
-        "backdrop": "midnight",
-        "pattern": "plain",
-        "model": "classic",
-        "attr": "original",
-        "from": 7303820395,
-        "ts": 1797428538343
-      },
       {
         "kind": "hypno_lollipop",
         "backdrop": "midnight",
@@ -662,6 +653,17 @@
         "ts": 1797434556800,
         "level": 1,
         "traits": "pattern:bunny_muffin/broken-heart:2"
+      },
+      {
+        "kind": "durovs_cap",
+        "backdrop": "midnight",
+        "pattern": "plain",
+        "model": "classic",
+        "attr": "original",
+        "from": 1797428538,
+        "ts": 1797428538343,
+        "level": 1,
+        "traits": "model:durovs_cap/patriot:1"
       }
     ],
     "8456357925": [
