@@ -1,5 +1,5 @@
 {
-  "updated": 1797772304136,
+  "updated": 1797772309462,
   "premium": [
     8028880492
   ],
@@ -625,7 +625,7 @@
         "from": 1797390297,
         "ts": 1797772282118,
         "level": 2,
-        "traits": "backdrop:steel-grey:1,model:plush_pepe/pink-galaxy:1"
+        "traits": "backdrop:steel-grey:1,model:plush_pepe\/pink-galaxy:1"
       },
       {
         "kind": "plush_pepe",
@@ -636,7 +636,7 @@
         "from": 1797772276,
         "ts": 1797772295158,
         "level": 2,
-        "traits": "backdrop:steel-grey:1,pattern:plush_pepe/heartbeat:3"
+        "traits": "backdrop:steel-grey:1,pattern:plush_pepe\/heartbeat:3"
       },
       {
         "kind": "spiced_wine",
@@ -647,7 +647,9 @@
         "from": 8028880492,
         "ts": 1797772303848,
         "level": 2,
-        "traits": "model:classic:0,backdrop:khaki-green:1"
+        "traits": "model:classic:0,backdrop:khaki-green:1",
+        "fromName": "𝑗𝑢𝑠𝑡 𝑎 𝑡𝑒𝑐ℎ",
+        "fromUsername": "frasick_ebemwts"
       }
     ],
     "8456357925": [
