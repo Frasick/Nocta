@@ -1,5 +1,5 @@
 {
-  "updated": 1797772282293,
+  "updated": 1797772295318,
   "premium": [
     8028880492
   ],
@@ -626,6 +626,17 @@
         "ts": 1797772282118,
         "level": 2,
         "traits": "backdrop:steel-grey:1,model:plush_pepe/pink-galaxy:1"
+      },
+      {
+        "kind": "plush_pepe",
+        "backdrop": "midnight",
+        "pattern": "plain",
+        "model": "classic",
+        "attr": "original",
+        "from": 1797772276,
+        "ts": 1797772295158,
+        "level": 2,
+        "traits": "backdrop:steel-grey:1,pattern:plush_pepe/heartbeat:3"
       }
     ],
     "8456357925": [
