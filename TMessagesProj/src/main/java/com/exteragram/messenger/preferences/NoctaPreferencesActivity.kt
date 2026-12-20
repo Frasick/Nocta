@@ -478,7 +478,7 @@ class NoctaPreferencesActivity : BasePreferencesActivity() {
         val items: Array<CharSequence> = names.map { it as CharSequence }.toTypedArray()
         val builder = AlertDialog.Builder(currentContext, resourceProvider)
         builder.setTitle(title)
-        builder.setSingleChoiceItems(items, selected) { dialog, which ->
+        builder.setItems(items) { dialog, which ->
             onPick(which)
             dialog.dismiss()
         }
