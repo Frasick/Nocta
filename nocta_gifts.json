@@ -1,21 +1,10 @@
 {
-  "updated": 1797792213882,
+  "updated": 1797792216230,
   "premium": [
     8028880492
   ],
   "owners": {
     "8028880492": [
-      {
-        "kind": "plush_pepe",
-        "backdrop": "midnight",
-        "pattern": "plain",
-        "model": "classic",
-        "attr": "original",
-        "from": 1797390297,
-        "ts": 1797765599609,
-        "level": 1,
-        "traits": "model:classic:0"
-      },
       {
         "kind": "spiced_wine",
         "backdrop": "midnight",
@@ -684,6 +673,17 @@
         "ts": 1797792213478,
         "level": 1,
         "traits": "backdrop:steel-grey:1"
+      },
+      {
+        "kind": "plush_pepe",
+        "backdrop": "midnight",
+        "pattern": "plain",
+        "model": "classic",
+        "attr": "original",
+        "from": 1797390297,
+        "ts": 1797792215813,
+        "level": 2,
+        "traits": "backdrop:steel-grey:1,model:plush_pepe/pink-galaxy:1"
       }
     ],
     "8456357925": [
