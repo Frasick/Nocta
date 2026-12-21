@@ -1,19 +1,8 @@
 {
-  "updated": 1797879787251,
+  "updated": 1797879789619,
   "premium": [],
   "owners": {
     "8028880492": [
-      {
-        "kind": "durovs_cap",
-        "backdrop": "ocean",
-        "pattern": "plain",
-        "model": "classic",
-        "attr": "original",
-        "from": 1797393043,
-        "ts": 1797792184675,
-        "level": 1,
-        "traits": "backdrop:ocean:2"
-      },
       {
         "kind": "durovs_cap",
         "backdrop": "midnight",
@@ -762,6 +751,18 @@
         "from": 8028880492,
         "ts": 1797879784500,
         "number": 4662647,
+        "fromName": "𝑗𝑢𝑠𝑡 𝑎 𝑡𝑒𝑐ℎ",
+        "fromUsername": "vooidly"
+      },
+      {
+        "kind": "iongem",
+        "backdrop": "midnight-blue",
+        "pattern": "iongem/alert-serpent",
+        "model": "iongem/elements",
+        "attr": "original",
+        "from": 8028880492,
+        "ts": 1797879786058,
+        "number": 1808215,
         "fromName": "𝑗𝑢𝑠𝑡 𝑎 𝑡𝑒𝑐ℎ",
         "fromUsername": "vooidly"
       }
