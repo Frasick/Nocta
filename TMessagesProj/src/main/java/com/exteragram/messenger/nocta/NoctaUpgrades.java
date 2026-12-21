@@ -41,7 +41,6 @@ public final class NoctaUpgrades {
     public static final String TYPE_PATTERN = "pattern";
     public static final String TYPE_BACKDROP = "backdrop";
     public static final String TYPE_ATTR = "attr";
-    public static final String TYPE_COMBO = "combo";
 
     public static final class Drop {
         public final String type;
@@ -50,27 +49,13 @@ public final class NoctaUpgrades {
         public final int rarity;
         /** Rarity percentage (permille / 10). */
         public final float chance;
-        /** Full-combo fields; empty for single-attribute legacy drops. */
-        public final String modelKey;
-        public final String patternKey;
-        public final String backdropKey;
-        public final String attrKey;
 
         Drop(String type, String key, String name, int rarity, float chance) {
-            this(type, key, name, rarity, chance, null, null, null, null);
-        }
-
-        Drop(String type, String key, String name, int rarity, float chance,
-             String modelKey, String patternKey, String backdropKey, String attrKey) {
             this.type = type;
             this.key = key;
             this.name = name == null ? "" : name;
             this.rarity = Math.max(COMMON, Math.min(MYTHIC, rarity));
             this.chance = Math.max(0f, chance);
-            this.modelKey = modelKey == null ? "" : modelKey;
-            this.patternKey = patternKey == null ? "" : patternKey;
-            this.backdropKey = backdropKey == null ? "" : backdropKey;
-            this.attrKey = attrKey == null ? "" : attrKey;
         }
 
         public float weight() {
@@ -90,9 +75,6 @@ public final class NoctaUpgrades {
             }
             if (TYPE_BACKDROP.equals(type)) {
                 return "Фон";
-            }
-            if (TYPE_COMBO.equals(type)) {
-                return "Комбинация";
             }
             return "Атрибут";
         }
@@ -169,87 +151,8 @@ public final class NoctaUpgrades {
         return list;
     }
 
-    /** Total number of real model x pattern x backdrop combinations for a gift. */
-    public static long variantCount(String kind) {
-        final NoctaGiftAssets.Gift gift = NoctaGiftAssets.gift(kind);
-        if (gift == null || gift.models.isEmpty() || gift.patterns.isEmpty() || gift.backdrops.isEmpty()) {
-            return 0L;
-        }
-        long count = (long) gift.models.size() * (long) gift.patterns.size();
-        if (count > 100000000L) {
-            count = 100000000L;
-        }
-        count *= (long) gift.backdrops.size();
-        return Math.max(0L, count);
-    }
-
-    /** Human summary of the real catalog pools used by the upgrade roulette. */
-    public static String variantSummary(String kind) {
-        final NoctaGiftAssets.Gift gift = NoctaGiftAssets.gift(kind);
-        if (gift == null || gift.models.isEmpty() || gift.patterns.isEmpty() || gift.backdrops.isEmpty()) {
-            return "Реальный каталог вариантов недоступен";
-        }
-        return "Модели " + gift.models.size() + " · Узоры " + gift.patterns.size()
-                + " · Фоны " + gift.backdrops.size() + " · Вариантов "
-                + NoctaGiftAssets.formatNumber(variantCount(kind));
-    }
-
-    /** One full combination: weighted model + weighted pattern + weighted official backdrop. */
-    private static Drop randomComboFromGift(NoctaGiftAssets.Gift gift, String attrKey) {
-        if (gift == null || gift.models.isEmpty() || gift.patterns.isEmpty() || gift.backdrops.isEmpty()) {
-            return null;
-        }
-        final Random random = new Random();
-        int total = 0;
-        for (NoctaGiftAssets.Model item : gift.models) {
-            total += Math.max(1, item.rarityPermille);
-        }
-        int roll = random.nextInt(Math.max(1, total));
-        NoctaGiftAssets.Model model = gift.models.get(gift.models.size() - 1);
-        for (NoctaGiftAssets.Model item : gift.models) {
-            roll -= Math.max(1, item.rarityPermille);
-            if (roll < 0) {
-                model = item;
-                break;
-            }
-        }
-        total = 0;
-        for (NoctaGiftAssets.Pattern item : gift.patterns) {
-            total += Math.max(1, item.rarityPermille);
-        }
-        roll = random.nextInt(Math.max(1, total));
-        NoctaGiftAssets.Pattern pattern = gift.patterns.get(gift.patterns.size() - 1);
-        for (NoctaGiftAssets.Pattern item : gift.patterns) {
-            roll -= Math.max(1, item.rarityPermille);
-            if (roll < 0) {
-                pattern = item;
-                break;
-            }
-        }
-        total = 0;
-        for (NoctaGiftAssets.BackdropEntry item : gift.backdrops) {
-            total += Math.max(1, item.rarityPermille);
-        }
-        roll = random.nextInt(Math.max(1, total));
-        NoctaGiftAssets.BackdropEntry entry = gift.backdrops.get(gift.backdrops.size() - 1);
-        for (NoctaGiftAssets.BackdropEntry item : gift.backdrops) {
-            roll -= Math.max(1, item.rarityPermille);
-            if (roll < 0) {
-                entry = item;
-                break;
-            }
-        }
-        final NoctaGiftAssets.Backdrop backdrop = entry.backdrop;
-        if (backdrop == null) {
-            return null;
-        }
-        final int rarity = Math.max(tierForChance(model.rarity()),
-                Math.max(tierForChance(pattern.rarity()), tierForChance(entry.rarity())));
-        final float chance = (model.rarity() * pattern.rarity() * entry.rarity()) / 10000f;
-        final String name = model.name + " · " + pattern.name + " · " + backdrop.name;
-        final String key = model.key + "|" + pattern.key + "|" + backdrop.key;
-        return new Drop(TYPE_COMBO, key, name, rarity, chance,
-                model.key, pattern.key, backdrop.key, attrKey);
+    public static Drop randomCombo(String kind) {
+        return randomComboFromGift(NoctaGiftAssets.gift(kind), null);
     }
 
     public static int cost(String kind, int level) {
@@ -268,15 +171,6 @@ public final class NoctaUpgrades {
     }
 
     public static Drop spin(String kind, int level) {
-        final NoctaGiftAssets.Gift gift = NoctaGiftAssets.gift(kind);
-        if (gift != null) {
-            final Drop combo = randomComboFromGift(gift, null);
-            if (combo != null) {
-                log("spin combo " + kind + " level=" + level + " -> " + combo.name
-                        + " (" + combo.rarityName() + " " + combo.chanceLabel() + ")");
-                return combo;
-            }
-        }
         final List<Drop> all = drops(kind);
         if (all.isEmpty()) {
             return null;
@@ -303,29 +197,6 @@ public final class NoctaUpgrades {
         return picked;
     }
 
-    /** Spins a complete new model+pattern+backdrop combination that differs from the current card. */
-    public static Drop spin(NoctaGifts.GiftRecord record) {
-        if (record == null) {
-            return null;
-        }
-        final NoctaGiftAssets.Gift gift = NoctaGiftAssets.gift(record.kind);
-        if (gift != null) {
-            for (int attempt = 0; attempt < 14; attempt++) {
-                final Drop combo = randomComboFromGift(gift, null);
-                if (combo == null) {
-                    break;
-                }
-                if (!combo.modelKey.equals(record.model) || !combo.patternKey.equals(record.pattern)
-                        || !combo.backdropKey.equals(record.backdrop)) {
-                    log("spin combo " + record.kind + " level=" + record.level + " -> " + combo.name
-                            + " (" + combo.rarityName() + " " + combo.chanceLabel() + ")");
-                    return combo;
-                }
-            }
-        }
-        return spin(record.kind, record.level);
-    }
-
     public static NoctaGifts.GiftRecord apply(NoctaGifts.GiftRecord record, Drop drop) {
         if (record == null || drop == null || !canUpgrade(record)) {
             return record;
@@ -334,20 +205,7 @@ public final class NoctaUpgrades {
         String pattern = record.pattern;
         String model = record.model;
         String attr = record.attr;
-        if (TYPE_COMBO.equals(drop.type)) {
-            if (drop.backdropKey != null && !drop.backdropKey.isEmpty()) {
-                backdrop = drop.backdropKey;
-            }
-            if (drop.patternKey != null && !drop.patternKey.isEmpty()) {
-                pattern = drop.patternKey;
-            }
-            if (drop.modelKey != null && !drop.modelKey.isEmpty()) {
-                model = drop.modelKey;
-            }
-            if (drop.attrKey != null && !drop.attrKey.isEmpty()) {
-                attr = drop.attrKey;
-            }
-        } else if (TYPE_MODEL.equals(drop.type)) {
+        if (TYPE_MODEL.equals(drop.type)) {
             model = drop.key;
         } else if (TYPE_PATTERN.equals(drop.type)) {
             pattern = drop.key;

@@ -140,9 +140,12 @@ public final class NoctaUpgradeDialog {
             root.addView(dim,
                     new FrameLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT));
 
+            final int screenHeight = context.getResources().getDisplayMetrics().heightPixels;
+            final boolean shortScreen = screenHeight < dp(700);
+            final int cardHeight = shortScreen ? dp(206) : dp(252);
             final LinearLayout content = new LinearLayout(context);
             content.setOrientation(LinearLayout.VERTICAL);
-            content.setPadding(dp(16), dp(18), dp(16), dp(16));
+            content.setPadding(dp(14), shortScreen ? dp(10) : dp(18), dp(14), shortScreen ? dp(10) : dp(16));
             root.addView(content,
                     new FrameLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT));
 
@@ -198,7 +201,7 @@ public final class NoctaUpgradeDialog {
             cardView = new NoctaGiftCardView(context);
             cardWrap.addView(cardView,
                     new FrameLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT));
-            final LinearLayout.LayoutParams cardLp = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, dp(258));
+            final LinearLayout.LayoutParams cardLp = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, cardHeight);
             cardLp.setMargins(dp(18), 0, dp(18), dp(10));
             body.addView(cardWrap, cardLp);
 
@@ -223,7 +226,7 @@ public final class NoctaUpgradeDialog {
             patternValue = patternRow[0];
             patternPercent = patternRow[1];
             final LinearLayout.LayoutParams attrsLp = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
-            attrsLp.setMargins(dp(6), dp(10), dp(6), dp(8));
+            attrsLp.setMargins(dp(4), shortScreen ? dp(4) : dp(10), dp(4), shortScreen ? dp(4) : dp(8));
             body.addView(attrs, attrsLp);
 
             resultView = new TextView(context);
@@ -237,13 +240,14 @@ public final class NoctaUpgradeDialog {
             final LinearLayout reelBox = new LinearLayout(context);
             reelBox.setOrientation(LinearLayout.VERTICAL);
             reelBox.setBackground(rounded(0x66080B1E, dp(20)));
+            final long variants = NoctaUpgrades.variantCount(record.kind);
             final TextView reelTitle = new TextView(context);
-            reelTitle.setText("РУЛЕТКА УЛУЧШЕНИЯ");
+            reelTitle.setText("РУЛЕТКА · ВАРИАНТОВ: " + NoctaGiftAssets.formatNumber(variants));
             reelTitle.setTextSize(TypedValue.COMPLEX_UNIT_DIP, 11);
             reelTitle.setTypeface(AndroidUtilities.bold());
-            reelTitle.setLetterSpacing(0.08f);
+            reelTitle.setLetterSpacing(0.06f);
             reelTitle.setTextColor(0xFF9AA8DA);
-            reelTitle.setPadding(dp(14), dp(10), dp(14), dp(2));
+            reelTitle.setPadding(dp(14), shortScreen ? dp(6) : dp(10), dp(14), dp(2));
             reelBox.addView(reelTitle, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
 
             final FrameLayout reelFrame = new FrameLayout(context);
@@ -255,7 +259,7 @@ public final class NoctaUpgradeDialog {
             reelFrame.addView(centerFrame, new FrameLayout.LayoutParams(ReelView.cardWidth, ReelView.cardHeight, Gravity.CENTER));
             reelBox.addView(reelFrame, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ReelView.viewHeight));
             final LinearLayout.LayoutParams reelLp = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
-            reelLp.setMargins(dp(4), dp(8), dp(4), 0);
+            reelLp.setMargins(dp(4), shortScreen ? dp(4) : dp(8), dp(4), 0);
             content.addView(reelBox, reelLp);
 
             spinButton = new TextView(context);
@@ -272,7 +276,7 @@ public final class NoctaUpgradeDialog {
             spinButton.setBackground(buttonBg);
             spinButton.setOnClickListener(v -> spin());
             final LinearLayout.LayoutParams spinLp = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
-            spinLp.setMargins(dp(4), dp(10), dp(4), 0);
+            spinLp.setMargins(dp(4), shortScreen ? dp(6) : dp(10), dp(4), 0);
             content.addView(spinButton, spinLp);
 
             flashView = new View(context);
@@ -300,7 +304,7 @@ public final class NoctaUpgradeDialog {
             if (!canUpgrade || !NoctaUpgrades.canUpgrade(record)) {
                 resultView.setText("Улучшать подарок может только его владелец.");
             } else {
-                resultView.setText("Модель, фон и узор выпадают из реального каталога Telegram.");
+                resultView.setText(NoctaUpgrades.variantSummary(record.kind));
             }
             refresh();
             setupStaticReel();
@@ -393,17 +397,17 @@ public final class NoctaUpgradeDialog {
             }
         }
 
-        private List<NoctaGifts.GiftRecord> buildPreviewEntries(List<NoctaUpgrades.Drop> pool, NoctaUpgrades.Drop target, int targetIndex, int total) {
+        private List<NoctaGifts.GiftRecord> buildPreviewEntries(NoctaUpgrades.Drop target, int targetIndex, int total) {
             final ArrayList<NoctaGifts.GiftRecord> entries = new ArrayList<>();
-            final Random random = new Random();
             for (int a = 0; a < total; a++) {
                 final NoctaUpgrades.Drop drop;
                 if (a == targetIndex && target != null) {
                     drop = target;
-                } else if (pool != null && !pool.isEmpty()) {
-                    drop = pool.get(random.nextInt(pool.size()));
                 } else {
-                    drop = target;
+                    drop = NoctaUpgrades.randomCombo(record.kind);
+                    if (drop == null) {
+                        drop = target;
+                    }
                 }
                 entries.add(drop == null ? record : NoctaUpgrades.apply(record, drop));
             }
@@ -414,11 +418,10 @@ public final class NoctaUpgradeDialog {
             if (reelView == null || record == null) {
                 return;
             }
-            final List<NoctaUpgrades.Drop> pool = NoctaUpgrades.drops(record.kind);
-            if (pool.isEmpty()) {
+            if (NoctaUpgrades.variantCount(record.kind) <= 0L) {
                 return;
             }
-            reelView.setEntries(buildPreviewEntries(pool, null, -1, Math.min(10, Math.max(4, pool.size()))));
+            reelView.setEntries(buildPreviewEntries(null, -1, 18));
             reelView.scrollTo(0, 0);
         }
 
@@ -434,7 +437,7 @@ public final class NoctaUpgradeDialog {
                 NoctaUpgrades.log("spin denied kind=" + record.kind + " need=" + price + " have=" + balance);
                 return;
             }
-            final NoctaUpgrades.Drop drop = NoctaUpgrades.spin(record.kind, record.level);
+            final NoctaUpgrades.Drop drop = NoctaUpgrades.spin(record);
             if (drop == null) {
                 resultView.setTextColor(0xFFFF5A6E);
                 resultView.setText("У этого подарка нет улучшений");
@@ -446,11 +449,9 @@ public final class NoctaUpgradeDialog {
             resultView.setText("Барабан крутится…");
             refresh();
 
-            final List<NoctaUpgrades.Drop> pool = NoctaUpgrades.drops(record.kind);
-            Collections.shuffle(pool, new Random());
-            final int totalCards = 16;
-            final int targetIndex = 13;
-            reelView.setEntries(buildPreviewEntries(pool, drop, targetIndex, totalCards));
+            final int totalCards = 22;
+            final int targetIndex = 19;
+            reelView.setEntries(buildPreviewEntries(drop, targetIndex, totalCards));
             reelView.scrollTo(0, 0);
             final long duration = NoctaTheme.animations() ? 4200L : 700L;
             reelView.post(() -> reelView.start(targetIndex, duration, () -> finishSpin(drop, price)));
@@ -545,10 +546,10 @@ public final class NoctaUpgradeDialog {
 
     /** Full horizontal reel built from real NoctaGiftCardView cards. */
     private static final class ReelView extends ViewGroup {
-        static final int cardWidth = dp(104);
-        static final int cardHeight = dp(130);
-        static final int cardGap = dp(10);
-        static final int viewHeight = dp(142);
+        static final int cardWidth = dp(84);
+        static final int cardHeight = dp(112);
+        static final int cardGap = dp(8);
+        static final int viewHeight = dp(124);
         static final int cell = cardWidth + cardGap;
 
         private ValueAnimator animator;
