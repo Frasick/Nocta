@@ -1,5 +1,5 @@
 {
-  "updated": 1797879824202,
+  "updated": 1797880724637,
   "premium": [],
   "owners": {
     "8028880492": [
@@ -1328,6 +1328,18 @@
         "from": 7303820395,
         "ts": 1797861260636,
         "number": 6206752,
+        "fromName": "СЕМЕ4КА †",
+        "fromUsername": "CEMKA_VIP"
+      },
+      {
+        "kind": "swiss_watch",
+        "backdrop": "aquamarine",
+        "pattern": "swiss_watch/avocado",
+        "model": "swiss_watch/asteroid",
+        "attr": "original",
+        "from": 7303820395,
+        "ts": 1797880723479,
+        "number": 2570436,
         "fromName": "СЕМЕ4КА †",
         "fromUsername": "CEMKA_VIP"
       }
