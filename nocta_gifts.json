@@ -1,5 +1,5 @@
 {
-  "updated": 1797874556318,
+  "updated": 1797874558706,
   "premium": [],
   "owners": {
     "8028880492": [
@@ -746,13 +746,16 @@
       },
       {
         "kind": "diamond_ring",
-        "backdrop": "midnight-blue",
-        "pattern": "diamond_ring/acorn",
-        "model": "diamond_ring/black-hole",
+        "backdrop": "chestnut",
+        "pattern": "diamond_ring/cap",
+        "model": "diamond_ring/clam-shell",
         "attr": "original",
         "from": 8028880492,
         "ts": 1797865734407,
+        "level": 1,
+        "isUpgraded": true,
         "number": 7085137,
+        "traits": "model:diamond_ring/clam-shell:2,pattern:diamond_ring/cap:3,backdrop:chestnut:1,attr:original:0",
         "fromName": "𝑗𝑢𝑠𝑡 𝑎 𝑡𝑒𝑐ℎ",
         "fromUsername": "vooidly"
       }
