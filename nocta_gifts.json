@@ -1,5 +1,5 @@
 {
-  "updated": 1797853024070,
+  "updated": 1797853038671,
   "premium": [],
   "owners": {
     "8028880492": [
@@ -728,13 +728,16 @@
       },
       {
         "kind": "scaredcat",
-        "backdrop": "midnight-blue",
-        "pattern": "scaredcat/alarm",
-        "model": "scaredcat/azuki-siam",
+        "backdrop": "battleship-grey",
+        "pattern": "scaredcat/crow",
+        "model": "scaredcat/vampkitty",
         "attr": "original",
         "from": 8028880492,
         "ts": 1797853021929,
+        "level": 1,
+        "isUpgraded": true,
         "number": 3258336,
+        "traits": "model:scaredcat/vampkitty:2,pattern:scaredcat/crow:1,backdrop:battleship-grey:1,attr:original:0",
         "fromName": "𝑗𝑢𝑠𝑡 𝑎 𝑡𝑒𝑐ℎ",
         "fromUsername": "voydly"
       }
