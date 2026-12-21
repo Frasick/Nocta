@@ -1,5 +1,5 @@
 {
-  "updated": 1797880724637,
+  "updated": 1797881392592,
   "premium": [],
   "owners": {
     "8028880492": [
@@ -1340,6 +1340,18 @@
         "from": 7303820395,
         "ts": 1797880723479,
         "number": 2570436,
+        "fromName": "СЕМЕ4КА †",
+        "fromUsername": "CEMKA_VIP"
+      },
+      {
+        "kind": "heart_locket",
+        "backdrop": "aquamarine",
+        "pattern": "heart_locket/astronaut",
+        "model": "heart_locket/cirque",
+        "attr": "original",
+        "from": 7303820395,
+        "ts": 1797881391607,
+        "number": 8444608,
         "fromName": "СЕМЕ4КА †",
         "fromUsername": "CEMKA_VIP"
       }
