@@ -1,5 +1,5 @@
 {
-  "updated": 1797853046507,
+  "updated": 1797853063564,
   "premium": [],
   "owners": {
     "8028880492": [
@@ -689,13 +689,16 @@
       },
       {
         "kind": "bowtie",
-        "backdrop": "midnight-blue",
-        "pattern": "bowtie/moon-cross",
-        "model": "bowtie/batwing",
+        "backdrop": "rosewood",
+        "pattern": "bowtie/crab",
+        "model": "bowtie/utyan",
         "attr": "original",
         "from": 8028880492,
         "ts": 1797852920767,
+        "level": 1,
+        "isUpgraded": true,
         "number": 6431125,
+        "traits": "model:bowtie/utyan:1,pattern:bowtie/crab:3,backdrop:rosewood:2,attr:original:0",
         "fromName": "𝑗𝑢𝑠𝑡 𝑎 𝑡𝑒𝑐ℎ",
         "fromUsername": "voydly"
       },
