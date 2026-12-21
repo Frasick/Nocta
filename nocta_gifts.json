@@ -1,5 +1,5 @@
 {
-  "updated": 1797879807107,
+  "updated": 1797879816551,
   "premium": [],
   "owners": {
     "8028880492": [
@@ -760,13 +760,16 @@
       },
       {
         "kind": "swagbag",
-        "backdrop": "midnight-blue",
-        "pattern": "swagbag/213",
-        "model": "swagbag/cashback",
+        "backdrop": "persimmon",
+        "pattern": "swagbag/fenrir",
+        "model": "swagbag/snoop-s",
         "attr": "original",
         "from": 8028880492,
         "ts": 1797879787199,
+        "level": 1,
+        "isUpgraded": true,
         "number": 8613886,
+        "traits": "model:swagbag/snoop-s:2,pattern:swagbag/fenrir:2,backdrop:persimmon:2,attr:original:0",
         "fromName": "𝑗𝑢𝑠𝑡 𝑎 𝑡𝑒𝑐ℎ",
         "fromUsername": "vooidly"
       }
