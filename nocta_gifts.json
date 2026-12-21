@@ -1,21 +1,10 @@
 {
-  "updated": 1797839271161,
+  "updated": 1797839273408,
   "premium": [
     8028880492
   ],
   "owners": {
     "8028880492": [
-      {
-        "kind": "plush_pepe",
-        "backdrop": "candy",
-        "pattern": "plain",
-        "model": "rare",
-        "attr": "original",
-        "from": 1797390297,
-        "ts": 1797775480392,
-        "level": 4,
-        "traits": "model:classic:0,model:epic:1,model:rare:2,backdrop:candy:3"
-      },
       {
         "kind": "plush_pepe",
         "backdrop": "candy",
@@ -698,6 +687,21 @@
         "from": 8028880492,
         "ts": 1797820539478,
         "number": 5168601
+      },
+      {
+        "kind": "bowtie",
+        "backdrop": "midnight-blue",
+        "pattern": "bowtie/pickaxe",
+        "model": "bowtie/batwing",
+        "attr": "original",
+        "from": 8028880492,
+        "ts": 1797792312454,
+        "level": 1,
+        "isUpgraded": true,
+        "number": 3824336,
+        "traits": "model:bowtie/batwing:3,pattern:bowtie/pickaxe:3,backdrop:midnight-blue:2,attr:original:0",
+        "fromName": "𝑗𝑢𝑠𝑡 𝑎 𝑡𝑒𝑐ℎ",
+        "fromUsername": "frasick_ebemwts"
       }
     ],
     "8456357925": [
