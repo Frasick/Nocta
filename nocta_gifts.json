@@ -1,5 +1,5 @@
 {
-  "updated": 1797839284944,
+  "updated": 1797839286984,
   "premium": [
     8028880492
   ],
@@ -646,13 +646,15 @@
       },
       {
         "kind": "signet_ring",
-        "backdrop": "midnight",
-        "pattern": "plain",
-        "model": "classic",
+        "backdrop": "midnight-blue",
+        "pattern": "signet_ring/pegasus",
+        "model": "signet_ring/skibidi",
         "attr": "original",
         "from": 8028880492,
         "ts": 1797826922772,
         "level": 1,
+        "isUpgraded": true,
+        "number": 2180679,
         "traits": "model:signet_ring/skibidi:3,pattern:signet_ring/pegasus:2,backdrop:midnight-blue:2,attr:original:0",
         "fromName": "𝑗𝑢𝑠𝑡 𝑎 𝑡𝑒𝑐ℎ",
         "fromUsername": "frasick_ebemwts"
