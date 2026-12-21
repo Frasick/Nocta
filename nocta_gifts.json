@@ -1,19 +1,8 @@
 {
-  "updated": 1797874543866,
+  "updated": 1797874546373,
   "premium": [],
   "owners": {
     "8028880492": [
-      {
-        "kind": "toy_bear",
-        "backdrop": "midnight",
-        "pattern": "plain",
-        "model": "classic",
-        "attr": "original",
-        "from": 1797434540,
-        "ts": 1797434540343,
-        "level": 1,
-        "traits": "pattern:toy_bear/hearts:3"
-      },
       {
         "kind": "bunny_muffin",
         "backdrop": "lavender",
@@ -746,6 +735,18 @@
         "traits": "model:scaredcat/vampkitty:2,pattern:scaredcat/crow:1,backdrop:battleship-grey:1,attr:original:0",
         "fromName": "𝑗𝑢𝑠𝑡 𝑎 𝑡𝑒𝑐ℎ",
         "fromUsername": "voydly"
+      },
+      {
+        "kind": "nail_bracelet",
+        "backdrop": "midnight-blue",
+        "pattern": "nail_bracelet/all-seeing-eye",
+        "model": "nail_bracelet/diamond",
+        "attr": "original",
+        "from": 8028880492,
+        "ts": 1797865467255,
+        "number": 8503065,
+        "fromName": "𝑗𝑢𝑠𝑡 𝑎 𝑡𝑒𝑐ℎ",
+        "fromUsername": "vooidly"
       }
     ],
     "8456357925": [
