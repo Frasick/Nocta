@@ -1,19 +1,8 @@
 {
-  "updated": 1797853021785,
+  "updated": 1797853024070,
   "premium": [],
   "owners": {
     "8028880492": [
-      {
-        "kind": "toy_bear",
-        "backdrop": "midnight",
-        "pattern": "plain",
-        "model": "classic",
-        "attr": "original",
-        "from": 1797438100,
-        "ts": 1797775497209,
-        "level": 1,
-        "traits": "pattern:toy_bear/white-deer:3"
-      },
       {
         "kind": "toy_bear",
         "backdrop": "midnight",
@@ -734,6 +723,18 @@
         "from": 8028880492,
         "ts": 1797853019630,
         "number": 1989333,
+        "fromName": "𝑗𝑢𝑠𝑡 𝑎 𝑡𝑒𝑐ℎ",
+        "fromUsername": "voydly"
+      },
+      {
+        "kind": "scaredcat",
+        "backdrop": "midnight-blue",
+        "pattern": "scaredcat/alarm",
+        "model": "scaredcat/azuki-siam",
+        "attr": "original",
+        "from": 8028880492,
+        "ts": 1797853021929,
+        "number": 3258336,
         "fromName": "𝑗𝑢𝑠𝑡 𝑎 𝑡𝑒𝑐ℎ",
         "fromUsername": "voydly"
       }
