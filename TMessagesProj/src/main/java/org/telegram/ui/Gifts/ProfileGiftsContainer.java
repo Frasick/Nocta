@@ -749,7 +749,14 @@ public class ProfileGiftsContainer extends FrameLayout implements NotificationCe
         }
 
         public void onItemClick(UItem item, View view, int position, float x, float y) {
-            if (list == null) return;
+            com.exteragram.messenger.nocta.NoctaTheme.trace("grid click pos=" + position
+                    + " list=" + (list != null)
+                    + " obj=" + (item == null || item.object == null ? "null" : item.object.getClass().getSimpleName())
+                    + " view=" + (view == null ? "null" : view.getClass().getSimpleName()));
+            if (item == null) return;
+            final boolean noctaSyntheticItem = item.object instanceof TL_stars.SavedStarGift
+                    && NoctaGifts.isSyntheticGift((TL_stars.SavedStarGift) item.object);
+            if (list == null && !noctaSyntheticItem) return;
             if (item.object instanceof TL_stars.SavedStarGift) {
                 final TL_stars.SavedStarGift userGift = (TL_stars.SavedStarGift) item.object;
                 // Nocta: let synthetic gifts open the same native StarGiftSheet as real ones.
@@ -783,6 +790,9 @@ public class ProfileGiftsContainer extends FrameLayout implements NotificationCe
                         final long noctaOwnerId = userGift.gift.owner_id == null ? 0 : DialogObject.getPeerDialogId(userGift.gift.owner_id);
                         if (noctaRecord != null) {
                             final boolean noctaMine = noctaOwnerId == 0 || noctaOwnerId == noctaSelfId;
+                            com.exteragram.messenger.nocta.NoctaTheme.trace("grid tap kind=" + noctaRecord.kind
+                                    + " nft=" + (noctaRecord.isUpgraded && noctaRecord.level > 0)
+                                    + " from=" + noctaRecord.from + " mine=" + noctaMine);
                             if (noctaRecord.isUpgraded && noctaRecord.level > 0) {
                                 NoctaUpgradeDialog.show(getContext(), currentAccount, noctaRecord, noctaMine, () -> update(true), parent.fragment);
                             } else {
@@ -790,6 +800,7 @@ public class ProfileGiftsContainer extends FrameLayout implements NotificationCe
                                 plainSheet.setNoctaUpgradeListener(() ->
                                         NoctaUpgradeDialog.show(getContext(), currentAccount, noctaRecord, noctaMine, () -> update(true), parent.fragment));
                                 plainSheet.setOnGiftUpdatedListener(() -> update(false));
+                                plainSheet.set(userGift, list).show();
                             }
                             return;
                         }

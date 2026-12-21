@@ -42,7 +42,7 @@ import java.util.zip.ZipOutputStream
 object NoctaLogExport {
 
     /** Bump on every release so exported logs say which Nocta build produced them. */
-    private const val NOCTA_BUILD = "117"
+    private const val NOCTA_BUILD = "120"
 
     /** Returns the path shown to the user, or null when nothing could be written. */
     fun export(context: Context): String? {

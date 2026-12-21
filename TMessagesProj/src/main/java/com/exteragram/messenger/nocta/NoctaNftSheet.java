@@ -335,19 +335,7 @@ public final class NoctaNftSheet {
             final LinearLayout row = row(table, "От кого");
             NoctaGifts.ensureSenderLoaded(record);
             final TLRPC.User user = MessagesController.getInstance(account).getUser(record.from);
-            String name = record.fromName;
-            if (TextUtils.isEmpty(name) && user != null) {
-                name = user.first_name;
-                if (!TextUtils.isEmpty(user.last_name)) {
-                    name = name + " " + user.last_name;
-                }
-            }
-            if (TextUtils.isEmpty(name) && !TextUtils.isEmpty(record.fromUsername)) {
-                name = "@" + record.fromUsername;
-            }
-            if (TextUtils.isEmpty(name)) {
-                name = record.from > 0 ? "ID " + record.from : "Nocta";
-            }
+            final String name = NoctaGifts.senderName(record);
 
             final TextView avatar = new TextView(context);
             avatar.setGravity(Gravity.CENTER);

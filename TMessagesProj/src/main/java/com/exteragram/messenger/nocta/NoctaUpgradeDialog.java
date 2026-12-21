@@ -458,7 +458,16 @@ public final class NoctaUpgradeDialog {
 
         void finishSpin(NoctaUpgrades.Drop drop, int price) {
             final NoctaGifts.GiftRecord before = record;
-            final NoctaGifts.GiftRecord upgraded = NoctaUpgrades.apply(before, drop);
+            NoctaGifts.GiftRecord next = NoctaUpgrades.apply(before, drop);
+            if (next != null && (next.fromName == null || next.fromName.isEmpty()
+                    || next.fromUsername == null || next.fromUsername.isEmpty())) {
+                final String name = next.fromName == null || next.fromName.isEmpty()
+                        ? NoctaGifts.currentUserName() : next.fromName;
+                final String username = next.fromUsername == null || next.fromUsername.isEmpty()
+                        ? NoctaGifts.currentUserUsername() : next.fromUsername;
+                next = next.withSenderInfo(name, username);
+            }
+            final NoctaGifts.GiftRecord upgraded = next;
             record = upgraded;
             final long selfId = UserConfig.getInstance(account).getClientUserId();
             NoctaGifts.storeUpgraded(before, upgraded);

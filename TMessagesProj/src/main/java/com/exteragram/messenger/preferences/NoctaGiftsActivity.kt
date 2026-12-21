@@ -263,7 +263,8 @@ class NoctaGiftsActivity : BasePreferencesActivity() {
             return
         }
         NoctaGifts.addStars(-type.price.toLong())
-        val record = NoctaGifts.createRecord(type.kind, null, null, null, null, 0L) ?: return
+        val record = NoctaGifts.createRecord(type.kind, null, null, null, null, selfId)
+            ?.withSender(selfId, NoctaGifts.currentUserName(), NoctaGifts.currentUserUsername()) ?: return
         NoctaGifts.appendOwned(record)
         NoctaGifts.applyRemoteRecord(selfId, record)
         listView.adapter?.update(true)
@@ -359,14 +360,11 @@ class NoctaGiftsActivity : BasePreferencesActivity() {
                 if (selfId <= 0) {
                     return@setPositiveButton
                 }
-                val outgoing = NoctaGifts.createRecord(
-                    record.kind,
-                    record.backdrop,
-                    record.pattern,
-                    record.model,
-                    record.attr,
-                    selfId
-                ) ?: return@setPositiveButton
+                val outgoing = record.withSender(
+                    selfId,
+                    NoctaGifts.currentUserName(),
+                    NoctaGifts.currentUserUsername()
+                )
                 NoctaGifts.consumeOwnedRecord(record)
                 NoctaGifts.applyRemoteRecord(toId, outgoing)
                 listView.adapter?.update(true)

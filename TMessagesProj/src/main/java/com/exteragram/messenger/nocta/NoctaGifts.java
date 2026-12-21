@@ -274,6 +274,44 @@ public final class NoctaGifts {
             return 1000000L + Math.abs(hash % 9000000L);
         }
 
+        /** Same gift with sender name/username filled in, keeping its identity and traits. */
+        public GiftRecord withSenderInfo(String name, String username) {
+            return new GiftRecord(
+                    kind,
+                    backdrop,
+                    pattern,
+                    model,
+                    attr,
+                    from,
+                    ts,
+                    name,
+                    username,
+                    level,
+                    traits,
+                    isUpgraded,
+                    collectibleNumber
+            );
+        }
+
+        /** Copy of this gift with a new sender, keeping every upgrade trait and number. */
+        public GiftRecord withSender(long newFrom, String name, String username) {
+            return new GiftRecord(
+                    kind,
+                    backdrop,
+                    pattern,
+                    model,
+                    attr,
+                    newFrom,
+                    ts,
+                    name,
+                    username,
+                    level,
+                    traits,
+                    isUpgraded,
+                    collectibleNumber
+            );
+        }
+
         /** Copy of this record with new traits after a roulette drop. */
         public GiftRecord withUpgrade(int level, String backdrop, String pattern, String model, String attr, String traits) {
             return new GiftRecord(
@@ -850,11 +888,13 @@ public final class NoctaGifts {
             return false;
         }
         ExteraConfig.setNoctaStars(balance - type.price);
-        final GiftRecord record = createRecord(type.kind, null, null, null, null, 0);
+        final long selfId = UserConfig.getInstance(UserConfig.selectedAccount).getClientUserId();
+        final GiftRecord record = createRecord(type.kind, null, null, null, null, selfId);
         if (record == null) {
             return false;
         }
-        appendOwned(record);
+        final GiftRecord owned = record.withSender(selfId, currentUserName(), currentUserUsername());
+        appendOwned(owned);
         return true;
     }
 
@@ -1089,7 +1129,7 @@ public final class NoctaGifts {
                     .append(" · ").append(shortTraits(record));
             if (record.from > 0) {
                 builder.append(" — ")
-                        .append(LocaleController.formatString(R.string.NoctaGiftsFrom, String.valueOf(record.from)));
+                        .append(LocaleController.formatString(R.string.NoctaGiftsFrom, senderName(record)));
             }
         }
         return builder.toString();
@@ -1269,14 +1309,35 @@ public final class NoctaGifts {
                 }
             }
             if (parts.length > 8) upgraded = "1".equals(parts[8]);
-        if (parts.length > 9) fromName = parts[9];
-        if (parts.length > 10) fromUsername = parts[10];
-        if (parts.length > 11) {
-            try {
-                ts = Math.max(0L, Long.parseLong(parts[11]));
-            } catch (Throwable ignore) {
+            if (parts.length > 9) fromName = parts[9];
+            if (parts.length > 10) fromUsername = parts[10];
+            if (parts.length > 11) {
+                try {
+                    ts = Math.max(0L, Long.parseLong(parts[11]));
+                } catch (Throwable ignore) {
+                }
             }
         }
+        final long senderId = saved.from_id instanceof TLRPC.TL_peerUser
+                ? ((TLRPC.TL_peerUser) saved.from_id).user_id : 0L;
+        if ((fromName == null || fromName.isEmpty()) && (fromUsername == null || fromUsername.isEmpty())) {
+            try {
+                final int account = UserConfig.selectedAccount;
+                final long selfId = UserConfig.getInstance(account).getClientUserId();
+                if (senderId > 0 && senderId == selfId) {
+                    fromName = currentUserName();
+                    fromUsername = currentUserUsername();
+                } else if (senderId > 0) {
+                    final TLRPC.User sender = MessagesController.getInstance(account).getUser(senderId);
+                    if (sender != null) {
+                        fromName = UserObject.getUserName(sender);
+                        if (sender.username != null) {
+                            fromUsername = sender.username;
+                        }
+                    }
+                }
+            } catch (Throwable ignore) {
+            }
         }
         return new GiftRecord(
                 type.kind,
@@ -1284,8 +1345,8 @@ public final class NoctaGifts {
                 resolvePatternKey(type.kind, pattern),
                 resolveModelKey(type.kind, model),
                 attrByKey(attr).key,
-                Math.max(0L, saved.date),
-                ts,
+                Math.max(0L, senderId),
+                ts > 0 ? ts : Math.max(0L, saved.date * 1000L),
                 fromName,
                 fromUsername,
                 level,
@@ -1479,12 +1540,28 @@ public final class NoctaGifts {
         // Nocta: native gift cards expect the sender and the collectible backdrop,
         // otherwise they draw just a bare picture.
         saved.name_hidden = false;
-        if (record.from > 0) {
+        long senderId = record.from;
+        if (senderId <= 0) {
+            try {
+                senderId = UserConfig.getInstance(UserConfig.selectedAccount).getClientUserId();
+            } catch (Throwable ignore) {
+                senderId = 0;
+            }
+        }
+        if (senderId > 0) {
             final TLRPC.TL_peerUser from = new TLRPC.TL_peerUser();
-            from.user_id = record.from;
+            from.user_id = senderId;
             saved.from_id = from;
             saved.flags |= 2;
-            ensureSenderLoaded(record);
+            if (senderId == record.from) {
+                ensureSenderLoaded(record);
+            } else {
+                final String selfName = (record.fromName == null || record.fromName.isEmpty())
+                        ? currentUserName() : record.fromName;
+                final String selfUsername = (record.fromUsername == null || record.fromUsername.isEmpty())
+                        ? currentUserUsername() : record.fromUsername;
+                ensureSenderLoaded(senderId, selfName, selfUsername);
+            }
         }
         return saved;
     }
@@ -1501,6 +1578,58 @@ public final class NoctaGifts {
 
     public static void ensureSenderLoaded(long userId) {
         ensureSenderLoaded(userId, null, null);
+    }
+
+    public static String currentUserName() {
+        try {
+            final TLRPC.User self = UserConfig.getInstance(UserConfig.selectedAccount).getCurrentUser();
+            return self == null ? "" : UserObject.getUserName(self);
+        } catch (Throwable ignore) {
+            return "";
+        }
+    }
+
+    public static String currentUserUsername() {
+        try {
+            final TLRPC.User self = UserConfig.getInstance(UserConfig.selectedAccount).getCurrentUser();
+            return self == null || self.username == null ? "" : self.username.trim();
+        } catch (Throwable ignore) {
+            return "";
+        }
+    }
+
+    /** Human-readable sender: saved name, then Telegram user cache, then @username, never a bare numeric ID when a name is known. */
+    public static String senderName(GiftRecord record) {
+        if (record == null) {
+            return "Nocta";
+        }
+        String name = record.fromName == null ? "" : record.fromName.trim();
+        long id = record.from;
+        try {
+            final int account = UserConfig.selectedAccount;
+            final long selfId = UserConfig.getInstance(account).getClientUserId();
+            if (id <= 0) {
+                id = selfId;
+            }
+            if (name.isEmpty() && id > 0) {
+                final TLRPC.User user = MessagesController.getInstance(account).getUser(id);
+                if (user != null) {
+                    name = UserObject.getUserName(user);
+                }
+                if ((name == null || name.isEmpty() || name.equals("ID " + id)) && id == selfId) {
+                    name = currentUserName();
+                }
+            }
+        } catch (Throwable ignore) {
+        }
+        if ((name == null || name.isEmpty() || name.equals("ID " + id))
+                && record.fromUsername != null && !record.fromUsername.trim().isEmpty()) {
+            name = "@" + record.fromUsername.trim();
+        }
+        if (name == null || name.isEmpty()) {
+            name = id > 0 ? "ID " + id : "Nocta";
+        }
+        return name;
     }
 
     public static void ensureSenderLoaded(long userId, String name, String username) {
@@ -1535,8 +1664,28 @@ public final class NoctaGifts {
                 final ArrayList<TLRPC.User> list = new ArrayList<>();
                 list.add(user);
                 controller.putUsers(list, true);
-            } else if ((user.username == null || user.username.isEmpty()) && !cleanUsername.isEmpty()) {
-                user.username = cleanUsername;
+            } else {
+                boolean changed = false;
+                final String stubName = "ID " + userId;
+                if (user.first_name != null && user.first_name.equals(stubName)
+                        && (!cleanName.isEmpty() || !cleanUsername.isEmpty())) {
+                    user.first_name = !cleanName.isEmpty() ? cleanName : "@" + cleanUsername;
+                    user.last_name = "";
+                    changed = true;
+                } else if ((user.first_name == null || user.first_name.isEmpty())
+                        && !cleanName.isEmpty()) {
+                    user.first_name = cleanName;
+                    changed = true;
+                }
+                if ((user.username == null || user.username.isEmpty()) && !cleanUsername.isEmpty()) {
+                    user.username = cleanUsername;
+                    changed = true;
+                }
+                if (changed) {
+                    final ArrayList<TLRPC.User> updated = new ArrayList<>();
+                    updated.add(user);
+                    controller.putUsers(updated, true);
+                }
             }
             if (!cleanUsername.isEmpty() && user.access_hash == 0) {
                 synchronized (requestedSenders) {
