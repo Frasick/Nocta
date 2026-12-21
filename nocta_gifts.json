@@ -1,5 +1,5 @@
 {
-  "updated": 1797839289249,
+  "updated": 1797839291374,
   "premium": [
     8028880492
   ],
@@ -661,14 +661,18 @@
       },
       {
         "kind": "snow_globe",
-        "backdrop": "midnight",
-        "pattern": "plain",
-        "model": "classic",
+        "backdrop": "midnight-blue",
+        "pattern": "snow_globe/ornament",
+        "model": "snow_globe/cherry-duck",
         "attr": "original",
         "from": 7875903815,
         "ts": 1797695744697,
         "level": 1,
-        "traits": "model:snow_globe/cherry-duck:3,pattern:snow_globe/ornament:2,backdrop:midnight-blue:2,attr:original:0"
+        "isUpgraded": true,
+        "number": 7813838,
+        "traits": "model:snow_globe/cherry-duck:3,pattern:snow_globe/ornament:2,backdrop:midnight-blue:2,attr:original:0",
+        "fromName": "ID 7875903815",
+        "fromUsername": "frasick_ebemwts"
       },
       {
         "kind": "ionicdryer",
