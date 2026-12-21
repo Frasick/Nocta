@@ -1,5 +1,5 @@
 {
-  "updated": 1797849554677,
+  "updated": 1797849690893,
   "premium": [
     8028880492
   ],
@@ -1149,6 +1149,18 @@
         "number": 5799917,
         "fromName": "𝑗𝑢𝑠𝑡 𝑎 𝑡𝑒𝑐ℎ",
         "fromUsername": "frasick_ebemwts"
+      },
+      {
+        "kind": "toy_bear",
+        "backdrop": "amber",
+        "pattern": "toy_bear/ace-of-hearts",
+        "model": "toy_bear/golden-cub",
+        "attr": "original",
+        "from": 8515541872,
+        "ts": 1797849688859,
+        "number": 4213985,
+        "fromName": "Маэстро",
+        "fromUsername": "VIDENEEVA_ANYA"
       }
     ],
     "8515541872": [
