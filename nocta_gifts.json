@@ -1,5 +1,5 @@
 {
-  "updated": 1797874563796,
+  "updated": 1797874566463,
   "premium": [],
   "owners": {
     "8028880492": [
@@ -750,13 +750,16 @@
       },
       {
         "kind": "kissed_frog",
-        "backdrop": "midnight-blue",
-        "pattern": "kissed_frog/alkonost",
-        "model": "kissed_frog/brewtoad",
+        "backdrop": "amber",
+        "pattern": "kissed_frog/sword",
+        "model": "kissed_frog/ramune",
         "attr": "original",
         "from": 8028880492,
         "ts": 1797874501669,
+        "level": 1,
+        "isUpgraded": true,
         "number": 9104918,
+        "traits": "model:kissed_frog/ramune:1,pattern:kissed_frog/sword:4,backdrop:amber:2,attr:original:0",
         "fromName": "𝑗𝑢𝑠𝑡 𝑎 𝑡𝑒𝑐ℎ",
         "fromUsername": "vooidly"
       }
