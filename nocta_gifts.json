@@ -1,5 +1,5 @@
 {
-  "updated": 1797839280570,
+  "updated": 1797839282866,
   "premium": [
     8028880492
   ],
@@ -686,12 +686,17 @@
       {
         "kind": "poolfloat",
         "backdrop": "midnight-blue",
-        "pattern": "poolfloat/paw-print",
+        "pattern": "poolfloat/boat",
         "model": "poolfloat/baywatch",
         "attr": "original",
         "from": 8028880492,
         "ts": 1797820539478,
-        "number": 5168601
+        "level": 1,
+        "isUpgraded": true,
+        "number": 8143050,
+        "traits": "model:poolfloat/baywatch:3,pattern:poolfloat/boat:4,backdrop:midnight-blue:2,attr:original:0",
+        "fromName": "𝑗𝑢𝑠𝑡 𝑎 𝑡𝑒𝑐ℎ",
+        "fromUsername": "frasick_ebemwts"
       },
       {
         "kind": "bowtie",
