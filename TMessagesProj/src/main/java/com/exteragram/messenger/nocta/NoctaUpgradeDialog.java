@@ -400,7 +400,7 @@ public final class NoctaUpgradeDialog {
         private List<NoctaGifts.GiftRecord> buildPreviewEntries(NoctaUpgrades.Drop target, int targetIndex, int total) {
             final ArrayList<NoctaGifts.GiftRecord> entries = new ArrayList<>();
             for (int a = 0; a < total; a++) {
-                final NoctaUpgrades.Drop drop;
+                NoctaUpgrades.Drop drop;
                 if (a == targetIndex && target != null) {
                     drop = target;
                 } else {
