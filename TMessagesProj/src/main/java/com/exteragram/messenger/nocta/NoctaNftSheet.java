@@ -27,7 +27,6 @@ import android.view.Window;
 import android.view.WindowInsets;
 import android.widget.FrameLayout;
 import android.widget.LinearLayout;
-import android.widget.ScrollView;
 import android.widget.TextView;
 
 import org.telegram.messenger.AndroidUtilities;
@@ -114,7 +113,13 @@ public final class NoctaNftSheet {
                     new FrameLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT));
 
             final int screenHeight = context.getResources().getDisplayMetrics().heightPixels;
-            final int sheetHeight = Math.min((int) (screenHeight * 0.90f), dp(720));
+            int navBar = 0;
+            final int navId = context.getResources().getIdentifier("navigation_bar_height", "dimen", "android");
+            if (navId > 0) {
+                navBar = context.getResources().getDimensionPixelSize(navId);
+            }
+            final int available = Math.max(dp(420), screenHeight - navBar - dp(24));
+            final int cardHeight = Math.max(dp(150), Math.min(dp(230), available - dp(375)));
             final LinearLayout sheet = new LinearLayout(context);
             sheet.setOrientation(LinearLayout.VERTICAL);
             final GradientDrawable sheetBg = rounded(0xFF0A1024, dp(24));
@@ -122,31 +127,23 @@ public final class NoctaNftSheet {
             sheet.setClickable(true);
             sheet.setClipChildren(false);
             sheet.setClipToPadding(false);
+            // Wrap content: the whole sheet opens at once as a static picture, no scrolling.
             final FrameLayout.LayoutParams sheetLp = new FrameLayout.LayoutParams(
-                    ViewGroup.LayoutParams.MATCH_PARENT, sheetHeight, Gravity.BOTTOM);
+                    ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT, Gravity.BOTTOM);
             root.addView(sheet, sheetLp);
 
             final View handle = new View(context);
             handle.setBackground(rounded(0x44FFFFFF, dp(3)));
-            sheet.addView(handle, new LinearLayout.LayoutParams(dp(40), dp(5), Gravity.CENTER_HORIZONTAL) {
-                {
-                    topMargin = dp(9);
-                    bottomMargin = dp(4);
-                }
-            });
+            final LinearLayout.LayoutParams handleLp = new LinearLayout.LayoutParams(dp(40), dp(5));
+            handleLp.gravity = Gravity.CENTER_HORIZONTAL;
+            handleLp.topMargin = dp(9);
+            handleLp.bottomMargin = dp(4);
+            sheet.addView(handle, handleLp);
 
-            final ScrollView scroll = new ScrollView(context);
-            scroll.setVerticalScrollBarEnabled(false);
-            scroll.setClipToPadding(false);
-            scroll.setFocusable(false);
-            scroll.setFocusableInTouchMode(false);
-            scroll.setOverScrollMode(View.OVER_SCROLL_NEVER);
-            scroll.setVerticalFadingEdgeEnabled(false);
             final LinearLayout body = new LinearLayout(context);
             body.setOrientation(LinearLayout.VERTICAL);
-            body.setPadding(dp(16), dp(8), dp(16), dp(20));
-            scroll.addView(body, new ScrollView.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
-            sheet.addView(scroll, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, 0, 1f));
+            body.setPadding(dp(16), dp(6), dp(16), dp(16));
+            sheet.addView(body, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
 
             final FrameLayout cardWrap = new FrameLayout(context);
             cardView = new NoctaGiftCardView(context);
@@ -156,7 +153,6 @@ public final class NoctaNftSheet {
             // Static card: the sheet must never animate or move under the finger.
             cardView.setAnimated(false);
             cardView.setRecord(record);
-            final int cardHeight = Math.min(dp(236), Math.max(dp(180), (int) (sheetHeight * 0.40f)));
             body.addView(cardWrap, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, cardHeight));
 
             final NoctaGifts.GiftType type = NoctaGifts.byKind(record.kind);

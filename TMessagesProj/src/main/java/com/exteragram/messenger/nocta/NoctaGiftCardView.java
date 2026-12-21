@@ -96,9 +96,9 @@ public class NoctaGiftCardView extends View implements Drawable.Callback {
         this.animated = animated;
         if (!animated) {
             stopLottie();
-        } else if (attached) {
-            startLottie();
         }
+        startLottie();
+        invalidate();
     }
 
     public void setRecord(NoctaGifts.GiftRecord record) {
@@ -145,9 +145,7 @@ public class NoctaGiftCardView extends View implements Drawable.Callback {
                     drawable.setCallback(this);
                     lottie = drawable;
                     loadedModelKey = identity;
-                    if (animated && attached) {
-                        startLottie();
-                    }
+                    startLottie();
                     invalidate();
                 } catch (Throwable e) {
                     FileLog.e(e);
@@ -219,13 +217,19 @@ public class NoctaGiftCardView extends View implements Drawable.Callback {
     }
 
     private void startLottie() {
-        if (lottie != null && animated && attached) {
-            try {
+        if (lottie == null || !attached) {
+            return;
+        }
+        try {
+            if (animated) {
                 if (!lottie.isRunning()) {
                     lottie.start();
                 }
-            } catch (Throwable ignore) {
+            } else if (!lottie.isRunning()) {
+                // Decode and draw the first frame once, without running the animation.
+                lottie.setAllowDecodeSingleFrame(true);
             }
+        } catch (Throwable ignore) {
         }
     }
 
