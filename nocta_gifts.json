@@ -1,5 +1,5 @@
 {
-  "updated": 1797845877114,
+  "updated": 1797845895190,
   "premium": [
     8028880492
   ],
@@ -714,13 +714,16 @@
       },
       {
         "kind": "kissed_frog",
-        "backdrop": "midnight-blue",
-        "pattern": "kissed_frog/alkonost",
-        "model": "kissed_frog/brewtoad",
+        "backdrop": "light-olive",
+        "pattern": "kissed_frog/flower",
+        "model": "kissed_frog/toadberry",
         "attr": "original",
         "from": 8028880492,
         "ts": 1797845871870,
+        "level": 1,
+        "isUpgraded": true,
         "number": 6584714,
+        "traits": "model:kissed_frog/toadberry:0,pattern:kissed_frog/flower:4,backdrop:light-olive:1,attr:original:0",
         "fromName": "𝑗𝑢𝑠𝑡 𝑎 𝑡𝑒𝑐ℎ",
         "fromUsername": "frasick_ebemwts"
       }
