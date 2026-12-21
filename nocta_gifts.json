@@ -1,5 +1,5 @@
 {
-  "updated": 1797845778835,
+  "updated": 1797845792086,
   "premium": [
     8028880492
   ],
@@ -710,13 +710,16 @@
       },
       {
         "kind": "swiss_watch",
-        "backdrop": "midnight-blue",
-        "pattern": "swiss_watch/avocado",
-        "model": "swiss_watch/asteroid",
+        "backdrop": "chocolate",
+        "pattern": "swiss_watch/star",
+        "model": "swiss_watch/gold-band",
         "attr": "original",
         "from": 8028880492,
         "ts": 1797845771943,
+        "level": 1,
+        "isUpgraded": true,
         "number": 7203786,
+        "traits": "model:swiss_watch/gold-band:1,pattern:swiss_watch/star:2,backdrop:chocolate:2,attr:original:0",
         "fromName": "𝑗𝑢𝑠𝑡 𝑎 𝑡𝑒𝑐ℎ",
         "fromUsername": "frasick_ebemwts"
       }
