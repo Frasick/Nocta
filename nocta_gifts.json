@@ -1,5 +1,5 @@
 {
-  "updated": 1797839286984,
+  "updated": 1797839289249,
   "premium": [
     8028880492
   ],
@@ -1117,6 +1117,18 @@
         "attr": "original",
         "from": 7875903815,
         "ts": 1797695754314
+      },
+      {
+        "kind": "voodoodoll",
+        "backdrop": "amber",
+        "pattern": "voodoodoll/alarm",
+        "model": "voodoodoll/disco-doll",
+        "attr": "original",
+        "from": 8028880492,
+        "ts": 1797834329955,
+        "number": 5799917,
+        "fromName": "𝑗𝑢𝑠𝑡 𝑎 𝑡𝑒𝑐ℎ",
+        "fromUsername": "frasick_ebemwts"
       }
     ],
     "8515541872": [
