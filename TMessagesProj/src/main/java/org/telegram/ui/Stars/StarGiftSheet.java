@@ -648,7 +648,7 @@ public class StarGiftSheet extends BottomSheetWithRecyclerListView implements No
         noctaUpgradeButton.setTypeface(AndroidUtilities.bold());
         noctaUpgradeButton.setTextColor(0xFFFFFFFF);
         noctaUpgradeButton.setGravity(Gravity.CENTER);
-        noctaUpgradeButton.setBackground(Theme.createRoundRectDrawable(dp(20), 0xFF3D6BFF));
+        noctaUpgradeButton.setBackground(Theme.createRoundRectDrawable(dp(21), 0xFF7B4DFF));
         noctaUpgradeButton.setVisibility(View.GONE);
         noctaUpgradeButton.setOnClickListener(v -> {
             if (noctaUpgradeListener != null) {
@@ -656,10 +656,11 @@ public class StarGiftSheet extends BottomSheetWithRecyclerListView implements No
                 dismiss();
             }
         });
+        // Sits directly above the OK button with a clear gap so the two never merge.
         buttonContainer.addView(noctaUpgradeButton, LayoutHelper.createFrame(
-                LayoutHelper.MATCH_PARENT, 40, Gravity.TOP | Gravity.FILL_HORIZONTAL,
-                backgroundPaddingLeft + dp(14), 8, backgroundPaddingLeft + dp(14), 0));
-        container.addView(buttonContainer, LayoutHelper.createFrame(LayoutHelper.MATCH_PARENT, 12 + 48 + 8 + 40 + 12, Gravity.BOTTOM | Gravity.FILL_HORIZONTAL));
+                LayoutHelper.MATCH_PARENT, 42, Gravity.BOTTOM | Gravity.FILL_HORIZONTAL,
+                backgroundPaddingLeft + dp(14), 0, backgroundPaddingLeft + dp(14), 12 + 48 + 10));
+        container.addView(buttonContainer, LayoutHelper.createFrame(LayoutHelper.MATCH_PARENT, 12 + 48 + 10 + 42 + 10, Gravity.BOTTOM | Gravity.FILL_HORIZONTAL));
 
         underButtonContainer = new FrameLayout(context);
         ThemeBind.backgroundColor(underButtonContainer, Theme.key_dialogBackground, resourcesProvider);

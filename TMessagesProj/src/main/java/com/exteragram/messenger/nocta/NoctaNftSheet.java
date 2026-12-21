@@ -16,6 +16,7 @@ import android.graphics.Color;
 import android.graphics.Paint;
 import android.graphics.drawable.ColorDrawable;
 import android.graphics.drawable.GradientDrawable;
+import android.os.Build;
 import android.text.TextPaint;
 import android.text.TextUtils;
 import android.util.TypedValue;
@@ -23,6 +24,7 @@ import android.view.Gravity;
 import android.view.View;
 import android.view.ViewGroup;
 import android.view.Window;
+import android.view.WindowInsets;
 import android.widget.FrameLayout;
 import android.widget.LinearLayout;
 import android.widget.ScrollView;
@@ -44,7 +46,7 @@ import java.util.Locale;
  *
  * <p>Top: real gradient, pattern, animated model and the gift name. Below:
  * sender (avatar and clickable name), date, model, backdrop and pattern with
- * their real rarity percentages, and the collectible number.</p>
+ * their real rarity percentages.</p>
  */
 public final class NoctaNftSheet {
 
@@ -94,6 +96,13 @@ public final class NoctaNftSheet {
             final FrameLayout root = new FrameLayout(context);
             root.setClickable(true);
             root.setOnClickListener(v -> dialog.dismiss());
+            if (Build.VERSION.SDK_INT >= 21) {
+                root.setOnApplyWindowInsetsListener((v, insets) -> {
+                    final int bottomInset = insets.getSystemWindowInsetBottom();
+                    root.setPadding(0, 0, 0, Math.max(0, bottomInset));
+                    return insets;
+                });
+            }
 
             final View dim = new View(context);
             dim.setBackgroundColor(0x99030610);
@@ -150,6 +159,8 @@ public final class NoctaNftSheet {
             titleView.setTypeface(AndroidUtilities.bold());
             titleView.setTextColor(0xFFFFFFFF);
             titleView.setGravity(Gravity.CENTER);
+            titleView.setMaxLines(1);
+            titleView.setEllipsize(TextUtils.TruncateAt.END);
             body.addView(titleView, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT) {
                 {
                     topMargin = dp(10);
@@ -158,8 +169,9 @@ public final class NoctaNftSheet {
 
             final int tier = NoctaUpgrades.bestRarity(record);
             final TextView rarityView = new TextView(context);
-            rarityView.setText("#" + NoctaGiftAssets.formatNumber(record.collectibleNumber)
-                    + " · " + NoctaUpgrades.RARITY_RU[tier] + " · Ур. " + record.level);
+            rarityView.setText(record.level > 0
+                    ? NoctaUpgrades.RARITY_RU[tier] + " · Ур. " + record.level
+                    : NoctaUpgrades.RARITY_RU[tier]);
             rarityView.setTextSize(TypedValue.COMPLEX_UNIT_DIP, 13);
             rarityView.setTypeface(AndroidUtilities.bold());
             rarityView.setTextColor(NoctaUpgrades.RARITY_COLOR[tier]);
@@ -188,7 +200,6 @@ public final class NoctaNftSheet {
             addAttributeRow(table, "Узор",
                     NoctaGifts.patternName(record.pattern),
                     NoctaGiftAssets.resolvePattern(record.kind, record.pattern));
-            addRow(table, "Коллекционный номер", "#" + NoctaGiftAssets.formatNumber(record.collectibleNumber));
 
             final TextView close = new TextView(context);
             close.setText("Закрыть");
@@ -213,7 +224,7 @@ public final class NoctaNftSheet {
                 window.setLayout(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT);
             }
             dialog.show();
-            NoctaUpgrades.log("nft sheet opened kind=" + record.kind + " #" + record.collectibleNumber);
+            NoctaUpgrades.log("nft sheet opened kind=" + record.kind + " level=" + record.level);
         }
 
         private String formatDate(long ts) {
@@ -331,7 +342,11 @@ public final class NoctaNftSheet {
             labelView.setText(label);
             labelView.setTextSize(TypedValue.COMPLEX_UNIT_DIP, 13);
             labelView.setTextColor(0xFF8EA2D6);
-            row.addView(labelView, new LinearLayout.LayoutParams(dp(96), ViewGroup.LayoutParams.WRAP_CONTENT));
+            row.addView(labelView, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 0.34f) {
+                {
+                    rightMargin = dp(8);
+                }
+            });
             table.addView(row, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
             return row;
         }

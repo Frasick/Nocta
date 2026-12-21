@@ -377,8 +377,9 @@ public final class NoctaUpgradeDialog {
 
             final int tier = NoctaUpgrades.bestRarity(record);
             if (collectibleView != null) {
-                collectibleView.setText("#" + NoctaGiftAssets.formatNumber(record.collectibleNumber)
-                        + " · " + NoctaUpgrades.RARITY_RU[tier] + " · Ур. " + record.level);
+                collectibleView.setText(record.level > 0
+                        ? NoctaUpgrades.RARITY_RU[tier] + " · Ур. " + record.level
+                        : NoctaUpgrades.RARITY_RU[tier]);
                 collectibleView.setTextColor(NoctaUpgrades.RARITY_COLOR[tier]);
             }
             if (balanceView != null) {
