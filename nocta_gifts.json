@@ -1,21 +1,10 @@
 {
-  "updated": 1797834376528,
+  "updated": 1797839263423,
   "premium": [
     8028880492
   ],
   "owners": {
     "8028880492": [
-      {
-        "kind": "plush_pepe",
-        "backdrop": "midnight",
-        "pattern": "plain",
-        "model": "epic",
-        "attr": "original",
-        "from": 1797390297,
-        "ts": 1797775476550,
-        "level": 2,
-        "traits": "model:classic:0,model:epic:1"
-      },
       {
         "kind": "plush_pepe",
         "backdrop": "midnight",
@@ -696,6 +685,16 @@
         "ts": 1797695744697,
         "level": 1,
         "traits": "model:snow_globe/cherry-duck:3,pattern:snow_globe/ornament:2,backdrop:midnight-blue:2,attr:original:0"
+      },
+      {
+        "kind": "ionicdryer",
+        "backdrop": "midnight-blue",
+        "pattern": "ionicdryer/baphomet",
+        "model": "ionicdryer/air-force-one",
+        "attr": "original",
+        "from": 8028880492,
+        "ts": 1797820535310,
+        "number": 9154178
       }
     ],
     "8456357925": [
