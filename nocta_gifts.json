@@ -1,5 +1,5 @@
 {
-  "updated": 1797874548871,
+  "updated": 1797874551310,
   "premium": [],
   "owners": {
     "8028880492": [
@@ -739,13 +739,16 @@
       },
       {
         "kind": "whipcupcake",
-        "backdrop": "midnight-blue",
-        "pattern": "whipcupcake/ball",
-        "model": "whipcupcake/bitcoin",
+        "backdrop": "aquamarine",
+        "pattern": "whipcupcake/heart-lock",
+        "model": "whipcupcake/two-sweet",
         "attr": "original",
         "from": 8028880492,
         "ts": 1797865473717,
+        "level": 1,
+        "isUpgraded": true,
         "number": 6207294,
+        "traits": "model:whipcupcake/two-sweet:1,pattern:whipcupcake/heart-lock:3,backdrop:aquamarine:2,attr:original:0",
         "fromName": "𝑗𝑢𝑠𝑡 𝑎 𝑡𝑒𝑐ℎ",
         "fromUsername": "vooidly"
       }
