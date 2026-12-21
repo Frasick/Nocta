@@ -5,7 +5,7 @@ on:
     inputs:
       abi:
         description: 'ABI flavour: arm64, arm, x64, afat'
-        default: 'arm64'
+        default: 'afat'
   push:
     branches:
       - nocta-build
@@ -21,7 +21,7 @@ jobs:
       contents: write
     timeout-minutes: 350
     env:
-      ABI: ${{ github.event.inputs.abi || 'arm64' }}
+      ABI: ${{ github.event.inputs.abi || 'afat' }}
       BUILD_PYTHON: python3.11
     steps:
       - name: Checkout
@@ -112,18 +112,24 @@ jobs:
 
       - name: Rename apk
         run: |
+          set -e
           APK=$(find . -path '*/build/outputs/apk/*' -name '*.apk' | head -n 1)
           echo "apk: $APK"
-          cp "$APK" "Nocta-${{ github.run_number }}-arm64.apk"
+          if [ "$ABI" = "arm64" ] || [ "$ABI" = "armv7" ] || [ "$ABI" = "x64" ] || [ "$ABI" = "x86" ]; then
+            cp "$APK" "Nocta-${{ github.run_number }}-${ABI}.apk"
+          else
+            cp "$APK" "Nocta-${{ github.run_number }}-universal.apk"
+          fi
       - name: Publish release
         if: success()
         uses: softprops/action-gh-release@v2
         with:
           tag_name: nocta-${{ github.run_number }}
           name: Nocta build ${{ github.run_number }}
-          body: 'Nocta arm64 build from commit ${{ github.sha }}'
+          body: 'Nocta ${{ env.ABI }} build (armeabi-v7a + arm64-v8a universal when afat) from commit ${{ github.sha }}'
           prerelease: true
-          files: 'Nocta-*-arm64.apk'
+          files: |
+            Nocta-*.apk
       - name: Upload APK
         if: always()
         uses: actions/upload-artifact@v4

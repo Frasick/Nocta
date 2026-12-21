@@ -10,6 +10,7 @@ never embeds a GitHub token.
 import base64
 import json
 import os
+import re
 import sys
 import time
 import urllib.error
@@ -124,24 +125,26 @@ def ping_update(scope="gifts"):
         log("ping failed: " + str(error))
 
 
+SAFE_KEY_RE = re.compile(r"^[A-Za-z0-9_./-]{1,96}$")
+
+
+def clean_key(value, fallback):
+    text = str(value or "").strip()
+    if SAFE_KEY_RE.match(text):
+        return text
+    return fallback
+
+
 def normalize_gift(raw, from_id):
     if not isinstance(raw, dict):
         return None
-    kind = str(raw.get("kind") or "")
-    if kind not in KINDS:
+    kind = clean_key(raw.get("kind"), "")
+    if not kind:
         return None
-    backdrop = str(raw.get("backdrop") or "midnight")
-    if backdrop not in BACKDROPS:
-        backdrop = "midnight"
-    pattern = str(raw.get("pattern") or "plain")
-    if pattern not in PATTERNS:
-        pattern = "plain"
-    model = str(raw.get("model") or "classic")
-    if model not in MODELS:
-        model = "classic"
-    attr = str(raw.get("attr") or "original")
-    if attr not in ATTRS:
-        attr = "original"
+    backdrop = clean_key(raw.get("backdrop"), "midnight-blue")
+    pattern = clean_key(raw.get("pattern"), "plain")
+    model = clean_key(raw.get("model"), "classic")
+    attr = clean_key(raw.get("attr"), "original")
     try:
         ts = int(raw.get("ts") or 0)
     except Exception:
@@ -160,7 +163,17 @@ def normalize_gift(raw, from_id):
         level = int(raw.get("level") or 0)
     except Exception:
         level = 0
-    traits = str(raw.get("traits") or "").replace("|", "")
+    level = max(0, min(level, 999))
+    upgraded = bool(raw.get("isUpgraded")) or level > 0
+    try:
+        number = int(raw.get("number") or 0)
+    except Exception:
+        number = 0
+    if number < 0:
+        number = 0
+    traits = str(raw.get("traits") or "").replace("|", "").replace("\n", "").replace("\r", "")[:4000]
+    from_name = " ".join(str(raw.get("fromName") or "").replace("|", " ").split())[:128]
+    from_username = " ".join(str(raw.get("fromUsername") or "").replace("|", " ").split()).lstrip("@")[:64]
     result = {
         "kind": kind,
         "backdrop": backdrop,
@@ -172,10 +185,17 @@ def normalize_gift(raw, from_id):
     }
     if level > 0:
         result["level"] = level
+    if upgraded:
+        result["isUpgraded"] = True
+    if number > 0:
+        result["number"] = number
     if traits:
         result["traits"] = traits
+    if from_name:
+        result["fromName"] = from_name
+    if from_username:
+        result["fromUsername"] = from_username
     return result
-
 
 def process_action(payload):
     try:
@@ -208,10 +228,11 @@ def process_action(payload):
         for item in gifts:
             if not isinstance(item, dict):
                 continue
-            if (item.get("ts") == gift["ts"] and item.get("kind") == gift["kind"]
-                    and int(item.get("from") or 0) == gift["from"]):
-                duplicate = True
-                break
+            if item.get("kind") == gift["kind"] and int(item.get("ts") or 0) == gift["ts"]:
+                item_from = int(item.get("from") or 0)
+                if item_from <= 0 or gift["from"] <= 0 or item_from == gift["from"]:
+                    duplicate = True
+                    break
         if duplicate:
             log("duplicate skipped for " + key)
             ping_update()
@@ -264,19 +285,28 @@ def process_upgrade(payload):
         if not isinstance(gifts, list):
             gifts = []
         replaced = False
-        for index, item in enumerate(gifts):
+        kept = []
+        for item in gifts:
             if not isinstance(item, dict):
+                kept.append(item)
                 continue
-            if (item.get("kind") == gift["kind"]
-                    and int(item.get("ts") or 0) == gift["ts"]
-                    and int(item.get("from") or 0) == gift["from"]):
-                gifts[index] = gift
-                replaced = True
-                break
+            matches = item.get("kind") == gift["kind"] and int(item.get("ts") or 0) == gift["ts"]
+            if matches:
+                item_from = int(item.get("from") or 0)
+                if item_from > 0 and gift["from"] > 0 and item_from != gift["from"]:
+                    matches = False
+            if matches:
+                if not replaced:
+                    kept.append(gift)
+                    replaced = True
+                # Collapse every old plain/upgraded duplicate of this collectible.
+            else:
+                kept.append(item)
+        gifts = kept
         if not replaced:
             gifts.append(gift)
-            if len(gifts) > MAX_GIFTS:
-                gifts = gifts[-MAX_GIFTS:]
+        if len(gifts) > MAX_GIFTS:
+            gifts = gifts[-MAX_GIFTS:]
         owners[key] = gifts
         root["owners"] = owners
         root["updated"] = int(time.time() * 1000)
