@@ -1,5 +1,5 @@
 {
-  "updated": 1797874558706,
+  "updated": 1797874561352,
   "premium": [],
   "owners": {
     "8028880492": [
@@ -1183,6 +1183,18 @@
         "from": 8515541872,
         "ts": 1797849688859,
         "number": 4213985,
+        "fromName": "Маэстро",
+        "fromUsername": "VIDENEEVA_ANYA"
+      },
+      {
+        "kind": "heart_locket",
+        "backdrop": "aquamarine",
+        "pattern": "heart_locket/astronaut",
+        "model": "heart_locket/cirque",
+        "attr": "original",
+        "from": 8515541872,
+        "ts": 1797873016898,
+        "number": 7301531,
         "fromName": "Маэстро",
         "fromUsername": "VIDENEEVA_ANYA"
       }
