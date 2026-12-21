@@ -1162,7 +1162,11 @@ public class GiftSheet extends BottomSheetWithRecyclerListView implements Notifi
             ScaleStateListAnimator.apply(this, .04f, 1.5f);
             this.shaker = new Shaker(this);
 
+            setClipChildren(false);
+            setClipToPadding(false);
             card = new FrameLayout(context);
+            card.setClipChildren(false);
+            card.setClipToPadding(false);
             card.setBackground(cardBackground = new CardBackground(card, resourcesProvider, true));
             addView(card, LayoutHelper.createFrame(LayoutHelper.MATCH_PARENT, LayoutHelper.MATCH_PARENT, Gravity.FILL));
 
@@ -2027,6 +2031,9 @@ public class GiftSheet extends BottomSheetWithRecyclerListView implements Notifi
                 noctaCardView.setCompact(true);
                 noctaCardView.setRecord(record);
                 noctaCardView.setVisibility(View.VISIBLE);
+                noctaCardView.requestLayout();
+                card.requestLayout();
+                requestLayout();
                 noctaCardView.bringToFront();
                 // Sender avatar sits on top of the card; the "#N" ribbon must stay hidden here.
                 ribbon.setVisibility(View.GONE);
@@ -2531,7 +2538,10 @@ public class GiftSheet extends BottomSheetWithRecyclerListView implements Notifi
                     } else if (a.object instanceof TL_stars.SavedStarGift && b.object instanceof TL_stars.SavedStarGift) {
                         final TL_stars.SavedStarGift ag = (TL_stars.SavedStarGift) a.object;
                         final TL_stars.SavedStarGift bg = (TL_stars.SavedStarGift) b.object;
-                        return ag.gift.id == bg.gift.id && ag.date == bg.date && ag.saved_id == bg.saved_id;
+                        final long af = ag.from_id == null ? 0 : DialogObject.getPeerDialogId(ag.from_id);
+                        final long bf = bg.from_id == null ? 0 : DialogObject.getPeerDialogId(bg.from_id);
+                        return ag.gift.id == bg.gift.id && ag.date == bg.date && ag.saved_id == bg.saved_id
+                                && af == bf && TextUtils.equals(ag.gift.slug, bg.gift.slug);
                     }
                 }
                 return (

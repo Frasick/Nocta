@@ -419,18 +419,18 @@ public class NoctaGiftCardView extends View implements Drawable.Callback {
         }
 
         final int number = record == null ? 0 : (int) Math.min(Integer.MAX_VALUE, record.collectibleNumber);
-        // Compact profile cells show the sender avatar in this corner instead of the number.
-        if (!compact && number > 0) {
-            final float textSize = AndroidUtilities.dp(compact ? 10 : 12);
+        if (number > 0) {
+            final float textSize = AndroidUtilities.dp(compact ? 9.5f : 12);
             badgeTextPaint.setTextSize(textSize);
             final String label = "#" + number;
-            final float padH = AndroidUtilities.dp(compact ? 5 : 7);
-            final float padV = AndroidUtilities.dp(compact ? 2 : 3);
+            final float padH = AndroidUtilities.dp(compact ? 4 : 7);
+            final float padV = AndroidUtilities.dp(compact ? 1.5f : 3);
             final float textWidth = badgeTextPaint.measureText(label);
             final Paint.FontMetrics fm = badgeTextPaint.getFontMetrics();
             final float badgeW = textWidth + padH * 2f;
             final float badgeH = (fm.descent - fm.ascent) + padV * 2f;
-            final float left = AndroidUtilities.dp(compact ? 5 : 8);
+            // Compact grid cards keep the sender avatar in the top-left; put #N top-right.
+            final float left = compact ? Math.max(AndroidUtilities.dp(4), w - badgeW - AndroidUtilities.dp(5)) : AndroidUtilities.dp(8);
             final float top = AndroidUtilities.dp(compact ? 5 : 8);
             badgePaint.setColor(0xAA000000);
             canvas.drawRoundRect(left, top, left + badgeW, top + badgeH, badgeH * 0.5f, badgeH * 0.5f, badgePaint);
