@@ -1,19 +1,8 @@
 {
-  "updated": 1797878022744,
+  "updated": 1797879783964,
   "premium": [],
   "owners": {
     "8028880492": [
-      {
-        "kind": "plush_pepe",
-        "backdrop": "midnight",
-        "pattern": "plain",
-        "model": "classic",
-        "attr": "original",
-        "from": 1797390297,
-        "ts": 1797792179681,
-        "level": 1,
-        "traits": "model:classic:0"
-      },
       {
         "kind": "spiced_wine",
         "backdrop": "midnight",
@@ -760,6 +749,18 @@
         "isUpgraded": true,
         "number": 9104918,
         "traits": "model:kissed_frog/ramune:1,pattern:kissed_frog/sword:4,backdrop:amber:2,attr:original:0",
+        "fromName": "𝑗𝑢𝑠𝑡 𝑎 𝑡𝑒𝑐ℎ",
+        "fromUsername": "vooidly"
+      },
+      {
+        "kind": "eternalrose",
+        "backdrop": "midnight-blue",
+        "pattern": "eternalrose/acorn",
+        "model": "eternalrose/quantum",
+        "attr": "original",
+        "from": 8028880492,
+        "ts": 1797879782115,
+        "number": 4555569,
         "fromName": "𝑗𝑢𝑠𝑡 𝑎 𝑡𝑒𝑐ℎ",
         "fromUsername": "vooidly"
       }
