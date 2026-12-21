@@ -1,5 +1,5 @@
 {
-  "updated": 1797853038671,
+  "updated": 1797853046507,
   "premium": [],
   "owners": {
     "8028880492": [
@@ -716,13 +716,16 @@
       },
       {
         "kind": "gemsignet",
-        "backdrop": "midnight-blue",
-        "pattern": "gemsignet/acorn",
-        "model": "gemsignet/molten-core",
+        "backdrop": "turquoise",
+        "pattern": "gemsignet/plume",
+        "model": "gemsignet/helios",
         "attr": "original",
         "from": 8028880492,
         "ts": 1797853019630,
+        "level": 1,
+        "isUpgraded": true,
         "number": 1989333,
+        "traits": "model:gemsignet/helios:0,pattern:gemsignet/plume:3,backdrop:turquoise:2,attr:original:0",
         "fromName": "𝑗𝑢𝑠𝑡 𝑎 𝑡𝑒𝑐ℎ",
         "fromUsername": "voydly"
       },
