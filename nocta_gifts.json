@@ -1,5 +1,5 @@
 {
-  "updated": 1797879791970,
+  "updated": 1797879807107,
   "premium": [],
   "owners": {
     "8028880492": [
@@ -721,13 +721,16 @@
       },
       {
         "kind": "eternalrose",
-        "backdrop": "midnight-blue",
-        "pattern": "eternalrose/acorn",
-        "model": "eternalrose/quantum",
+        "backdrop": "light-olive",
+        "pattern": "eternalrose/amour-scoops",
+        "model": "eternalrose/celestial-bud",
         "attr": "original",
         "from": 8028880492,
         "ts": 1797879782115,
+        "level": 1,
+        "isUpgraded": true,
         "number": 4555569,
+        "traits": "model:eternalrose/celestial-bud:1,pattern:eternalrose/amour-scoops:2,backdrop:light-olive:1,attr:original:0",
         "fromName": "𝑗𝑢𝑠𝑡 𝑎 𝑡𝑒𝑐ℎ",
         "fromUsername": "vooidly"
       },
