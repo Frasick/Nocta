@@ -1,5 +1,5 @@
 {
-  "updated": 1797839278366,
+  "updated": 1797839280570,
   "premium": [
     8028880492
   ],
@@ -696,15 +696,15 @@
       {
         "kind": "bowtie",
         "backdrop": "midnight-blue",
-        "pattern": "bowtie/candy",
-        "model": "bowtie/batwing",
+        "pattern": "bowtie/moon-cross",
+        "model": "bowtie/bordeaux",
         "attr": "original",
         "from": 8028880492,
         "ts": 1797792312454,
         "level": 1,
         "isUpgraded": true,
         "number": 3824336,
-        "traits": "model:bowtie/batwing:3,pattern:bowtie/candy:3,backdrop:midnight-blue:2,attr:original:0",
+        "traits": "model:bowtie/bordeaux:0,pattern:bowtie/moon-cross:4,backdrop:midnight-blue:2,attr:original:0",
         "fromName": "𝑗𝑢𝑠𝑡 𝑎 𝑡𝑒𝑐ℎ",
         "fromUsername": "frasick_ebemwts"
       }
