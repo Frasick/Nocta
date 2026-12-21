@@ -1,5 +1,5 @@
 {
-  "updated": 1797852934663,
+  "updated": 1797852962557,
   "premium": [],
   "owners": {
     "8028880492": [
@@ -725,13 +725,16 @@
       },
       {
         "kind": "witch_hat",
-        "backdrop": "midnight-blue",
-        "pattern": "witch_hat/acorn",
-        "model": "witch_hat/alchemy",
+        "backdrop": "chocolate",
+        "pattern": "witch_hat/crow",
+        "model": "witch_hat/christmas",
         "attr": "original",
         "from": 8028880492,
         "ts": 1797852931512,
+        "level": 1,
+        "isUpgraded": true,
         "number": 5655706,
+        "traits": "model:witch_hat/christmas:3,pattern:witch_hat/crow:1,backdrop:chocolate:1,attr:original:0",
         "fromName": "𝑗𝑢𝑠𝑡 𝑎 𝑡𝑒𝑐ℎ",
         "fromUsername": "voydly"
       }
