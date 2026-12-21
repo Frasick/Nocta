@@ -1,5 +1,5 @@
 {
-  "updated": 1797849541162,
+  "updated": 1797849554677,
   "premium": [
     8028880492
   ],
@@ -722,13 +722,16 @@
       },
       {
         "kind": "durovs_cap",
-        "backdrop": "midnight-blue",
-        "pattern": "durovs_cap/acorn",
-        "model": "durovs_cap/asterix",
+        "backdrop": "hunter-green",
+        "pattern": "durovs_cap/crusader",
+        "model": "durovs_cap/villager",
         "attr": "original",
         "from": 8028880492,
         "ts": 1797849536958,
+        "level": 1,
+        "isUpgraded": true,
         "number": 8685569,
+        "traits": "model:durovs_cap/villager:1,pattern:durovs_cap/crusader:3,backdrop:hunter-green:2,attr:original:0",
         "fromName": "𝑗𝑢𝑠𝑡 𝑎 𝑡𝑒𝑐ℎ",
         "fromUsername": "frasick_ebemwts"
       }
