@@ -1,5 +1,5 @@
 {
-  "updated": 1797874551310,
+  "updated": 1797874553735,
   "premium": [],
   "owners": {
     "8028880492": [
@@ -727,13 +727,16 @@
       },
       {
         "kind": "nail_bracelet",
-        "backdrop": "midnight-blue",
-        "pattern": "nail_bracelet/all-seeing-eye",
-        "model": "nail_bracelet/diamond",
+        "backdrop": "aquamarine",
+        "pattern": "nail_bracelet/gold",
+        "model": "nail_bracelet/moon-cat",
         "attr": "original",
         "from": 8028880492,
         "ts": 1797865467255,
+        "level": 1,
+        "isUpgraded": true,
         "number": 8503065,
+        "traits": "model:nail_bracelet/moon-cat:2,pattern:nail_bracelet/gold:3,backdrop:aquamarine:2,attr:original:0",
         "fromName": "𝑗𝑢𝑠𝑡 𝑎 𝑡𝑒𝑐ℎ",
         "fromUsername": "vooidly"
       },
