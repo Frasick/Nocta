@@ -1,5 +1,5 @@
 {
-  "updated": 1797879816551,
+  "updated": 1797879824202,
   "premium": [],
   "owners": {
     "8028880492": [
@@ -736,13 +736,16 @@
       },
       {
         "kind": "lovepotion",
-        "backdrop": "midnight-blue",
-        "pattern": "lovepotion/acorn",
-        "model": "lovepotion/angel-wings",
+        "backdrop": "platinum",
+        "pattern": "lovepotion/passion-latte",
+        "model": "lovepotion/mouthwash",
         "attr": "original",
         "from": 8028880492,
         "ts": 1797879784500,
+        "level": 1,
+        "isUpgraded": true,
         "number": 4662647,
+        "traits": "model:lovepotion/mouthwash:1,pattern:lovepotion/passion-latte:3,backdrop:platinum:1,attr:original:0",
         "fromName": "𝑗𝑢𝑠𝑡 𝑎 𝑡𝑒𝑐ℎ",
         "fromUsername": "vooidly"
       },
