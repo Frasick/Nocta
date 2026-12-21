@@ -1,5 +1,5 @@
 {
-  "updated": 1797839265732,
+  "updated": 1797839268678,
   "premium": [
     8028880492
   ],
@@ -397,13 +397,15 @@
       },
       {
         "kind": "ginger_cookie",
-        "backdrop": "midnight",
-        "pattern": "plain",
-        "model": "classic",
+        "backdrop": "fandango",
+        "pattern": "ginger_cookie/brain",
+        "model": "ginger_cookie/universe",
         "attr": "original",
         "from": 8028880492,
         "ts": 1797792392529,
         "level": 1,
+        "isUpgraded": true,
+        "number": 7929479,
         "traits": "model:ginger_cookie/universe:4,pattern:ginger_cookie/brain:4,backdrop:fandango:1,attr:original:0",
         "fromName": "𝑗𝑢𝑠𝑡 𝑎 𝑡𝑒𝑐ℎ",
         "fromUsername": "frasick_ebemwts"
