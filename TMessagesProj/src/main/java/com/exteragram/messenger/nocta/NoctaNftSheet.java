@@ -98,8 +98,12 @@ public final class NoctaNftSheet {
             root.setOnClickListener(v -> dialog.dismiss());
             if (Build.VERSION.SDK_INT >= 21) {
                 root.setOnApplyWindowInsetsListener((v, insets) -> {
-                    final int bottomInset = insets.getSystemWindowInsetBottom();
-                    root.setPadding(0, 0, 0, Math.max(0, bottomInset));
+                    final int bottomInset = Math.max(0, insets.getSystemWindowInsetBottom());
+                    // Apply once per inset value: calling setPadding on every dispatch
+                    // relayouts the whole sheet and makes it visibly jump/flicker.
+                    if (v.getPaddingBottom() != bottomInset) {
+                        v.setPadding(0, 0, 0, bottomInset);
+                    }
                     return insets;
                 });
             }
@@ -134,6 +138,10 @@ public final class NoctaNftSheet {
             final ScrollView scroll = new ScrollView(context);
             scroll.setVerticalScrollBarEnabled(false);
             scroll.setClipToPadding(false);
+            scroll.setFocusable(false);
+            scroll.setFocusableInTouchMode(false);
+            scroll.setOverScrollMode(View.OVER_SCROLL_NEVER);
+            scroll.setVerticalFadingEdgeEnabled(false);
             final LinearLayout body = new LinearLayout(context);
             body.setOrientation(LinearLayout.VERTICAL);
             body.setPadding(dp(16), dp(8), dp(16), dp(20));
@@ -145,7 +153,8 @@ public final class NoctaNftSheet {
             cardWrap.addView(cardView,
                     new FrameLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT));
             cardView.setCompact(false);
-            cardView.setAnimated(true);
+            // Static card: the sheet must never animate or move under the finger.
+            cardView.setAnimated(false);
             cardView.setRecord(record);
             final int cardHeight = Math.min(dp(236), Math.max(dp(180), (int) (sheetHeight * 0.40f)));
             body.addView(cardWrap, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, cardHeight));

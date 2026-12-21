@@ -573,7 +573,8 @@ public final class NoctaUpgradeDialog {
             for (NoctaGifts.GiftRecord entry : entries) {
                 final NoctaGiftCardView card = new NoctaGiftCardView(getContext());
                 card.setCompact(true);
-                card.setAnimated(NoctaTheme.animations());
+                // Static thumbnails keep the reel smooth on weak phones.
+                card.setAnimated(false);
                 card.setRecord(entry);
                 addView(card);
             }

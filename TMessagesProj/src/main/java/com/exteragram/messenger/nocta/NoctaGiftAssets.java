@@ -28,6 +28,7 @@ import java.io.InputStream;
 import java.net.HttpURLConnection;
 import java.net.URL;
 import java.util.ArrayList;
+import java.util.Collections;
 import java.util.HashMap;
 import java.util.Iterator;
 import java.util.List;
@@ -517,6 +518,25 @@ public final class NoctaGiftAssets {
             }
         }
         return null;
+    }
+
+    /** All 80 official Telegram backdrops, with this gift's rarity when listed. */
+    public static List<BackdropEntry> allBackdrops(String kind) {
+        ensureLoaded();
+        final Gift gift = gift(kind);
+        final ArrayList<BackdropEntry> list = new ArrayList<>(BACKDROPS.size());
+        for (Backdrop backdrop : BACKDROPS.values()) {
+            final BackdropEntry entry = gift == null ? null : gift.backdropByKey.get(backdrop.key);
+            list.add(entry != null ? entry : new BackdropEntry(backdrop, 10));
+        }
+        Collections.sort(list, (a, b) -> a.backdrop.name.compareToIgnoreCase(b.backdrop.name));
+        return list;
+    }
+
+    /** Number of official backdrops loaded from the manifest (80). */
+    public static int backdropCount() {
+        ensureLoaded();
+        return BACKDROPS.size();
     }
 
     public static Model resolveModel(String kind, String key) {

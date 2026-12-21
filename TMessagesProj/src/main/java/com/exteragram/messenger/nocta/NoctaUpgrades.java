@@ -147,7 +147,7 @@ public final class NoctaUpgrades {
             for (NoctaGiftAssets.Pattern pattern : gift.patterns) {
                 list.add(drop(TYPE_PATTERN, pattern.key, pattern.name, pattern.rarity()));
             }
-            for (NoctaGiftAssets.BackdropEntry entry : gift.backdrops) {
+            for (NoctaGiftAssets.BackdropEntry entry : NoctaGiftAssets.allBackdrops(kind)) {
                 list.add(drop(TYPE_BACKDROP, entry.backdrop.key, entry.backdrop.name, entry.rarity()));
             }
         }
@@ -172,31 +172,40 @@ public final class NoctaUpgrades {
     /** Total number of real model x pattern x backdrop combinations for a gift. */
     public static long variantCount(String kind) {
         final NoctaGiftAssets.Gift gift = NoctaGiftAssets.gift(kind);
-        if (gift == null || gift.models.isEmpty() || gift.patterns.isEmpty() || gift.backdrops.isEmpty()) {
+        if (gift == null || gift.models.isEmpty() || gift.patterns.isEmpty()) {
+            return 0L;
+        }
+        final int backdrops = Math.max(0, NoctaGiftAssets.backdropCount());
+        if (backdrops <= 0) {
             return 0L;
         }
         long count = (long) gift.models.size() * (long) gift.patterns.size();
         if (count > 100000000L) {
             count = 100000000L;
         }
-        count *= (long) gift.backdrops.size();
+        count *= (long) backdrops;
         return Math.max(0L, count);
     }
 
     /** Human summary of the real catalog pools used by the upgrade roulette. */
     public static String variantSummary(String kind) {
         final NoctaGiftAssets.Gift gift = NoctaGiftAssets.gift(kind);
-        if (gift == null || gift.models.isEmpty() || gift.patterns.isEmpty() || gift.backdrops.isEmpty()) {
+        final int backdrops = NoctaGiftAssets.backdropCount();
+        if (gift == null || gift.models.isEmpty() || gift.patterns.isEmpty() || backdrops <= 0) {
             return "Реальный каталог вариантов недоступен";
         }
         return "Модели " + gift.models.size() + " · Узоры " + gift.patterns.size()
-                + " · Фоны " + gift.backdrops.size() + " · Вариантов "
+                + " · Фоны " + backdrops + " · Вариантов "
                 + NoctaGiftAssets.formatNumber(variantCount(kind));
     }
 
     /** One full combination: weighted model + weighted pattern + weighted official backdrop. */
     private static Drop randomComboFromGift(NoctaGiftAssets.Gift gift, String attrKey) {
-        if (gift == null || gift.models.isEmpty() || gift.patterns.isEmpty() || gift.backdrops.isEmpty()) {
+        if (gift == null || gift.models.isEmpty() || gift.patterns.isEmpty()) {
+            return null;
+        }
+        final List<NoctaGiftAssets.BackdropEntry> backdrops = NoctaGiftAssets.allBackdrops(gift.kind);
+        if (backdrops.isEmpty()) {
             return null;
         }
         final Random random = new Random();
@@ -227,12 +236,12 @@ public final class NoctaUpgrades {
             }
         }
         total = 0;
-        for (NoctaGiftAssets.BackdropEntry item : gift.backdrops) {
+        for (NoctaGiftAssets.BackdropEntry item : backdrops) {
             total += Math.max(1, item.rarityPermille);
         }
         roll = random.nextInt(Math.max(1, total));
-        NoctaGiftAssets.BackdropEntry entry = gift.backdrops.get(gift.backdrops.size() - 1);
-        for (NoctaGiftAssets.BackdropEntry item : gift.backdrops) {
+        NoctaGiftAssets.BackdropEntry entry = backdrops.get(backdrops.size() - 1);
+        for (NoctaGiftAssets.BackdropEntry item : backdrops) {
             roll -= Math.max(1, item.rarityPermille);
             if (roll < 0) {
                 entry = item;
