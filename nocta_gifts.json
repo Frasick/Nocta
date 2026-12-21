@@ -1,19 +1,8 @@
 {
-  "updated": 1797874561352,
+  "updated": 1797874563796,
   "premium": [],
   "owners": {
     "8028880492": [
-      {
-        "kind": "toy_bear",
-        "backdrop": "midnight",
-        "pattern": "plain",
-        "model": "classic",
-        "attr": "original",
-        "from": 1797434551,
-        "ts": 1797434551057,
-        "level": 1,
-        "traits": "model:toy_bear/pineapple:1"
-      },
       {
         "kind": "plush_pepe",
         "backdrop": "midnight",
@@ -756,6 +745,18 @@
         "isUpgraded": true,
         "number": 7085137,
         "traits": "model:diamond_ring/clam-shell:2,pattern:diamond_ring/cap:3,backdrop:chestnut:1,attr:original:0",
+        "fromName": "𝑗𝑢𝑠𝑡 𝑎 𝑡𝑒𝑐ℎ",
+        "fromUsername": "vooidly"
+      },
+      {
+        "kind": "kissed_frog",
+        "backdrop": "midnight-blue",
+        "pattern": "kissed_frog/alkonost",
+        "model": "kissed_frog/brewtoad",
+        "attr": "original",
+        "from": 8028880492,
+        "ts": 1797874501669,
+        "number": 9104918,
         "fromName": "𝑗𝑢𝑠𝑡 𝑎 𝑡𝑒𝑐ℎ",
         "fromUsername": "vooidly"
       }
