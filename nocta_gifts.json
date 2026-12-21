@@ -1,5 +1,5 @@
 {
-  "updated": 1797874541404,
+  "updated": 1797874543866,
   "premium": [],
   "owners": {
     "8028880492": [
@@ -1265,6 +1265,18 @@
         "attr": "original",
         "from": 7303820395,
         "ts": 1797693672336
+      },
+      {
+        "kind": "berries",
+        "backdrop": "azure-blue",
+        "pattern": "berries/acorn",
+        "model": "berries/berrific",
+        "attr": "original",
+        "from": 7303820395,
+        "ts": 1797861260636,
+        "number": 6206752,
+        "fromName": "СЕМЕ4КА †",
+        "fromUsername": "CEMKA_VIP"
       }
     ],
     "7004840508": [
