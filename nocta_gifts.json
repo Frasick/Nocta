@@ -1,5 +1,5 @@
 {
-  "updated": 1797839268678,
+  "updated": 1797839271161,
   "premium": [
     8028880492
   ],
@@ -642,14 +642,16 @@
       },
       {
         "kind": "plush_pepe",
-        "backdrop": "midnight",
-        "pattern": "plain",
-        "model": "classic",
+        "backdrop": "midnight-blue",
+        "pattern": "plush_pepe/apple",
+        "model": "plush_pepe/cozy-galaxy",
         "attr": "original",
         "from": 8028880492,
         "ts": 1797820572503,
         "level": 1,
-        "traits": "model:plush_pepe/cozy-galaxy:2,pattern:plush_pepe/octopus:3,backdrop:midnight-blue:2,attr:original:0",
+        "isUpgraded": true,
+        "number": 6014520,
+        "traits": "model:plush_pepe/cozy-galaxy:2,pattern:plush_pepe/apple:4,backdrop:midnight-blue:2,attr:original:0",
         "fromName": "𝑗𝑢𝑠𝑡 𝑎 𝑡𝑒𝑐ℎ",
         "fromUsername": "frasick_ebemwts"
       },
