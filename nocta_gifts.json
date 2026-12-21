@@ -1,21 +1,10 @@
 {
-  "updated": 1797839263423,
+  "updated": 1797839265732,
   "premium": [
     8028880492
   ],
   "owners": {
     "8028880492": [
-      {
-        "kind": "plush_pepe",
-        "backdrop": "midnight",
-        "pattern": "plain",
-        "model": "rare",
-        "attr": "original",
-        "from": 1797390297,
-        "ts": 1797775478400,
-        "level": 3,
-        "traits": "model:classic:0,model:epic:1,model:rare:2"
-      },
       {
         "kind": "plush_pepe",
         "backdrop": "candy",
@@ -695,6 +684,16 @@
         "from": 8028880492,
         "ts": 1797820535310,
         "number": 9154178
+      },
+      {
+        "kind": "poolfloat",
+        "backdrop": "midnight-blue",
+        "pattern": "poolfloat/paw-print",
+        "model": "poolfloat/baywatch",
+        "attr": "original",
+        "from": 8028880492,
+        "ts": 1797820539478,
+        "number": 5168601
       }
     ],
     "8456357925": [
