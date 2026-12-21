@@ -1,5 +1,5 @@
 {
-  "updated": 1797839273408,
+  "updated": 1797839276217,
   "premium": [
     8028880492
   ],
@@ -670,13 +670,18 @@
       },
       {
         "kind": "ionicdryer",
-        "backdrop": "midnight-blue",
+        "backdrop": "pure-gold",
         "pattern": "ionicdryer/baphomet",
         "model": "ionicdryer/air-force-one",
         "attr": "original",
         "from": 8028880492,
         "ts": 1797820535310,
-        "number": 9154178
+        "level": 1,
+        "isUpgraded": true,
+        "number": 5500799,
+        "traits": "model:ionicdryer/air-force-one:3,pattern:ionicdryer/baphomet:4,backdrop:pure-gold:2,attr:original:0",
+        "fromName": "𝑗𝑢𝑠𝑡 𝑎 𝑡𝑒𝑐ℎ",
+        "fromUsername": "frasick_ebemwts"
       },
       {
         "kind": "poolfloat",
