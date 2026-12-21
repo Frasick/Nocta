@@ -1,21 +1,10 @@
 {
-  "updated": 1797827131324,
+  "updated": 1797834376528,
   "premium": [
     8028880492
   ],
   "owners": {
     "8028880492": [
-      {
-        "kind": "plush_pepe",
-        "backdrop": "midnight",
-        "pattern": "plain",
-        "model": "classic",
-        "attr": "original",
-        "from": 1797390297,
-        "ts": 1797775474632,
-        "level": 1,
-        "traits": "model:classic:0"
-      },
       {
         "kind": "plush_pepe",
         "backdrop": "midnight",
@@ -117,7 +106,7 @@
         "from": 1797390297,
         "ts": 1797775491605,
         "level": 2,
-        "traits": "backdrop:steel-grey:1,model:plush_pepe\/pink-galaxy:1"
+        "traits": "backdrop:steel-grey:1,model:plush_pepe/pink-galaxy:1"
       },
       {
         "kind": "plush_pepe",
@@ -128,7 +117,7 @@
         "from": 1797772276,
         "ts": 1797775493477,
         "level": 2,
-        "traits": "backdrop:steel-grey:1,pattern:plush_pepe\/heartbeat:3"
+        "traits": "backdrop:steel-grey:1,pattern:plush_pepe/heartbeat:3"
       },
       {
         "kind": "spiced_wine",
@@ -152,7 +141,7 @@
         "from": 1797438100,
         "ts": 1797775497209,
         "level": 1,
-        "traits": "pattern:toy_bear\/white-deer:3"
+        "traits": "pattern:toy_bear/white-deer:3"
       },
       {
         "kind": "toy_bear",
@@ -163,7 +152,7 @@
         "from": 1797434540,
         "ts": 1797434540343,
         "level": 1,
-        "traits": "pattern:toy_bear\/hearts:3"
+        "traits": "pattern:toy_bear/hearts:3"
       },
       {
         "kind": "bunny_muffin",
@@ -174,7 +163,7 @@
         "from": 1797434556,
         "ts": 1797434556800,
         "level": 1,
-        "traits": "pattern:bunny_muffin\/broken-heart:2"
+        "traits": "pattern:bunny_muffin/broken-heart:2"
       },
       {
         "kind": "durovs_cap",
@@ -185,7 +174,7 @@
         "from": 1797428538,
         "ts": 1797428538343,
         "level": 1,
-        "traits": "pattern:durovs_cap\/bottlenose:4"
+        "traits": "pattern:durovs_cap/bottlenose:4"
       },
       {
         "kind": "toy_bear",
@@ -196,7 +185,7 @@
         "from": 1797434551,
         "ts": 1797434551057,
         "level": 1,
-        "traits": "model:toy_bear\/pineapple:1"
+        "traits": "model:toy_bear/pineapple:1"
       },
       {
         "kind": "plush_pepe",
@@ -391,7 +380,7 @@
         "from": 1797390297,
         "ts": 1797792215813,
         "level": 2,
-        "traits": "backdrop:steel-grey:1,model:plush_pepe\/pink-galaxy:1"
+        "traits": "backdrop:steel-grey:1,model:plush_pepe/pink-galaxy:1"
       },
       {
         "kind": "plush_pepe",
@@ -402,7 +391,7 @@
         "from": 1797772276,
         "ts": 1797792217947,
         "level": 2,
-        "traits": "backdrop:steel-grey:1,pattern:plush_pepe\/heartbeat:3"
+        "traits": "backdrop:steel-grey:1,pattern:plush_pepe/heartbeat:3"
       },
       {
         "kind": "spiced_wine",
@@ -426,7 +415,7 @@
         "from": 1797438100,
         "ts": 1797792222135,
         "level": 1,
-        "traits": "pattern:toy_bear\/white-deer:3"
+        "traits": "pattern:toy_bear/white-deer:3"
       },
       {
         "kind": "ginger_cookie",
@@ -437,7 +426,7 @@
         "from": 8028880492,
         "ts": 1797792392529,
         "level": 1,
-        "traits": "model:ginger_cookie\/universe:4,pattern:ginger_cookie\/brain:4,backdrop:fandango:1,attr:original:0",
+        "traits": "model:ginger_cookie/universe:4,pattern:ginger_cookie/brain:4,backdrop:fandango:1,attr:original:0",
         "fromName": "𝑗𝑢𝑠𝑡 𝑎 𝑡𝑒𝑐ℎ",
         "fromUsername": "frasick_ebemwts"
       },
@@ -634,7 +623,7 @@
         "from": 1797390297,
         "ts": 1797804518411,
         "level": 2,
-        "traits": "backdrop:steel-grey:1,model:plush_pepe\/pink-galaxy:1"
+        "traits": "backdrop:steel-grey:1,model:plush_pepe/pink-galaxy:1"
       },
       {
         "kind": "plush_pepe",
@@ -645,7 +634,7 @@
         "from": 1797772276,
         "ts": 1797804520205,
         "level": 2,
-        "traits": "backdrop:steel-grey:1,pattern:plush_pepe\/heartbeat:3"
+        "traits": "backdrop:steel-grey:1,pattern:plush_pepe/heartbeat:3"
       },
       {
         "kind": "spiced_wine",
@@ -669,7 +658,7 @@
         "from": 1797438100,
         "ts": 1797804523810,
         "level": 1,
-        "traits": "pattern:toy_bear\/white-deer:3"
+        "traits": "pattern:toy_bear/white-deer:3"
       },
       {
         "kind": "plush_pepe",
@@ -680,7 +669,7 @@
         "from": 8028880492,
         "ts": 1797820572503,
         "level": 1,
-        "traits": "model:plush_pepe\/cozy-galaxy:2,pattern:plush_pepe\/octopus:3,backdrop:midnight-blue:2,attr:original:0",
+        "traits": "model:plush_pepe/cozy-galaxy:2,pattern:plush_pepe/octopus:3,backdrop:midnight-blue:2,attr:original:0",
         "fromName": "𝑗𝑢𝑠𝑡 𝑎 𝑡𝑒𝑐ℎ",
         "fromUsername": "frasick_ebemwts"
       },
@@ -693,9 +682,20 @@
         "from": 8028880492,
         "ts": 1797826922772,
         "level": 1,
-        "traits": "model:signet_ring\/skibidi:3,pattern:signet_ring\/pegasus:2,backdrop:midnight-blue:2,attr:original:0",
+        "traits": "model:signet_ring/skibidi:3,pattern:signet_ring/pegasus:2,backdrop:midnight-blue:2,attr:original:0",
         "fromName": "𝑗𝑢𝑠𝑡 𝑎 𝑡𝑒𝑐ℎ",
         "fromUsername": "frasick_ebemwts"
+      },
+      {
+        "kind": "snow_globe",
+        "backdrop": "midnight",
+        "pattern": "plain",
+        "model": "classic",
+        "attr": "original",
+        "from": 7875903815,
+        "ts": 1797695744697,
+        "level": 1,
+        "traits": "model:snow_globe/cherry-duck:3,pattern:snow_globe/ornament:2,backdrop:midnight-blue:2,attr:original:0"
       }
     ],
     "8456357925": [
