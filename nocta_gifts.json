@@ -1,5 +1,5 @@
 {
-  "updated": 1797827000172,
+  "updated": 1797827012931,
   "premium": [
     8028880492
   ],
@@ -690,8 +690,8 @@
         "attr": "original",
         "from": 8028880492,
         "ts": 1797826922772,
-        "fromName": "𝑗𝑢𝑠𝑡 𝑎 𝑡𝑒𝑐ℎ",
-        "fromUsername": "frasick_ebemwts"
+        "level": 1,
+        "traits": "model:signet_ring/skibidi:3,pattern:signet_ring/pegasus:2,backdrop:midnight-blue:2,attr:original:0"
       }
     ],
     "8456357925": [
