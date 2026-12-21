@@ -1,5 +1,5 @@
 {
-  "updated": 1797843875820,
+  "updated": 1797845769925,
   "premium": [
     8028880492
   ],
@@ -73,7 +73,7 @@
         "from": 1797390297,
         "ts": 1797775491605,
         "level": 2,
-        "traits": "backdrop:steel-grey:1,model:plush_pepe/pink-galaxy:1"
+        "traits": "backdrop:steel-grey:1,model:plush_pepe\/pink-galaxy:1"
       },
       {
         "kind": "plush_pepe",
@@ -84,7 +84,7 @@
         "from": 1797772276,
         "ts": 1797775493477,
         "level": 2,
-        "traits": "backdrop:steel-grey:1,pattern:plush_pepe/heartbeat:3"
+        "traits": "backdrop:steel-grey:1,pattern:plush_pepe\/heartbeat:3"
       },
       {
         "kind": "spiced_wine",
@@ -108,7 +108,7 @@
         "from": 1797438100,
         "ts": 1797775497209,
         "level": 1,
-        "traits": "pattern:toy_bear/white-deer:3"
+        "traits": "pattern:toy_bear\/white-deer:3"
       },
       {
         "kind": "toy_bear",
@@ -119,7 +119,7 @@
         "from": 1797434540,
         "ts": 1797434540343,
         "level": 1,
-        "traits": "pattern:toy_bear/hearts:3"
+        "traits": "pattern:toy_bear\/hearts:3"
       },
       {
         "kind": "bunny_muffin",
@@ -130,7 +130,7 @@
         "from": 1797434556,
         "ts": 1797434556800,
         "level": 1,
-        "traits": "pattern:bunny_muffin/broken-heart:2"
+        "traits": "pattern:bunny_muffin\/broken-heart:2"
       },
       {
         "kind": "durovs_cap",
@@ -141,7 +141,7 @@
         "from": 1797428538,
         "ts": 1797428538343,
         "level": 1,
-        "traits": "pattern:durovs_cap/bottlenose:4"
+        "traits": "pattern:durovs_cap\/bottlenose:4"
       },
       {
         "kind": "toy_bear",
@@ -152,7 +152,7 @@
         "from": 1797434551,
         "ts": 1797434551057,
         "level": 1,
-        "traits": "model:toy_bear/pineapple:1"
+        "traits": "model:toy_bear\/pineapple:1"
       },
       {
         "kind": "plush_pepe",
@@ -347,7 +347,7 @@
         "from": 1797390297,
         "ts": 1797792215813,
         "level": 2,
-        "traits": "backdrop:steel-grey:1,model:plush_pepe/pink-galaxy:1"
+        "traits": "backdrop:steel-grey:1,model:plush_pepe\/pink-galaxy:1"
       },
       {
         "kind": "plush_pepe",
@@ -358,7 +358,7 @@
         "from": 1797772276,
         "ts": 1797792217947,
         "level": 2,
-        "traits": "backdrop:steel-grey:1,pattern:plush_pepe/heartbeat:3"
+        "traits": "backdrop:steel-grey:1,pattern:plush_pepe\/heartbeat:3"
       },
       {
         "kind": "spiced_wine",
@@ -382,20 +382,20 @@
         "from": 1797438100,
         "ts": 1797792222135,
         "level": 1,
-        "traits": "pattern:toy_bear/white-deer:3"
+        "traits": "pattern:toy_bear\/white-deer:3"
       },
       {
         "kind": "ginger_cookie",
         "backdrop": "fandango",
-        "pattern": "ginger_cookie/brain",
-        "model": "ginger_cookie/universe",
+        "pattern": "ginger_cookie\/brain",
+        "model": "ginger_cookie\/universe",
         "attr": "original",
         "from": 8028880492,
         "ts": 1797792392529,
         "level": 1,
         "isUpgraded": true,
         "number": 7929479,
-        "traits": "model:ginger_cookie/universe:4,pattern:ginger_cookie/brain:4,backdrop:fandango:1,attr:original:0",
+        "traits": "model:ginger_cookie\/universe:4,pattern:ginger_cookie\/brain:4,backdrop:fandango:1,attr:original:0",
         "fromName": "𝑗𝑢𝑠𝑡 𝑎 𝑡𝑒𝑐ℎ",
         "fromUsername": "frasick_ebemwts"
       },
@@ -592,7 +592,7 @@
         "from": 1797390297,
         "ts": 1797804518411,
         "level": 2,
-        "traits": "backdrop:steel-grey:1,model:plush_pepe/pink-galaxy:1"
+        "traits": "backdrop:steel-grey:1,model:plush_pepe\/pink-galaxy:1"
       },
       {
         "kind": "plush_pepe",
@@ -603,7 +603,7 @@
         "from": 1797772276,
         "ts": 1797804520205,
         "level": 2,
-        "traits": "backdrop:steel-grey:1,pattern:plush_pepe/heartbeat:3"
+        "traits": "backdrop:steel-grey:1,pattern:plush_pepe\/heartbeat:3"
       },
       {
         "kind": "spiced_wine",
@@ -627,95 +627,95 @@
         "from": 1797438100,
         "ts": 1797804523810,
         "level": 1,
-        "traits": "pattern:toy_bear/white-deer:3"
+        "traits": "pattern:toy_bear\/white-deer:3"
       },
       {
         "kind": "plush_pepe",
         "backdrop": "midnight-blue",
-        "pattern": "plush_pepe/flashlight",
-        "model": "plush_pepe/cozy-galaxy",
+        "pattern": "plush_pepe\/flashlight",
+        "model": "plush_pepe\/cozy-galaxy",
         "attr": "original",
         "from": 8028880492,
         "ts": 1797820572503,
         "level": 1,
         "isUpgraded": true,
         "number": 6014520,
-        "traits": "model:plush_pepe/cozy-galaxy:2,pattern:plush_pepe/flashlight:4,backdrop:midnight-blue:2,attr:original:0",
+        "traits": "model:plush_pepe\/cozy-galaxy:2,pattern:plush_pepe\/flashlight:4,backdrop:midnight-blue:2,attr:original:0",
         "fromName": "𝑗𝑢𝑠𝑡 𝑎 𝑡𝑒𝑐ℎ",
         "fromUsername": "frasick_ebemwts"
       },
       {
         "kind": "signet_ring",
         "backdrop": "midnight-blue",
-        "pattern": "signet_ring/pegasus",
-        "model": "signet_ring/skibidi",
+        "pattern": "signet_ring\/pegasus",
+        "model": "signet_ring\/skibidi",
         "attr": "original",
         "from": 8028880492,
         "ts": 1797826922772,
         "level": 1,
         "isUpgraded": true,
         "number": 2180679,
-        "traits": "model:signet_ring/skibidi:3,pattern:signet_ring/pegasus:2,backdrop:midnight-blue:2,attr:original:0",
+        "traits": "model:signet_ring\/skibidi:3,pattern:signet_ring\/pegasus:2,backdrop:midnight-blue:2,attr:original:0",
         "fromName": "𝑗𝑢𝑠𝑡 𝑎 𝑡𝑒𝑐ℎ",
         "fromUsername": "frasick_ebemwts"
       },
       {
         "kind": "snow_globe",
         "backdrop": "midnight-blue",
-        "pattern": "snow_globe/ornament",
-        "model": "snow_globe/cherry-duck",
+        "pattern": "snow_globe\/ornament",
+        "model": "snow_globe\/cherry-duck",
         "attr": "original",
         "from": 7875903815,
         "ts": 1797695744697,
         "level": 1,
         "isUpgraded": true,
         "number": 7813838,
-        "traits": "model:snow_globe/cherry-duck:3,pattern:snow_globe/ornament:2,backdrop:midnight-blue:2,attr:original:0",
+        "traits": "model:snow_globe\/cherry-duck:3,pattern:snow_globe\/ornament:2,backdrop:midnight-blue:2,attr:original:0",
         "fromName": "ID 7875903815",
         "fromUsername": "frasick_ebemwts"
       },
       {
         "kind": "ionicdryer",
         "backdrop": "pure-gold",
-        "pattern": "ionicdryer/baphomet",
-        "model": "ionicdryer/air-force-one",
+        "pattern": "ionicdryer\/baphomet",
+        "model": "ionicdryer\/air-force-one",
         "attr": "original",
         "from": 8028880492,
         "ts": 1797820535310,
         "level": 1,
         "isUpgraded": true,
         "number": 5500799,
-        "traits": "model:ionicdryer/air-force-one:3,pattern:ionicdryer/baphomet:4,backdrop:pure-gold:2,attr:original:0",
+        "traits": "model:ionicdryer\/air-force-one:3,pattern:ionicdryer\/baphomet:4,backdrop:pure-gold:2,attr:original:0",
         "fromName": "𝑗𝑢𝑠𝑡 𝑎 𝑡𝑒𝑐ℎ",
         "fromUsername": "frasick_ebemwts"
       },
       {
         "kind": "poolfloat",
         "backdrop": "midnight-blue",
-        "pattern": "poolfloat/boat",
-        "model": "poolfloat/baywatch",
+        "pattern": "poolfloat\/boat",
+        "model": "poolfloat\/baywatch",
         "attr": "original",
         "from": 8028880492,
         "ts": 1797820539478,
         "level": 1,
         "isUpgraded": true,
         "number": 8143050,
-        "traits": "model:poolfloat/baywatch:3,pattern:poolfloat/boat:4,backdrop:midnight-blue:2,attr:original:0",
+        "traits": "model:poolfloat\/baywatch:3,pattern:poolfloat\/boat:4,backdrop:midnight-blue:2,attr:original:0",
         "fromName": "𝑗𝑢𝑠𝑡 𝑎 𝑡𝑒𝑐ℎ",
         "fromUsername": "frasick_ebemwts"
       },
       {
         "kind": "bowtie",
         "backdrop": "marine-blue",
-        "pattern": "bowtie/moon-cross",
-        "model": "bowtie/batwing",
+        "pattern": "bowtie\/moon-cross",
+        "model": "bowtie\/batwing",
         "attr": "original",
         "from": 8028880492,
         "ts": 1797792312454,
         "level": 1,
         "isUpgraded": true,
         "number": 3824336,
-        "traits": "model:bowtie/batwing:3,pattern:bowtie/moon-cross:4,backdrop:marine-blue:2,attr:original:0",
+        "traits": "model:bowtie\/batwing:3,pattern:bowtie\/moon-cross:4,backdrop:marine-blue:2,attr:original:0",
         "fromName": "𝑗𝑢𝑠𝑡 𝑎 𝑡𝑒𝑐ℎ",
         "fromUsername": "frasick_ebemwts"
       }
@@ -1125,8 +1125,8 @@
       {
         "kind": "voodoodoll",
         "backdrop": "amber",
-        "pattern": "voodoodoll/alarm",
-        "model": "voodoodoll/disco-doll",
+        "pattern": "voodoodoll\/alarm",
+        "model": "voodoodoll\/disco-doll",
         "attr": "original",
         "from": 8028880492,
         "ts": 1797834329955,
@@ -1922,6 +1922,6 @@
     ]
   },
   "stars": {
-    "8028880492": 16308
+    "8028880492": 8645
   }
 }
