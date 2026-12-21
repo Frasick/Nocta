@@ -1,5 +1,5 @@
 {
-  "updated": 1797846058303,
+  "updated": 1797846067178,
   "premium": [
     8028880492
   ],
@@ -703,13 +703,16 @@
       },
       {
         "kind": "eternal_candle",
-        "backdrop": "midnight-blue",
-        "pattern": "eternal_candle/axe",
-        "model": "eternal_candle/bubble-bath",
+        "backdrop": "pistachio",
+        "pattern": "eternal_candle/candle",
+        "model": "eternal_candle/red-melter",
         "attr": "original",
         "from": 8028880492,
         "ts": 1797845971970,
+        "level": 1,
+        "isUpgraded": true,
         "number": 7938912,
+        "traits": "model:eternal_candle/red-melter:2,pattern:eternal_candle/candle:1,backdrop:pistachio:1,attr:original:0",
         "fromName": "𝑗𝑢𝑠𝑡 𝑎 𝑡𝑒𝑐ℎ",
         "fromUsername": "frasick_ebemwts"
       },
