@@ -1,19 +1,8 @@
 {
-  "updated": 1797879789619,
+  "updated": 1797879791970,
   "premium": [],
   "owners": {
     "8028880492": [
-      {
-        "kind": "durovs_cap",
-        "backdrop": "midnight",
-        "pattern": "plain",
-        "model": "classic",
-        "attr": "original",
-        "from": 1797393043,
-        "ts": 1797792186921,
-        "level": 1,
-        "traits": "model:classic:0"
-      },
       {
         "kind": "durovs_cap",
         "backdrop": "midnight",
@@ -763,6 +752,18 @@
         "from": 8028880492,
         "ts": 1797879786058,
         "number": 1808215,
+        "fromName": "𝑗𝑢𝑠𝑡 𝑎 𝑡𝑒𝑐ℎ",
+        "fromUsername": "vooidly"
+      },
+      {
+        "kind": "swagbag",
+        "backdrop": "midnight-blue",
+        "pattern": "swagbag/213",
+        "model": "swagbag/cashback",
+        "attr": "original",
+        "from": 8028880492,
+        "ts": 1797879787199,
+        "number": 8613886,
         "fromName": "𝑗𝑢𝑠𝑡 𝑎 𝑡𝑒𝑐ℎ",
         "fromUsername": "vooidly"
       }
