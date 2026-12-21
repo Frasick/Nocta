@@ -1,19 +1,8 @@
 {
-  "updated": 1797874553735,
+  "updated": 1797874556318,
   "premium": [],
   "owners": {
     "8028880492": [
-      {
-        "kind": "durovs_cap",
-        "backdrop": "midnight",
-        "pattern": "plain",
-        "model": "classic",
-        "attr": "original",
-        "from": 1797428538,
-        "ts": 1797428538343,
-        "level": 1,
-        "traits": "pattern:durovs_cap/bottlenose:4"
-      },
       {
         "kind": "toy_bear",
         "backdrop": "midnight",
@@ -752,6 +741,18 @@
         "isUpgraded": true,
         "number": 6207294,
         "traits": "model:whipcupcake/two-sweet:1,pattern:whipcupcake/heart-lock:3,backdrop:aquamarine:2,attr:original:0",
+        "fromName": "𝑗𝑢𝑠𝑡 𝑎 𝑡𝑒𝑐ℎ",
+        "fromUsername": "vooidly"
+      },
+      {
+        "kind": "diamond_ring",
+        "backdrop": "midnight-blue",
+        "pattern": "diamond_ring/acorn",
+        "model": "diamond_ring/black-hole",
+        "attr": "original",
+        "from": 8028880492,
+        "ts": 1797865734407,
+        "number": 7085137,
         "fromName": "𝑗𝑢𝑠𝑡 𝑎 𝑡𝑒𝑐ℎ",
         "fromUsername": "vooidly"
       }
