@@ -1,19 +1,8 @@
 {
-  "updated": 1797874546373,
+  "updated": 1797874548871,
   "premium": [],
   "owners": {
     "8028880492": [
-      {
-        "kind": "bunny_muffin",
-        "backdrop": "lavender",
-        "pattern": "plain",
-        "model": "classic",
-        "attr": "original",
-        "from": 1797434556,
-        "ts": 1797434556800,
-        "level": 1,
-        "traits": "pattern:bunny_muffin/broken-heart:2"
-      },
       {
         "kind": "durovs_cap",
         "backdrop": "midnight",
@@ -745,6 +734,18 @@
         "from": 8028880492,
         "ts": 1797865467255,
         "number": 8503065,
+        "fromName": "𝑗𝑢𝑠𝑡 𝑎 𝑡𝑒𝑐ℎ",
+        "fromUsername": "vooidly"
+      },
+      {
+        "kind": "whipcupcake",
+        "backdrop": "midnight-blue",
+        "pattern": "whipcupcake/ball",
+        "model": "whipcupcake/bitcoin",
+        "attr": "original",
+        "from": 8028880492,
+        "ts": 1797865473717,
+        "number": 6207294,
         "fromName": "𝑗𝑢𝑠𝑡 𝑎 𝑡𝑒𝑐ℎ",
         "fromUsername": "vooidly"
       }
