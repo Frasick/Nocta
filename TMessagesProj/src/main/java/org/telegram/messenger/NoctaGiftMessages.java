@@ -207,38 +207,230 @@ public class NoctaGiftMessages {
         }
     }
 
-    private static boolean addInternal(long dialogId, NoctaGifts.GiftRecord record, boolean outgoing) {
-        final int mid = midFor(dialogId, record);
-        for (int a = 0; a < entries.size(); a++) {
-            final Entry old = entries.get(a);
-            if (old != null && old.mid == mid) {
+    private static NoctaGifts.GiftRecord recordOf(Entry e) {
+        if (e == null) {
+            return null;
+        }
+        return new NoctaGifts.GiftRecord(
+                e.kind,
+                e.backdrop,
+                e.pattern,
+                e.model,
+                e.attr,
+                e.from,
+                (long) e.date * 1000L,
+                e.fromName,
+                e.fromUsername,
+                e.level,
+                e.traits == null ? "" : e.traits,
+                e.upgraded || e.level > 0,
+                e.number
+        );
+    }
+
+    private static boolean sameStr(String a, String b) {
+        return a == null ? b == null : a.equals(b);
+    }
+
+    private static boolean matchesRecord(Entry e, NoctaGifts.GiftRecord record) {
+        if (e == null || record == null || e.kind == null || !e.kind.equals(record.kind)) {
+            return false;
+        }
+        if (record.ts > 0) {
+            if (Math.abs((long) e.date * 1000L - record.ts) > 2000L) {
                 return false;
             }
+        } else if (record.collectibleNumber > 0 && e.number > 0 && e.number != record.collectibleNumber) {
+            return false;
+        }
+        return e.from <= 0 || record.from <= 0 || e.from == record.from;
+    }
+
+    private static boolean matchesEntry(Entry e, long dialogId, NoctaGifts.GiftRecord record) {
+        return e != null && e.dialog == dialogId && matchesRecord(e, record);
+    }
+
+    private static boolean sameLoadedEntry(Entry a, Entry b) {
+        if (a == null || b == null || a.dialog != b.dialog || a.kind == null || !a.kind.equals(b.kind)) {
+            return false;
+        }
+        if (a.date > 0 && b.date > 0) {
+            if (Math.abs((long) a.date - (long) b.date) > 2L) {
+                return false;
+            }
+        } else if (a.number > 0 && b.number > 0 && a.number != b.number) {
+            return false;
+        }
+        return a.from <= 0 || b.from <= 0 || a.from == b.from;
+    }
+
+    private static NoctaGifts.GiftRecord mergeForEntry(NoctaGifts.GiftRecord existing, NoctaGifts.GiftRecord incoming, boolean takeIncoming) {
+        if (existing == null) {
+            return incoming;
+        }
+        if (incoming == null) {
+            return existing;
+        }
+        if (!takeIncoming) {
+            return NoctaGifts.GiftRecord.prefer(existing, incoming);
+        }
+        NoctaGifts.GiftRecord result = incoming;
+        if (result.from <= 0 && existing.from > 0) {
+            result = result.withSender(existing.from,
+                    result.fromName.isEmpty() ? existing.fromName : result.fromName,
+                    result.fromUsername.isEmpty() ? existing.fromUsername : result.fromUsername);
+        } else if ((result.fromName.isEmpty() && !existing.fromName.isEmpty())
+                || (result.fromUsername.isEmpty() && !existing.fromUsername.isEmpty())) {
+            result = result.withSenderInfo(
+                    result.fromName.isEmpty() ? existing.fromName : result.fromName,
+                    result.fromUsername.isEmpty() ? existing.fromUsername : result.fromUsername);
+        }
+        return result;
+    }
+
+    private static boolean fillEntry(Entry e, long dialogId, NoctaGifts.GiftRecord record, boolean outgoing, boolean existing, boolean takeIncoming) {
+        if (e == null || record == null) {
+            return false;
+        }
+        final long selfId = UserConfig.getInstance(UserConfig.selectedAccount).getClientUserId();
+        NoctaGifts.GiftRecord chosen = record;
+        if (existing) {
+            chosen = mergeForEntry(recordOf(e), record, takeIncoming);
+        }
+        final long newFrom = chosen.from > 0 ? chosen.from : (existing && e.from > 0 ? e.from : selfId);
+        final long newTo = existing && e.to > 0 ? e.to : (outgoing ? dialogId : selfId);
+        final boolean newOut = existing ? e.out : outgoing;
+        final int newDate = existing && e.date > 0 ? e.date : (int) Math.max(0L, (record.ts > 0 ? record.ts : System.currentTimeMillis()) / 1000L);
+        final String newKind = chosen.kind == null ? "" : chosen.kind;
+        final String newBackdrop = chosen.backdrop;
+        final String newPattern = chosen.pattern;
+        final String newModel = chosen.model;
+        final String newAttr = chosen.attr;
+        final String newTraits = chosen.traits == null ? "" : chosen.traits;
+        final String newFromName = chosen.fromName == null ? "" : chosen.fromName;
+        final String newFromUsername = chosen.fromUsername == null ? "" : chosen.fromUsername;
+        final int newLevel = chosen.level;
+        final boolean newUpgraded = chosen.isUpgraded || chosen.level > 0;
+        final long newNumber = chosen.collectibleNumber;
+        boolean changed = false;
+        if (e.dialog != dialogId) {
+            e.dialog = dialogId;
+            changed = true;
+        }
+        if (e.date != newDate) {
+            e.date = newDate;
+            changed = true;
+        }
+        if (!sameStr(e.kind, newKind)) {
+            e.kind = newKind;
+            changed = true;
+        }
+        if (!sameStr(e.backdrop, newBackdrop)) {
+            e.backdrop = newBackdrop;
+            changed = true;
+        }
+        if (!sameStr(e.pattern, newPattern)) {
+            e.pattern = newPattern;
+            changed = true;
+        }
+        if (!sameStr(e.model, newModel)) {
+            e.model = newModel;
+            changed = true;
+        }
+        if (!sameStr(e.attr, newAttr)) {
+            e.attr = newAttr;
+            changed = true;
+        }
+        if (e.from != newFrom) {
+            e.from = newFrom;
+            changed = true;
+        }
+        if (e.to != newTo) {
+            e.to = newTo;
+            changed = true;
+        }
+        if (e.out != newOut) {
+            e.out = newOut;
+            changed = true;
+        }
+        if (e.level != newLevel) {
+            e.level = newLevel;
+            changed = true;
+        }
+        if (!sameStr(e.traits, newTraits)) {
+            e.traits = newTraits;
+            changed = true;
+        }
+        if (e.upgraded != newUpgraded) {
+            e.upgraded = newUpgraded;
+            changed = true;
+        }
+        if (e.number != newNumber) {
+            e.number = newNumber;
+            changed = true;
+        }
+        if (!sameStr(e.fromName, newFromName)) {
+            e.fromName = newFromName;
+            changed = true;
+        }
+        if (!sameStr(e.fromUsername, newFromUsername)) {
+            e.fromUsername = newFromUsername;
+            changed = true;
+        }
+        return changed;
+    }
+
+    private static boolean addInternal(long dialogId, NoctaGifts.GiftRecord record, boolean outgoing) {
+        if (dialogId == 0 || record == null) {
+            return false;
+        }
+        int match = -1;
+        boolean removedDuplicates = false;
+        for (int a = 0; a < entries.size(); ) {
+            final Entry old = entries.get(a);
+            if (matchesEntry(old, dialogId, record)) {
+                if (match < 0) {
+                    match = a;
+                    a++;
+                } else {
+                    entries.remove(a);
+                    removedDuplicates = true;
+                }
+            } else {
+                a++;
+            }
+        }
+        if (match >= 0) {
+            final Entry e = entries.get(match);
+            final boolean changed = fillEntry(e, dialogId, record, outgoing, true, false);
+            return changed || removedDuplicates;
+        }
+        int mid = midFor(dialogId, record);
+        for (int guard = 0; guard <= entries.size(); guard++) {
+            boolean used = false;
+            for (int a = 0; a < entries.size(); a++) {
+                final Entry old = entries.get(a);
+                if (old != null && old.mid == mid) {
+                    used = true;
+                    break;
+                }
+            }
+            if (!used) {
+                break;
+            }
+            mid--;
         }
         final Entry e = new Entry();
         e.dialog = dialogId;
         e.mid = mid;
-        e.date = (int) Math.max(0L, (record.ts > 0 ? record.ts : System.currentTimeMillis()) / 1000L);
-        e.kind = record.kind;
-        e.backdrop = record.backdrop;
-        e.pattern = record.pattern;
-        e.model = record.model;
-        e.attr = record.attr;
-        e.from = record.from > 0 ? record.from : UserConfig.getInstance(UserConfig.selectedAccount).getClientUserId();
-        e.to = outgoing ? dialogId : UserConfig.getInstance(UserConfig.selectedAccount).getClientUserId();
-        e.out = outgoing;
-        e.level = record.level;
-        e.traits = record.traits;
-        e.upgraded = record.isUpgraded;
-        e.number = record.collectibleNumber;
-        e.fromName = record.fromName;
-        e.fromUsername = record.fromUsername;
+        fillEntry(e, dialogId, record, outgoing, false, false);
         entries.add(e);
         return true;
     }
 
     private static int midFor(long dialogId, NoctaGifts.GiftRecord record) {
-        int hash = record.key().hashCode() * 31 + Long.valueOf(dialogId).hashCode();
+        final String identity = record.identityKey();
+        int hash = String.valueOf(identity).hashCode() * 31 + Long.valueOf(dialogId).hashCode();
         int id = hash & 0x7fffffff;
         if (id < 1000000) {
             id += 1000000;
@@ -253,26 +445,27 @@ public class NoctaGiftMessages {
         }
         synchronized (LOCK) {
             ensureLoaded();
-            boolean changed = false;
-            for (int a = 0; a < entries.size(); a++) {
+            Entry target = null;
+            boolean removedDuplicates = false;
+            for (int a = 0; a < entries.size(); ) {
                 final Entry e = entries.get(a);
-                if (e == null || !e.kind.equals(oldRecord.kind) || e.from != oldRecord.from) {
+                if (!matchesRecord(e, oldRecord) && !matchesRecord(e, newRecord)) {
+                    a++;
                     continue;
                 }
-                if (Math.abs(e.date * 1000L - oldRecord.ts) > 2000L && oldRecord.ts > 0) {
-                    continue;
+                if (target == null) {
+                    target = e;
+                    a++;
+                } else {
+                    entries.remove(a);
+                    removedDuplicates = true;
                 }
-                e.backdrop = newRecord.backdrop;
-                e.pattern = newRecord.pattern;
-                e.model = newRecord.model;
-                e.attr = newRecord.attr;
-                e.level = newRecord.level;
-                e.traits = newRecord.traits;
-                e.upgraded = newRecord.isUpgraded || newRecord.level > 0;
-                e.number = newRecord.collectibleNumber;
-                e.fromName = newRecord.fromName;
-                e.fromUsername = newRecord.fromUsername;
-                changed = true;
+            }
+            boolean changed = removedDuplicates;
+            if (target != null) {
+                final long dialog = target.dialog;
+                final boolean out = target.out;
+                changed |= fillEntry(target, dialog, newRecord, out, true, true);
             }
             if (changed) {
                 version++;
@@ -361,7 +554,20 @@ public class NoctaGiftMessages {
             if (items != null) {
                 for (int a = 0; a < items.length(); a++) {
                     final Entry e = Entry.fromJson(items.optJSONObject(a));
-                    if (e != null) {
+                    if (e == null) {
+                        continue;
+                    }
+                    boolean merged = false;
+                    for (int b = 0; b < entries.size(); b++) {
+                        final Entry existing = entries.get(b);
+                        if (sameLoadedEntry(existing, e)) {
+                            final NoctaGifts.GiftRecord best = NoctaGifts.GiftRecord.prefer(recordOf(existing), recordOf(e));
+                            fillEntry(existing, existing.dialog, best, existing.out, true, true);
+                            merged = true;
+                            break;
+                        }
+                    }
+                    if (!merged) {
                         entries.add(e);
                     }
                 }
