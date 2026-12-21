@@ -335,6 +335,88 @@ public final class NoctaGifts {
             return kind + "|" + backdrop + "|" + pattern + "|" + model + "|" + attr + "|" + from + "|" + ts;
         }
 
+        /** Stable collectible identity that survives upgrades, trait changes and sender repair. */
+        public String identityKey() {
+            if (ts > 0) {
+                return kind + "|" + ts;
+            }
+            return kind + "|0|" + collectibleNumber;
+        }
+
+        /** True when both records describe the same collectible before/after an upgrade or sender repair. */
+        public boolean sameIdentity(GiftRecord other) {
+            if (other == null || kind == null || !kind.equals(other.kind)) {
+                return false;
+            }
+            if (ts != other.ts) {
+                return false;
+            }
+            if (ts <= 0 && collectibleNumber != other.collectibleNumber) {
+                return false;
+            }
+            if (from > 0 && other.from > 0 && from != other.from) {
+                return false;
+            }
+            return true;
+        }
+
+        private int quality() {
+            int score = 0;
+            if (isUpgraded || level > 0) {
+                score += 100000;
+            }
+            score += Math.min(999, level) * 1000;
+            if (hasSenderInfo()) {
+                score += 300;
+            }
+            if (!fromName.isEmpty()) {
+                score += 60;
+            }
+            if (!fromUsername.isEmpty()) {
+                score += 40;
+            }
+            if (from > 0) {
+                score += 30;
+            }
+            if (ts > 0) {
+                score += 20;
+            }
+            if (traits != null && !traits.isEmpty()) {
+                score += 10;
+            }
+            return score;
+        }
+
+        /** Picks the upgraded/higher-level copy and merges the sender identity from the other copy. */
+        public static GiftRecord prefer(GiftRecord a, GiftRecord b) {
+            if (a == null) {
+                return b;
+            }
+            if (b == null) {
+                return a;
+            }
+            GiftRecord winner;
+            GiftRecord loser;
+            if (b.quality() > a.quality()) {
+                winner = b;
+                loser = a;
+            } else {
+                winner = a;
+                loser = b;
+            }
+            if (winner.from <= 0 && loser.from > 0) {
+                winner = winner.withSender(loser.from,
+                        winner.fromName.isEmpty() ? loser.fromName : winner.fromName,
+                        winner.fromUsername.isEmpty() ? loser.fromUsername : winner.fromUsername);
+            } else if (winner.fromName.isEmpty() && !loser.fromName.isEmpty()
+                    || winner.fromUsername.isEmpty() && !loser.fromUsername.isEmpty()) {
+                winner = winner.withSenderInfo(
+                        winner.fromName.isEmpty() ? loser.fromName : winner.fromName,
+                        winner.fromUsername.isEmpty() ? loser.fromUsername : winner.fromUsername);
+            }
+            return winner;
+        }
+
         boolean hasSenderInfo() {
             return !fromName.isEmpty() || !fromUsername.isEmpty();
         }
@@ -684,6 +766,62 @@ public final class NoctaGifts {
         notifyChanged();
     }
 
+    private static void addMerged(List<GiftRecord> list, GiftRecord record) {
+        if (list == null || record == null) {
+            return;
+        }
+        for (int a = 0; a < list.size(); a++) {
+            final GiftRecord existing = list.get(a);
+            if (existing != null && existing.sameIdentity(record)) {
+                list.set(a, GiftRecord.prefer(existing, record));
+                return;
+            }
+        }
+        list.add(record);
+    }
+
+    private static List<GiftRecord> normalizeRecords(List<GiftRecord> input) {
+        final ArrayList<GiftRecord> out = new ArrayList<>();
+        if (input != null) {
+            for (int a = 0; a < input.size(); a++) {
+                addMerged(out, input.get(a));
+            }
+        }
+        return out;
+    }
+
+    private static JSONArray mergeRecordArray(JSONArray oldList, GiftRecord record) throws Exception {
+        final ArrayList<GiftRecord> out = new ArrayList<>();
+        int insertAt = -1;
+        GiftRecord chosen = record;
+        if (oldList != null) {
+            for (int a = 0; a < oldList.length(); a++) {
+                final GiftRecord item = GiftRecord.fromJson(oldList.optJSONObject(a));
+                if (item == null) {
+                    continue;
+                }
+                if (item.sameIdentity(record)) {
+                    if (insertAt < 0) {
+                        insertAt = out.size();
+                    }
+                    chosen = GiftRecord.prefer(item, chosen);
+                } else {
+                    out.add(item);
+                }
+            }
+        }
+        if (insertAt >= 0 && insertAt <= out.size()) {
+            out.add(insertAt, chosen);
+        } else {
+            out.add(chosen);
+        }
+        final JSONArray array = new JSONArray();
+        for (int a = 0; a < out.size(); a++) {
+            array.put(out.get(a).toJson());
+        }
+        return array;
+    }
+
     public static List<GiftRecord> ownedRecords() {
         final ArrayList<GiftRecord> list = new ArrayList<>();
         final String raw = ExteraConfig.getNoctaOwnedGifts();
@@ -717,7 +855,7 @@ public final class NoctaGifts {
         } catch (Throwable e) {
             FileLog.d("Nocta gifts: bad owned json, " + e);
         }
-        return list;
+        return normalizeRecords(list);
     }
 
     private static void saveOwned(List<GiftRecord> list) {
@@ -739,7 +877,7 @@ public final class NoctaGifts {
         }
         synchronized (LOCK) {
             final List<GiftRecord> list = ownedRecords();
-            list.add(record);
+            addMerged(list, record);
             if (list.size() > MAX_GIFTS_PER_USER) {
                 while (list.size() > MAX_GIFTS_PER_USER) {
                     list.remove(0);
@@ -756,33 +894,48 @@ public final class NoctaGifts {
         }
         synchronized (LOCK) {
             final List<GiftRecord> list = ownedRecords();
-            for (int a = 0; a < list.size(); a++) {
-                if (list.get(a).key().equals(record.key())) {
+            boolean removed = false;
+            for (int a = list.size() - 1; a >= 0; a--) {
+                final GiftRecord item = list.get(a);
+                if (item != null && item.sameIdentity(record)) {
                     list.remove(a);
-                    saveOwned(list);
-                    notifyChanged();
-                    return true;
+                    removed = true;
                 }
+            }
+            if (removed) {
+                saveOwned(list);
+                notifyChanged();
+                return true;
             }
         }
         return false;
     }
 
-    /** Replaces an owned record in place (used by the upgrade roulette). */
+    /** Replaces an owned record in place (used by the upgrade roulette), collapsing old duplicates. */
     public static boolean replaceOwned(GiftRecord oldRecord, GiftRecord newRecord) {
         if (oldRecord == null || newRecord == null) {
             return false;
         }
         synchronized (LOCK) {
             final List<GiftRecord> list = ownedRecords();
+            final ArrayList<GiftRecord> out = new ArrayList<>();
+            boolean replaced = false;
             for (int a = 0; a < list.size(); a++) {
-                if (list.get(a).key().equals(oldRecord.key())) {
-                    list.set(a, newRecord);
-                    saveOwned(list);
-                    notifyChanged();
-                    NoctaUpgrades.log("owned record updated: " + newRecord.kind + " level=" + newRecord.level);
-                    return true;
+                final GiftRecord item = list.get(a);
+                if (item == null || item.sameIdentity(oldRecord) || item.sameIdentity(newRecord)) {
+                    if (!replaced) {
+                        out.add(newRecord);
+                        replaced = true;
+                    }
+                } else {
+                    out.add(item);
                 }
+            }
+            if (replaced) {
+                saveOwned(out);
+                notifyChanged();
+                NoctaUpgrades.log("owned record updated: " + newRecord.kind + " level=" + newRecord.level);
+                return true;
             }
         }
         return false;
@@ -829,25 +982,11 @@ public final class NoctaGifts {
                     root.put("owners", owners);
                 }
                 final String key = String.valueOf(toId);
-                JSONArray list = owners.optJSONArray(key);
-                if (list == null) {
-                    list = new JSONArray();
-                    owners.put(key, list);
+                final JSONArray list = mergeRecordArray(owners.optJSONArray(key), record);
+                while (list.length() > MAX_GIFTS_PER_USER) {
+                    list.remove(0);
                 }
-                boolean replaced = false;
-                for (int a = 0; a < list.length(); a++) {
-                    final GiftRecord item = GiftRecord.fromJson(list.optJSONObject(a));
-                    if (item != null && (item.key().equals(record.key())
-                            || (item.kind.equals(record.kind) && item.from == record.from
-                            && item.ts == record.ts && record.level >= item.level))) {
-                        list.put(a, record.toJson());
-                        replaced = true;
-                        break;
-                    }
-                }
-                if (!replaced) {
-                    list.put(record.toJson());
-                }
+                owners.put(key, list);
                 root.put("owners", owners);
                 root.put("updated", System.currentTimeMillis());
                 ExteraConfig.setNoctaRemoteGifts(root.toString());
@@ -963,19 +1102,15 @@ public final class NoctaGifts {
                         continue;
                     }
                     final ArrayList<GiftRecord> list = new ArrayList<>();
-                    final Set<String> seen = new HashSet<>();
                     for (int a = 0; a < gifts.length(); a++) {
                         final GiftRecord record = GiftRecord.fromJson(gifts.optJSONObject(a));
-                        if (record == null) {
-                            continue;
-                        }
-                        if (seen.add(record.key())) {
-                            list.add(record);
-                            data.totalGifts++;
+                        if (record != null) {
+                            addMerged(list, record);
                         }
                     }
                     if (!list.isEmpty()) {
                         data.owners.put(ownerId, list);
+                        data.totalGifts += list.size();
                     }
                 }
             }
@@ -1031,25 +1166,11 @@ public final class NoctaGifts {
                     root.put("owners", owners);
                 }
                 final String key = String.valueOf(toId);
-                JSONArray list = owners.optJSONArray(key);
-                if (list == null) {
-                    list = new JSONArray();
-                    owners.put(key, list);
+                final JSONArray list = mergeRecordArray(owners.optJSONArray(key), record);
+                while (list.length() > MAX_GIFTS_PER_USER) {
+                    list.remove(0);
                 }
-                boolean exists = false;
-                for (int a = 0; a < list.length(); a++) {
-                    final GiftRecord item = GiftRecord.fromJson(list.optJSONObject(a));
-                    if (item != null && item.key().equals(record.key())) {
-                        exists = true;
-                        break;
-                    }
-                }
-                if (!exists) {
-                    list.put(record.toJson());
-                    while (list.length() > MAX_GIFTS_PER_USER) {
-                        list.remove(0);
-                    }
-                }
+                owners.put(key, list);
                 root.put("owners", owners);
                 if (!root.has("premium")) {
                     root.put("premium", new JSONArray());
@@ -1140,14 +1261,10 @@ public final class NoctaGifts {
         if (userId <= 0) {
             return result;
         }
-        final LinkedHashMap<String, GiftRecord> merged = new LinkedHashMap<>();
         final List<GiftRecord> remoteList = remote().owners.get(userId);
         if (remoteList != null) {
             for (int a = 0; a < remoteList.size(); a++) {
-                final GiftRecord record = remoteList.get(a);
-                if (record != null) {
-                    merged.put(record.key(), record);
-                }
+                addMerged(result, remoteList.get(a));
             }
         }
         try {
@@ -1155,18 +1272,11 @@ public final class NoctaGifts {
             if (userId == selfId) {
                 final List<GiftRecord> owned = ownedRecords();
                 for (int a = 0; a < owned.size(); a++) {
-                    final GiftRecord record = owned.get(a);
-                    if (record != null) {
-                        final GiftRecord existing = merged.get(record.key());
-                        if (existing == null || (!existing.hasSenderInfo() && record.hasSenderInfo())) {
-                            merged.put(record.key(), record);
-                        }
-                    }
+                    addMerged(result, owned.get(a));
                 }
             }
         } catch (Throwable ignore) {
         }
-        result.addAll(merged.values());
         return result;
     }
 
@@ -1939,24 +2049,15 @@ public final class NoctaGifts {
                     list = new JSONArray();
                     owners.put(key, list);
                 }
-                boolean exists = false;
-                for (int a = 0; a < list.length(); a++) {
-                    final GiftRecord item = GiftRecord.fromJson(list.optJSONObject(a));
-                    if (item != null && item.key().equals(record.key())) {
-                        exists = true;
-                        break;
-                    }
+                GiftRecord outgoing = record;
+                if (record.from <= 0 && fromId > 0) {
+                    outgoing = record.withSender(fromId, record.fromName, record.fromUsername);
                 }
-                if (!exists) {
-                    JSONObject gift = record.toJson();
-                    if (record.from <= 0 && fromId > 0) {
-                        gift.put("from", fromId);
-                    }
-                    list.put(gift);
-                    while (list.length() > MAX_GIFTS_PER_USER) {
-                        list.remove(0);
-                    }
+                final JSONArray mergedList = mergeRecordArray(list, outgoing);
+                while (mergedList.length() > MAX_GIFTS_PER_USER) {
+                    mergedList.remove(0);
                 }
+                owners.put(key, mergedList);
                 root.put("owners", owners);
                 root.put("updated", System.currentTimeMillis());
                 if (!root.has("premium")) {
