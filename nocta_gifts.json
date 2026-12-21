@@ -1,19 +1,8 @@
 {
-  "updated": 1797879783964,
+  "updated": 1797879787251,
   "premium": [],
   "owners": {
     "8028880492": [
-      {
-        "kind": "spiced_wine",
-        "backdrop": "midnight",
-        "pattern": "plain",
-        "model": "classic",
-        "attr": "original",
-        "from": 1797498597,
-        "ts": 1797792182508,
-        "level": 1,
-        "traits": "model:classic:0"
-      },
       {
         "kind": "durovs_cap",
         "backdrop": "ocean",
@@ -761,6 +750,18 @@
         "from": 8028880492,
         "ts": 1797879782115,
         "number": 4555569,
+        "fromName": "𝑗𝑢𝑠𝑡 𝑎 𝑡𝑒𝑐ℎ",
+        "fromUsername": "vooidly"
+      },
+      {
+        "kind": "lovepotion",
+        "backdrop": "midnight-blue",
+        "pattern": "lovepotion/acorn",
+        "model": "lovepotion/angel-wings",
+        "attr": "original",
+        "from": 8028880492,
+        "ts": 1797879784500,
+        "number": 4662647,
         "fromName": "𝑗𝑢𝑠𝑡 𝑎 𝑡𝑒𝑐ℎ",
         "fromUsername": "vooidly"
       }
