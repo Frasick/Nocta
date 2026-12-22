@@ -1,5 +1,5 @@
 {
-  "updated": 1797922902249,
+  "updated": 1797922904047,
   "premium": [],
   "owners": {
     "8028880492": [
@@ -937,18 +937,6 @@
     ],
     "7303820395": [
       {
-        "kind": "jollychimp",
-        "backdrop": "aquamarine",
-        "pattern": "jollychimp/sombrero",
-        "model": "jollychimp/chimpool",
-        "attr": "original",
-        "from": 7875903815,
-        "ts": 1797911214978,
-        "number": 2800185,
-        "fromName": "100% НЕ СЕМЕ4КА",
-        "fromUsername": "No_Cemka"
-      },
-      {
         "kind": "tophat",
         "backdrop": "azure-blue",
         "pattern": "tophat/alkonost",
@@ -1679,6 +1667,21 @@
         "traits": "model:heart_locket/mercury:2,pattern:heart_locket/dragonfly:3,backdrop:rosewood:2,attr:original:0",
         "fromName": "Маэстро",
         "fromUsername": "VIDENEEVA_ANYA"
+      },
+      {
+        "kind": "voodoodoll",
+        "backdrop": "desert-sand",
+        "pattern": "voodoodoll/blood-drop",
+        "model": "voodoodoll/toxicity",
+        "attr": "original",
+        "from": 8028880492,
+        "ts": 1797834329955,
+        "level": 1,
+        "isUpgraded": true,
+        "number": 9750587,
+        "traits": "model:voodoodoll/toxicity:2,pattern:voodoodoll/blood-drop:1,backdrop:desert-sand:1,attr:original:0",
+        "fromName": "𝑗𝑢𝑠𝑡 𝑎 𝑡𝑒𝑐ℎ",
+        "fromUsername": "frasick_ebemwts"
       }
     ],
     "8515541872": [
