@@ -1,5 +1,5 @@
 {
-  "updated": 1797910599825,
+  "updated": 1797910610535,
   "premium": [],
   "owners": {
     "8028880492": [
@@ -1644,6 +1644,18 @@
         "from": 7875903815,
         "ts": 1797910596835,
         "number": 8550763,
+        "fromName": "100% НЕ СЕМЕ4КА",
+        "fromUsername": "No_Cemka"
+      },
+      {
+        "kind": "crystal_ball",
+        "backdrop": "aquamarine",
+        "pattern": "crystal_ball/axe",
+        "model": "crystal_ball/broken-heart",
+        "attr": "original",
+        "from": 7875903815,
+        "ts": 1797910605813,
+        "number": 5664352,
         "fromName": "100% НЕ СЕМЕ4КА",
         "fromUsername": "No_Cemka"
       }
