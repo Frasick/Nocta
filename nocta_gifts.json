@@ -1,5 +1,5 @@
 {
-  "updated": 1797923143611,
+  "updated": 1797923145265,
   "premium": [],
   "owners": {
     "8028880492": [
@@ -937,18 +937,6 @@
     ],
     "7303820395": [
       {
-        "kind": "lightsword",
-        "backdrop": "azure-blue",
-        "pattern": "lightsword/diamonds",
-        "model": "lightsword/wrath-of-vader",
-        "attr": "original",
-        "from": 7875903815,
-        "ts": 1797910908238,
-        "number": 6344089,
-        "fromName": "100% НЕ СЕМЕ4КА",
-        "fromUsername": "No_Cemka"
-      },
-      {
         "kind": "luckylocket",
         "backdrop": "aquamarine",
         "pattern": "luckylocket/angelic-heart",
@@ -1653,6 +1641,18 @@
         "from": 7875903815,
         "ts": 1797911576730,
         "number": 8642334,
+        "fromName": "100% НЕ СЕМЕ4КА",
+        "fromUsername": "No_Cemka"
+      },
+      {
+        "kind": "sleighbell",
+        "backdrop": "amber",
+        "pattern": "sleighbell/galaxy",
+        "model": "sleighbell/darth-vader",
+        "attr": "original",
+        "from": 7875903815,
+        "ts": 1797911583509,
+        "number": 7527793,
         "fromName": "100% НЕ СЕМЕ4КА",
         "fromUsername": "No_Cemka"
       }
