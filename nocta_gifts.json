@@ -1,5 +1,5 @@
 {
-  "updated": 1797912111194,
+  "updated": 1797912118331,
   "premium": [],
   "owners": {
     "8028880492": [
@@ -1028,13 +1028,16 @@
       },
       {
         "kind": "genielamp",
-        "backdrop": "aquamarine",
-        "pattern": "genielamp/acorn",
-        "model": "genielamp/aladdin",
+        "backdrop": "battleship-grey",
+        "pattern": "genielamp/tooth",
+        "model": "genielamp/jade-lantern",
         "attr": "original",
         "from": 7875903815,
         "ts": 1797911325319,
-        "number": 9216198,
+        "level": 1,
+        "isUpgraded": true,
+        "number": 4406820,
+        "traits": "model:genielamp/jade-lantern:1,pattern:genielamp/tooth:4,backdrop:battleship-grey:1,attr:original:0",
         "fromName": "100% НЕ СЕМЕ4КА",
         "fromUsername": "No_Cemka"
       },
