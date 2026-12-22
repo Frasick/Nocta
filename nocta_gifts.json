@@ -1,5 +1,5 @@
 {
-  "updated": 1797912104054,
+  "updated": 1797912111194,
   "premium": [],
   "owners": {
     "8028880492": [
@@ -1013,13 +1013,16 @@
       },
       {
         "kind": "whipcupcake",
-        "backdrop": "aquamarine",
-        "pattern": "whipcupcake/ball",
-        "model": "whipcupcake/bitcoin",
+        "backdrop": "fandango",
+        "pattern": "whipcupcake/sun-lion",
+        "model": "whipcupcake/zero-sugar",
         "attr": "original",
         "from": 7875903815,
         "ts": 1797911315945,
+        "level": 1,
+        "isUpgraded": true,
         "number": 3076073,
+        "traits": "model:whipcupcake/zero-sugar:1,pattern:whipcupcake/sun-lion:3,backdrop:fandango:2,attr:original:0",
         "fromName": "100% НЕ СЕМЕ4КА",
         "fromUsername": "No_Cemka"
       },
