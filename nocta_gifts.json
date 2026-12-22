@@ -1,5 +1,5 @@
 {
-  "updated": 1797911194098,
+  "updated": 1797911204750,
   "premium": [],
   "owners": {
     "8028880492": [
@@ -937,21 +937,6 @@
     ],
     "7303820395": [
       {
-        "kind": "mad_pumpkins",
-        "backdrop": "lavender",
-        "pattern": "mad_pumpkins/autumn-leaves",
-        "model": "mad_pumpkins/silver-surfer",
-        "attr": "original",
-        "from": 7875903815,
-        "ts": 1797910000539,
-        "level": 1,
-        "isUpgraded": true,
-        "number": 5923636,
-        "traits": "model:mad_pumpkins/silver-surfer:1,pattern:mad_pumpkins/autumn-leaves:1,backdrop:lavender:1,attr:original:0",
-        "fromName": "100% НЕ СЕМЕ4КА",
-        "fromUsername": "No_Cemka"
-      },
-      {
         "kind": "ionicdryer",
         "backdrop": "battleship-grey",
         "pattern": "ionicdryer/baphomet",
@@ -1656,6 +1641,18 @@
         "from": 7875903815,
         "ts": 1797911193179,
         "number": 6646671,
+        "fromName": "100% НЕ СЕМЕ4КА",
+        "fromUsername": "No_Cemka"
+      },
+      {
+        "kind": "jinglebells",
+        "backdrop": "hunter-green",
+        "pattern": "jinglebells/acorn",
+        "model": "jinglebells/dragon-lantern",
+        "attr": "original",
+        "from": 7875903815,
+        "ts": 1797911201305,
+        "number": 7195682,
         "fromName": "100% НЕ СЕМЕ4КА",
         "fromUsername": "No_Cemka"
       }
