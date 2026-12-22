@@ -1,5 +1,5 @@
 {
-  "updated": 1797909827803,
+  "updated": 1797909845383,
   "premium": [],
   "owners": {
     "8028880492": [
@@ -1433,13 +1433,16 @@
       },
       {
         "kind": "scaredcat",
-        "backdrop": "cappuccino",
-        "pattern": "scaredcat/alarm",
-        "model": "scaredcat/azuki-siam",
+        "backdrop": "ivory-white",
+        "pattern": "scaredcat/black-widow",
+        "model": "scaredcat/silver-napper",
         "attr": "original",
         "from": 7875903815,
         "ts": 1797909738781,
-        "number": 9905386,
+        "level": 1,
+        "isUpgraded": true,
+        "number": 7922253,
+        "traits": "model:scaredcat/silver-napper:1,pattern:scaredcat/black-widow:1,backdrop:ivory-white:2,attr:original:0",
         "fromName": "100% НЕ СЕМЕ4КА",
         "fromUsername": "No_Cemka"
       },
