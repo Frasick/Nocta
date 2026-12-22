@@ -1,5 +1,5 @@
 {
-  "updated": 1797909505577,
+  "updated": 1797909512924,
   "premium": [],
   "owners": {
     "8028880492": [
@@ -1148,12 +1148,18 @@
       },
       {
         "kind": "toy_bear",
-        "backdrop": "midnight",
-        "pattern": "plain",
-        "model": "classic",
+        "backdrop": "purple",
+        "pattern": "toy_bear/candy",
+        "model": "toy_bear/circus-bear",
         "attr": "original",
         "from": 1310059076,
-        "ts": 1797529520883
+        "ts": 1797529520883,
+        "level": 1,
+        "isUpgraded": true,
+        "number": 6872812,
+        "traits": "model:toy_bear/circus-bear:1,pattern:toy_bear/candy:3,backdrop:purple:1,attr:original:0",
+        "fromName": "Мой любимый друг",
+        "fromUsername": "DirdaSJ"
       },
       {
         "kind": "durovs_cap",
