@@ -1,5 +1,5 @@
 {
-  "updated": 1797909406124,
+  "updated": 1797909418871,
   "premium": [],
   "owners": {
     "8028880492": [
@@ -1217,12 +1217,18 @@
       },
       {
         "kind": "snow_globe",
-        "backdrop": "midnight",
-        "pattern": "plain",
-        "model": "classic",
+        "backdrop": "lavender",
+        "pattern": "snow_globe/snowflake",
+        "model": "snow_globe/baobab",
         "attr": "original",
         "from": 7875903815,
-        "ts": 1797695744697
+        "ts": 1797695744697,
+        "level": 1,
+        "isUpgraded": true,
+        "number": 7813838,
+        "traits": "model:snow_globe/baobab:2,pattern:snow_globe/snowflake:2,backdrop:lavender:2,attr:original:0",
+        "fromName": "100% НЕ СЕМЕ4КА",
+        "fromUsername": "CEMKA_VIP"
       },
       {
         "kind": "heart_locket",
