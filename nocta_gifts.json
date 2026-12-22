@@ -1,5 +1,5 @@
 {
-  "updated": 1797977639103,
+  "updated": 1797977641568,
   "premium": [],
   "owners": {
     "8028880492": [
@@ -2658,16 +2658,16 @@
       },
       {
         "kind": "vintagecigar",
-        "backdrop": "aquamarine",
-        "pattern": "vintagecigar/cone",
-        "model": "vintagecigar/silver-bullet",
+        "backdrop": "pistachio",
+        "pattern": "vintagecigar/kitsune",
+        "model": "vintagecigar/the-gentleman",
         "attr": "original",
         "from": 7875903815,
         "ts": 1797911923810,
         "level": 1,
         "isUpgraded": true,
         "number": 2872764,
-        "traits": "model:vintagecigar/silver-bullet:1,pattern:vintagecigar/cone:4,backdrop:aquamarine:1,attr:original:0",
+        "traits": "model:vintagecigar/the-gentleman:2,pattern:vintagecigar/kitsune:2,backdrop:pistachio:1,attr:original:0",
         "fromName": "100% НЕ СЕМЕ4КА",
         "fromUsername": "No_Cemka"
       },
