@@ -1,5 +1,5 @@
 {
-  "updated": 1797910966666,
+  "updated": 1797910974733,
   "premium": [],
   "owners": {
     "8028880492": [
@@ -937,21 +937,6 @@
     ],
     "7303820395": [
       {
-        "kind": "plush_pepe",
-        "backdrop": "chestnut",
-        "pattern": "plush_pepe/dessert",
-        "model": "plush_pepe/pink-latex",
-        "attr": "original",
-        "from": 7875903815,
-        "ts": 1797695712017,
-        "level": 1,
-        "isUpgraded": true,
-        "number": 1634102,
-        "traits": "model:plush_pepe/pink-latex:1,pattern:plush_pepe/dessert:3,backdrop:chestnut:2,attr:original:0",
-        "fromName": "100% НЕ СЕМЕ4КА",
-        "fromUsername": "CEMKA_VIP"
-      },
-      {
         "kind": "eternal_candle",
         "backdrop": "pine-green",
         "pattern": "eternal_candle/nice-ghost",
@@ -1719,6 +1704,18 @@
         "from": 7875903815,
         "ts": 1797910965648,
         "number": 5737053,
+        "fromName": "100% НЕ СЕМЕ4КА",
+        "fromUsername": "No_Cemka"
+      },
+      {
+        "kind": "miragelamp",
+        "backdrop": "battleship-grey",
+        "pattern": "miragelamp/anchor",
+        "model": "miragelamp/crimson-shrine",
+        "attr": "original",
+        "from": 7875903815,
+        "ts": 1797910973830,
+        "number": 5130141,
         "fromName": "100% НЕ СЕМЕ4КА",
         "fromUsername": "No_Cemka"
       }
