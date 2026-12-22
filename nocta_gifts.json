@@ -1,5 +1,5 @@
 {
-  "updated": 1797911691998,
+  "updated": 1797911702241,
   "premium": [],
   "owners": {
     "8028880492": [
@@ -937,18 +937,6 @@
     ],
     "7303820395": [
       {
-        "kind": "xmasstocking",
-        "backdrop": "amber",
-        "pattern": "xmasstocking/alert-serpent",
-        "model": "xmasstocking/abandoned",
-        "attr": "original",
-        "from": 7875903815,
-        "ts": 1797911003455,
-        "number": 6376951,
-        "fromName": "100% НЕ СЕМЕ4КА",
-        "fromUsername": "No_Cemka"
-      },
-      {
         "kind": "voodoodoll",
         "backdrop": "amber",
         "pattern": "voodoodoll/alarm",
@@ -1653,6 +1641,18 @@
         "from": 7875903815,
         "ts": 1797911689316,
         "number": 8949716,
+        "fromName": "100% НЕ СЕМЕ4КА",
+        "fromUsername": "No_Cemka"
+      },
+      {
+        "kind": "resistancedog",
+        "backdrop": "camo-green",
+        "pattern": "resistancedog/doberman",
+        "model": "resistancedog/aura",
+        "attr": "original",
+        "from": 7875903815,
+        "ts": 1797911701303,
+        "number": 4409597,
         "fromName": "100% НЕ СЕМЕ4КА",
         "fromUsername": "No_Cemka"
       }
