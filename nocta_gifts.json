@@ -1,5 +1,5 @@
 {
-  "updated": 1797909287313,
+  "updated": 1797909312747,
   "premium": [],
   "owners": {
     "8028880492": [
@@ -1193,13 +1193,16 @@
       },
       {
         "kind": "voodoodoll",
-        "backdrop": "amber",
-        "pattern": "voodoodoll/alarm",
-        "model": "voodoodoll/disco-doll",
+        "backdrop": "desert-sand",
+        "pattern": "voodoodoll/blood-drop",
+        "model": "voodoodoll/toxicity",
         "attr": "original",
         "from": 8028880492,
         "ts": 1797834329955,
-        "number": 5799917,
+        "level": 1,
+        "isUpgraded": true,
+        "number": 9750587,
+        "traits": "model:voodoodoll/toxicity:2,pattern:voodoodoll/blood-drop:1,backdrop:desert-sand:1,attr:original:0",
         "fromName": "𝑗𝑢𝑠𝑡 𝑎 𝑡𝑒𝑐ℎ",
         "fromUsername": "frasick_ebemwts"
       },
