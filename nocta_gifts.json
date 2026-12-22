@@ -1,5 +1,5 @@
 {
-  "updated": 1797922798238,
+  "updated": 1797922800101,
   "premium": [],
   "owners": {
     "8028880492": [
@@ -937,18 +937,6 @@
     ],
     "7303820395": [
       {
-        "kind": "desk_calendar",
-        "backdrop": "black",
-        "pattern": "desk_calendar/hamburger",
-        "model": "desk_calendar/celestial-map",
-        "attr": "original",
-        "from": 7875903815,
-        "ts": 1797910696615,
-        "number": 1280228,
-        "fromName": "100% НЕ СЕМЕ4КА",
-        "fromUsername": "No_Cemka"
-      },
-      {
         "kind": "jester_hat",
         "backdrop": "caramel",
         "pattern": "jester_hat/dragonfly",
@@ -1653,6 +1641,18 @@
         "from": 7875903815,
         "ts": 1797911397059,
         "number": 1949523,
+        "fromName": "100% НЕ СЕМЕ4КА",
+        "fromUsername": "No_Cemka"
+      },
+      {
+        "kind": "minioscar",
+        "backdrop": "caramel",
+        "pattern": "minioscar/alert-serpent",
+        "model": "minioscar/banana",
+        "attr": "original",
+        "from": 7875903815,
+        "ts": 1797911410317,
+        "number": 4970496,
         "fromName": "100% НЕ СЕМЕ4КА",
         "fromUsername": "No_Cemka"
       }
