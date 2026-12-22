@@ -1,5 +1,5 @@
 {
-  "updated": 1797951260515,
+  "updated": 1797951262366,
   "premium": [],
   "owners": {
     "8028880492": [
@@ -977,13 +977,16 @@
       },
       {
         "kind": "surgeboard",
-        "backdrop": "burnt-sienna",
-        "pattern": "surgeboard/cursor",
-        "model": "surgeboard/ayanami",
+        "backdrop": "steel-grey",
+        "pattern": "surgeboard/dice",
+        "model": "surgeboard/blahaj",
         "attr": "original",
         "from": 7875903815,
         "ts": 1797911283001,
+        "level": 1,
+        "isUpgraded": true,
         "number": 5579359,
+        "traits": "model:surgeboard/blahaj:0,pattern:surgeboard/dice:3,backdrop:steel-grey:2,attr:original:0",
         "fromName": "100% НЕ СЕМЕ4КА",
         "fromUsername": "No_Cemka"
       },
