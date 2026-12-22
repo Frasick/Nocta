@@ -1,5 +1,5 @@
 {
-  "updated": 1797910917875,
+  "updated": 1797910925570,
   "premium": [],
   "owners": {
     "8028880492": [
@@ -937,21 +937,6 @@
     ],
     "7303820395": [
       {
-        "kind": "witch_hat",
-        "backdrop": "midnight-blue",
-        "pattern": "witch_hat/crystal-ball",
-        "model": "witch_hat/ember-touch",
-        "attr": "original",
-        "from": 8028880492,
-        "ts": 1797496252697,
-        "level": 1,
-        "isUpgraded": true,
-        "number": 4755493,
-        "traits": "model:witch_hat/ember-touch:2,pattern:witch_hat/crystal-ball:1,backdrop:midnight-blue:1,attr:original:0",
-        "fromName": "𝑗𝑢𝑠𝑡 𝑎 𝑡𝑒𝑐ℎ",
-        "fromUsername": "frasick_ebemwts"
-      },
-      {
         "kind": "toy_bear",
         "backdrop": "burgundy",
         "pattern": "toy_bear/nigiri",
@@ -1740,6 +1725,18 @@
         "from": 7875903815,
         "ts": 1797910916732,
         "number": 3952759,
+        "fromName": "100% НЕ СЕМЕ4КА",
+        "fromUsername": "No_Cemka"
+      },
+      {
+        "kind": "bigyear",
+        "backdrop": "amber",
+        "pattern": "bigyear/hot-matcha",
+        "model": "bigyear/creator",
+        "attr": "original",
+        "from": 7875903815,
+        "ts": 1797910923244,
+        "number": 6117730,
         "fromName": "100% НЕ СЕМЕ4КА",
         "fromUsername": "No_Cemka"
       }
