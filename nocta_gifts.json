@@ -1,5 +1,5 @@
 {
-  "updated": 1797922857405,
+  "updated": 1797922859157,
   "premium": [],
   "owners": {
     "8028880492": [
@@ -937,18 +937,6 @@
     ],
     "7303820395": [
       {
-        "kind": "voodoodoll",
-        "backdrop": "amber",
-        "pattern": "voodoodoll/alarm",
-        "model": "voodoodoll/disco-doll",
-        "attr": "original",
-        "from": 7875903815,
-        "ts": 1797911013176,
-        "number": 1803634,
-        "fromName": "100% НЕ СЕМЕ4КА",
-        "fromUsername": "No_Cemka"
-      },
-      {
         "kind": "evileye",
         "backdrop": "amber",
         "pattern": "evileye/acorn",
@@ -1653,6 +1641,18 @@
         "from": 7875903815,
         "ts": 1797911701303,
         "number": 4409597,
+        "fromName": "100% НЕ СЕМЕ4КА",
+        "fromUsername": "No_Cemka"
+      },
+      {
+        "kind": "victorymedal",
+        "backdrop": "burnt-sienna",
+        "pattern": "victorymedal/arabian-horse",
+        "model": "victorymedal/aegis",
+        "attr": "original",
+        "from": 7875903815,
+        "ts": 1797911709897,
+        "number": 9638298,
         "fromName": "100% НЕ СЕМЕ4КА",
         "fromUsername": "No_Cemka"
       }
