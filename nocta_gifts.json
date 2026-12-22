@@ -1,5 +1,5 @@
 {
-  "updated": 1797910610535,
+  "updated": 1797910621311,
   "premium": [],
   "owners": {
     "8028880492": [
@@ -1656,6 +1656,18 @@
         "from": 7875903815,
         "ts": 1797910605813,
         "number": 5664352,
+        "fromName": "100% НЕ СЕМЕ4КА",
+        "fromUsername": "No_Cemka"
+      },
+      {
+        "kind": "santa_hat",
+        "backdrop": "burgundy",
+        "pattern": "santa_hat/alarm",
+        "model": "santa_hat/creamy",
+        "attr": "original",
+        "from": 7875903815,
+        "ts": 1797910614797,
+        "number": 4330715,
         "fromName": "100% НЕ СЕМЕ4КА",
         "fromUsername": "No_Cemka"
       }
