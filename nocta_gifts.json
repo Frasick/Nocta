@@ -1,5 +1,5 @@
 {
-  "updated": 1797909465215,
+  "updated": 1797909476362,
   "premium": [],
   "owners": {
     "8028880492": [
@@ -1073,12 +1073,18 @@
       },
       {
         "kind": "plush_pepe",
-        "backdrop": "midnight",
-        "pattern": "plain",
-        "model": "classic",
+        "backdrop": "dark-lilac",
+        "pattern": "plush_pepe/padlock",
+        "model": "plush_pepe/poison-dart",
         "attr": "original",
         "from": 7875903815,
-        "ts": 1797442114417
+        "ts": 1797442114417,
+        "level": 1,
+        "isUpgraded": true,
+        "number": 9474344,
+        "traits": "model:plush_pepe/poison-dart:1,pattern:plush_pepe/padlock:3,backdrop:dark-lilac:2,attr:original:0",
+        "fromName": "100% НЕ СЕМЕ4КА",
+        "fromUsername": "CEMKA_VIP"
       },
       {
         "kind": "swiss_watch",
