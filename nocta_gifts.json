@@ -1,5 +1,5 @@
 {
-  "updated": 1797951255306,
+  "updated": 1797951257016,
   "premium": [],
   "owners": {
     "8028880492": [
@@ -946,21 +946,6 @@
     ],
     "7303820395": [
       {
-        "kind": "faithamulet",
-        "backdrop": "ranger-green",
-        "pattern": "faithamulet/moon",
-        "model": "faithamulet/sunset-gem",
-        "attr": "original",
-        "from": 7875903815,
-        "ts": 1797911252666,
-        "level": 1,
-        "isUpgraded": true,
-        "number": 7219202,
-        "traits": "model:faithamulet/sunset-gem:2,pattern:faithamulet/moon:2,backdrop:ranger-green:2,attr:original:0",
-        "fromName": "100% НЕ СЕМЕ4КА",
-        "fromUsername": "No_Cemka"
-      },
-      {
         "kind": "heroichelmet",
         "backdrop": "amber",
         "pattern": "heroichelmet/academic-cap",
@@ -1668,6 +1653,21 @@
         "isUpgraded": true,
         "number": 3985427,
         "traits": "model:poolfloat/pelican-decoy:1,pattern:poolfloat/elf-hat:3,backdrop:ranger-green:2,attr:original:0",
+        "fromName": "100% НЕ СЕМЕ4КА",
+        "fromUsername": "No_Cemka"
+      },
+      {
+        "kind": "tophat",
+        "backdrop": "pistachio",
+        "pattern": "tophat/aztec-totem",
+        "model": "tophat/alabaster",
+        "attr": "original",
+        "from": 7875903815,
+        "ts": 1797911228259,
+        "level": 1,
+        "isUpgraded": true,
+        "number": 9713272,
+        "traits": "model:tophat/alabaster:1,pattern:tophat/aztec-totem:4,backdrop:pistachio:2,attr:original:0",
         "fromName": "100% НЕ СЕМЕ4КА",
         "fromUsername": "No_Cemka"
       }
