@@ -1,5 +1,5 @@
 {
-  "updated": 1797923063321,
+  "updated": 1797923065203,
   "premium": [],
   "owners": {
     "8028880492": [
@@ -937,21 +937,6 @@
     ],
     "7303820395": [
       {
-        "kind": "swiss_watch",
-        "backdrop": "sapphire",
-        "pattern": "swiss_watch/shooting-star",
-        "model": "swiss_watch/salvador",
-        "attr": "original",
-        "from": 7875903815,
-        "ts": 1797442118990,
-        "level": 1,
-        "isUpgraded": true,
-        "number": 1341788,
-        "traits": "model:swiss_watch/salvador:2,pattern:swiss_watch/shooting-star:4,backdrop:sapphire:1,attr:original:0",
-        "fromName": "100% НЕ СЕМЕ4КА",
-        "fromUsername": "CEMKA_VIP"
-      },
-      {
         "kind": "plush_pepe",
         "backdrop": "emerald",
         "pattern": "plush_pepe/mask",
@@ -1698,6 +1683,18 @@
         "from": 7875903815,
         "ts": 1797911019875,
         "number": 3098928,
+        "fromName": "100% НЕ СЕМЕ4КА",
+        "fromUsername": "No_Cemka"
+      },
+      {
+        "kind": "finepen",
+        "backdrop": "amber",
+        "pattern": "finepen/baphomet",
+        "model": "finepen/coin-mint",
+        "attr": "original",
+        "from": 7875903815,
+        "ts": 1797911026786,
+        "number": 8519550,
         "fromName": "100% НЕ СЕМЕ4КА",
         "fromUsername": "No_Cemka"
       }
