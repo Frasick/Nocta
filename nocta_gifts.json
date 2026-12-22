@@ -1,5 +1,5 @@
 {
-  "updated": 1797923157972,
+  "updated": 1797923159828,
   "premium": [],
   "owners": {
     "8028880492": [
@@ -937,18 +937,6 @@
     ],
     "7303820395": [
       {
-        "kind": "preciouspeach",
-        "backdrop": "azure-blue",
-        "pattern": "preciouspeach/acorn",
-        "model": "preciouspeach/caramel-red",
-        "attr": "original",
-        "from": 7875903815,
-        "ts": 1797910965648,
-        "number": 5737053,
-        "fromName": "100% НЕ СЕМЕ4КА",
-        "fromUsername": "No_Cemka"
-      },
-      {
         "kind": "miragelamp",
         "backdrop": "battleship-grey",
         "pattern": "miragelamp/anchor",
@@ -1653,6 +1641,18 @@
         "from": 7875903815,
         "ts": 1797911642278,
         "number": 8516537,
+        "fromName": "100% НЕ СЕМЕ4КА",
+        "fromUsername": "No_Cemka"
+      },
+      {
+        "kind": "freshsocks",
+        "backdrop": "amber",
+        "pattern": "freshsocks/viking",
+        "model": "freshsocks/billie-jean",
+        "attr": "original",
+        "from": 7875903815,
+        "ts": 1797911655449,
+        "number": 3731304,
         "fromName": "100% НЕ СЕМЕ4КА",
         "fromUsername": "No_Cemka"
       }
