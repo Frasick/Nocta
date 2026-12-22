@@ -1,5 +1,5 @@
 {
-  "updated": 1797911318201,
+  "updated": 1797911328800,
   "premium": [],
   "owners": {
     "8028880492": [
@@ -937,18 +937,6 @@
     ],
     "7303820395": [
       {
-        "kind": "santa_hat",
-        "backdrop": "burgundy",
-        "pattern": "santa_hat/alarm",
-        "model": "santa_hat/creamy",
-        "attr": "original",
-        "from": 7875903815,
-        "ts": 1797910614797,
-        "number": 4330715,
-        "fromName": "100% НЕ СЕМЕ4КА",
-        "fromUsername": "No_Cemka"
-      },
-      {
         "kind": "electric_skull",
         "backdrop": "azure-blue",
         "pattern": "electric_skull/bicorne",
@@ -1653,6 +1641,18 @@
         "from": 7875903815,
         "ts": 1797911315945,
         "number": 3076073,
+        "fromName": "100% НЕ СЕМЕ4КА",
+        "fromUsername": "No_Cemka"
+      },
+      {
+        "kind": "genielamp",
+        "backdrop": "aquamarine",
+        "pattern": "genielamp/acorn",
+        "model": "genielamp/aladdin",
+        "attr": "original",
+        "from": 7875903815,
+        "ts": 1797911325319,
+        "number": 9216198,
         "fromName": "100% НЕ СЕМЕ4КА",
         "fromUsername": "No_Cemka"
       }
