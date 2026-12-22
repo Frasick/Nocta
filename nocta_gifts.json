@@ -1,5 +1,5 @@
 {
-  "updated": 1797922613224,
+  "updated": 1797922614970,
   "premium": [],
   "owners": {
     "8028880492": [
@@ -937,18 +937,6 @@
     ],
     "7303820395": [
       {
-        "kind": "vicecream",
-        "backdrop": "aquamarine",
-        "pattern": "vicecream/beetle",
-        "model": "vicecream/dark-lord",
-        "attr": "original",
-        "from": 7875903815,
-        "ts": 1797911634583,
-        "number": 6841630,
-        "fromName": "100% НЕ СЕМЕ4КА",
-        "fromUsername": "No_Cemka"
-      },
-      {
         "kind": "lootbag",
         "backdrop": "amber",
         "pattern": "lootbag/alkonost",
@@ -1752,6 +1740,18 @@
         "from": 7875903815,
         "ts": 1797909628016,
         "number": 4589391,
+        "fromName": "100% НЕ СЕМЕ4КА",
+        "fromUsername": "No_Cemka"
+      },
+      {
+        "kind": "scaredcat",
+        "backdrop": "cappuccino",
+        "pattern": "scaredcat/alarm",
+        "model": "scaredcat/azuki-siam",
+        "attr": "original",
+        "from": 7875903815,
+        "ts": 1797909641660,
+        "number": 5288526,
         "fromName": "100% НЕ СЕМЕ4КА",
         "fromUsername": "No_Cemka"
       }
