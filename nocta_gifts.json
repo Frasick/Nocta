@@ -1,5 +1,5 @@
 {
-  "updated": 1797950984574,
+  "updated": 1797950986621,
   "premium": [],
   "owners": {
     "8028880492": [
@@ -946,18 +946,6 @@
     ],
     "7303820395": [
       {
-        "kind": "trappedheart",
-        "backdrop": "azure-blue",
-        "pattern": "trappedheart/alarm",
-        "model": "trappedheart/comic-book",
-        "attr": "original",
-        "from": 7875903815,
-        "ts": 1797911689316,
-        "number": 8949716,
-        "fromName": "100% НЕ СЕМЕ4КА",
-        "fromUsername": "No_Cemka"
-      },
-      {
         "kind": "resistancedog",
         "backdrop": "camo-green",
         "pattern": "resistancedog/doberman",
@@ -1773,6 +1761,18 @@
         "from": 7875903815,
         "ts": 1797909738781,
         "number": 9905386,
+        "fromName": "100% НЕ СЕМЕ4КА",
+        "fromUsername": "No_Cemka"
+      },
+      {
+        "kind": "intelligencecup",
+        "backdrop": "battleship-grey",
+        "pattern": "intelligencecup/like",
+        "model": "intelligencecup/gold",
+        "attr": "original",
+        "from": 7875903815,
+        "ts": 1797909754630,
+        "number": 3377887,
         "fromName": "100% НЕ СЕМЕ4КА",
         "fromUsername": "No_Cemka"
       }
