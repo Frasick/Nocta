@@ -1,5 +1,5 @@
 {
-  "updated": 1797972101166,
+  "updated": 1797972103504,
   "premium": [],
   "owners": {
     "8028880492": [
@@ -2673,16 +2673,16 @@
       },
       {
         "kind": "spyagaric",
-        "backdrop": "persimmon",
-        "pattern": "spyagaric/bloody-axe",
-        "model": "spyagaric/pinecap",
+        "backdrop": "sky-blue",
+        "pattern": "spyagaric/candy",
+        "model": "spyagaric/pixie-cap",
         "attr": "original",
         "from": 7875903815,
         "ts": 1797911492083,
         "level": 1,
         "isUpgraded": true,
         "number": 2607996,
-        "traits": "model:spyagaric/pinecap:1,pattern:spyagaric/bloody-axe:1,backdrop:persimmon:1,attr:original:0",
+        "traits": "model:spyagaric/pixie-cap:1,pattern:spyagaric/candy:3,backdrop:sky-blue:2,attr:original:0",
         "fromName": "100% НЕ СЕМЕ4КА",
         "fromUsername": "No_Cemka"
       }
