@@ -1,5 +1,5 @@
 {
-  "updated": 1797951274827,
+  "updated": 1797951276817,
   "premium": [],
   "owners": {
     "8028880492": [
@@ -1097,13 +1097,16 @@
       },
       {
         "kind": "prettyposy",
-        "backdrop": "battleship-grey",
-        "pattern": "prettyposy/ace-of-hearts",
-        "model": "prettyposy/aubergines",
+        "backdrop": "copper",
+        "pattern": "prettyposy/cow-skull",
+        "model": "prettyposy/cinema",
         "attr": "original",
         "from": 7875903815,
         "ts": 1797911397059,
+        "level": 1,
+        "isUpgraded": true,
         "number": 1949523,
+        "traits": "model:prettyposy/cinema:1,pattern:prettyposy/cow-skull:4,backdrop:copper:2,attr:original:0",
         "fromName": "100% НЕ СЕМЕ4КА",
         "fromUsername": "No_Cemka"
       },
