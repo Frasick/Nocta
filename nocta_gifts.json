@@ -1,5 +1,5 @@
 {
-  "updated": 1797922820999,
+  "updated": 1797922822826,
   "premium": [],
   "owners": {
     "8028880492": [
@@ -937,18 +937,6 @@
     ],
     "7303820395": [
       {
-        "kind": "eternal_candle",
-        "backdrop": "cobalt-blue",
-        "pattern": "eternal_candle/axe",
-        "model": "eternal_candle/bubble-bath",
-        "attr": "original",
-        "from": 7875903815,
-        "ts": 1797910845987,
-        "number": 9993134,
-        "fromName": "100% НЕ СЕМЕ4КА",
-        "fromUsername": "No_Cemka"
-      },
-      {
         "kind": "berries",
         "backdrop": "azure-blue",
         "pattern": "berries/acorn",
@@ -1653,6 +1641,18 @@
         "from": 7875903815,
         "ts": 1797911526344,
         "number": 5552620,
+        "fromName": "100% НЕ СЕМЕ4КА",
+        "fromUsername": "No_Cemka"
+      },
+      {
+        "kind": "moneypot",
+        "backdrop": "amber",
+        "pattern": "moneypot/cactus",
+        "model": "moneypot/skibidi-toilet",
+        "attr": "original",
+        "from": 7875903815,
+        "ts": 1797911534391,
+        "number": 6427271,
         "fromName": "100% НЕ СЕМЕ4КА",
         "fromUsername": "No_Cemka"
       }
