@@ -1,5 +1,5 @@
 {
-  "updated": 1797923231382,
+  "updated": 1797923232967,
   "premium": [],
   "owners": {
     "8028880492": [
@@ -1148,13 +1148,16 @@
       },
       {
         "kind": "valentinebox",
-        "backdrop": "amber",
-        "pattern": "valentinebox/all-seeing-eye",
-        "model": "valentinebox/hitman",
+        "backdrop": "emerald",
+        "pattern": "valentinebox/shuriken",
+        "model": "valentinebox/blue-suede",
         "attr": "original",
         "from": 7875903815,
         "ts": 1797911442742,
+        "level": 1,
+        "isUpgraded": true,
         "number": 2469868,
+        "traits": "model:valentinebox/blue-suede:1,pattern:valentinebox/shuriken:2,backdrop:emerald:2,attr:original:0",
         "fromName": "100% НЕ СЕМЕ4КА",
         "fromUsername": "No_Cemka"
       },
