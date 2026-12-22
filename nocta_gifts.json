@@ -1,5 +1,5 @@
 {
-  "updated": 1797909755285,
+  "updated": 1797909798916,
   "premium": [],
   "owners": {
     "8028880492": [
@@ -2305,6 +2305,20 @@
         "attr": "original",
         "from": 7303820395,
         "ts": 1797679725896
+      }
+    ],
+    "7875903815": [
+      {
+        "kind": "toy_bear",
+        "backdrop": "amber",
+        "pattern": "toy_bear/ace-of-hearts",
+        "model": "toy_bear/golden-cub",
+        "attr": "original",
+        "from": 7303820395,
+        "ts": 1797909798113,
+        "number": 5811457,
+        "fromName": "СЕМЕ4КА †",
+        "fromUsername": "CEMKA_VIP"
       }
     ]
   },
