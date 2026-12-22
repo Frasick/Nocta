@@ -1,5 +1,5 @@
 {
-  "updated": 1797910980712,
+  "updated": 1797910986683,
   "premium": [],
   "owners": {
     "8028880492": [
@@ -937,21 +937,6 @@
     ],
     "7303820395": [
       {
-        "kind": "candy_cane",
-        "backdrop": "burgundy",
-        "pattern": "candy_cane/cupcake",
-        "model": "candy_cane/joker",
-        "attr": "original",
-        "from": 7875903815,
-        "ts": 1797695722985,
-        "level": 1,
-        "isUpgraded": true,
-        "number": 2153307,
-        "traits": "model:candy_cane/joker:1,pattern:candy_cane/cupcake:1,backdrop:burgundy:2,attr:original:0",
-        "fromName": "100% НЕ СЕМЕ4КА",
-        "fromUsername": "CEMKA_VIP"
-      },
-      {
         "kind": "kissed_frog",
         "backdrop": "persimmon",
         "pattern": "kissed_frog/chili",
@@ -1713,6 +1698,18 @@
         "from": 7875903815,
         "ts": 1797910979751,
         "number": 8276586,
+        "fromName": "100% НЕ СЕМЕ4КА",
+        "fromUsername": "No_Cemka"
+      },
+      {
+        "kind": "easteregg",
+        "backdrop": "azure-blue",
+        "pattern": "easteregg/candle",
+        "model": "easteregg/baby-chick",
+        "attr": "original",
+        "from": 7875903815,
+        "ts": 1797910985648,
+        "number": 8597587,
         "fromName": "100% НЕ СЕМЕ4КА",
         "fromUsername": "No_Cemka"
       }
