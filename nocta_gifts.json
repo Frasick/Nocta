@@ -1,5 +1,5 @@
 {
-  "updated": 1797922567405,
+  "updated": 1797922569110,
   "premium": [],
   "owners": {
     "8028880492": [
@@ -937,21 +937,6 @@
     ],
     "7303820395": [
       {
-        "kind": "holidaydrink",
-        "backdrop": "old-gold",
-        "pattern": "holidaydrink/new-year-s-eve",
-        "model": "holidaydrink/apple-mousse",
-        "attr": "original",
-        "from": 7875903815,
-        "ts": 1797911338586,
-        "level": 1,
-        "isUpgraded": true,
-        "number": 6567350,
-        "traits": "model:holidaydrink/apple-mousse:0,pattern:holidaydrink/new-year-s-eve:2,backdrop:old-gold:2,attr:original:0",
-        "fromName": "100% НЕ СЕМЕ4КА",
-        "fromUsername": "No_Cemka"
-      },
-      {
         "kind": "moonpendant",
         "backdrop": "gunship-green",
         "pattern": "moonpendant/bonsai",
@@ -1710,6 +1695,21 @@
         "isUpgraded": true,
         "number": 9202271,
         "traits": "model:plush_pepe/cold-heart:1,pattern:plush_pepe/pineapple:3,backdrop:moonstone:2,attr:original:0",
+        "fromName": "Маэстро",
+        "fromUsername": "VIDENEEVA_ANYA"
+      },
+      {
+        "kind": "heart_locket",
+        "backdrop": "rosewood",
+        "pattern": "heart_locket/dragonfly",
+        "model": "heart_locket/mercury",
+        "attr": "original",
+        "from": 8515541872,
+        "ts": 1797873016898,
+        "level": 1,
+        "isUpgraded": true,
+        "number": 6084462,
+        "traits": "model:heart_locket/mercury:2,pattern:heart_locket/dragonfly:3,backdrop:rosewood:2,attr:original:0",
         "fromName": "Маэстро",
         "fromUsername": "VIDENEEVA_ANYA"
       }
