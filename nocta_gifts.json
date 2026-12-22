@@ -1,5 +1,5 @@
 {
-  "updated": 1797922710888,
+  "updated": 1797922713022,
   "premium": [],
   "owners": {
     "8028880492": [
@@ -937,21 +937,6 @@
     ],
     "7303820395": [
       {
-        "kind": "nail_bracelet",
-        "backdrop": "amber",
-        "pattern": "nail_bracelet/piggy-bank",
-        "model": "nail_bracelet/pearl-glam",
-        "attr": "original",
-        "from": 7875903815,
-        "ts": 1797442079890,
-        "level": 1,
-        "isUpgraded": true,
-        "number": 6983508,
-        "traits": "model:nail_bracelet/pearl-glam:2,pattern:nail_bracelet/piggy-bank:3,backdrop:amber:2,attr:original:0",
-        "fromName": "100% НЕ СЕМЕ4КА",
-        "fromUsername": "CEMKA_VIP"
-      },
-      {
         "kind": "durovs_cap",
         "backdrop": "burgundy",
         "pattern": "durovs_cap/mayan-moth",
@@ -1737,6 +1722,18 @@
         "from": 7875903815,
         "ts": 1797910923244,
         "number": 6117730,
+        "fromName": "100% НЕ СЕМЕ4КА",
+        "fromUsername": "No_Cemka"
+      },
+      {
+        "kind": "magicpotion",
+        "backdrop": "battleship-grey",
+        "pattern": "magicpotion/anchor",
+        "model": "magicpotion/deep-freeze",
+        "attr": "original",
+        "from": 7875903815,
+        "ts": 1797910933550,
+        "number": 8287944,
         "fromName": "100% НЕ СЕМЕ4КА",
         "fromUsername": "No_Cemka"
       }
