@@ -1,5 +1,5 @@
 {
-  "updated": 1797951664130,
+  "updated": 1797951676600,
   "premium": [],
   "owners": {
     "8028880492": [
@@ -2653,6 +2653,21 @@
         "isUpgraded": true,
         "number": 2872764,
         "traits": "model:vintagecigar/the-gentleman:2,pattern:vintagecigar/kitsune:2,backdrop:pistachio:1,attr:original:0",
+        "fromName": "100% НЕ СЕМЕ4КА",
+        "fromUsername": "No_Cemka"
+      },
+      {
+        "kind": "spyagaric",
+        "backdrop": "persimmon",
+        "pattern": "spyagaric/bloody-axe",
+        "model": "spyagaric/pinecap",
+        "attr": "original",
+        "from": 7875903815,
+        "ts": 1797911492083,
+        "level": 1,
+        "isUpgraded": true,
+        "number": 2607996,
+        "traits": "model:spyagaric/pinecap:1,pattern:spyagaric/bloody-axe:1,backdrop:persimmon:1,attr:original:0",
         "fromName": "100% НЕ СЕМЕ4КА",
         "fromUsername": "No_Cemka"
       }
