@@ -1,5 +1,5 @@
 {
-  "updated": 1797911445876,
+  "updated": 1797911456585,
   "premium": [],
   "owners": {
     "8028880492": [
@@ -937,18 +937,6 @@
     ],
     "7303820395": [
       {
-        "kind": "astral_shard",
-        "backdrop": "azure-blue",
-        "pattern": "astral_shard/acorn",
-        "model": "astral_shard/dark-soul",
-        "attr": "original",
-        "from": 7875903815,
-        "ts": 1797910740565,
-        "number": 7800172,
-        "fromName": "100% НЕ СЕМЕ4КА",
-        "fromUsername": "No_Cemka"
-      },
-      {
         "kind": "hypno_lollipop",
         "backdrop": "amber",
         "pattern": "hypno_lollipop/crystal-ball",
@@ -1653,6 +1641,18 @@
         "from": 7875903815,
         "ts": 1797911442742,
         "number": 2469868,
+        "fromName": "100% НЕ СЕМЕ4КА",
+        "fromUsername": "No_Cemka"
+      },
+      {
+        "kind": "libertyfigure",
+        "backdrop": "aquamarine",
+        "pattern": "libertyfigure/birthday-cake",
+        "model": "libertyfigure/baywatch",
+        "attr": "original",
+        "from": 7875903815,
+        "ts": 1797911452385,
+        "number": 8013194,
         "fromName": "100% НЕ СЕМЕ4КА",
         "fromUsername": "No_Cemka"
       }
