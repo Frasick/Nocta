@@ -1,5 +1,5 @@
 {
-  "updated": 1797909512924,
+  "updated": 1797909628854,
   "premium": [],
   "owners": {
     "8028880492": [
@@ -1400,6 +1400,18 @@
         "traits": "model:diamond_ring/amethyst:2,pattern:diamond_ring/diamond:3,backdrop:caramel:2,attr:original:0",
         "fromName": "Маэстро",
         "fromUsername": "VIDENEEVA_ANYA"
+      },
+      {
+        "kind": "chillflame",
+        "backdrop": "battleship-grey",
+        "pattern": "chillflame/aztec-falcon",
+        "model": "chillflame/eye-of-sauron",
+        "attr": "original",
+        "from": 7875903815,
+        "ts": 1797909628016,
+        "number": 4589391,
+        "fromName": "100% НЕ СЕМЕ4КА",
+        "fromUsername": "No_Cemka"
       }
     ],
     "8515541872": [
