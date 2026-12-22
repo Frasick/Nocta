@@ -1,5 +1,5 @@
 {
-  "updated": 1797909441859,
+  "updated": 1797909450218,
   "premium": [],
   "owners": {
     "8028880492": [
@@ -1151,12 +1151,18 @@
       },
       {
         "kind": "heart_locket",
-        "backdrop": "midnight",
-        "pattern": "plain",
-        "model": "classic",
+        "backdrop": "gunmetal",
+        "pattern": "heart_locket/crusader-cross",
+        "model": "heart_locket/ocean-star",
         "attr": "original",
         "from": 1310059076,
-        "ts": 1797529537960
+        "ts": 1797529537960,
+        "level": 1,
+        "isUpgraded": true,
+        "number": 4101111,
+        "traits": "model:heart_locket/ocean-star:2,pattern:heart_locket/crusader-cross:3,backdrop:gunmetal:2,attr:original:0",
+        "fromName": "Мой любимый друг",
+        "fromUsername": "DirdaSJ"
       },
       {
         "kind": "signet_ring",
