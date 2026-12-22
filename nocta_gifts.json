@@ -1,5 +1,5 @@
 {
-  "updated": 1797950986621,
+  "updated": 1797950988593,
   "premium": [],
   "owners": {
     "8028880492": [
@@ -1730,13 +1730,16 @@
       },
       {
         "kind": "chillflame",
-        "backdrop": "battleship-grey",
-        "pattern": "chillflame/aztec-falcon",
-        "model": "chillflame/eye-of-sauron",
+        "backdrop": "shamrock-green",
+        "pattern": "chillflame/maple",
+        "model": "chillflame/ghost-light",
         "attr": "original",
         "from": 7875903815,
         "ts": 1797909628016,
-        "number": 4589391,
+        "level": 1,
+        "isUpgraded": true,
+        "number": 1059561,
+        "traits": "model:chillflame/ghost-light:1,pattern:chillflame/maple:3,backdrop:shamrock-green:2,attr:original:0",
         "fromName": "100% НЕ СЕМЕ4КА",
         "fromUsername": "No_Cemka"
       },
