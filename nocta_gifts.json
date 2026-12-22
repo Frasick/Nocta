@@ -1,5 +1,5 @@
 {
-  "updated": 1797909157711,
+  "updated": 1797909159256,
   "premium": [],
   "owners": {
     "8028880492": [
@@ -968,12 +968,16 @@
       },
       {
         "kind": "nail_bracelet",
-        "backdrop": "midnight",
-        "pattern": "plain",
-        "model": "classic",
+        "backdrop": "burgundy",
+        "pattern": "nail_bracelet/crusader",
+        "model": "nail_bracelet/crypto-gem",
         "attr": "original",
         "from": 8028880492,
         "ts": 1797403892657,
+        "level": 1,
+        "isUpgraded": true,
+        "number": 8423069,
+        "traits": "model:nail_bracelet/crypto-gem:2,pattern:nail_bracelet/crusader:3,backdrop:burgundy:2,attr:original:0",
         "fromName": "𝑗𝑢𝑠𝑡 𝑎 𝑡𝑒𝑐ℎ",
         "fromUsername": "frasick_ebemwts"
       },
