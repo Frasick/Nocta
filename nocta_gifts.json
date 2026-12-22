@@ -1,5 +1,5 @@
 {
-  "updated": 1797951324516,
+  "updated": 1797951655012,
   "premium": [],
   "owners": {
     "8028880492": [
@@ -2640,6 +2640,21 @@
         "number": 5811457,
         "fromName": "СЕМЕ4КА †",
         "fromUsername": "CEMKA_VIP"
+      },
+      {
+        "kind": "vintagecigar",
+        "backdrop": "aquamarine",
+        "pattern": "vintagecigar/cone",
+        "model": "vintagecigar/silver-bullet",
+        "attr": "original",
+        "from": 7875903815,
+        "ts": 1797911923810,
+        "level": 1,
+        "isUpgraded": true,
+        "number": 2872764,
+        "traits": "model:vintagecigar/silver-bullet:1,pattern:vintagecigar/cone:4,backdrop:aquamarine:1,attr:original:0",
+        "fromName": "100% НЕ СЕМЕ4КА",
+        "fromUsername": "No_Cemka"
       }
     ]
   },
