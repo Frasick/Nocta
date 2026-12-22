@@ -1,5 +1,5 @@
 {
-  "updated": 1797950976141,
+  "updated": 1797950977921,
   "premium": [],
   "owners": {
     "8028880492": [
@@ -946,18 +946,6 @@
     ],
     "7303820395": [
       {
-        "kind": "lootbag",
-        "backdrop": "amber",
-        "pattern": "lootbag/alkonost",
-        "model": "lootbag/ardente",
-        "attr": "original",
-        "from": 7875903815,
-        "ts": 1797911642278,
-        "number": 8516537,
-        "fromName": "100% НЕ СЕМЕ4КА",
-        "fromUsername": "No_Cemka"
-      },
-      {
         "kind": "freshsocks",
         "backdrop": "amber",
         "pattern": "freshsocks/viking",
@@ -1767,6 +1755,21 @@
         "isUpgraded": true,
         "number": 4755493,
         "traits": "model:witch_hat/ember-touch:2,pattern:witch_hat/crystal-ball:1,backdrop:midnight-blue:1,attr:original:0",
+        "fromName": "𝑗𝑢𝑠𝑡 𝑎 𝑡𝑒𝑐ℎ",
+        "fromUsername": "frasick_ebemwts"
+      },
+      {
+        "kind": "toy_bear",
+        "backdrop": "burgundy",
+        "pattern": "toy_bear/nigiri",
+        "model": "toy_bear/carrot",
+        "attr": "original",
+        "from": 8028880492,
+        "ts": 1797498618138,
+        "level": 1,
+        "isUpgraded": true,
+        "number": 2342771,
+        "traits": "model:toy_bear/carrot:1,pattern:toy_bear/nigiri:3,backdrop:burgundy:1,attr:original:0",
         "fromName": "𝑗𝑢𝑠𝑡 𝑎 𝑡𝑒𝑐ℎ",
         "fromUsername": "frasick_ebemwts"
       }
