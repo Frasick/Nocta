@@ -1,5 +1,5 @@
 {
-  "updated": 1797951061416,
+  "updated": 1797951064051,
   "premium": [],
   "owners": {
     "8028880492": [
@@ -946,21 +946,6 @@
     ],
     "7303820395": [
       {
-        "kind": "diamond_ring",
-        "backdrop": "caramel",
-        "pattern": "diamond_ring/diamond",
-        "model": "diamond_ring/amethyst",
-        "attr": "original",
-        "from": 8515541872,
-        "ts": 1797909154174,
-        "level": 1,
-        "isUpgraded": true,
-        "number": 4673888,
-        "traits": "model:diamond_ring/amethyst:2,pattern:diamond_ring/diamond:3,backdrop:caramel:2,attr:original:0",
-        "fromName": "Маэстро",
-        "fromUsername": "VIDENEEVA_ANYA"
-      },
-      {
         "kind": "nail_bracelet",
         "backdrop": "burgundy",
         "pattern": "nail_bracelet/crusader",
@@ -1776,6 +1761,18 @@
         "from": 7875903815,
         "ts": 1797910791458,
         "number": 1262304,
+        "fromName": "100% НЕ СЕМЕ4КА",
+        "fromUsername": "No_Cemka"
+      },
+      {
+        "kind": "mad_pumpkins",
+        "backdrop": "azure-blue",
+        "pattern": "mad_pumpkins/alkonost",
+        "model": "mad_pumpkins/creepy-po",
+        "attr": "original",
+        "from": 7875903815,
+        "ts": 1797910807993,
+        "number": 9222429,
         "fromName": "100% НЕ СЕМЕ4КА",
         "fromUsername": "No_Cemka"
       }
