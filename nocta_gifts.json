@@ -1,5 +1,5 @@
 {
-  "updated": 1797951050726,
+  "updated": 1797951052612,
   "premium": [],
   "owners": {
     "8028880492": [
@@ -947,21 +947,6 @@
     "7303820395": [
       {
         "kind": "ionicdryer",
-        "backdrop": "dark-green",
-        "pattern": "ionicdryer/cavalier-hat",
-        "model": "ionicdryer/barbiecore",
-        "attr": "original",
-        "from": 8515541872,
-        "ts": 1797934295387,
-        "level": 1,
-        "isUpgraded": true,
-        "number": 1617880,
-        "traits": "model:ionicdryer/barbiecore:1,pattern:ionicdryer/cavalier-hat:3,backdrop:dark-green:2,attr:original:0",
-        "fromName": "Маэстро",
-        "fromUsername": "VIDENEEVA_ANYA"
-      },
-      {
-        "kind": "ionicdryer",
         "backdrop": "fandango",
         "pattern": "ionicdryer/eikthyrnir",
         "model": "ionicdryer/saguaro",
@@ -1791,6 +1776,18 @@
         "from": 7875903815,
         "ts": 1797910710752,
         "number": 6868536,
+        "fromName": "100% НЕ СЕМЕ4КА",
+        "fromUsername": "No_Cemka"
+      },
+      {
+        "kind": "kissed_frog",
+        "backdrop": "dark-lilac",
+        "pattern": "kissed_frog/alkonost",
+        "model": "kissed_frog/brewtoad",
+        "attr": "original",
+        "from": 7875903815,
+        "ts": 1797910724261,
+        "number": 5726187,
         "fromName": "100% НЕ СЕМЕ4КА",
         "fromUsername": "No_Cemka"
       }
