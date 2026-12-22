@@ -1,5 +1,5 @@
 {
-  "updated": 1797910986683,
+  "updated": 1797910998966,
   "premium": [],
   "owners": {
     "8028880492": [
@@ -937,21 +937,6 @@
     ],
     "7303820395": [
       {
-        "kind": "kissed_frog",
-        "backdrop": "persimmon",
-        "pattern": "kissed_frog/chili",
-        "model": "kissed_frog/tesla-frog",
-        "attr": "original",
-        "from": 7875903815,
-        "ts": 1797695742117,
-        "level": 1,
-        "isUpgraded": true,
-        "number": 4485554,
-        "traits": "model:kissed_frog/tesla-frog:2,pattern:kissed_frog/chili:3,backdrop:persimmon:1,attr:original:0",
-        "fromName": "100% НЕ СЕМЕ4КА",
-        "fromUsername": "CEMKA_VIP"
-      },
-      {
         "kind": "snow_globe",
         "backdrop": "lavender",
         "pattern": "snow_globe/snowflake",
@@ -1710,6 +1695,18 @@
         "from": 7875903815,
         "ts": 1797910985648,
         "number": 8597587,
+        "fromName": "100% НЕ СЕМЕ4КА",
+        "fromUsername": "No_Cemka"
+      },
+      {
+        "kind": "nekohelmet",
+        "backdrop": "aquamarine",
+        "pattern": "nekohelmet/anthurium",
+        "model": "nekohelmet/bulldog-bob",
+        "attr": "original",
+        "from": 7875903815,
+        "ts": 1797910998009,
+        "number": 2116475,
         "fromName": "100% НЕ СЕМЕ4КА",
         "fromUsername": "No_Cemka"
       }
