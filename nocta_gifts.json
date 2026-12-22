@@ -1,5 +1,5 @@
 {
-  "updated": 1797910446860,
+  "updated": 1797910525826,
   "premium": [],
   "owners": {
     "8028880492": [
@@ -1548,6 +1548,18 @@
         "isUpgraded": true,
         "number": 5923636,
         "traits": "model:mad_pumpkins/silver-surfer:1,pattern:mad_pumpkins/autumn-leaves:1,backdrop:lavender:1,attr:original:0",
+        "fromName": "100% НЕ СЕМЕ4КА",
+        "fromUsername": "No_Cemka"
+      },
+      {
+        "kind": "ionicdryer",
+        "backdrop": "battleship-grey",
+        "pattern": "ionicdryer/baphomet",
+        "model": "ionicdryer/air-force-one",
+        "attr": "original",
+        "from": 7875903815,
+        "ts": 1797910524910,
+        "number": 1278044,
         "fromName": "100% НЕ СЕМЕ4КА",
         "fromUsername": "No_Cemka"
       }
