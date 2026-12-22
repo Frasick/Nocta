@@ -1,5 +1,5 @@
 {
-  "updated": 1797910700681,
+  "updated": 1797910705936,
   "premium": [],
   "owners": {
     "8028880492": [
@@ -1728,6 +1728,18 @@
         "from": 7875903815,
         "ts": 1797910696615,
         "number": 1280228,
+        "fromName": "100% НЕ СЕМЕ4КА",
+        "fromUsername": "No_Cemka"
+      },
+      {
+        "kind": "jester_hat",
+        "backdrop": "caramel",
+        "pattern": "jester_hat/dragonfly",
+        "model": "jester_hat/hellscape",
+        "attr": "original",
+        "from": 7875903815,
+        "ts": 1797910704991,
+        "number": 8146087,
         "fromName": "100% НЕ СЕМЕ4КА",
         "fromUsername": "No_Cemka"
       }
