@@ -1,5 +1,5 @@
 {
-  "updated": 1797922915926,
+  "updated": 1797922917655,
   "premium": [],
   "owners": {
     "8028880492": [
@@ -937,18 +937,6 @@
     ],
     "7303820395": [
       {
-        "kind": "whipcupcake",
-        "backdrop": "aquamarine",
-        "pattern": "whipcupcake/ball",
-        "model": "whipcupcake/bitcoin",
-        "attr": "original",
-        "from": 7875903815,
-        "ts": 1797911315945,
-        "number": 3076073,
-        "fromName": "100% НЕ СЕМЕ4КА",
-        "fromUsername": "No_Cemka"
-      },
-      {
         "kind": "genielamp",
         "backdrop": "aquamarine",
         "pattern": "genielamp/acorn",
@@ -1701,6 +1689,21 @@
         "isUpgraded": true,
         "number": 4661033,
         "traits": "model:plush_pepe/kung-fu-pepe:1,pattern:plush_pepe/planet:3,backdrop:lavender:1,attr:original:0",
+        "fromName": "100% НЕ СЕМЕ4КА",
+        "fromUsername": "CEMKA_VIP"
+      },
+      {
+        "kind": "candy_cane",
+        "backdrop": "burgundy",
+        "pattern": "candy_cane/cupcake",
+        "model": "candy_cane/joker",
+        "attr": "original",
+        "from": 7875903815,
+        "ts": 1797695722985,
+        "level": 1,
+        "isUpgraded": true,
+        "number": 2153307,
+        "traits": "model:candy_cane/joker:1,pattern:candy_cane/cupcake:1,backdrop:burgundy:2,attr:original:0",
         "fromName": "100% НЕ СЕМЕ4КА",
         "fromUsername": "CEMKA_VIP"
       }
