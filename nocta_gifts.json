@@ -1,5 +1,5 @@
 {
-  "updated": 1797922943145,
+  "updated": 1797922944935,
   "premium": [],
   "owners": {
     "8028880492": [
@@ -937,18 +937,6 @@
     ],
     "7303820395": [
       {
-        "kind": "scaredcat",
-        "backdrop": "cappuccino",
-        "pattern": "scaredcat/alarm",
-        "model": "scaredcat/azuki-siam",
-        "attr": "original",
-        "from": 7875903815,
-        "ts": 1797911526344,
-        "number": 5552620,
-        "fromName": "100% НЕ СЕМЕ4КА",
-        "fromUsername": "No_Cemka"
-      },
-      {
         "kind": "moneypot",
         "backdrop": "amber",
         "pattern": "moneypot/cactus",
@@ -1748,6 +1736,18 @@
         "traits": "model:toy_bear/circus-bear:1,pattern:toy_bear/candy:3,backdrop:purple:1,attr:original:0",
         "fromName": "Мой любимый друг",
         "fromUsername": "DirdaSJ"
+      },
+      {
+        "kind": "chillflame",
+        "backdrop": "battleship-grey",
+        "pattern": "chillflame/aztec-falcon",
+        "model": "chillflame/eye-of-sauron",
+        "attr": "original",
+        "from": 7875903815,
+        "ts": 1797909628016,
+        "number": 4589391,
+        "fromName": "100% НЕ СЕМЕ4КА",
+        "fromUsername": "No_Cemka"
       }
     ],
     "8515541872": [
