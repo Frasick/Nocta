@@ -1,5 +1,5 @@
 {
-  "updated": 1797934156113,
+  "updated": 1797934167077,
   "premium": [],
   "owners": {
     "8028880492": [
@@ -1729,12 +1729,18 @@
       },
       {
         "kind": "plush_pepe",
-        "backdrop": "midnight",
-        "pattern": "plain",
-        "model": "classic",
+        "backdrop": "platinum",
+        "pattern": "plush_pepe/grape",
+        "model": "plush_pepe/x-ray",
         "attr": "original",
         "from": 7303820395,
-        "ts": 1797421798638
+        "ts": 1797421798638,
+        "level": 1,
+        "isUpgraded": true,
+        "number": 5143909,
+        "traits": "model:plush_pepe/x-ray:1,pattern:plush_pepe/grape:3,backdrop:platinum:1,attr:original:0",
+        "fromName": "Фанатик❤️🫶",
+        "fromUsername": "CEMKA_VIP"
       },
       {
         "kind": "jack_in_the_box",
