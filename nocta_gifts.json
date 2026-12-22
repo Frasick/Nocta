@@ -1,5 +1,5 @@
 {
-  "updated": 1797922921017,
+  "updated": 1797922922789,
   "premium": [],
   "owners": {
     "8028880492": [
@@ -937,18 +937,6 @@
     ],
     "7303820395": [
       {
-        "kind": "holidaydrink",
-        "backdrop": "aquamarine",
-        "pattern": "holidaydrink/astronaut",
-        "model": "holidaydrink/gold-dust",
-        "attr": "original",
-        "from": 7875903815,
-        "ts": 1797911338586,
-        "number": 6567350,
-        "fromName": "100% НЕ СЕМЕ4КА",
-        "fromUsername": "No_Cemka"
-      },
-      {
         "kind": "moonpendant",
         "backdrop": "amber",
         "pattern": "moonpendant/acorn",
@@ -1707,6 +1695,21 @@
         "isUpgraded": true,
         "number": 4485554,
         "traits": "model:kissed_frog/tesla-frog:2,pattern:kissed_frog/chili:3,backdrop:persimmon:1,attr:original:0",
+        "fromName": "100% НЕ СЕМЕ4КА",
+        "fromUsername": "CEMKA_VIP"
+      },
+      {
+        "kind": "snow_globe",
+        "backdrop": "lavender",
+        "pattern": "snow_globe/snowflake",
+        "model": "snow_globe/baobab",
+        "attr": "original",
+        "from": 7875903815,
+        "ts": 1797695744697,
+        "level": 1,
+        "isUpgraded": true,
+        "number": 7813838,
+        "traits": "model:snow_globe/baobab:2,pattern:snow_globe/snowflake:2,backdrop:lavender:2,attr:original:0",
         "fromName": "100% НЕ СЕМЕ4КА",
         "fromUsername": "CEMKA_VIP"
       }
