@@ -1,5 +1,5 @@
 {
-  "updated": 1797912144776,
+  "updated": 1797912171008,
   "premium": [],
   "owners": {
     "8028880492": [
@@ -1073,13 +1073,16 @@
       },
       {
         "kind": "westsidesign",
-        "backdrop": "black",
-        "pattern": "westsidesign/apple",
-        "model": "westsidesign/champion",
+        "backdrop": "french-violet",
+        "pattern": "westsidesign/lily",
+        "model": "westsidesign/most-wanted",
         "attr": "original",
         "from": 7875903815,
         "ts": 1797911374979,
-        "number": 3224054,
+        "level": 1,
+        "isUpgraded": true,
+        "number": 9452003,
+        "traits": "model:westsidesign/most-wanted:2,pattern:westsidesign/lily:3,backdrop:french-violet:2,attr:original:0",
         "fromName": "100% НЕ СЕМЕ4КА",
         "fromUsername": "No_Cemka"
       },
