@@ -1,5 +1,5 @@
 {
-  "updated": 1797911609322,
+  "updated": 1797911615923,
   "premium": [],
   "owners": {
     "8028880492": [
@@ -937,18 +937,6 @@
     ],
     "7303820395": [
       {
-        "kind": "restlessjar",
-        "backdrop": "aquamarine",
-        "pattern": "restlessjar/alert-serpent",
-        "model": "restlessjar/gift-holder",
-        "attr": "original",
-        "from": 7875903815,
-        "ts": 1797910938617,
-        "number": 9976357,
-        "fromName": "100% НЕ СЕМЕ4КА",
-        "fromUsername": "No_Cemka"
-      },
-      {
         "kind": "flyingbroom",
         "backdrop": "chestnut",
         "pattern": "flyingbroom/alarm",
@@ -1653,6 +1641,18 @@
         "from": 7875903815,
         "ts": 1797911608373,
         "number": 5596553,
+        "fromName": "100% НЕ СЕМЕ4КА",
+        "fromUsername": "No_Cemka"
+      },
+      {
+        "kind": "homemadecake",
+        "backdrop": "copper",
+        "pattern": "homemadecake/axe",
+        "model": "homemadecake/birthday",
+        "attr": "original",
+        "from": 7875903815,
+        "ts": 1797911614996,
+        "number": 6720982,
         "fromName": "100% НЕ СЕМЕ4КА",
         "fromUsername": "No_Cemka"
       }
