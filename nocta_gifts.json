@@ -1,5 +1,5 @@
 {
-  "updated": 1797910838991,
+  "updated": 1797910849531,
   "premium": [],
   "owners": {
     "8028880492": [
@@ -937,21 +937,6 @@
     ],
     "7303820395": [
       {
-        "kind": "diamond_ring",
-        "backdrop": "chocolate",
-        "pattern": "diamond_ring/pyramid",
-        "model": "diamond_ring/topaz",
-        "attr": "original",
-        "from": 8028880492,
-        "ts": 1797438043861,
-        "level": 1,
-        "isUpgraded": true,
-        "number": 3926006,
-        "traits": "model:diamond_ring/topaz:2,pattern:diamond_ring/pyramid:4,backdrop:chocolate:2,attr:original:0",
-        "fromName": "𝑗𝑢𝑠𝑡 𝑎 𝑡𝑒𝑐ℎ",
-        "fromUsername": "frasick_ebemwts"
-      },
-      {
         "kind": "nail_bracelet",
         "backdrop": "amber",
         "pattern": "nail_bracelet/piggy-bank",
@@ -1761,6 +1746,18 @@
         "from": 7875903815,
         "ts": 1797910830701,
         "number": 3516489,
+        "fromName": "100% НЕ СЕМЕ4КА",
+        "fromUsername": "No_Cemka"
+      },
+      {
+        "kind": "eternal_candle",
+        "backdrop": "cobalt-blue",
+        "pattern": "eternal_candle/axe",
+        "model": "eternal_candle/bubble-bath",
+        "attr": "original",
+        "from": 7875903815,
+        "ts": 1797910845987,
+        "number": 9993134,
         "fromName": "100% НЕ СЕМЕ4КА",
         "fromUsername": "No_Cemka"
       }
