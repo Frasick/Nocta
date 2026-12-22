@@ -1,5 +1,5 @@
 {
-  "updated": 1797912068373,
+  "updated": 1797912075648,
   "premium": [],
   "owners": {
     "8028880492": [
@@ -938,13 +938,16 @@
     "7303820395": [
       {
         "kind": "heroichelmet",
-        "backdrop": "amber",
-        "pattern": "heroichelmet/academic-cap",
-        "model": "heroichelmet/cyberpunk",
+        "backdrop": "seal-brown",
+        "pattern": "heroichelmet/chili",
+        "model": "heroichelmet/praetorian",
         "attr": "original",
         "from": 7875903815,
         "ts": 1797911260328,
+        "level": 1,
+        "isUpgraded": true,
         "number": 4695691,
+        "traits": "model:heroichelmet/praetorian:1,pattern:heroichelmet/chili:3,backdrop:seal-brown:2,attr:original:0",
         "fromName": "100% НЕ СЕМЕ4КА",
         "fromUsername": "No_Cemka"
       },
