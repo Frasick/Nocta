@@ -1,5 +1,5 @@
 {
-  "updated": 1797922962090,
+  "updated": 1797922963988,
   "premium": [],
   "owners": {
     "8028880492": [
@@ -937,18 +937,6 @@
     ],
     "7303820395": [
       {
-        "kind": "eternalrose",
-        "backdrop": "amber",
-        "pattern": "eternalrose/acorn",
-        "model": "eternalrose/quantum",
-        "attr": "original",
-        "from": 7875903815,
-        "ts": 1797911594797,
-        "number": 5964884,
-        "fromName": "100% НЕ СЕМЕ4КА",
-        "fromUsername": "No_Cemka"
-      },
-      {
         "kind": "recordplayer",
         "backdrop": "black",
         "pattern": "recordplayer/gua-pi-mao",
@@ -1758,6 +1746,18 @@
         "from": 7875903815,
         "ts": 1797909969423,
         "number": 9829947,
+        "fromName": "100% НЕ СЕМЕ4КА",
+        "fromUsername": "No_Cemka"
+      },
+      {
+        "kind": "snoopcigar",
+        "backdrop": "azure-blue",
+        "pattern": "snoopcigar/acorn",
+        "model": "snoopcigar/cartoon-roll",
+        "attr": "original",
+        "from": 7875903815,
+        "ts": 1797909989024,
+        "number": 1987890,
         "fromName": "100% НЕ СЕМЕ4КА",
         "fromUsername": "No_Cemka"
       }
