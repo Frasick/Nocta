@@ -1,5 +1,5 @@
 {
-  "updated": 1797923219536,
+  "updated": 1797923221345,
   "premium": [],
   "owners": {
     "8028880492": [
@@ -1043,13 +1043,16 @@
       },
       {
         "kind": "holidaydrink",
-        "backdrop": "aquamarine",
-        "pattern": "holidaydrink/astronaut",
-        "model": "holidaydrink/gold-dust",
+        "backdrop": "old-gold",
+        "pattern": "holidaydrink/new-year-s-eve",
+        "model": "holidaydrink/apple-mousse",
         "attr": "original",
         "from": 7875903815,
         "ts": 1797911338586,
+        "level": 1,
+        "isUpgraded": true,
         "number": 6567350,
+        "traits": "model:holidaydrink/apple-mousse:0,pattern:holidaydrink/new-year-s-eve:2,backdrop:old-gold:2,attr:original:0",
         "fromName": "100% НЕ СЕМЕ4КА",
         "fromUsername": "No_Cemka"
       },
