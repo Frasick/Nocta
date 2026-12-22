@@ -1,5 +1,5 @@
 {
-  "updated": 1797951035213,
+  "updated": 1797951037234,
   "premium": [],
   "owners": {
     "8028880492": [
@@ -946,18 +946,6 @@
     ],
     "7303820395": [
       {
-        "kind": "hoarsehorse",
-        "backdrop": "cappuccino",
-        "pattern": "hoarsehorse/crusader-cross",
-        "model": "hoarsehorse/amber-sunstone",
-        "attr": "original",
-        "from": 7875903815,
-        "ts": 1797911898020,
-        "number": 9201047,
-        "fromName": "100% НЕ СЕМЕ4КА",
-        "fromUsername": "No_Cemka"
-      },
-      {
         "kind": "partysparkler",
         "backdrop": "cappuccino",
         "pattern": "partysparkler/bishop",
@@ -1803,6 +1791,18 @@
         "from": 7875903815,
         "ts": 1797910605813,
         "number": 5664352,
+        "fromName": "100% НЕ СЕМЕ4КА",
+        "fromUsername": "No_Cemka"
+      },
+      {
+        "kind": "santa_hat",
+        "backdrop": "burgundy",
+        "pattern": "santa_hat/alarm",
+        "model": "santa_hat/creamy",
+        "attr": "original",
+        "from": 7875903815,
+        "ts": 1797910614797,
+        "number": 4330715,
         "fromName": "100% НЕ СЕМЕ4КА",
         "fromUsername": "No_Cemka"
       }
