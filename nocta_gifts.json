@@ -1,5 +1,5 @@
 {
-  "updated": 1797923133894,
+  "updated": 1797923135486,
   "premium": [],
   "owners": {
     "8028880492": [
@@ -937,18 +937,6 @@
     ],
     "7303820395": [
       {
-        "kind": "perfume_bottle",
-        "backdrop": "aquamarine",
-        "pattern": "perfume_bottle/acorn",
-        "model": "perfume_bottle/blizzard",
-        "attr": "original",
-        "from": 7875903815,
-        "ts": 1797910830701,
-        "number": 3516489,
-        "fromName": "100% НЕ СЕМЕ4КА",
-        "fromUsername": "No_Cemka"
-      },
-      {
         "kind": "eternal_candle",
         "backdrop": "cobalt-blue",
         "pattern": "eternal_candle/axe",
@@ -1653,6 +1641,18 @@
         "from": 7875903815,
         "ts": 1797911518074,
         "number": 2485506,
+        "fromName": "100% НЕ СЕМЕ4КА",
+        "fromUsername": "No_Cemka"
+      },
+      {
+        "kind": "scaredcat",
+        "backdrop": "cappuccino",
+        "pattern": "scaredcat/alarm",
+        "model": "scaredcat/azuki-siam",
+        "attr": "original",
+        "from": 7875903815,
+        "ts": 1797911526344,
+        "number": 5552620,
         "fromName": "100% НЕ СЕМЕ4КА",
         "fromUsername": "No_Cemka"
       }
