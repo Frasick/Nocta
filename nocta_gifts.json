@@ -1,5 +1,5 @@
 {
-  "updated": 1797922657960,
+  "updated": 1797922659845,
   "premium": [],
   "owners": {
     "8028880492": [
@@ -937,18 +937,6 @@
     ],
     "7303820395": [
       {
-        "kind": "timelessbook",
-        "backdrop": "cappuccino",
-        "pattern": "timelessbook/baseball-cap",
-        "model": "timelessbook/death-note",
-        "attr": "original",
-        "from": 7875903815,
-        "ts": 1797911801930,
-        "number": 2950510,
-        "fromName": "100% НЕ СЕМЕ4КА",
-        "fromUsername": "No_Cemka"
-      },
-      {
         "kind": "bdaycandle",
         "backdrop": "carrot-juice",
         "pattern": "bdaycandle/crown",
@@ -1782,6 +1770,18 @@
         "from": 7875903815,
         "ts": 1797910568161,
         "number": 4736987,
+        "fromName": "100% НЕ СЕМЕ4КА",
+        "fromUsername": "No_Cemka"
+      },
+      {
+        "kind": "toy_bear",
+        "backdrop": "amber",
+        "pattern": "toy_bear/ace-of-hearts",
+        "model": "toy_bear/golden-cub",
+        "attr": "original",
+        "from": 7875903815,
+        "ts": 1797910572836,
+        "number": 9986984,
         "fromName": "100% НЕ СЕМЕ4КА",
         "fromUsername": "No_Cemka"
       }
