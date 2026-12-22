@@ -1,5 +1,5 @@
 {
-  "updated": 1797934242645,
+  "updated": 1797934265950,
   "premium": [],
   "owners": {
     "8028880492": [
@@ -1870,13 +1870,16 @@
       },
       {
         "kind": "heart_locket",
-        "backdrop": "aquamarine",
-        "pattern": "heart_locket/astronaut",
-        "model": "heart_locket/cirque",
+        "backdrop": "old-gold",
+        "pattern": "heart_locket/twin-peaks",
+        "model": "heart_locket/compass",
         "attr": "original",
         "from": 7303820395,
         "ts": 1797881391607,
-        "number": 8444608,
+        "level": 1,
+        "isUpgraded": true,
+        "number": 2481163,
+        "traits": "model:heart_locket/compass:1,pattern:heart_locket/twin-peaks:3,backdrop:old-gold:2,attr:original:0",
         "fromName": "СЕМЕ4КА †",
         "fromUsername": "CEMKA_VIP"
       },
