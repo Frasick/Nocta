@@ -1,5 +1,5 @@
 {
-  "updated": 1797909427447,
+  "updated": 1797909434926,
   "premium": [],
   "owners": {
     "8028880492": [
@@ -1169,12 +1169,18 @@
       },
       {
         "kind": "plush_pepe",
-        "backdrop": "midnight",
-        "pattern": "plain",
-        "model": "classic",
+        "backdrop": "chestnut",
+        "pattern": "plush_pepe/dessert",
+        "model": "plush_pepe/pink-latex",
         "attr": "original",
         "from": 7875903815,
-        "ts": 1797695712017
+        "ts": 1797695712017,
+        "level": 1,
+        "isUpgraded": true,
+        "number": 1634102,
+        "traits": "model:plush_pepe/pink-latex:1,pattern:plush_pepe/dessert:3,backdrop:chestnut:2,attr:original:0",
+        "fromName": "100% НЕ СЕМЕ4КА",
+        "fromUsername": "CEMKA_VIP"
       },
       {
         "kind": "eternal_candle",
