@@ -1,5 +1,5 @@
 {
-  "updated": 1797951311125,
+  "updated": 1797951313230,
   "premium": [],
   "owners": {
     "8028880492": [
@@ -1679,13 +1679,16 @@
       },
       {
         "kind": "durovs_cap",
-        "backdrop": "electric-purple",
-        "pattern": "durovs_cap/acorn",
-        "model": "durovs_cap/asterix",
+        "backdrop": "chocolate",
+        "pattern": "durovs_cap/yogi-shaman",
+        "model": "durovs_cap/shadow",
         "attr": "original",
         "from": 7875903815,
         "ts": 1797913245557,
-        "number": 2689681,
+        "level": 1,
+        "isUpgraded": true,
+        "number": 4672814,
+        "traits": "model:durovs_cap/shadow:1,pattern:durovs_cap/yogi-shaman:2,backdrop:chocolate:1,attr:original:0",
         "fromName": "100% НЕ СЕМЕ4КА",
         "fromUsername": "No_Cemka"
       },
