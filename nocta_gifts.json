@@ -1,5 +1,5 @@
 {
-  "updated": 1797911079665,
+  "updated": 1797911086522,
   "premium": [],
   "owners": {
     "8028880492": [
@@ -938,21 +938,6 @@
     "7303820395": [
       {
         "kind": "scaredcat",
-        "backdrop": "pistachio",
-        "pattern": "scaredcat/spirit-impala",
-        "model": "scaredcat/creeper",
-        "attr": "original",
-        "from": 7875903815,
-        "ts": 1797909641660,
-        "level": 1,
-        "isUpgraded": true,
-        "number": 4082866,
-        "traits": "model:scaredcat/creeper:0,pattern:scaredcat/spirit-impala:4,backdrop:pistachio:1,attr:original:0",
-        "fromName": "100% НЕ СЕМЕ4КА",
-        "fromUsername": "No_Cemka"
-      },
-      {
-        "kind": "scaredcat",
         "backdrop": "ivory-white",
         "pattern": "scaredcat/black-widow",
         "model": "scaredcat/silver-napper",
@@ -1680,6 +1665,18 @@
         "from": 7875903815,
         "ts": 1797911078729,
         "number": 2349383,
+        "fromName": "100% НЕ СЕМЕ4КА",
+        "fromUsername": "No_Cemka"
+      },
+      {
+        "kind": "poolfloat",
+        "backdrop": "azure-blue",
+        "pattern": "poolfloat/paw-print",
+        "model": "poolfloat/baywatch",
+        "attr": "original",
+        "from": 7875903815,
+        "ts": 1797911084306,
+        "number": 3985427,
         "fromName": "100% НЕ СЕМЕ4КА",
         "fromUsername": "No_Cemka"
       }
