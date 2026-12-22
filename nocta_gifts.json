@@ -1,5 +1,5 @@
 {
-  "updated": 1797922605850,
+  "updated": 1797922607607,
   "premium": [],
   "owners": {
     "8028880492": [
@@ -937,18 +937,6 @@
     ],
     "7303820395": [
       {
-        "kind": "recordplayer",
-        "backdrop": "black",
-        "pattern": "recordplayer/gua-pi-mao",
-        "model": "recordplayer/barbie-land",
-        "attr": "original",
-        "from": 7875903815,
-        "ts": 1797911602157,
-        "number": 1779531,
-        "fromName": "100% НЕ СЕМЕ4КА",
-        "fromUsername": "No_Cemka"
-      },
-      {
         "kind": "icecream",
         "backdrop": "aquamarine",
         "pattern": "icecream/arabian-horse",
@@ -1743,6 +1731,21 @@
         "isUpgraded": true,
         "number": 9261378,
         "traits": "model:plush_pepe/yellow-hug:1,pattern:plush_pepe/mask:3,backdrop:emerald:1,attr:original:0",
+        "fromName": "𝑗𝑢𝑠𝑡 𝑎 𝑡𝑒𝑐ℎ",
+        "fromUsername": "frasick_ebemwts"
+      },
+      {
+        "kind": "witch_hat",
+        "backdrop": "midnight-blue",
+        "pattern": "witch_hat/crystal-ball",
+        "model": "witch_hat/ember-touch",
+        "attr": "original",
+        "from": 8028880492,
+        "ts": 1797496252697,
+        "level": 1,
+        "isUpgraded": true,
+        "number": 4755493,
+        "traits": "model:witch_hat/ember-touch:2,pattern:witch_hat/crystal-ball:1,backdrop:midnight-blue:1,attr:original:0",
         "fromName": "𝑗𝑢𝑠𝑡 𝑎 𝑡𝑒𝑐ℎ",
         "fromUsername": "frasick_ebemwts"
       }
