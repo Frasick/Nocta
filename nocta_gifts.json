@@ -1,5 +1,5 @@
 {
-  "updated": 1797922569110,
+  "updated": 1797922571378,
   "premium": [],
   "owners": {
     "8028880492": [
@@ -937,21 +937,6 @@
     ],
     "7303820395": [
       {
-        "kind": "moonpendant",
-        "backdrop": "gunship-green",
-        "pattern": "moonpendant/bonsai",
-        "model": "moonpendant/golden-palace",
-        "attr": "original",
-        "from": 7875903815,
-        "ts": 1797911345963,
-        "level": 1,
-        "isUpgraded": true,
-        "number": 3444718,
-        "traits": "model:moonpendant/golden-palace:1,pattern:moonpendant/bonsai:2,backdrop:gunship-green:2,attr:original:0",
-        "fromName": "100% НЕ СЕМЕ4КА",
-        "fromUsername": "No_Cemka"
-      },
-      {
         "kind": "westsidesign",
         "backdrop": "french-violet",
         "pattern": "westsidesign/lily",
@@ -1712,6 +1697,21 @@
         "traits": "model:heart_locket/mercury:2,pattern:heart_locket/dragonfly:3,backdrop:rosewood:2,attr:original:0",
         "fromName": "Маэстро",
         "fromUsername": "VIDENEEVA_ANYA"
+      },
+      {
+        "kind": "voodoodoll",
+        "backdrop": "desert-sand",
+        "pattern": "voodoodoll/blood-drop",
+        "model": "voodoodoll/toxicity",
+        "attr": "original",
+        "from": 8028880492,
+        "ts": 1797834329955,
+        "level": 1,
+        "isUpgraded": true,
+        "number": 9750587,
+        "traits": "model:voodoodoll/toxicity:2,pattern:voodoodoll/blood-drop:1,backdrop:desert-sand:1,attr:original:0",
+        "fromName": "𝑗𝑢𝑠𝑡 𝑎 𝑡𝑒𝑐ℎ",
+        "fromUsername": "frasick_ebemwts"
       }
     ],
     "8515541872": [
