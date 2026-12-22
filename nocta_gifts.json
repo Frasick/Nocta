@@ -1,5 +1,5 @@
 {
-  "updated": 1797911296323,
+  "updated": 1797911307533,
   "premium": [],
   "owners": {
     "8028880492": [
@@ -937,18 +937,6 @@
     ],
     "7303820395": [
       {
-        "kind": "diamond_ring",
-        "backdrop": "amber",
-        "pattern": "diamond_ring/acorn",
-        "model": "diamond_ring/black-hole",
-        "attr": "original",
-        "from": 7875903815,
-        "ts": 1797910596835,
-        "number": 8550763,
-        "fromName": "100% НЕ СЕМЕ4КА",
-        "fromUsername": "No_Cemka"
-      },
-      {
         "kind": "crystal_ball",
         "backdrop": "aquamarine",
         "pattern": "crystal_ball/axe",
@@ -1653,6 +1641,18 @@
         "from": 7875903815,
         "ts": 1797911295086,
         "number": 4797290,
+        "fromName": "100% НЕ СЕМЕ4КА",
+        "fromUsername": "No_Cemka"
+      },
+      {
+        "kind": "joyfulbundle",
+        "backdrop": "aquamarine",
+        "pattern": "joyfulbundle/bandage",
+        "model": "joyfulbundle/bull-run",
+        "attr": "original",
+        "from": 7875903815,
+        "ts": 1797911305712,
+        "number": 7768089,
         "fromName": "100% НЕ СЕМЕ4КА",
         "fromUsername": "No_Cemka"
       }
