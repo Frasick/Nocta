@@ -1,5 +1,5 @@
 {
-  "updated": 1797934265950,
+  "updated": 1797934276251,
   "premium": [],
   "owners": {
     "8028880492": [
@@ -1885,13 +1885,16 @@
       },
       {
         "kind": "toy_bear",
-        "backdrop": "amber",
-        "pattern": "toy_bear/ace-of-hearts",
-        "model": "toy_bear/golden-cub",
+        "backdrop": "caramel",
+        "pattern": "toy_bear/double-axe",
+        "model": "toy_bear/red-velvet",
         "attr": "original",
         "from": 7303820395,
         "ts": 1797881530475,
-        "number": 4649320,
+        "level": 1,
+        "isUpgraded": true,
+        "number": 1304509,
+        "traits": "model:toy_bear/red-velvet:1,pattern:toy_bear/double-axe:3,backdrop:caramel:1,attr:original:0",
         "fromName": "СЕМЕ4КА †",
         "fromUsername": "CEMKA_VIP"
       },
