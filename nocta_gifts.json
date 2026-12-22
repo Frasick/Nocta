@@ -1,5 +1,5 @@
 {
-  "updated": 1797922948258,
+  "updated": 1797922950092,
   "premium": [],
   "owners": {
     "8028880492": [
@@ -937,18 +937,6 @@
     ],
     "7303820395": [
       {
-        "kind": "sakuraflower",
-        "backdrop": "black",
-        "pattern": "sakuraflower/beer",
-        "model": "sakuraflower/flowey",
-        "attr": "original",
-        "from": 7875903815,
-        "ts": 1797911556914,
-        "number": 9178748,
-        "fromName": "100% НЕ СЕМЕ4КА",
-        "fromUsername": "No_Cemka"
-      },
-      {
         "kind": "gemsignet",
         "backdrop": "black",
         "pattern": "gemsignet/acorn",
@@ -1746,6 +1734,18 @@
         "from": 7875903815,
         "ts": 1797909738781,
         "number": 9905386,
+        "fromName": "100% НЕ СЕМЕ4КА",
+        "fromUsername": "No_Cemka"
+      },
+      {
+        "kind": "intelligencecup",
+        "backdrop": "battleship-grey",
+        "pattern": "intelligencecup/like",
+        "model": "intelligencecup/gold",
+        "attr": "original",
+        "from": 7875903815,
+        "ts": 1797909754630,
+        "number": 3377887,
         "fromName": "100% НЕ СЕМЕ4КА",
         "fromUsername": "No_Cemka"
       }
