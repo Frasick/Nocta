@@ -1,5 +1,5 @@
 {
-  "updated": 1797909450218,
+  "updated": 1797909458161,
   "premium": [],
   "owners": {
     "8028880492": [
@@ -1142,12 +1142,18 @@
       },
       {
         "kind": "plush_pepe",
-        "backdrop": "midnight",
-        "pattern": "plain",
-        "model": "classic",
+        "backdrop": "lavender",
+        "pattern": "plush_pepe/royal-crown",
+        "model": "plush_pepe/gummy-frog",
         "attr": "original",
         "from": 1310059076,
-        "ts": 1797529533978
+        "ts": 1797529533978,
+        "level": 1,
+        "isUpgraded": true,
+        "number": 9442912,
+        "traits": "model:plush_pepe/gummy-frog:1,pattern:plush_pepe/royal-crown:3,backdrop:lavender:1,attr:original:0",
+        "fromName": "Мой любимый друг",
+        "fromUsername": "DirdaSJ"
       },
       {
         "kind": "heart_locket",
