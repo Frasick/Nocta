@@ -1,5 +1,5 @@
 {
-  "updated": 1797897851206,
+  "updated": 1797908890021,
   "premium": [],
   "owners": {
     "8028880492": [
@@ -1364,6 +1364,18 @@
         "from": 7303820395,
         "ts": 1797881530475,
         "number": 4649320,
+        "fromName": "СЕМЕ4КА †",
+        "fromUsername": "CEMKA_VIP"
+      },
+      {
+        "kind": "ionicdryer",
+        "backdrop": "battleship-grey",
+        "pattern": "ionicdryer/baphomet",
+        "model": "ionicdryer/air-force-one",
+        "attr": "original",
+        "from": 7303820395,
+        "ts": 1797908889195,
+        "number": 9951183,
         "fromName": "СЕМЕ4КА †",
         "fromUsername": "CEMKA_VIP"
       }
