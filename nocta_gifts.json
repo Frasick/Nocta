@@ -1,5 +1,5 @@
 {
-  "updated": 1797922611326,
+  "updated": 1797922613224,
   "premium": [],
   "owners": {
     "8028880492": [
@@ -937,18 +937,6 @@
     ],
     "7303820395": [
       {
-        "kind": "homemadecake",
-        "backdrop": "copper",
-        "pattern": "homemadecake/axe",
-        "model": "homemadecake/birthday",
-        "attr": "original",
-        "from": 7875903815,
-        "ts": 1797911625738,
-        "number": 2747196,
-        "fromName": "100% НЕ СЕМЕ4КА",
-        "fromUsername": "No_Cemka"
-      },
-      {
         "kind": "vicecream",
         "backdrop": "aquamarine",
         "pattern": "vicecream/beetle",
@@ -1754,6 +1742,18 @@
         "traits": "model:toy_bear/circus-bear:1,pattern:toy_bear/candy:3,backdrop:purple:1,attr:original:0",
         "fromName": "Мой любимый друг",
         "fromUsername": "DirdaSJ"
+      },
+      {
+        "kind": "chillflame",
+        "backdrop": "battleship-grey",
+        "pattern": "chillflame/aztec-falcon",
+        "model": "chillflame/eye-of-sauron",
+        "attr": "original",
+        "from": 7875903815,
+        "ts": 1797909628016,
+        "number": 4589391,
+        "fromName": "100% НЕ СЕМЕ4КА",
+        "fromUsername": "No_Cemka"
       }
     ],
     "8515541872": [
