@@ -1,5 +1,5 @@
 {
-  "updated": 1797911350147,
+  "updated": 1797911376292,
   "premium": [],
   "owners": {
     "8028880492": [
@@ -937,18 +937,6 @@
     ],
     "7303820395": [
       {
-        "kind": "jack_in_the_box",
-        "backdrop": "black",
-        "pattern": "jack_in_the_box/arcane-mirror",
-        "model": "jack_in_the_box/haunted-house",
-        "attr": "original",
-        "from": 7875903815,
-        "ts": 1797910670031,
-        "number": 5708505,
-        "fromName": "100% НЕ СЕМЕ4КА",
-        "fromUsername": "No_Cemka"
-      },
-      {
         "kind": "spiced_wine",
         "backdrop": "amber",
         "pattern": "spiced_wine/boat",
@@ -1653,6 +1641,18 @@
         "from": 7875903815,
         "ts": 1797911345963,
         "number": 3444718,
+        "fromName": "100% НЕ СЕМЕ4КА",
+        "fromUsername": "No_Cemka"
+      },
+      {
+        "kind": "westsidesign",
+        "backdrop": "black",
+        "pattern": "westsidesign/apple",
+        "model": "westsidesign/champion",
+        "attr": "original",
+        "from": 7875903815,
+        "ts": 1797911374979,
+        "number": 3224054,
         "fromName": "100% НЕ СЕМЕ4КА",
         "fromUsername": "No_Cemka"
       }
