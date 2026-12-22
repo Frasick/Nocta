@@ -1,5 +1,5 @@
 {
-  "updated": 1797911086522,
+  "updated": 1797911096935,
   "premium": [],
   "owners": {
     "8028880492": [
@@ -937,21 +937,6 @@
     ],
     "7303820395": [
       {
-        "kind": "scaredcat",
-        "backdrop": "ivory-white",
-        "pattern": "scaredcat/black-widow",
-        "model": "scaredcat/silver-napper",
-        "attr": "original",
-        "from": 7875903815,
-        "ts": 1797909738781,
-        "level": 1,
-        "isUpgraded": true,
-        "number": 7922253,
-        "traits": "model:scaredcat/silver-napper:1,pattern:scaredcat/black-widow:1,backdrop:ivory-white:2,attr:original:0",
-        "fromName": "100% НЕ СЕМЕ4КА",
-        "fromUsername": "No_Cemka"
-      },
-      {
         "kind": "intelligencecup",
         "backdrop": "roman-silver",
         "pattern": "intelligencecup/nordic-wolf",
@@ -1677,6 +1662,18 @@
         "from": 7875903815,
         "ts": 1797911084306,
         "number": 3985427,
+        "fromName": "100% НЕ СЕМЕ4КА",
+        "fromUsername": "No_Cemka"
+      },
+      {
+        "kind": "moodpack",
+        "backdrop": "amber",
+        "pattern": "moodpack/anubis",
+        "model": "moodpack/battle-royale",
+        "attr": "original",
+        "from": 7875903815,
+        "ts": 1797911096048,
+        "number": 8859561,
         "fromName": "100% НЕ СЕМЕ4КА",
         "fromUsername": "No_Cemka"
       }
