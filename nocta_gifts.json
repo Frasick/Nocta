@@ -1,5 +1,5 @@
 {
-  "updated": 1797922910778,
+  "updated": 1797922912485,
   "premium": [],
   "owners": {
     "8028880492": [
@@ -937,18 +937,6 @@
     ],
     "7303820395": [
       {
-        "kind": "surgeboard",
-        "backdrop": "burnt-sienna",
-        "pattern": "surgeboard/cursor",
-        "model": "surgeboard/ayanami",
-        "attr": "original",
-        "from": 7875903815,
-        "ts": 1797911283001,
-        "number": 5579359,
-        "fromName": "100% НЕ СЕМЕ4КА",
-        "fromUsername": "No_Cemka"
-      },
-      {
         "kind": "mightyarm",
         "backdrop": "azure-blue",
         "pattern": "mightyarm/alert-serpent",
@@ -1694,6 +1682,21 @@
         "traits": "model:diamond_ring/topaz:2,pattern:diamond_ring/pyramid:4,backdrop:chocolate:2,attr:original:0",
         "fromName": "𝑗𝑢𝑠𝑡 𝑎 𝑡𝑒𝑐ℎ",
         "fromUsername": "frasick_ebemwts"
+      },
+      {
+        "kind": "nail_bracelet",
+        "backdrop": "amber",
+        "pattern": "nail_bracelet/piggy-bank",
+        "model": "nail_bracelet/pearl-glam",
+        "attr": "original",
+        "from": 7875903815,
+        "ts": 1797442079890,
+        "level": 1,
+        "isUpgraded": true,
+        "number": 6983508,
+        "traits": "model:nail_bracelet/pearl-glam:2,pattern:nail_bracelet/piggy-bank:3,backdrop:amber:2,attr:original:0",
+        "fromName": "100% НЕ СЕМЕ4КА",
+        "fromUsername": "CEMKA_VIP"
       }
     ],
     "8515541872": [
