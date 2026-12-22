@@ -1,5 +1,5 @@
 {
-  "updated": 1797950932201,
+  "updated": 1797950934224,
   "premium": [],
   "owners": {
     "8028880492": [
@@ -1634,13 +1634,16 @@
       },
       {
         "kind": "faithamulet",
-        "backdrop": "aquamarine",
-        "pattern": "faithamulet/beetle",
-        "model": "faithamulet/gold-night",
+        "backdrop": "battleship-grey",
+        "pattern": "faithamulet/candy",
+        "model": "faithamulet/silver-charm",
         "attr": "original",
         "from": 8515541872,
         "ts": 1797909020349,
-        "number": 3563075,
+        "level": 1,
+        "isUpgraded": true,
+        "number": 8009997,
+        "traits": "model:faithamulet/silver-charm:1,pattern:faithamulet/candy:4,backdrop:battleship-grey:2,attr:original:0",
         "fromName": "Маэстро",
         "fromUsername": "VIDENEEVA_ANYA"
       },
