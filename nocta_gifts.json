@@ -1,19 +1,8 @@
 {
-  "updated": 1797935384769,
+  "updated": 1797935725535,
   "premium": [],
   "owners": {
     "8028880492": [
-      {
-        "kind": "durovs_cap",
-        "backdrop": "midnight",
-        "pattern": "plain",
-        "model": "classic",
-        "attr": "mythic",
-        "from": 1797393043,
-        "ts": 1797792189133,
-        "level": 2,
-        "traits": "model:classic:0,attr:mythic:2"
-      },
       {
         "kind": "durovs_cap",
         "backdrop": "midnight",
@@ -778,6 +767,21 @@
         "traits": "model:swagbag/snoop-s:2,pattern:swagbag/fenrir:2,backdrop:persimmon:2,attr:original:0",
         "fromName": "𝑗𝑢𝑠𝑡 𝑎 𝑡𝑒𝑐ℎ",
         "fromUsername": "vooidly"
+      },
+      {
+        "kind": "spyagaric",
+        "backdrop": "english-violet",
+        "pattern": "spyagaric/spider-web",
+        "model": "spyagaric/mirage",
+        "attr": "original",
+        "from": 7875903815,
+        "ts": 1797911492083,
+        "level": 1,
+        "isUpgraded": true,
+        "number": 2607996,
+        "traits": "model:spyagaric/mirage:2,pattern:spyagaric/spider-web:2,backdrop:english-violet:1,attr:original:0",
+        "fromName": "100% НЕ СЕМЕ4КА",
+        "fromUsername": "No_Cemka"
       }
     ],
     "8456357925": [
