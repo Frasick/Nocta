@@ -1,5 +1,5 @@
 {
-  "updated": 1797922900496,
+  "updated": 1797922902249,
   "premium": [],
   "owners": {
     "8028880492": [
@@ -937,18 +937,6 @@
     ],
     "7303820395": [
       {
-        "kind": "jinglebells",
-        "backdrop": "hunter-green",
-        "pattern": "jinglebells/acorn",
-        "model": "jinglebells/dragon-lantern",
-        "attr": "original",
-        "from": 7875903815,
-        "ts": 1797911201305,
-        "number": 7195682,
-        "fromName": "100% НЕ СЕМЕ4КА",
-        "fromUsername": "No_Cemka"
-      },
-      {
         "kind": "jollychimp",
         "backdrop": "aquamarine",
         "pattern": "jollychimp/sombrero",
@@ -1674,6 +1662,21 @@
         "isUpgraded": true,
         "number": 9202271,
         "traits": "model:plush_pepe/cold-heart:1,pattern:plush_pepe/pineapple:3,backdrop:moonstone:2,attr:original:0",
+        "fromName": "Маэстро",
+        "fromUsername": "VIDENEEVA_ANYA"
+      },
+      {
+        "kind": "heart_locket",
+        "backdrop": "rosewood",
+        "pattern": "heart_locket/dragonfly",
+        "model": "heart_locket/mercury",
+        "attr": "original",
+        "from": 8515541872,
+        "ts": 1797873016898,
+        "level": 1,
+        "isUpgraded": true,
+        "number": 6084462,
+        "traits": "model:heart_locket/mercury:2,pattern:heart_locket/dragonfly:3,backdrop:rosewood:2,attr:original:0",
         "fromName": "Маэстро",
         "fromUsername": "VIDENEEVA_ANYA"
       }
