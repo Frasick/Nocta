@@ -1,5 +1,5 @@
 {
-  "updated": 1797909476362,
+  "updated": 1797909483728,
   "premium": [],
   "owners": {
     "8028880492": [
@@ -1088,12 +1088,18 @@
       },
       {
         "kind": "swiss_watch",
-        "backdrop": "midnight",
-        "pattern": "plain",
-        "model": "classic",
+        "backdrop": "sapphire",
+        "pattern": "swiss_watch/shooting-star",
+        "model": "swiss_watch/salvador",
         "attr": "original",
         "from": 7875903815,
-        "ts": 1797442118990
+        "ts": 1797442118990,
+        "level": 1,
+        "isUpgraded": true,
+        "number": 1341788,
+        "traits": "model:swiss_watch/salvador:2,pattern:swiss_watch/shooting-star:4,backdrop:sapphire:1,attr:original:0",
+        "fromName": "100% НЕ СЕМЕ4КА",
+        "fromUsername": "CEMKA_VIP"
       },
       {
         "kind": "plush_pepe",
