@@ -1,5 +1,5 @@
 {
-  "updated": 1797922580643,
+  "updated": 1797922582254,
   "premium": [],
   "owners": {
     "8028880492": [
@@ -937,21 +937,6 @@
     ],
     "7303820395": [
       {
-        "kind": "valentinebox",
-        "backdrop": "emerald",
-        "pattern": "valentinebox/shuriken",
-        "model": "valentinebox/blue-suede",
-        "attr": "original",
-        "from": 7875903815,
-        "ts": 1797911442742,
-        "level": 1,
-        "isUpgraded": true,
-        "number": 2469868,
-        "traits": "model:valentinebox/blue-suede:1,pattern:valentinebox/shuriken:2,backdrop:emerald:2,attr:original:0",
-        "fromName": "100% НЕ СЕМЕ4КА",
-        "fromUsername": "No_Cemka"
-      },
-      {
         "kind": "libertyfigure",
         "backdrop": "platinum",
         "pattern": "libertyfigure/ribeye-steak",
@@ -1710,6 +1695,21 @@
         "isUpgraded": true,
         "number": 6983508,
         "traits": "model:nail_bracelet/pearl-glam:2,pattern:nail_bracelet/piggy-bank:3,backdrop:amber:2,attr:original:0",
+        "fromName": "100% НЕ СЕМЕ4КА",
+        "fromUsername": "CEMKA_VIP"
+      },
+      {
+        "kind": "durovs_cap",
+        "backdrop": "burgundy",
+        "pattern": "durovs_cap/mayan-moth",
+        "model": "durovs_cap/bluebird",
+        "attr": "original",
+        "from": 7875903815,
+        "ts": 1797442084776,
+        "level": 1,
+        "isUpgraded": true,
+        "number": 5405412,
+        "traits": "model:durovs_cap/bluebird:1,pattern:durovs_cap/mayan-moth:2,backdrop:burgundy:1,attr:original:0",
         "fromName": "100% НЕ СЕМЕ4КА",
         "fromUsername": "CEMKA_VIP"
       }
