@@ -1,5 +1,5 @@
 {
-  "updated": 1797923061651,
+  "updated": 1797923063321,
   "premium": [],
   "owners": {
     "8028880492": [
@@ -937,21 +937,6 @@
     ],
     "7303820395": [
       {
-        "kind": "plush_pepe",
-        "backdrop": "dark-lilac",
-        "pattern": "plush_pepe/padlock",
-        "model": "plush_pepe/poison-dart",
-        "attr": "original",
-        "from": 7875903815,
-        "ts": 1797442114417,
-        "level": 1,
-        "isUpgraded": true,
-        "number": 9474344,
-        "traits": "model:plush_pepe/poison-dart:1,pattern:plush_pepe/padlock:3,backdrop:dark-lilac:2,attr:original:0",
-        "fromName": "100% НЕ СЕМЕ4КА",
-        "fromUsername": "CEMKA_VIP"
-      },
-      {
         "kind": "swiss_watch",
         "backdrop": "sapphire",
         "pattern": "swiss_watch/shooting-star",
@@ -1701,6 +1686,18 @@
         "from": 7875903815,
         "ts": 1797911013176,
         "number": 1803634,
+        "fromName": "100% НЕ СЕМЕ4КА",
+        "fromUsername": "No_Cemka"
+      },
+      {
+        "kind": "evileye",
+        "backdrop": "amber",
+        "pattern": "evileye/acorn",
+        "model": "evileye/blue-flame",
+        "attr": "original",
+        "from": 7875903815,
+        "ts": 1797911019875,
+        "number": 3098928,
         "fromName": "100% НЕ СЕМЕ4КА",
         "fromUsername": "No_Cemka"
       }
