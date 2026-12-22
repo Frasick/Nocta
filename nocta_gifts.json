@@ -1,5 +1,5 @@
 {
-  "updated": 1797922701463,
+  "updated": 1797922703354,
   "premium": [],
   "owners": {
     "8028880492": [
@@ -937,21 +937,6 @@
     ],
     "7303820395": [
       {
-        "kind": "voodoodoll",
-        "backdrop": "desert-sand",
-        "pattern": "voodoodoll/blood-drop",
-        "model": "voodoodoll/toxicity",
-        "attr": "original",
-        "from": 8028880492,
-        "ts": 1797834329955,
-        "level": 1,
-        "isUpgraded": true,
-        "number": 9750587,
-        "traits": "model:voodoodoll/toxicity:2,pattern:voodoodoll/blood-drop:1,backdrop:desert-sand:1,attr:original:0",
-        "fromName": "𝑗𝑢𝑠𝑡 𝑎 𝑡𝑒𝑐ℎ",
-        "fromUsername": "frasick_ebemwts"
-      },
-      {
         "kind": "heart_locket",
         "backdrop": "pure-gold",
         "pattern": "heart_locket/balloon",
@@ -1752,6 +1737,18 @@
         "from": 7875903815,
         "ts": 1797910869905,
         "number": 5237936,
+        "fromName": "100% НЕ СЕМЕ4КА",
+        "fromUsername": "No_Cemka"
+      },
+      {
+        "kind": "bowtie",
+        "backdrop": "black",
+        "pattern": "bowtie/moon-cross",
+        "model": "bowtie/batwing",
+        "attr": "original",
+        "from": 7875903815,
+        "ts": 1797910893990,
+        "number": 8294653,
         "fromName": "100% НЕ СЕМЕ4КА",
         "fromUsername": "No_Cemka"
       }
