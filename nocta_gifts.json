@@ -1,5 +1,5 @@
 {
-  "updated": 1797909379769,
+  "updated": 1797909387387,
   "premium": [],
   "owners": {
     "8028880492": [
@@ -1058,12 +1058,18 @@
       },
       {
         "kind": "plush_pepe",
-        "backdrop": "midnight",
-        "pattern": "plain",
-        "model": "classic",
+        "backdrop": "lavender",
+        "pattern": "plush_pepe/planet",
+        "model": "plush_pepe/kung-fu-pepe",
         "attr": "original",
         "from": 7875903815,
-        "ts": 1797442089600
+        "ts": 1797442089600,
+        "level": 1,
+        "isUpgraded": true,
+        "number": 4661033,
+        "traits": "model:plush_pepe/kung-fu-pepe:1,pattern:plush_pepe/planet:3,backdrop:lavender:1,attr:original:0",
+        "fromName": "100% НЕ СЕМЕ4КА",
+        "fromUsername": "CEMKA_VIP"
       },
       {
         "kind": "plush_pepe",
