@@ -1,5 +1,5 @@
 {
-  "updated": 1797951127768,
+  "updated": 1797951129756,
   "premium": [],
   "owners": {
     "8028880492": [
@@ -946,21 +946,6 @@
     ],
     "7303820395": [
       {
-        "kind": "snoopcigar",
-        "backdrop": "pacific-green",
-        "pattern": "snoopcigar/smartphone",
-        "model": "snoopcigar/hot-rod",
-        "attr": "original",
-        "from": 7875903815,
-        "ts": 1797909989024,
-        "level": 1,
-        "isUpgraded": true,
-        "number": 3201650,
-        "traits": "model:snoopcigar/hot-rod:1,pattern:snoopcigar/smartphone:3,backdrop:pacific-green:2,attr:original:0",
-        "fromName": "100% НЕ СЕМЕ4КА",
-        "fromUsername": "No_Cemka"
-      },
-      {
         "kind": "star_notepad",
         "backdrop": "moonstone",
         "pattern": "star_notepad/illuminati",
@@ -1671,6 +1656,18 @@
         "from": 7875903815,
         "ts": 1797911165616,
         "number": 1314137,
+        "fromName": "100% НЕ СЕМЕ4КА",
+        "fromUsername": "No_Cemka"
+      },
+      {
+        "kind": "bondedring",
+        "backdrop": "battleship-grey",
+        "pattern": "bondedring/alarm",
+        "model": "bondedring/ring-of-roots",
+        "attr": "original",
+        "from": 7875903815,
+        "ts": 1797911176490,
+        "number": 3320329,
         "fromName": "100% НЕ СЕМЕ4КА",
         "fromUsername": "No_Cemka"
       }
