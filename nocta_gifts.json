@@ -1,5 +1,5 @@
 {
-  "updated": 1797910525826,
+  "updated": 1797910536056,
   "premium": [],
   "owners": {
     "8028880492": [
@@ -1560,6 +1560,18 @@
         "from": 7875903815,
         "ts": 1797910524910,
         "number": 1278044,
+        "fromName": "100% НЕ СЕМЕ4КА",
+        "fromUsername": "No_Cemka"
+      },
+      {
+        "kind": "hypno_lollipop",
+        "backdrop": "amber",
+        "pattern": "hypno_lollipop/crystal-ball",
+        "model": "hypno_lollipop/compact-disc",
+        "attr": "original",
+        "from": 7875903815,
+        "ts": 1797910532334,
+        "number": 8861116,
         "fromName": "100% НЕ СЕМЕ4КА",
         "fromUsername": "No_Cemka"
       }
