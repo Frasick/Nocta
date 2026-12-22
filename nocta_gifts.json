@@ -1,5 +1,5 @@
 {
-  "updated": 1797922909198,
+  "updated": 1797922910778,
   "premium": [],
   "owners": {
     "8028880492": [
@@ -937,18 +937,6 @@
     ],
     "7303820395": [
       {
-        "kind": "hexpot",
-        "backdrop": "cobalt-blue",
-        "pattern": "hexpot/alkonost",
-        "model": "hexpot/amortentia",
-        "attr": "original",
-        "from": 7875903815,
-        "ts": 1797911272706,
-        "number": 9368060,
-        "fromName": "100% НЕ СЕМЕ4КА",
-        "fromUsername": "No_Cemka"
-      },
-      {
         "kind": "surgeboard",
         "backdrop": "burnt-sienna",
         "pattern": "surgeboard/cursor",
@@ -1689,6 +1677,21 @@
         "isUpgraded": true,
         "number": 4515340,
         "traits": "model:heart_locket/rebellion:2,pattern:heart_locket/sunflower:3,backdrop:pure-gold:2,attr:original:0",
+        "fromName": "𝑗𝑢𝑠𝑡 𝑎 𝑡𝑒𝑐ℎ",
+        "fromUsername": "frasick_ebemwts"
+      },
+      {
+        "kind": "diamond_ring",
+        "backdrop": "chocolate",
+        "pattern": "diamond_ring/pyramid",
+        "model": "diamond_ring/topaz",
+        "attr": "original",
+        "from": 8028880492,
+        "ts": 1797438043861,
+        "level": 1,
+        "isUpgraded": true,
+        "number": 3926006,
+        "traits": "model:diamond_ring/topaz:2,pattern:diamond_ring/pyramid:4,backdrop:chocolate:2,attr:original:0",
         "fromName": "𝑗𝑢𝑠𝑡 𝑎 𝑡𝑒𝑐ℎ",
         "fromUsername": "frasick_ebemwts"
       }
