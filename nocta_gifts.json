@@ -1,5 +1,5 @@
 {
-  "updated": 1797950944833,
+  "updated": 1797950946544,
   "premium": [],
   "owners": {
     "8028880492": [
@@ -946,21 +946,6 @@
     ],
     "7303820395": [
       {
-        "kind": "libertyfigure",
-        "backdrop": "platinum",
-        "pattern": "libertyfigure/ribeye-steak",
-        "model": "libertyfigure/deputy",
-        "attr": "original",
-        "from": 7875903815,
-        "ts": 1797911452385,
-        "level": 1,
-        "isUpgraded": true,
-        "number": 8013194,
-        "traits": "model:libertyfigure/deputy:1,pattern:libertyfigure/ribeye-steak:4,backdrop:platinum:2,attr:original:0",
-        "fromName": "100% НЕ СЕМЕ4КА",
-        "fromUsername": "No_Cemka"
-      },
-      {
         "kind": "mythmask",
         "backdrop": "neon-blue",
         "pattern": "mythmask/bloody-axe",
@@ -1719,6 +1704,21 @@
         "isUpgraded": true,
         "number": 9017562,
         "traits": "model:candy_cane/blue-bliss:1,pattern:candy_cane/jingle-bell:1,backdrop:navy-blue:2,attr:original:0",
+        "fromName": "𝑗𝑢𝑠𝑡 𝑎 𝑡𝑒𝑐ℎ",
+        "fromUsername": "frasick_ebemwts"
+      },
+      {
+        "kind": "heart_locket",
+        "backdrop": "pure-gold",
+        "pattern": "heart_locket/sunflower",
+        "model": "heart_locket/rebellion",
+        "attr": "original",
+        "from": 8028880492,
+        "ts": 1797405597781,
+        "level": 1,
+        "isUpgraded": true,
+        "number": 4515340,
+        "traits": "model:heart_locket/rebellion:2,pattern:heart_locket/sunflower:3,backdrop:pure-gold:2,attr:original:0",
         "fromName": "𝑗𝑢𝑠𝑡 𝑎 𝑡𝑒𝑐ℎ",
         "fromUsername": "frasick_ebemwts"
       }
