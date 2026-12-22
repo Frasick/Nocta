@@ -1,5 +1,5 @@
 {
-  "updated": 1797951015262,
+  "updated": 1797951017142,
   "premium": [],
   "owners": {
     "8028880492": [
@@ -1793,13 +1793,16 @@
       },
       {
         "kind": "mad_pumpkins",
-        "backdrop": "azure-blue",
-        "pattern": "mad_pumpkins/alkonost",
-        "model": "mad_pumpkins/creepy-po",
+        "backdrop": "lavender",
+        "pattern": "mad_pumpkins/autumn-leaves",
+        "model": "mad_pumpkins/silver-surfer",
         "attr": "original",
         "from": 7875903815,
         "ts": 1797910000539,
+        "level": 1,
+        "isUpgraded": true,
         "number": 5923636,
+        "traits": "model:mad_pumpkins/silver-surfer:1,pattern:mad_pumpkins/autumn-leaves:1,backdrop:lavender:1,attr:original:0",
         "fromName": "100% НЕ СЕМЕ4КА",
         "fromUsername": "No_Cemka"
       }
