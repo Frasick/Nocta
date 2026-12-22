@@ -1,5 +1,5 @@
 {
-  "updated": 1797909398432,
+  "updated": 1797909406124,
   "premium": [],
   "owners": {
     "8028880492": [
@@ -1202,12 +1202,18 @@
       },
       {
         "kind": "kissed_frog",
-        "backdrop": "midnight",
-        "pattern": "plain",
-        "model": "classic",
+        "backdrop": "persimmon",
+        "pattern": "kissed_frog/chili",
+        "model": "kissed_frog/tesla-frog",
         "attr": "original",
         "from": 7875903815,
-        "ts": 1797695742117
+        "ts": 1797695742117,
+        "level": 1,
+        "isUpgraded": true,
+        "number": 4485554,
+        "traits": "model:kissed_frog/tesla-frog:2,pattern:kissed_frog/chili:3,backdrop:persimmon:1,attr:original:0",
+        "fromName": "100% НЕ СЕМЕ4КА",
+        "fromUsername": "CEMKA_VIP"
       },
       {
         "kind": "snow_globe",
