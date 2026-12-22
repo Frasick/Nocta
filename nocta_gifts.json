@@ -1,5 +1,5 @@
 {
-  "updated": 1797923011025,
+  "updated": 1797923012950,
   "premium": [],
   "owners": {
     "8028880492": [
@@ -937,18 +937,6 @@
     ],
     "7303820395": [
       {
-        "kind": "bdaycandle",
-        "backdrop": "carrot-juice",
-        "pattern": "bdaycandle/crown",
-        "model": "bdaycandle/final-boss",
-        "attr": "original",
-        "from": 7875903815,
-        "ts": 1797911816088,
-        "number": 3568914,
-        "fromName": "100% НЕ СЕМЕ4КА",
-        "fromUsername": "No_Cemka"
-      },
-      {
         "kind": "lolpop",
         "backdrop": "battleship-grey",
         "pattern": "lolpop/alert-serpent",
@@ -1776,6 +1764,18 @@
         "from": 7875903815,
         "ts": 1797910710752,
         "number": 6868536,
+        "fromName": "100% НЕ СЕМЕ4КА",
+        "fromUsername": "No_Cemka"
+      },
+      {
+        "kind": "kissed_frog",
+        "backdrop": "dark-lilac",
+        "pattern": "kissed_frog/alkonost",
+        "model": "kissed_frog/brewtoad",
+        "attr": "original",
+        "from": 7875903815,
+        "ts": 1797910724261,
+        "number": 5726187,
         "fromName": "100% НЕ СЕМЕ4КА",
         "fromUsername": "No_Cemka"
       }
