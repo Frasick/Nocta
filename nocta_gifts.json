@@ -1,5 +1,5 @@
 {
-  "updated": 1797957470204,
+  "updated": 1797958663892,
   "premium": [],
   "owners": {
     "8028880492": [
@@ -2685,6 +2685,19 @@
         "traits": "model:spyagaric/pixie-cap:1,pattern:spyagaric/candy:3,backdrop:sky-blue:2,attr:original:0",
         "fromName": "100% НЕ СЕМЕ4КА",
         "fromUsername": "No_Cemka"
+      }
+    ],
+    "6388348527": [
+      {
+        "kind": "xmasstocking",
+        "backdrop": "midnight-blue",
+        "pattern": "xmasstocking/alert-serpent",
+        "model": "xmasstocking/abandoned",
+        "attr": "original",
+        "from": 6388348527,
+        "ts": 1797958586532,
+        "number": 5818854,
+        "fromName": "Dipxii"
       }
     ]
   },
