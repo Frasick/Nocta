@@ -1,21 +1,8 @@
 {
-  "updated": 1797935725535,
+  "updated": 1797935737073,
   "premium": [],
   "owners": {
     "8028880492": [
-      {
-        "kind": "durovs_cap",
-        "backdrop": "midnight",
-        "pattern": "plain",
-        "model": "crafted",
-        "attr": "mythic",
-        "from": 8028880492,
-        "ts": 1797792191320,
-        "level": 3,
-        "traits": "model:classic:0,attr:mythic:2,model:crafted:2",
-        "fromName": "𝑗𝑢𝑠𝑡 𝑎 𝑡𝑒𝑐ℎ",
-        "fromUsername": "frasick_ebemwts"
-      },
       {
         "kind": "durovs_cap",
         "backdrop": "midnight",
@@ -780,6 +767,21 @@
         "isUpgraded": true,
         "number": 2607996,
         "traits": "model:spyagaric/mirage:2,pattern:spyagaric/spider-web:2,backdrop:english-violet:1,attr:original:0",
+        "fromName": "100% НЕ СЕМЕ4КА",
+        "fromUsername": "No_Cemka"
+      },
+      {
+        "kind": "happybrownie",
+        "backdrop": "pistachio",
+        "pattern": "happybrownie/novus-ordo",
+        "model": "happybrownie/octopoo",
+        "attr": "original",
+        "from": 7875903815,
+        "ts": 1797911505746,
+        "level": 1,
+        "isUpgraded": true,
+        "number": 4050851,
+        "traits": "model:happybrownie/octopoo:1,pattern:happybrownie/novus-ordo:3,backdrop:pistachio:2,attr:original:0",
         "fromName": "100% НЕ СЕМЕ4КА",
         "fromUsername": "No_Cemka"
       }
