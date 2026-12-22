@@ -1,5 +1,5 @@
 {
-  "updated": 1797934231389,
+  "updated": 1797934242645,
   "premium": [],
   "owners": {
     "8028880492": [
@@ -1759,12 +1759,18 @@
       },
       {
         "kind": "durovs_cap",
-        "backdrop": "midnight",
-        "pattern": "plain",
-        "model": "classic",
+        "backdrop": "pistachio",
+        "pattern": "durovs_cap/wolf-rage",
+        "model": "durovs_cap/captain",
         "attr": "original",
         "from": 7303820395,
-        "ts": 1797527109590
+        "ts": 1797527109590,
+        "level": 1,
+        "isUpgraded": true,
+        "number": 9487823,
+        "traits": "model:durovs_cap/captain:2,pattern:durovs_cap/wolf-rage:2,backdrop:pistachio:2,attr:original:0",
+        "fromName": "Фанатик❤️🫶",
+        "fromUsername": "CEMKA_VIP"
       },
       {
         "kind": "heart_locket",
