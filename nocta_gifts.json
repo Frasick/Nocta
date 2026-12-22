@@ -1,5 +1,5 @@
 {
-  "updated": 1797909339223,
+  "updated": 1797909356790,
   "premium": [],
   "owners": {
     "8028880492": [
@@ -998,12 +998,16 @@
       },
       {
         "kind": "heart_locket",
-        "backdrop": "midnight",
-        "pattern": "plain",
-        "model": "classic",
+        "backdrop": "pure-gold",
+        "pattern": "heart_locket/sunflower",
+        "model": "heart_locket/rebellion",
         "attr": "original",
         "from": 8028880492,
         "ts": 1797405597781,
+        "level": 1,
+        "isUpgraded": true,
+        "number": 4515340,
+        "traits": "model:heart_locket/rebellion:2,pattern:heart_locket/sunflower:3,backdrop:pure-gold:2,attr:original:0",
         "fromName": "𝑗𝑢𝑠𝑡 𝑎 𝑡𝑒𝑐ℎ",
         "fromUsername": "frasick_ebemwts"
       },
