@@ -1,5 +1,5 @@
 {
-  "updated": 1797922648087,
+  "updated": 1797922649839,
   "premium": [],
   "owners": {
     "8028880492": [
@@ -937,18 +937,6 @@
     ],
     "7303820395": [
       {
-        "kind": "cloverpin",
-        "backdrop": "battleship-grey",
-        "pattern": "cloverpin/tetsubin",
-        "model": "cloverpin/emo-pin",
-        "attr": "original",
-        "from": 7875903815,
-        "ts": 1797911739325,
-        "number": 3970709,
-        "fromName": "100% НЕ СЕМЕ4КА",
-        "fromUsername": "No_Cemka"
-      },
-      {
         "kind": "tamagadget",
         "backdrop": "aquamarine",
         "pattern": "tamagadget/car",
@@ -1782,6 +1770,18 @@
         "isUpgraded": true,
         "number": 5923636,
         "traits": "model:mad_pumpkins/silver-surfer:1,pattern:mad_pumpkins/autumn-leaves:1,backdrop:lavender:1,attr:original:0",
+        "fromName": "100% НЕ СЕМЕ4КА",
+        "fromUsername": "No_Cemka"
+      },
+      {
+        "kind": "ionicdryer",
+        "backdrop": "battleship-grey",
+        "pattern": "ionicdryer/baphomet",
+        "model": "ionicdryer/air-force-one",
+        "attr": "original",
+        "from": 7875903815,
+        "ts": 1797910524910,
+        "number": 1278044,
         "fromName": "100% НЕ СЕМЕ4КА",
         "fromUsername": "No_Cemka"
       }
