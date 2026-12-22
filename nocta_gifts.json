@@ -1,5 +1,5 @@
 {
-  "updated": 1797911096935,
+  "updated": 1797911107238,
   "premium": [],
   "owners": {
     "8028880492": [
@@ -937,21 +937,6 @@
     ],
     "7303820395": [
       {
-        "kind": "intelligencecup",
-        "backdrop": "roman-silver",
-        "pattern": "intelligencecup/nordic-wolf",
-        "model": "intelligencecup/bronze",
-        "attr": "original",
-        "from": 7875903815,
-        "ts": 1797909754630,
-        "level": 1,
-        "isUpgraded": true,
-        "number": 5080701,
-        "traits": "model:intelligencecup/bronze:0,pattern:intelligencecup/nordic-wolf:2,backdrop:roman-silver:0,attr:original:0",
-        "fromName": "100% НЕ СЕМЕ4КА",
-        "fromUsername": "No_Cemka"
-      },
-      {
         "kind": "swagbag",
         "backdrop": "camo-green",
         "pattern": "swagbag/royal-turban",
@@ -1674,6 +1659,18 @@
         "from": 7875903815,
         "ts": 1797911096048,
         "number": 8859561,
+        "fromName": "100% НЕ СЕМЕ4КА",
+        "fromUsername": "No_Cemka"
+      },
+      {
+        "kind": "chillflame",
+        "backdrop": "battleship-grey",
+        "pattern": "chillflame/aztec-falcon",
+        "model": "chillflame/eye-of-sauron",
+        "attr": "original",
+        "from": 7875903815,
+        "ts": 1797911105275,
+        "number": 3767968,
         "fromName": "100% НЕ СЕМЕ4КА",
         "fromUsername": "No_Cemka"
       }
