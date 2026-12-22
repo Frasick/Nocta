@@ -1,5 +1,5 @@
 {
-  "updated": 1797951141545,
+  "updated": 1797951143352,
   "premium": [],
   "owners": {
     "8028880492": [
@@ -946,18 +946,6 @@
     ],
     "7303820395": [
       {
-        "kind": "swiss_watch",
-        "backdrop": "aquamarine",
-        "pattern": "swiss_watch/avocado",
-        "model": "swiss_watch/asteroid",
-        "attr": "original",
-        "from": 7875903815,
-        "ts": 1797910568161,
-        "number": 4736987,
-        "fromName": "100% НЕ СЕМЕ4КА",
-        "fromUsername": "No_Cemka"
-      },
-      {
         "kind": "toy_bear",
         "backdrop": "amber",
         "pattern": "toy_bear/ace-of-hearts",
@@ -1662,6 +1650,18 @@
         "from": 7875903815,
         "ts": 1797911260328,
         "number": 4695691,
+        "fromName": "100% НЕ СЕМЕ4КА",
+        "fromUsername": "No_Cemka"
+      },
+      {
+        "kind": "hexpot",
+        "backdrop": "cobalt-blue",
+        "pattern": "hexpot/alkonost",
+        "model": "hexpot/amortentia",
+        "attr": "original",
+        "from": 7875903815,
+        "ts": 1797911272706,
+        "number": 9368060,
         "fromName": "100% НЕ СЕМЕ4КА",
         "fromUsername": "No_Cemka"
       }
