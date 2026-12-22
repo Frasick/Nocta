@@ -1,5 +1,5 @@
 {
-  "updated": 1797950977921,
+  "updated": 1797950979659,
   "premium": [],
   "owners": {
     "8028880492": [
@@ -946,18 +946,6 @@
     ],
     "7303820395": [
       {
-        "kind": "freshsocks",
-        "backdrop": "amber",
-        "pattern": "freshsocks/viking",
-        "model": "freshsocks/billie-jean",
-        "attr": "original",
-        "from": 7875903815,
-        "ts": 1797911655449,
-        "number": 3731304,
-        "fromName": "100% НЕ СЕМЕ4КА",
-        "fromUsername": "No_Cemka"
-      },
-      {
         "kind": "instantramen",
         "backdrop": "aquamarine",
         "pattern": "instantramen/candle",
@@ -1772,6 +1760,21 @@
         "traits": "model:toy_bear/carrot:1,pattern:toy_bear/nigiri:3,backdrop:burgundy:1,attr:original:0",
         "fromName": "𝑗𝑢𝑠𝑡 𝑎 𝑡𝑒𝑐ℎ",
         "fromUsername": "frasick_ebemwts"
+      },
+      {
+        "kind": "toy_bear",
+        "backdrop": "purple",
+        "pattern": "toy_bear/candy",
+        "model": "toy_bear/circus-bear",
+        "attr": "original",
+        "from": 1310059076,
+        "ts": 1797529520883,
+        "level": 1,
+        "isUpgraded": true,
+        "number": 6872812,
+        "traits": "model:toy_bear/circus-bear:1,pattern:toy_bear/candy:3,backdrop:purple:1,attr:original:0",
+        "fromName": "Мой любимый друг",
+        "fromUsername": "DirdaSJ"
       }
     ],
     "8515541872": [
