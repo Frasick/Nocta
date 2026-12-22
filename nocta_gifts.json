@@ -1,5 +1,5 @@
 {
-  "updated": 1797912089537,
+  "updated": 1797912096701,
   "premium": [],
   "owners": {
     "8028880492": [
@@ -983,13 +983,16 @@
       },
       {
         "kind": "mightyarm",
-        "backdrop": "azure-blue",
-        "pattern": "mightyarm/alert-serpent",
-        "model": "mightyarm/best-muscles",
+        "backdrop": "indigo-dye",
+        "pattern": "mightyarm/heater-shield",
+        "model": "mightyarm/popeye",
         "attr": "original",
         "from": 7875903815,
         "ts": 1797911295086,
+        "level": 1,
+        "isUpgraded": true,
         "number": 4797290,
+        "traits": "model:mightyarm/popeye:1,pattern:mightyarm/heater-shield:3,backdrop:indigo-dye:2,attr:original:0",
         "fromName": "100% НЕ СЕМЕ4КА",
         "fromUsername": "No_Cemka"
       },
