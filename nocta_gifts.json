@@ -1,5 +1,5 @@
 {
-  "updated": 1797922732824,
+  "updated": 1797922734870,
   "premium": [],
   "owners": {
     "8028880492": [
@@ -937,21 +937,6 @@
     ],
     "7303820395": [
       {
-        "kind": "durovs_cap",
-        "backdrop": "sky-blue",
-        "pattern": "durovs_cap/venetian-mask",
-        "model": "durovs_cap/ashen",
-        "attr": "original",
-        "from": 1310059076,
-        "ts": 1797529528889,
-        "level": 1,
-        "isUpgraded": true,
-        "number": 9285149,
-        "traits": "model:durovs_cap/ashen:1,pattern:durovs_cap/venetian-mask:2,backdrop:sky-blue:2,attr:original:0",
-        "fromName": "Мой любимый друг",
-        "fromUsername": "DirdaSJ"
-      },
-      {
         "kind": "plush_pepe",
         "backdrop": "dark-lilac",
         "pattern": "plush_pepe/padlock",
@@ -1704,6 +1689,18 @@
         "from": 7875903815,
         "ts": 1797911003455,
         "number": 6376951,
+        "fromName": "100% НЕ СЕМЕ4КА",
+        "fromUsername": "No_Cemka"
+      },
+      {
+        "kind": "voodoodoll",
+        "backdrop": "amber",
+        "pattern": "voodoodoll/alarm",
+        "model": "voodoodoll/disco-doll",
+        "attr": "original",
+        "from": 7875903815,
+        "ts": 1797911013176,
+        "number": 1803634,
         "fromName": "100% НЕ СЕМЕ4КА",
         "fromUsername": "No_Cemka"
       }
