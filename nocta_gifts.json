@@ -1,5 +1,5 @@
 {
-  "updated": 1797909096614,
+  "updated": 1797909142520,
   "premium": [],
   "owners": {
     "8028880492": [
@@ -953,12 +953,16 @@
       },
       {
         "kind": "durovs_cap",
-        "backdrop": "midnight",
-        "pattern": "plain",
-        "model": "classic",
+        "backdrop": "platinum",
+        "pattern": "durovs_cap/cicada",
+        "model": "durovs_cap/redrum",
         "attr": "original",
         "from": 8028880492,
         "ts": 1797403874697,
+        "level": 1,
+        "isUpgraded": true,
+        "number": 6650854,
+        "traits": "model:durovs_cap/redrum:2,pattern:durovs_cap/cicada:2,backdrop:platinum:2,attr:original:0",
         "fromName": "𝑗𝑢𝑠𝑡 𝑎 𝑡𝑒𝑐ℎ",
         "fromUsername": "frasick_ebemwts"
       },
