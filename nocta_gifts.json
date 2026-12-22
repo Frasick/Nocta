@@ -1,5 +1,5 @@
 {
-  "updated": 1797922984737,
+  "updated": 1797922986494,
   "premium": [],
   "owners": {
     "8028880492": [
@@ -937,18 +937,6 @@
     ],
     "7303820395": [
       {
-        "kind": "lootbag",
-        "backdrop": "amber",
-        "pattern": "lootbag/alkonost",
-        "model": "lootbag/ardente",
-        "attr": "original",
-        "from": 7875903815,
-        "ts": 1797911642278,
-        "number": 8516537,
-        "fromName": "100% НЕ СЕМЕ4КА",
-        "fromUsername": "No_Cemka"
-      },
-      {
         "kind": "freshsocks",
         "backdrop": "amber",
         "pattern": "freshsocks/viking",
@@ -1776,6 +1764,18 @@
         "from": 7875903815,
         "ts": 1797910546575,
         "number": 6191230,
+        "fromName": "100% НЕ СЕМЕ4КА",
+        "fromUsername": "No_Cemka"
+      },
+      {
+        "kind": "restlessjar",
+        "backdrop": "aquamarine",
+        "pattern": "restlessjar/alert-serpent",
+        "model": "restlessjar/gift-holder",
+        "attr": "original",
+        "from": 7875903815,
+        "ts": 1797910554836,
+        "number": 1954055,
         "fromName": "100% НЕ СЕМЕ4КА",
         "fromUsername": "No_Cemka"
       }
