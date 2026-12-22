@@ -1,5 +1,5 @@
 {
-  "updated": 1797951086306,
+  "updated": 1797951088124,
   "premium": [],
   "owners": {
     "8028880492": [
@@ -946,21 +946,6 @@
     ],
     "7303820395": [
       {
-        "kind": "plush_pepe",
-        "backdrop": "lavender",
-        "pattern": "plush_pepe/planet",
-        "model": "plush_pepe/kung-fu-pepe",
-        "attr": "original",
-        "from": 7875903815,
-        "ts": 1797442089600,
-        "level": 1,
-        "isUpgraded": true,
-        "number": 4661033,
-        "traits": "model:plush_pepe/kung-fu-pepe:1,pattern:plush_pepe/planet:3,backdrop:lavender:1,attr:original:0",
-        "fromName": "100% НЕ СЕМЕ4КА",
-        "fromUsername": "CEMKA_VIP"
-      },
-      {
         "kind": "candy_cane",
         "backdrop": "burgundy",
         "pattern": "candy_cane/cupcake",
@@ -1740,6 +1725,18 @@
         "from": 7875903815,
         "ts": 1797910938617,
         "number": 9976357,
+        "fromName": "100% НЕ СЕМЕ4КА",
+        "fromUsername": "No_Cemka"
+      },
+      {
+        "kind": "flyingbroom",
+        "backdrop": "chestnut",
+        "pattern": "flyingbroom/alarm",
+        "model": "flyingbroom/bunsen-burner",
+        "attr": "original",
+        "from": 7875903815,
+        "ts": 1797910947998,
+        "number": 9817237,
         "fromName": "100% НЕ СЕМЕ4КА",
         "fromUsername": "No_Cemka"
       }
