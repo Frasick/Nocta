@@ -1,5 +1,5 @@
 {
-  "updated": 1797910741496,
+  "updated": 1797910759252,
   "premium": [],
   "owners": {
     "8028880492": [
@@ -937,21 +937,6 @@
     ],
     "7303820395": [
       {
-        "kind": "plush_pepe",
-        "backdrop": "black",
-        "pattern": "plush_pepe/anchor",
-        "model": "plush_pepe/pumpkin",
-        "attr": "original",
-        "from": 8028880492,
-        "ts": 1797403452567,
-        "level": 1,
-        "isUpgraded": true,
-        "number": 5724606,
-        "traits": "model:plush_pepe/pumpkin:1,pattern:plush_pepe/anchor:3,backdrop:black:1,attr:original:0",
-        "fromName": "𝑗𝑢𝑠𝑡 𝑎 𝑡𝑒𝑐ℎ",
-        "fromUsername": "frasick_ebemwts"
-      },
-      {
         "kind": "durovs_cap",
         "backdrop": "platinum",
         "pattern": "durovs_cap/cicada",
@@ -1776,6 +1761,18 @@
         "from": 7875903815,
         "ts": 1797910740565,
         "number": 7800172,
+        "fromName": "100% НЕ СЕМЕ4КА",
+        "fromUsername": "No_Cemka"
+      },
+      {
+        "kind": "hypno_lollipop",
+        "backdrop": "amber",
+        "pattern": "hypno_lollipop/crystal-ball",
+        "model": "hypno_lollipop/compact-disc",
+        "attr": "original",
+        "from": 7875903815,
+        "ts": 1797910746106,
+        "number": 9836336,
         "fromName": "100% НЕ СЕМЕ4КА",
         "fromUsername": "No_Cemka"
       }
