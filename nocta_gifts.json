@@ -1,5 +1,5 @@
 {
-  "updated": 1797922796218,
+  "updated": 1797922798238,
   "premium": [],
   "owners": {
     "8028880492": [
@@ -937,18 +937,6 @@
     ],
     "7303820395": [
       {
-        "kind": "spiced_wine",
-        "backdrop": "amber",
-        "pattern": "spiced_wine/boat",
-        "model": "spiced_wine/black-hole",
-        "attr": "original",
-        "from": 7875903815,
-        "ts": 1797910685470,
-        "number": 4753503,
-        "fromName": "100% НЕ СЕМЕ4КА",
-        "fromUsername": "No_Cemka"
-      },
-      {
         "kind": "desk_calendar",
         "backdrop": "black",
         "pattern": "desk_calendar/hamburger",
@@ -1653,6 +1641,18 @@
         "from": 7875903815,
         "ts": 1797911374979,
         "number": 3224054,
+        "fromName": "100% НЕ СЕМЕ4КА",
+        "fromUsername": "No_Cemka"
+      },
+      {
+        "kind": "prettyposy",
+        "backdrop": "battleship-grey",
+        "pattern": "prettyposy/ace-of-hearts",
+        "model": "prettyposy/aubergines",
+        "attr": "original",
+        "from": 7875903815,
+        "ts": 1797911397059,
+        "number": 1949523,
         "fromName": "100% НЕ СЕМЕ4КА",
         "fromUsername": "No_Cemka"
       }
