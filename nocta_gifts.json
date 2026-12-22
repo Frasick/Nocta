@@ -1,5 +1,5 @@
 {
-  "updated": 1797922956912,
+  "updated": 1797922958473,
   "premium": [],
   "owners": {
     "8028880492": [
@@ -937,18 +937,6 @@
     ],
     "7303820395": [
       {
-        "kind": "gemsignet",
-        "backdrop": "black",
-        "pattern": "gemsignet/acorn",
-        "model": "gemsignet/molten-core",
-        "attr": "original",
-        "from": 7875903815,
-        "ts": 1797911566947,
-        "number": 4395693,
-        "fromName": "100% НЕ СЕМЕ4КА",
-        "fromUsername": "No_Cemka"
-      },
-      {
         "kind": "sharptongue",
         "backdrop": "cappuccino",
         "pattern": "sharptongue/alkonost",
@@ -1758,6 +1746,18 @@
         "isUpgraded": true,
         "number": 5080701,
         "traits": "model:intelligencecup/bronze:0,pattern:intelligencecup/nordic-wolf:2,backdrop:roman-silver:0,attr:original:0",
+        "fromName": "100% НЕ СЕМЕ4КА",
+        "fromUsername": "No_Cemka"
+      },
+      {
+        "kind": "swagbag",
+        "backdrop": "cappuccino",
+        "pattern": "swagbag/213",
+        "model": "swagbag/cashback",
+        "attr": "original",
+        "from": 7875903815,
+        "ts": 1797909944438,
+        "number": 5257943,
         "fromName": "100% НЕ СЕМЕ4КА",
         "fromUsername": "No_Cemka"
       }
