@@ -1,5 +1,5 @@
 {
-  "updated": 1797950934224,
+  "updated": 1797950935990,
   "premium": [],
   "owners": {
     "8028880492": [
@@ -946,21 +946,6 @@
     ],
     "7303820395": [
       {
-        "kind": "prettyposy",
-        "backdrop": "copper",
-        "pattern": "prettyposy/cow-skull",
-        "model": "prettyposy/cinema",
-        "attr": "original",
-        "from": 7875903815,
-        "ts": 1797911397059,
-        "level": 1,
-        "isUpgraded": true,
-        "number": 1949523,
-        "traits": "model:prettyposy/cinema:1,pattern:prettyposy/cow-skull:4,backdrop:copper:2,attr:original:0",
-        "fromName": "100% НЕ СЕМЕ4КА",
-        "fromUsername": "No_Cemka"
-      },
-      {
         "kind": "minioscar",
         "backdrop": "indigo-dye",
         "pattern": "minioscar/winged-helm",
@@ -1716,6 +1701,21 @@
         "isUpgraded": true,
         "number": 7452335,
         "traits": "model:toy_bear/wizard:2,pattern:toy_bear/bunny-ears:3,backdrop:pacific-cyan:2,attr:original:0",
+        "fromName": "Маэстро",
+        "fromUsername": "VIDENEEVA_ANYA"
+      },
+      {
+        "kind": "plush_pepe",
+        "backdrop": "moonstone",
+        "pattern": "plush_pepe/pineapple",
+        "model": "plush_pepe/cold-heart",
+        "attr": "original",
+        "from": 8515541872,
+        "ts": 1797878020639,
+        "level": 1,
+        "isUpgraded": true,
+        "number": 9202271,
+        "traits": "model:plush_pepe/cold-heart:1,pattern:plush_pepe/pineapple:3,backdrop:moonstone:2,attr:original:0",
         "fromName": "Маэстро",
         "fromUsername": "VIDENEEVA_ANYA"
       }
