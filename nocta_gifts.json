@@ -1,5 +1,5 @@
 {
-  "updated": 1797951264011,
+  "updated": 1797951265852,
   "premium": [],
   "owners": {
     "8028880492": [
@@ -1007,13 +1007,16 @@
       },
       {
         "kind": "joyfulbundle",
-        "backdrop": "aquamarine",
-        "pattern": "joyfulbundle/bandage",
-        "model": "joyfulbundle/bull-run",
+        "backdrop": "camo-green",
+        "pattern": "joyfulbundle/spider",
+        "model": "joyfulbundle/dalmatian",
         "attr": "original",
         "from": 7875903815,
         "ts": 1797911305712,
+        "level": 1,
+        "isUpgraded": true,
         "number": 7768089,
+        "traits": "model:joyfulbundle/dalmatian:1,pattern:joyfulbundle/spider:2,backdrop:camo-green:2,attr:original:0",
         "fromName": "100% НЕ СЕМЕ4КА",
         "fromUsername": "No_Cemka"
       },
