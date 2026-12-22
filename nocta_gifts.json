@@ -1,5 +1,5 @@
 {
-  "updated": 1797958663892,
+  "updated": 1797958675390,
   "premium": [],
   "owners": {
     "8028880492": [
@@ -2697,6 +2697,17 @@
         "from": 6388348527,
         "ts": 1797958586532,
         "number": 5818854,
+        "fromName": "Dipxii"
+      },
+      {
+        "kind": "star_notepad",
+        "backdrop": "midnight-blue",
+        "pattern": "star_notepad/eagle",
+        "model": "star_notepad/alien-script",
+        "attr": "original",
+        "from": 6388348527,
+        "ts": 1797958597858,
+        "number": 1928457,
         "fromName": "Dipxii"
       }
     ]
