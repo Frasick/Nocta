@@ -1,5 +1,5 @@
 {
-  "updated": 1797910639401,
+  "updated": 1797910655499,
   "premium": [],
   "owners": {
     "8028880492": [
@@ -1680,6 +1680,18 @@
         "from": 7875903815,
         "ts": 1797910625667,
         "number": 2463800,
+        "fromName": "100% НЕ СЕМЕ4КА",
+        "fromUsername": "No_Cemka"
+      },
+      {
+        "kind": "skull_flower",
+        "backdrop": "aquamarine",
+        "pattern": "skull_flower/alarm",
+        "model": "skull_flower/black-cat",
+        "attr": "original",
+        "from": 7875903815,
+        "ts": 1797910654577,
+        "number": 1411328,
         "fromName": "100% НЕ СЕМЕ4КА",
         "fromUsername": "No_Cemka"
       }
