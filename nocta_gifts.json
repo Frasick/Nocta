@@ -1,5 +1,5 @@
 {
-  "updated": 1797908890021,
+  "updated": 1797908901820,
   "premium": [],
   "owners": {
     "8028880492": [
@@ -1376,6 +1376,18 @@
         "from": 7303820395,
         "ts": 1797908889195,
         "number": 9951183,
+        "fromName": "СЕМЕ4КА †",
+        "fromUsername": "CEMKA_VIP"
+      },
+      {
+        "kind": "moodpack",
+        "backdrop": "amber",
+        "pattern": "moodpack/anubis",
+        "model": "moodpack/battle-royale",
+        "attr": "original",
+        "from": 7303820395,
+        "ts": 1797908894820,
+        "number": 3242601,
         "fromName": "СЕМЕ4КА †",
         "fromUsername": "CEMKA_VIP"
       }
