@@ -1,5 +1,5 @@
 {
-  "updated": 1797923152239,
+  "updated": 1797923154569,
   "premium": [],
   "owners": {
     "8028880492": [
@@ -937,18 +937,6 @@
     ],
     "7303820395": [
       {
-        "kind": "flyingbroom",
-        "backdrop": "chestnut",
-        "pattern": "flyingbroom/alarm",
-        "model": "flyingbroom/bunsen-burner",
-        "attr": "original",
-        "from": 7875903815,
-        "ts": 1797910947998,
-        "number": 9817237,
-        "fromName": "100% НЕ СЕМЕ4КА",
-        "fromUsername": "No_Cemka"
-      },
-      {
         "kind": "ionicdryer",
         "backdrop": "battleship-grey",
         "pattern": "ionicdryer/baphomet",
@@ -1653,6 +1641,18 @@
         "from": 7875903815,
         "ts": 1797911614996,
         "number": 6720982,
+        "fromName": "100% НЕ СЕМЕ4КА",
+        "fromUsername": "No_Cemka"
+      },
+      {
+        "kind": "homemadecake",
+        "backdrop": "copper",
+        "pattern": "homemadecake/axe",
+        "model": "homemadecake/birthday",
+        "attr": "original",
+        "from": 7875903815,
+        "ts": 1797911625738,
+        "number": 2747196,
         "fromName": "100% НЕ СЕМЕ4КА",
         "fromUsername": "No_Cemka"
       }
