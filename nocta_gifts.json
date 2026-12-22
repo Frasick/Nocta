@@ -1,5 +1,5 @@
 {
-  "updated": 1797922905672,
+  "updated": 1797922907268,
   "premium": [],
   "owners": {
     "8028880492": [
@@ -937,18 +937,6 @@
     ],
     "7303820395": [
       {
-        "kind": "faithamulet",
-        "backdrop": "aquamarine",
-        "pattern": "faithamulet/beetle",
-        "model": "faithamulet/gold-night",
-        "attr": "original",
-        "from": 7875903815,
-        "ts": 1797911252666,
-        "number": 7219202,
-        "fromName": "100% НЕ СЕМЕ4КА",
-        "fromUsername": "No_Cemka"
-      },
-      {
         "kind": "heroichelmet",
         "backdrop": "amber",
         "pattern": "heroichelmet/academic-cap",
@@ -1685,6 +1673,21 @@
         "traits": "model:heart_locket/satoru:1,pattern:heart_locket/balloon:2,backdrop:pure-gold:2,attr:original:0",
         "fromName": "100% НЕ СЕМЕ4КА",
         "fromUsername": "CEMKA_VIP"
+      },
+      {
+        "kind": "candy_cane",
+        "backdrop": "navy-blue",
+        "pattern": "candy_cane/jingle-bell",
+        "model": "candy_cane/blue-bliss",
+        "attr": "original",
+        "from": 8028880492,
+        "ts": 1797404400077,
+        "level": 1,
+        "isUpgraded": true,
+        "number": 9017562,
+        "traits": "model:candy_cane/blue-bliss:1,pattern:candy_cane/jingle-bell:1,backdrop:navy-blue:2,attr:original:0",
+        "fromName": "𝑗𝑢𝑠𝑡 𝑎 𝑡𝑒𝑐ℎ",
+        "fromUsername": "frasick_ebemwts"
       }
     ],
     "8515541872": [
