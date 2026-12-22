@@ -1,5 +1,5 @@
 {
-  "updated": 1797922826541,
+  "updated": 1797922828350,
   "premium": [],
   "owners": {
     "8028880492": [
@@ -937,18 +937,6 @@
     ],
     "7303820395": [
       {
-        "kind": "bowtie",
-        "backdrop": "black",
-        "pattern": "bowtie/moon-cross",
-        "model": "bowtie/batwing",
-        "attr": "original",
-        "from": 7875903815,
-        "ts": 1797910893990,
-        "number": 8294653,
-        "fromName": "100% НЕ СЕМЕ4КА",
-        "fromUsername": "No_Cemka"
-      },
-      {
         "kind": "moussecake",
         "backdrop": "azure-blue",
         "pattern": "moussecake/jumbo-pencil",
@@ -1653,6 +1641,18 @@
         "from": 7875903815,
         "ts": 1797911556914,
         "number": 9178748,
+        "fromName": "100% НЕ СЕМЕ4КА",
+        "fromUsername": "No_Cemka"
+      },
+      {
+        "kind": "gemsignet",
+        "backdrop": "black",
+        "pattern": "gemsignet/acorn",
+        "model": "gemsignet/molten-core",
+        "attr": "original",
+        "from": 7875903815,
+        "ts": 1797911566947,
+        "number": 4395693,
         "fromName": "100% НЕ СЕМЕ4КА",
         "fromUsername": "No_Cemka"
       }
