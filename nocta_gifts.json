@@ -1,5 +1,5 @@
 {
-  "updated": 1797909037809,
+  "updated": 1797909096614,
   "premium": [],
   "owners": {
     "8028880492": [
@@ -938,12 +938,16 @@
     "7303820395": [
       {
         "kind": "plush_pepe",
-        "backdrop": "midnight",
-        "pattern": "plain",
-        "model": "classic",
+        "backdrop": "black",
+        "pattern": "plush_pepe/anchor",
+        "model": "plush_pepe/pumpkin",
         "attr": "original",
         "from": 8028880492,
         "ts": 1797403452567,
+        "level": 1,
+        "isUpgraded": true,
+        "number": 5724606,
+        "traits": "model:plush_pepe/pumpkin:1,pattern:plush_pepe/anchor:3,backdrop:black:1,attr:original:0",
         "fromName": "𝑗𝑢𝑠𝑡 𝑎 𝑡𝑒𝑐ℎ",
         "fromUsername": "frasick_ebemwts"
       },
