@@ -1,5 +1,5 @@
 {
-  "updated": 1797922831863,
+  "updated": 1797922833746,
   "premium": [],
   "owners": {
     "8028880492": [
@@ -937,18 +937,6 @@
     ],
     "7303820395": [
       {
-        "kind": "luckylocket",
-        "backdrop": "aquamarine",
-        "pattern": "luckylocket/angelic-heart",
-        "model": "luckylocket/alien",
-        "attr": "original",
-        "from": 7875903815,
-        "ts": 1797910916732,
-        "number": 3952759,
-        "fromName": "100% НЕ СЕМЕ4КА",
-        "fromUsername": "No_Cemka"
-      },
-      {
         "kind": "bigyear",
         "backdrop": "amber",
         "pattern": "bigyear/hot-matcha",
@@ -1653,6 +1641,18 @@
         "from": 7875903815,
         "ts": 1797911583509,
         "number": 7527793,
+        "fromName": "100% НЕ СЕМЕ4КА",
+        "fromUsername": "No_Cemka"
+      },
+      {
+        "kind": "eternalrose",
+        "backdrop": "amber",
+        "pattern": "eternalrose/acorn",
+        "model": "eternalrose/quantum",
+        "attr": "original",
+        "from": 7875903815,
+        "ts": 1797911594797,
+        "number": 5964884,
         "fromName": "100% НЕ СЕМЕ4КА",
         "fromUsername": "No_Cemka"
       }
