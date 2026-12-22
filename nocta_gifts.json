@@ -1,5 +1,5 @@
 {
-  "updated": 1797909490991,
+  "updated": 1797909498351,
   "premium": [],
   "owners": {
     "8028880492": [
@@ -1118,12 +1118,16 @@
       },
       {
         "kind": "witch_hat",
-        "backdrop": "midnight",
-        "pattern": "plain",
-        "model": "classic",
+        "backdrop": "midnight-blue",
+        "pattern": "witch_hat/crystal-ball",
+        "model": "witch_hat/ember-touch",
         "attr": "original",
         "from": 8028880492,
         "ts": 1797496252697,
+        "level": 1,
+        "isUpgraded": true,
+        "number": 4755493,
+        "traits": "model:witch_hat/ember-touch:2,pattern:witch_hat/crystal-ball:1,backdrop:midnight-blue:1,attr:original:0",
         "fromName": "𝑗𝑢𝑠𝑡 𝑎 𝑡𝑒𝑐ℎ",
         "fromUsername": "frasick_ebemwts"
       },
