@@ -1,5 +1,5 @@
 {
-  "updated": 1797911675068,
+  "updated": 1797911682947,
   "premium": [],
   "owners": {
     "8028880492": [
@@ -937,18 +937,6 @@
     ],
     "7303820395": [
       {
-        "kind": "easteregg",
-        "backdrop": "azure-blue",
-        "pattern": "easteregg/candle",
-        "model": "easteregg/baby-chick",
-        "attr": "original",
-        "from": 7875903815,
-        "ts": 1797910985648,
-        "number": 8597587,
-        "fromName": "100% НЕ СЕМЕ4КА",
-        "fromUsername": "No_Cemka"
-      },
-      {
         "kind": "nekohelmet",
         "backdrop": "aquamarine",
         "pattern": "nekohelmet/anthurium",
@@ -1653,6 +1641,18 @@
         "from": 7875903815,
         "ts": 1797911673769,
         "number": 5626429,
+        "fromName": "100% НЕ СЕМЕ4КА",
+        "fromUsername": "No_Cemka"
+      },
+      {
+        "kind": "durovsglasses",
+        "backdrop": "azure-blue",
+        "pattern": "durovsglasses/dragonfly",
+        "model": "durovsglasses/thug-life",
+        "attr": "original",
+        "from": 7875903815,
+        "ts": 1797911681752,
+        "number": 6701932,
         "fromName": "100% НЕ СЕМЕ4КА",
         "fromUsername": "No_Cemka"
       }
