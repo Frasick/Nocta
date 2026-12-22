@@ -1,5 +1,5 @@
 {
-  "updated": 1797951064051,
+  "updated": 1797951066107,
   "premium": [],
   "owners": {
     "8028880492": [
@@ -946,21 +946,6 @@
     ],
     "7303820395": [
       {
-        "kind": "nail_bracelet",
-        "backdrop": "burgundy",
-        "pattern": "nail_bracelet/crusader",
-        "model": "nail_bracelet/crypto-gem",
-        "attr": "original",
-        "from": 8028880492,
-        "ts": 1797403892657,
-        "level": 1,
-        "isUpgraded": true,
-        "number": 8423069,
-        "traits": "model:nail_bracelet/crypto-gem:2,pattern:nail_bracelet/crusader:3,backdrop:burgundy:2,attr:original:0",
-        "fromName": "𝑗𝑢𝑠𝑡 𝑎 𝑡𝑒𝑐ℎ",
-        "fromUsername": "frasick_ebemwts"
-      },
-      {
         "kind": "toy_bear",
         "backdrop": "pacific-cyan",
         "pattern": "toy_bear/bunny-ears",
@@ -1773,6 +1758,18 @@
         "from": 7875903815,
         "ts": 1797910807993,
         "number": 9222429,
+        "fromName": "100% НЕ СЕМЕ4КА",
+        "fromUsername": "No_Cemka"
+      },
+      {
+        "kind": "perfume_bottle",
+        "backdrop": "aquamarine",
+        "pattern": "perfume_bottle/acorn",
+        "model": "perfume_bottle/blizzard",
+        "attr": "original",
+        "from": 7875903815,
+        "ts": 1797910830701,
+        "number": 3516489,
         "fromName": "100% НЕ СЕМЕ4КА",
         "fromUsername": "No_Cemka"
       }
