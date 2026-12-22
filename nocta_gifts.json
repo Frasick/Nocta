@@ -1,5 +1,5 @@
 {
-  "updated": 1797922997732,
+  "updated": 1797922999888,
   "premium": [],
   "owners": {
     "8028880492": [
@@ -937,18 +937,6 @@
     ],
     "7303820395": [
       {
-        "kind": "victorymedal",
-        "backdrop": "burnt-sienna",
-        "pattern": "victorymedal/arabian-horse",
-        "model": "victorymedal/aegis",
-        "attr": "original",
-        "from": 7875903815,
-        "ts": 1797911709897,
-        "number": 9638298,
-        "fromName": "100% НЕ СЕМЕ4КА",
-        "fromUsername": "No_Cemka"
-      },
-      {
         "kind": "cloverpin",
         "backdrop": "battleship-grey",
         "pattern": "cloverpin/tetsubin",
@@ -1776,6 +1764,18 @@
         "from": 7875903815,
         "ts": 1797910614797,
         "number": 4330715,
+        "fromName": "100% НЕ СЕМЕ4КА",
+        "fromUsername": "No_Cemka"
+      },
+      {
+        "kind": "electric_skull",
+        "backdrop": "azure-blue",
+        "pattern": "electric_skull/bicorne",
+        "model": "electric_skull/bad-fortune",
+        "attr": "original",
+        "from": 7875903815,
+        "ts": 1797910625667,
+        "number": 2463800,
         "fromName": "100% НЕ СЕМЕ4КА",
         "fromUsername": "No_Cemka"
       }
