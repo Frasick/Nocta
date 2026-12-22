@@ -1,5 +1,5 @@
 {
-  "updated": 1797959360363,
+  "updated": 1797959675451,
   "premium": [],
   "owners": {
     "8028880492": [
@@ -2721,6 +2721,17 @@
         "from": 6388348527,
         "ts": 1797959282855,
         "number": 7334548,
+        "fromName": "Dipxii"
+      },
+      {
+        "kind": "durovs_cap",
+        "backdrop": "electric-purple",
+        "pattern": "durovs_cap/acorn",
+        "model": "durovs_cap/asterix",
+        "attr": "original",
+        "from": 6388348527,
+        "ts": 1797959598430,
+        "number": 3503642,
         "fromName": "Dipxii"
       }
     ]
