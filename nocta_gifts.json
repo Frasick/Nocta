@@ -1,5 +1,5 @@
 {
-  "updated": 1797910860781,
+  "updated": 1797910875349,
   "premium": [],
   "owners": {
     "8028880492": [
@@ -937,21 +937,6 @@
     ],
     "7303820395": [
       {
-        "kind": "durovs_cap",
-        "backdrop": "burgundy",
-        "pattern": "durovs_cap/mayan-moth",
-        "model": "durovs_cap/bluebird",
-        "attr": "original",
-        "from": 7875903815,
-        "ts": 1797442084776,
-        "level": 1,
-        "isUpgraded": true,
-        "number": 5405412,
-        "traits": "model:durovs_cap/bluebird:1,pattern:durovs_cap/mayan-moth:2,backdrop:burgundy:1,attr:original:0",
-        "fromName": "100% НЕ СЕМЕ4КА",
-        "fromUsername": "CEMKA_VIP"
-      },
-      {
         "kind": "plush_pepe",
         "backdrop": "lavender",
         "pattern": "plush_pepe/planet",
@@ -1755,6 +1740,18 @@
         "from": 7875903815,
         "ts": 1797910859757,
         "number": 8068874,
+        "fromName": "100% НЕ СЕМЕ4КА",
+        "fromUsername": "No_Cemka"
+      },
+      {
+        "kind": "snowmittens",
+        "backdrop": "caramel",
+        "pattern": "snowmittens/acorn",
+        "model": "snowmittens/astronaut",
+        "attr": "original",
+        "from": 7875903815,
+        "ts": 1797910869905,
+        "number": 5237936,
         "fromName": "100% НЕ СЕМЕ4КА",
         "fromUsername": "No_Cemka"
       }
