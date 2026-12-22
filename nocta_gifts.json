@@ -1,5 +1,5 @@
 {
-  "updated": 1797951200587,
+  "updated": 1797951202546,
   "premium": [],
   "owners": {
     "8028880492": [
@@ -946,18 +946,6 @@
     ],
     "7303820395": [
       {
-        "kind": "ionicdryer",
-        "backdrop": "battleship-grey",
-        "pattern": "ionicdryer/baphomet",
-        "model": "ionicdryer/air-force-one",
-        "attr": "original",
-        "from": 7875903815,
-        "ts": 1797910953837,
-        "number": 8913890,
-        "fromName": "100% НЕ СЕМЕ4КА",
-        "fromUsername": "No_Cemka"
-      },
-      {
         "kind": "khabibspapakha",
         "backdrop": "amber",
         "pattern": "khabibspapakha/bread",
@@ -1662,6 +1650,18 @@
         "from": 7875903815,
         "ts": 1797911625738,
         "number": 2747196,
+        "fromName": "100% НЕ СЕМЕ4КА",
+        "fromUsername": "No_Cemka"
+      },
+      {
+        "kind": "vicecream",
+        "backdrop": "aquamarine",
+        "pattern": "vicecream/beetle",
+        "model": "vicecream/dark-lord",
+        "attr": "original",
+        "from": 7875903815,
+        "ts": 1797911634583,
+        "number": 6841630,
         "fromName": "100% НЕ СЕМЕ4КА",
         "fromUsername": "No_Cemka"
       }
