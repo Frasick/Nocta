@@ -1,5 +1,5 @@
 {
-  "updated": 1797922968201,
+  "updated": 1797922969956,
   "premium": [],
   "owners": {
     "8028880492": [
@@ -1691,13 +1691,16 @@
       },
       {
         "kind": "swagbag",
-        "backdrop": "cappuccino",
-        "pattern": "swagbag/213",
-        "model": "swagbag/cashback",
+        "backdrop": "camo-green",
+        "pattern": "swagbag/royal-turban",
+        "model": "swagbag/hop-corn",
         "attr": "original",
         "from": 7875903815,
         "ts": 1797909944438,
+        "level": 1,
+        "isUpgraded": true,
         "number": 5257943,
+        "traits": "model:swagbag/hop-corn:1,pattern:swagbag/royal-turban:3,backdrop:camo-green:2,attr:original:0",
         "fromName": "100% НЕ СЕМЕ4КА",
         "fromUsername": "No_Cemka"
       },
