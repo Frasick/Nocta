@@ -1,5 +1,5 @@
 {
-  "updated": 1797951094783,
+  "updated": 1797951096421,
   "premium": [],
   "owners": {
     "8028880492": [
@@ -946,21 +946,6 @@
     ],
     "7303820395": [
       {
-        "kind": "plush_pepe",
-        "backdrop": "chestnut",
-        "pattern": "plush_pepe/dessert",
-        "model": "plush_pepe/pink-latex",
-        "attr": "original",
-        "from": 7875903815,
-        "ts": 1797695712017,
-        "level": 1,
-        "isUpgraded": true,
-        "number": 1634102,
-        "traits": "model:plush_pepe/pink-latex:1,pattern:plush_pepe/dessert:3,backdrop:chestnut:2,attr:original:0",
-        "fromName": "100% НЕ СЕМЕ4КА",
-        "fromUsername": "CEMKA_VIP"
-      },
-      {
         "kind": "signet_ring",
         "backdrop": "khaki-green",
         "pattern": "signet_ring/car",
@@ -1725,6 +1710,18 @@
         "from": 7875903815,
         "ts": 1797910973830,
         "number": 5130141,
+        "fromName": "100% НЕ СЕМЕ4КА",
+        "fromUsername": "No_Cemka"
+      },
+      {
+        "kind": "snakebox",
+        "backdrop": "black",
+        "pattern": "snakebox/christmas-tree",
+        "model": "snakebox/claw-crane",
+        "attr": "original",
+        "from": 7875903815,
+        "ts": 1797910979751,
+        "number": 8276586,
         "fromName": "100% НЕ СЕМЕ4КА",
         "fromUsername": "No_Cemka"
       }
