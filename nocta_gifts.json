@@ -1,5 +1,5 @@
 {
-  "updated": 1797923176505,
+  "updated": 1797923178424,
   "premium": [],
   "owners": {
     "8028880492": [
@@ -943,18 +943,6 @@
         "model": "lovepotion/angel-wings",
         "attr": "original",
         "from": 7875903815,
-        "ts": 1797911041623,
-        "number": 8918165,
-        "fromName": "100% НЕ СЕМЕ4КА",
-        "fromUsername": "No_Cemka"
-      },
-      {
-        "kind": "lovepotion",
-        "backdrop": "azure-blue",
-        "pattern": "lovepotion/acorn",
-        "model": "lovepotion/angel-wings",
-        "attr": "original",
-        "from": 7875903815,
         "ts": 1797911063723,
         "number": 5000484,
         "fromName": "100% НЕ СЕМЕ4КА",
@@ -1653,6 +1641,18 @@
         "from": 7875903815,
         "ts": 1797911768404,
         "number": 3429329,
+        "fromName": "100% НЕ СЕМЕ4КА",
+        "fromUsername": "No_Cemka"
+      },
+      {
+        "kind": "snoopcigar",
+        "backdrop": "azure-blue",
+        "pattern": "snoopcigar/acorn",
+        "model": "snoopcigar/cartoon-roll",
+        "attr": "original",
+        "from": 7875903815,
+        "ts": 1797911784887,
+        "number": 5752935,
         "fromName": "100% НЕ СЕМЕ4КА",
         "fromUsername": "No_Cemka"
       }
