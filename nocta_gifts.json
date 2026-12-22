@@ -1,5 +1,5 @@
 {
-  "updated": 1797909498351,
+  "updated": 1797909505577,
   "premium": [],
   "owners": {
     "8028880492": [
@@ -1133,12 +1133,16 @@
       },
       {
         "kind": "toy_bear",
-        "backdrop": "midnight",
-        "pattern": "plain",
-        "model": "classic",
+        "backdrop": "burgundy",
+        "pattern": "toy_bear/nigiri",
+        "model": "toy_bear/carrot",
         "attr": "original",
         "from": 8028880492,
         "ts": 1797498618138,
+        "level": 1,
+        "isUpgraded": true,
+        "number": 2342771,
+        "traits": "model:toy_bear/carrot:1,pattern:toy_bear/nigiri:3,backdrop:burgundy:1,attr:original:0",
         "fromName": "𝑗𝑢𝑠𝑡 𝑎 𝑡𝑒𝑐ℎ",
         "fromUsername": "frasick_ebemwts"
       },
