@@ -1,5 +1,5 @@
 {
-  "updated": 1797934167077,
+  "updated": 1797934184645,
   "premium": [],
   "owners": {
     "8028880492": [
@@ -1744,12 +1744,18 @@
       },
       {
         "kind": "jack_in_the_box",
-        "backdrop": "midnight",
-        "pattern": "plain",
-        "model": "classic",
+        "backdrop": "mystic-pearl",
+        "pattern": "jack_in_the_box/shell",
+        "model": "jack_in_the_box/christmas",
         "attr": "original",
         "from": 7303820395,
-        "ts": 1797421806285
+        "ts": 1797421806285,
+        "level": 1,
+        "isUpgraded": true,
+        "number": 3863595,
+        "traits": "model:jack_in_the_box/christmas:1,pattern:jack_in_the_box/shell:3,backdrop:mystic-pearl:2,attr:original:0",
+        "fromName": "Фанатик❤️🫶",
+        "fromUsername": "CEMKA_VIP"
       },
       {
         "kind": "durovs_cap",
