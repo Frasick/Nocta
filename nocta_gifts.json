@@ -1,5 +1,5 @@
 {
-  "updated": 1797927464807,
+  "updated": 1797932198321,
   "premium": [],
   "owners": {
     "8028880492": [
@@ -940,21 +940,6 @@
     ],
     "7303820395": [
       {
-        "kind": "heroichelmet",
-        "backdrop": "seal-brown",
-        "pattern": "heroichelmet/chili",
-        "model": "heroichelmet/praetorian",
-        "attr": "original",
-        "from": 7875903815,
-        "ts": 1797911260328,
-        "level": 1,
-        "isUpgraded": true,
-        "number": 4695691,
-        "traits": "model:heroichelmet/praetorian:1,pattern:heroichelmet/chili:3,backdrop:seal-brown:2,attr:original:0",
-        "fromName": "100% НЕ СЕМЕ4КА",
-        "fromUsername": "No_Cemka"
-      },
-      {
         "kind": "hexpot",
         "backdrop": "cappuccino",
         "pattern": "hexpot/gravestone",
@@ -1713,6 +1698,18 @@
         "isUpgraded": true,
         "number": 9713272,
         "traits": "model:tophat/alabaster:1,pattern:tophat/aztec-totem:4,backdrop:pistachio:2,attr:original:0",
+        "fromName": "100% НЕ СЕМЕ4КА",
+        "fromUsername": "No_Cemka"
+      },
+      {
+        "kind": "durovs_cap",
+        "backdrop": "electric-purple",
+        "pattern": "durovs_cap/acorn",
+        "model": "durovs_cap/asterix",
+        "attr": "original",
+        "from": 7875903815,
+        "ts": 1797913245557,
+        "number": 2689681,
         "fromName": "100% НЕ СЕМЕ4КА",
         "fromUsername": "No_Cemka"
       }
