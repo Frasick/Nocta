@@ -1,5 +1,5 @@
 {
-  "updated": 1797922912485,
+  "updated": 1797922914177,
   "premium": [],
   "owners": {
     "8028880492": [
@@ -937,18 +937,6 @@
     ],
     "7303820395": [
       {
-        "kind": "mightyarm",
-        "backdrop": "azure-blue",
-        "pattern": "mightyarm/alert-serpent",
-        "model": "mightyarm/best-muscles",
-        "attr": "original",
-        "from": 7875903815,
-        "ts": 1797911295086,
-        "number": 4797290,
-        "fromName": "100% НЕ СЕМЕ4КА",
-        "fromUsername": "No_Cemka"
-      },
-      {
         "kind": "joyfulbundle",
         "backdrop": "aquamarine",
         "pattern": "joyfulbundle/bandage",
@@ -1695,6 +1683,21 @@
         "isUpgraded": true,
         "number": 6983508,
         "traits": "model:nail_bracelet/pearl-glam:2,pattern:nail_bracelet/piggy-bank:3,backdrop:amber:2,attr:original:0",
+        "fromName": "100% НЕ СЕМЕ4КА",
+        "fromUsername": "CEMKA_VIP"
+      },
+      {
+        "kind": "durovs_cap",
+        "backdrop": "burgundy",
+        "pattern": "durovs_cap/mayan-moth",
+        "model": "durovs_cap/bluebird",
+        "attr": "original",
+        "from": 7875903815,
+        "ts": 1797442084776,
+        "level": 1,
+        "isUpgraded": true,
+        "number": 5405412,
+        "traits": "model:durovs_cap/bluebird:1,pattern:durovs_cap/mayan-moth:2,backdrop:burgundy:1,attr:original:0",
         "fromName": "100% НЕ СЕМЕ4КА",
         "fromUsername": "CEMKA_VIP"
       }
