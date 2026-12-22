@@ -1,5 +1,5 @@
 {
-  "updated": 1797934200582,
+  "updated": 1797934219447,
   "premium": [],
   "owners": {
     "8028880492": [
@@ -1768,12 +1768,18 @@
       },
       {
         "kind": "heart_locket",
-        "backdrop": "midnight",
-        "pattern": "plain",
-        "model": "classic",
+        "backdrop": "sapphire",
+        "pattern": "heart_locket/egg",
+        "model": "heart_locket/vampire",
         "attr": "original",
         "from": 7303820395,
-        "ts": 1797679661630
+        "ts": 1797679661630,
+        "level": 1,
+        "isUpgraded": true,
+        "number": 4610439,
+        "traits": "model:heart_locket/vampire:1,pattern:heart_locket/egg:3,backdrop:sapphire:2,attr:original:0",
+        "fromName": "Фанатик❤️🫶",
+        "fromUsername": "CEMKA_VIP"
       },
       {
         "kind": "diamond_ring",
