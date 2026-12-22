@@ -1,5 +1,5 @@
 {
-  "updated": 1797951137289,
+  "updated": 1797951139328,
   "premium": [],
   "owners": {
     "8028880492": [
@@ -946,18 +946,6 @@
     ],
     "7303820395": [
       {
-        "kind": "ginger_cookie",
-        "backdrop": "azure-blue",
-        "pattern": "ginger_cookie/brain",
-        "model": "ginger_cookie/universe",
-        "attr": "original",
-        "from": 7875903815,
-        "ts": 1797910546575,
-        "number": 6191230,
-        "fromName": "100% НЕ СЕМЕ4КА",
-        "fromUsername": "No_Cemka"
-      },
-      {
         "kind": "restlessjar",
         "backdrop": "aquamarine",
         "pattern": "restlessjar/alert-serpent",
@@ -1662,6 +1650,18 @@
         "from": 7875903815,
         "ts": 1797911228259,
         "number": 7359395,
+        "fromName": "100% НЕ СЕМЕ4КА",
+        "fromUsername": "No_Cemka"
+      },
+      {
+        "kind": "faithamulet",
+        "backdrop": "aquamarine",
+        "pattern": "faithamulet/beetle",
+        "model": "faithamulet/gold-night",
+        "attr": "original",
+        "from": 7875903815,
+        "ts": 1797911252666,
+        "number": 7219202,
         "fromName": "100% НЕ СЕМЕ4КА",
         "fromUsername": "No_Cemka"
       }
