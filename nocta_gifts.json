@@ -1,5 +1,5 @@
 {
-  "updated": 1797923236249,
+  "updated": 1797927464807,
   "premium": [],
   "owners": {
     "8028880492": [
@@ -751,13 +751,16 @@
       },
       {
         "kind": "iongem",
-        "backdrop": "midnight-blue",
-        "pattern": "iongem/alert-serpent",
-        "model": "iongem/elements",
+        "backdrop": "lavender",
+        "pattern": "iongem/axe",
+        "model": "iongem/solar-flare",
         "attr": "original",
         "from": 8028880492,
         "ts": 1797879786058,
+        "level": 1,
+        "isUpgraded": true,
         "number": 1808215,
+        "traits": "model:iongem/solar-flare:1,pattern:iongem/axe:3,backdrop:lavender:2,attr:original:0",
         "fromName": "𝑗𝑢𝑠𝑡 𝑎 𝑡𝑒𝑐ℎ",
         "fromUsername": "vooidly"
       },
