@@ -1,5 +1,5 @@
 {
-  "updated": 1797923146933,
+  "updated": 1797923148706,
   "premium": [],
   "owners": {
     "8028880492": [
@@ -937,18 +937,6 @@
     ],
     "7303820395": [
       {
-        "kind": "bigyear",
-        "backdrop": "amber",
-        "pattern": "bigyear/hot-matcha",
-        "model": "bigyear/creator",
-        "attr": "original",
-        "from": 7875903815,
-        "ts": 1797910923244,
-        "number": 6117730,
-        "fromName": "100% НЕ СЕМЕ4КА",
-        "fromUsername": "No_Cemka"
-      },
-      {
         "kind": "magicpotion",
         "backdrop": "battleship-grey",
         "pattern": "magicpotion/anchor",
@@ -1653,6 +1641,18 @@
         "from": 7875903815,
         "ts": 1797911594797,
         "number": 5964884,
+        "fromName": "100% НЕ СЕМЕ4КА",
+        "fromUsername": "No_Cemka"
+      },
+      {
+        "kind": "recordplayer",
+        "backdrop": "black",
+        "pattern": "recordplayer/gua-pi-mao",
+        "model": "recordplayer/barbie-land",
+        "attr": "original",
+        "from": 7875903815,
+        "ts": 1797911602157,
+        "number": 1779531,
         "fromName": "100% НЕ СЕМЕ4КА",
         "fromUsername": "No_Cemka"
       }
