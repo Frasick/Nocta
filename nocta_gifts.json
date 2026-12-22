@@ -1,5 +1,5 @@
 {
-  "updated": 1797922582254,
+  "updated": 1797922583918,
   "premium": [],
   "owners": {
     "8028880492": [
@@ -937,21 +937,6 @@
     ],
     "7303820395": [
       {
-        "kind": "libertyfigure",
-        "backdrop": "platinum",
-        "pattern": "libertyfigure/ribeye-steak",
-        "model": "libertyfigure/deputy",
-        "attr": "original",
-        "from": 7875903815,
-        "ts": 1797911452385,
-        "level": 1,
-        "isUpgraded": true,
-        "number": 8013194,
-        "traits": "model:libertyfigure/deputy:1,pattern:libertyfigure/ribeye-steak:4,backdrop:platinum:2,attr:original:0",
-        "fromName": "100% НЕ СЕМЕ4КА",
-        "fromUsername": "No_Cemka"
-      },
-      {
         "kind": "mythmask",
         "backdrop": "neon-blue",
         "pattern": "mythmask/bloody-axe",
@@ -1710,6 +1695,21 @@
         "isUpgraded": true,
         "number": 5405412,
         "traits": "model:durovs_cap/bluebird:1,pattern:durovs_cap/mayan-moth:2,backdrop:burgundy:1,attr:original:0",
+        "fromName": "100% НЕ СЕМЕ4КА",
+        "fromUsername": "CEMKA_VIP"
+      },
+      {
+        "kind": "plush_pepe",
+        "backdrop": "lavender",
+        "pattern": "plush_pepe/planet",
+        "model": "plush_pepe/kung-fu-pepe",
+        "attr": "original",
+        "from": 7875903815,
+        "ts": 1797442089600,
+        "level": 1,
+        "isUpgraded": true,
+        "number": 4661033,
+        "traits": "model:plush_pepe/kung-fu-pepe:1,pattern:plush_pepe/planet:3,backdrop:lavender:1,attr:original:0",
         "fromName": "100% НЕ СЕМЕ4КА",
         "fromUsername": "CEMKA_VIP"
       }
