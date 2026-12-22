@@ -1,5 +1,5 @@
 {
-  "updated": 1797951173158,
+  "updated": 1797951175062,
   "premium": [],
   "owners": {
     "8028880492": [
@@ -946,18 +946,6 @@
     ],
     "7303820395": [
       {
-        "kind": "snow_globe",
-        "backdrop": "burgundy",
-        "pattern": "snow_globe/bobby-helmet",
-        "model": "snow_globe/cherry-duck",
-        "attr": "original",
-        "from": 7875903815,
-        "ts": 1797910774054,
-        "number": 9777825,
-        "fromName": "100% НЕ СЕМЕ4КА",
-        "fromUsername": "No_Cemka"
-      },
-      {
         "kind": "witch_hat",
         "backdrop": "black",
         "pattern": "witch_hat/acorn",
@@ -1662,6 +1650,18 @@
         "from": 7875903815,
         "ts": 1797911462381,
         "number": 7611442,
+        "fromName": "100% НЕ СЕМЕ4КА",
+        "fromUsername": "No_Cemka"
+      },
+      {
+        "kind": "spyagaric",
+        "backdrop": "caramel",
+        "pattern": "spyagaric/bishop",
+        "model": "spyagaric/amour-touch",
+        "attr": "original",
+        "from": 7875903815,
+        "ts": 1797911492083,
+        "number": 2607996,
         "fromName": "100% НЕ СЕМЕ4КА",
         "fromUsername": "No_Cemka"
       }
