@@ -1,5 +1,5 @@
 {
-  "updated": 1797923033341,
+  "updated": 1797923035211,
   "premium": [],
   "owners": {
     "8028880492": [
@@ -937,21 +937,6 @@
     ],
     "7303820395": [
       {
-        "kind": "candy_cane",
-        "backdrop": "navy-blue",
-        "pattern": "candy_cane/jingle-bell",
-        "model": "candy_cane/blue-bliss",
-        "attr": "original",
-        "from": 8028880492,
-        "ts": 1797404400077,
-        "level": 1,
-        "isUpgraded": true,
-        "number": 9017562,
-        "traits": "model:candy_cane/blue-bliss:1,pattern:candy_cane/jingle-bell:1,backdrop:navy-blue:2,attr:original:0",
-        "fromName": "𝑗𝑢𝑠𝑡 𝑎 𝑡𝑒𝑐ℎ",
-        "fromUsername": "frasick_ebemwts"
-      },
-      {
         "kind": "heart_locket",
         "backdrop": "pure-gold",
         "pattern": "heart_locket/sunflower",
@@ -1746,6 +1731,18 @@
         "from": 7875903815,
         "ts": 1797910899396,
         "number": 9022489,
+        "fromName": "100% НЕ СЕМЕ4КА",
+        "fromUsername": "No_Cemka"
+      },
+      {
+        "kind": "lightsword",
+        "backdrop": "azure-blue",
+        "pattern": "lightsword/diamonds",
+        "model": "lightsword/wrath-of-vader",
+        "attr": "original",
+        "from": 7875903815,
+        "ts": 1797910908238,
+        "number": 6344089,
         "fromName": "100% НЕ СЕМЕ4КА",
         "fromUsername": "No_Cemka"
       }
