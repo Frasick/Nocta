@@ -1,5 +1,5 @@
 {
-  "updated": 1797922683666,
+  "updated": 1797922685634,
   "premium": [],
   "owners": {
     "8028880492": [
@@ -937,21 +937,6 @@
     ],
     "7303820395": [
       {
-        "kind": "tophat",
-        "backdrop": "pistachio",
-        "pattern": "tophat/aztec-totem",
-        "model": "tophat/alabaster",
-        "attr": "original",
-        "from": 7875903815,
-        "ts": 1797911228259,
-        "level": 1,
-        "isUpgraded": true,
-        "number": 9713272,
-        "traits": "model:tophat/alabaster:1,pattern:tophat/aztec-totem:4,backdrop:pistachio:2,attr:original:0",
-        "fromName": "100% НЕ СЕМЕ4КА",
-        "fromUsername": "No_Cemka"
-      },
-      {
         "kind": "faithamulet",
         "backdrop": "battleship-grey",
         "pattern": "faithamulet/candy",
@@ -1779,6 +1764,18 @@
         "from": 7875903815,
         "ts": 1797910724261,
         "number": 5726187,
+        "fromName": "100% НЕ СЕМЕ4КА",
+        "fromUsername": "No_Cemka"
+      },
+      {
+        "kind": "astral_shard",
+        "backdrop": "azure-blue",
+        "pattern": "astral_shard/acorn",
+        "model": "astral_shard/dark-soul",
+        "attr": "original",
+        "from": 7875903815,
+        "ts": 1797910740565,
+        "number": 7800172,
         "fromName": "100% НЕ СЕМЕ4КА",
         "fromUsername": "No_Cemka"
       }
