@@ -1,5 +1,5 @@
 {
-  "updated": 1797909142520,
+  "updated": 1797909157711,
   "premium": [],
   "owners": {
     "8028880492": [
@@ -1244,6 +1244,18 @@
         "from": 8515541872,
         "ts": 1797909020349,
         "number": 3563075,
+        "fromName": "Маэстро",
+        "fromUsername": "VIDENEEVA_ANYA"
+      },
+      {
+        "kind": "diamond_ring",
+        "backdrop": "amber",
+        "pattern": "diamond_ring/acorn",
+        "model": "diamond_ring/black-hole",
+        "attr": "original",
+        "from": 8515541872,
+        "ts": 1797909154174,
+        "number": 5588003,
         "fromName": "Маэстро",
         "fromUsername": "VIDENEEVA_ANYA"
       }
