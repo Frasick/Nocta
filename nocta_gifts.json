@@ -1,5 +1,5 @@
 {
-  "updated": 1797910812872,
+  "updated": 1797910838991,
   "premium": [],
   "owners": {
     "8028880492": [
@@ -937,21 +937,6 @@
     ],
     "7303820395": [
       {
-        "kind": "heart_locket",
-        "backdrop": "pure-gold",
-        "pattern": "heart_locket/sunflower",
-        "model": "heart_locket/rebellion",
-        "attr": "original",
-        "from": 8028880492,
-        "ts": 1797405597781,
-        "level": 1,
-        "isUpgraded": true,
-        "number": 4515340,
-        "traits": "model:heart_locket/rebellion:2,pattern:heart_locket/sunflower:3,backdrop:pure-gold:2,attr:original:0",
-        "fromName": "𝑗𝑢𝑠𝑡 𝑎 𝑡𝑒𝑐ℎ",
-        "fromUsername": "frasick_ebemwts"
-      },
-      {
         "kind": "diamond_ring",
         "backdrop": "chocolate",
         "pattern": "diamond_ring/pyramid",
@@ -1764,6 +1749,18 @@
         "from": 7875903815,
         "ts": 1797910807993,
         "number": 9222429,
+        "fromName": "100% НЕ СЕМЕ4КА",
+        "fromUsername": "No_Cemka"
+      },
+      {
+        "kind": "perfume_bottle",
+        "backdrop": "aquamarine",
+        "pattern": "perfume_bottle/acorn",
+        "model": "perfume_bottle/blizzard",
+        "attr": "original",
+        "from": 7875903815,
+        "ts": 1797910830701,
+        "number": 3516489,
         "fromName": "100% НЕ СЕМЕ4КА",
         "fromUsername": "No_Cemka"
       }
