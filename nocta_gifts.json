@@ -1,5 +1,5 @@
 {
-  "updated": 1797910925570,
+  "updated": 1797910934502,
   "premium": [],
   "owners": {
     "8028880492": [
@@ -938,21 +938,6 @@
     "7303820395": [
       {
         "kind": "toy_bear",
-        "backdrop": "burgundy",
-        "pattern": "toy_bear/nigiri",
-        "model": "toy_bear/carrot",
-        "attr": "original",
-        "from": 8028880492,
-        "ts": 1797498618138,
-        "level": 1,
-        "isUpgraded": true,
-        "number": 2342771,
-        "traits": "model:toy_bear/carrot:1,pattern:toy_bear/nigiri:3,backdrop:burgundy:1,attr:original:0",
-        "fromName": "𝑗𝑢𝑠𝑡 𝑎 𝑡𝑒𝑐ℎ",
-        "fromUsername": "frasick_ebemwts"
-      },
-      {
-        "kind": "toy_bear",
         "backdrop": "purple",
         "pattern": "toy_bear/candy",
         "model": "toy_bear/circus-bear",
@@ -1737,6 +1722,18 @@
         "from": 7875903815,
         "ts": 1797910923244,
         "number": 6117730,
+        "fromName": "100% НЕ СЕМЕ4КА",
+        "fromUsername": "No_Cemka"
+      },
+      {
+        "kind": "magicpotion",
+        "backdrop": "battleship-grey",
+        "pattern": "magicpotion/anchor",
+        "model": "magicpotion/deep-freeze",
+        "attr": "original",
+        "from": 7875903815,
+        "ts": 1797910933550,
+        "number": 8287944,
         "fromName": "100% НЕ СЕМЕ4КА",
         "fromUsername": "No_Cemka"
       }
