@@ -1,5 +1,5 @@
 {
-  "updated": 1797951049110,
+  "updated": 1797951050726,
   "premium": [],
   "owners": {
     "8028880492": [
@@ -946,21 +946,6 @@
     ],
     "7303820395": [
       {
-        "kind": "plush_pepe",
-        "backdrop": "jade-green",
-        "pattern": "plush_pepe/red-deer",
-        "model": "plush_pepe/yellow-hug",
-        "attr": "original",
-        "from": 7875903815,
-        "ts": 1797913251873,
-        "level": 1,
-        "isUpgraded": true,
-        "number": 3502290,
-        "traits": "model:plush_pepe/yellow-hug:1,pattern:plush_pepe/red-deer:3,backdrop:jade-green:1,attr:original:0",
-        "fromName": "100% НЕ СЕМЕ4КА",
-        "fromUsername": "No_Cemka"
-      },
-      {
         "kind": "ionicdryer",
         "backdrop": "dark-green",
         "pattern": "ionicdryer/cavalier-hat",
@@ -1794,6 +1779,18 @@
         "from": 7875903815,
         "ts": 1797910704991,
         "number": 8146087,
+        "fromName": "100% НЕ СЕМЕ4КА",
+        "fromUsername": "No_Cemka"
+      },
+      {
+        "kind": "cupid_charm",
+        "backdrop": "amber",
+        "pattern": "cupid_charm/alkonost",
+        "model": "cupid_charm/antique",
+        "attr": "original",
+        "from": 7875903815,
+        "ts": 1797910710752,
+        "number": 6868536,
         "fromName": "100% НЕ СЕМЕ4КА",
         "fromUsername": "No_Cemka"
       }
