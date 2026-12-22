@@ -1,5 +1,5 @@
 {
-  "updated": 1797923229679,
+  "updated": 1797923231382,
   "premium": [],
   "owners": {
     "8028880492": [
@@ -1133,13 +1133,16 @@
       },
       {
         "kind": "snoopdogg",
-        "backdrop": "aquamarine",
-        "pattern": "snoopdogg/cone",
-        "model": "snoopdogg/doggfather",
+        "backdrop": "indigo-dye",
+        "pattern": "snoopdogg/tooth",
+        "model": "snoopdogg/black-gold",
         "attr": "original",
         "from": 7875903815,
         "ts": 1797911432930,
+        "level": 1,
+        "isUpgraded": true,
         "number": 2038732,
+        "traits": "model:snoopdogg/black-gold:2,pattern:snoopdogg/tooth:3,backdrop:indigo-dye:2,attr:original:0",
         "fromName": "100% НЕ СЕМЕ4КА",
         "fromUsername": "No_Cemka"
       },
