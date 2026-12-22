@@ -1,5 +1,5 @@
 {
-  "updated": 1797908901820,
+  "updated": 1797909037809,
   "premium": [],
   "owners": {
     "8028880492": [
@@ -1224,6 +1224,18 @@
         "from": 8515541872,
         "ts": 1797878020639,
         "number": 2556148,
+        "fromName": "Маэстро",
+        "fromUsername": "VIDENEEVA_ANYA"
+      },
+      {
+        "kind": "faithamulet",
+        "backdrop": "aquamarine",
+        "pattern": "faithamulet/beetle",
+        "model": "faithamulet/gold-night",
+        "attr": "original",
+        "from": 8515541872,
+        "ts": 1797909020349,
+        "number": 3563075,
         "fromName": "Маэстро",
         "fromUsername": "VIDENEEVA_ANYA"
       }
