@@ -1,5 +1,5 @@
 {
-  "updated": 1797950993382,
+  "updated": 1797950995084,
   "premium": [],
   "owners": {
     "8028880492": [
@@ -946,18 +946,6 @@
     ],
     "7303820395": [
       {
-        "kind": "resistancedog",
-        "backdrop": "camo-green",
-        "pattern": "resistancedog/doberman",
-        "model": "resistancedog/aura",
-        "attr": "original",
-        "from": 7875903815,
-        "ts": 1797911701303,
-        "number": 4409597,
-        "fromName": "100% НЕ СЕМЕ4КА",
-        "fromUsername": "No_Cemka"
-      },
-      {
         "kind": "victorymedal",
         "backdrop": "burnt-sienna",
         "pattern": "victorymedal/arabian-horse",
@@ -1785,6 +1773,18 @@
         "isUpgraded": true,
         "number": 5080701,
         "traits": "model:intelligencecup/bronze:0,pattern:intelligencecup/nordic-wolf:2,backdrop:roman-silver:0,attr:original:0",
+        "fromName": "100% НЕ СЕМЕ4КА",
+        "fromUsername": "No_Cemka"
+      },
+      {
+        "kind": "swagbag",
+        "backdrop": "cappuccino",
+        "pattern": "swagbag/213",
+        "model": "swagbag/cashback",
+        "attr": "original",
+        "from": 7875903815,
+        "ts": 1797909944438,
+        "number": 5257943,
         "fromName": "100% НЕ СЕМЕ4КА",
         "fromUsername": "No_Cemka"
       }
