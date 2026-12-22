@@ -1,5 +1,5 @@
 {
-  "updated": 1797950962539,
+  "updated": 1797950964241,
   "premium": [],
   "owners": {
     "8028880492": [
@@ -946,18 +946,6 @@
     ],
     "7303820395": [
       {
-        "kind": "sharptongue",
-        "backdrop": "cappuccino",
-        "pattern": "sharptongue/alkonost",
-        "model": "sharptongue/glitch",
-        "attr": "original",
-        "from": 7875903815,
-        "ts": 1797911576730,
-        "number": 8642334,
-        "fromName": "100% НЕ СЕМЕ4КА",
-        "fromUsername": "No_Cemka"
-      },
-      {
         "kind": "sleighbell",
         "backdrop": "amber",
         "pattern": "sleighbell/galaxy",
@@ -1745,6 +1733,21 @@
         "traits": "model:plush_pepe/pink-latex:1,pattern:plush_pepe/dessert:3,backdrop:chestnut:2,attr:original:0",
         "fromName": "100% НЕ СЕМЕ4КА",
         "fromUsername": "CEMKA_VIP"
+      },
+      {
+        "kind": "signet_ring",
+        "backdrop": "khaki-green",
+        "pattern": "signet_ring/car",
+        "model": "signet_ring/candy-cane",
+        "attr": "original",
+        "from": 7852827123,
+        "ts": 1797679541489,
+        "level": 1,
+        "isUpgraded": true,
+        "number": 3887841,
+        "traits": "model:signet_ring/candy-cane:1,pattern:signet_ring/car:2,backdrop:khaki-green:1,attr:original:0",
+        "fromName": "Лиза",
+        "fromUsername": "Tyapa42"
       }
     ],
     "8515541872": [
