@@ -1,5 +1,5 @@
 {
-  "updated": 1797923234582,
+  "updated": 1797923236249,
   "premium": [],
   "owners": {
     "8028880492": [
@@ -1178,13 +1178,16 @@
       },
       {
         "kind": "mythmask",
-        "backdrop": "chocolate",
-        "pattern": "mythmask/bunny",
-        "model": "mythmask/bitcoinicle",
+        "backdrop": "neon-blue",
+        "pattern": "mythmask/bloody-axe",
+        "model": "mythmask/golden-moth",
         "attr": "original",
         "from": 7875903815,
         "ts": 1797911462381,
+        "level": 1,
+        "isUpgraded": true,
         "number": 7611442,
+        "traits": "model:mythmask/golden-moth:1,pattern:mythmask/bloody-axe:4,backdrop:neon-blue:2,attr:original:0",
         "fromName": "100% НЕ СЕМЕ4КА",
         "fromUsername": "No_Cemka"
       },
