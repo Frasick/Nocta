@@ -1,5 +1,5 @@
 {
-  "updated": 1797912182832,
+  "updated": 1797912191396,
   "premium": [],
   "owners": {
     "8028880492": [
@@ -1103,13 +1103,16 @@
       },
       {
         "kind": "minioscar",
-        "backdrop": "caramel",
-        "pattern": "minioscar/alert-serpent",
-        "model": "minioscar/banana",
+        "backdrop": "indigo-dye",
+        "pattern": "minioscar/winged-helm",
+        "model": "minioscar/the-deep",
         "attr": "original",
         "from": 7875903815,
         "ts": 1797911410317,
+        "level": 1,
+        "isUpgraded": true,
         "number": 4970496,
+        "traits": "model:minioscar/the-deep:2,pattern:minioscar/winged-helm:3,backdrop:indigo-dye:2,attr:original:0",
         "fromName": "100% НЕ СЕМЕ4КА",
         "fromUsername": "No_Cemka"
       },
