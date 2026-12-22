@@ -1,5 +1,5 @@
 {
-  "updated": 1797922790267,
+  "updated": 1797922792398,
   "premium": [],
   "owners": {
     "8028880492": [
@@ -937,18 +937,6 @@
     ],
     "7303820395": [
       {
-        "kind": "electric_skull",
-        "backdrop": "azure-blue",
-        "pattern": "electric_skull/bicorne",
-        "model": "electric_skull/bad-fortune",
-        "attr": "original",
-        "from": 7875903815,
-        "ts": 1797910625667,
-        "number": 2463800,
-        "fromName": "100% НЕ СЕМЕ4КА",
-        "fromUsername": "No_Cemka"
-      },
-      {
         "kind": "skull_flower",
         "backdrop": "aquamarine",
         "pattern": "skull_flower/alarm",
@@ -1653,6 +1641,18 @@
         "from": 7875903815,
         "ts": 1797911325319,
         "number": 9216198,
+        "fromName": "100% НЕ СЕМЕ4КА",
+        "fromUsername": "No_Cemka"
+      },
+      {
+        "kind": "holidaydrink",
+        "backdrop": "aquamarine",
+        "pattern": "holidaydrink/astronaut",
+        "model": "holidaydrink/gold-dust",
+        "attr": "original",
+        "from": 7875903815,
+        "ts": 1797911338586,
+        "number": 6567350,
         "fromName": "100% НЕ СЕМЕ4КА",
         "fromUsername": "No_Cemka"
       }
