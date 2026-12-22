@@ -1,5 +1,5 @@
 {
-  "updated": 1797958675390,
+  "updated": 1797959360363,
   "premium": [],
   "owners": {
     "8028880492": [
@@ -2708,6 +2708,19 @@
         "from": 6388348527,
         "ts": 1797958597858,
         "number": 1928457,
+        "fromName": "Dipxii"
+      }
+    ],
+    "7600284580": [
+      {
+        "kind": "berries",
+        "backdrop": "azure-blue",
+        "pattern": "berries/acorn",
+        "model": "berries/berrific",
+        "attr": "original",
+        "from": 6388348527,
+        "ts": 1797959282855,
+        "number": 7334548,
         "fromName": "Dipxii"
       }
     ]
