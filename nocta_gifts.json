@@ -1,5 +1,5 @@
 {
-  "updated": 1797909159256,
+  "updated": 1797909233234,
   "premium": [],
   "owners": {
     "8028880492": [
@@ -1205,13 +1205,16 @@
       },
       {
         "kind": "toy_bear",
-        "backdrop": "amber",
-        "pattern": "toy_bear/ace-of-hearts",
-        "model": "toy_bear/golden-cub",
+        "backdrop": "pacific-cyan",
+        "pattern": "toy_bear/bunny-ears",
+        "model": "toy_bear/wizard",
         "attr": "original",
         "from": 8515541872,
         "ts": 1797849688859,
-        "number": 4213985,
+        "level": 1,
+        "isUpgraded": true,
+        "number": 7452335,
+        "traits": "model:toy_bear/wizard:2,pattern:toy_bear/bunny-ears:3,backdrop:pacific-cyan:2,attr:original:0",
         "fromName": "Маэстро",
         "fromUsername": "VIDENEEVA_ANYA"
       },
