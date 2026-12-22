@@ -1,5 +1,5 @@
 {
-  "updated": 1797950928278,
+  "updated": 1797950930221,
   "premium": [],
   "owners": {
     "8028880492": [
@@ -946,21 +946,6 @@
     ],
     "7303820395": [
       {
-        "kind": "moonpendant",
-        "backdrop": "gunship-green",
-        "pattern": "moonpendant/bonsai",
-        "model": "moonpendant/golden-palace",
-        "attr": "original",
-        "from": 7875903815,
-        "ts": 1797911345963,
-        "level": 1,
-        "isUpgraded": true,
-        "number": 3444718,
-        "traits": "model:moonpendant/golden-palace:1,pattern:moonpendant/bonsai:2,backdrop:gunship-green:2,attr:original:0",
-        "fromName": "100% НЕ СЕМЕ4КА",
-        "fromUsername": "No_Cemka"
-      },
-      {
         "kind": "westsidesign",
         "backdrop": "french-violet",
         "pattern": "westsidesign/lily",
@@ -1715,6 +1700,21 @@
         "number": 5588003,
         "fromName": "Маэстро",
         "fromUsername": "VIDENEEVA_ANYA"
+      },
+      {
+        "kind": "nail_bracelet",
+        "backdrop": "burgundy",
+        "pattern": "nail_bracelet/crusader",
+        "model": "nail_bracelet/crypto-gem",
+        "attr": "original",
+        "from": 8028880492,
+        "ts": 1797403892657,
+        "level": 1,
+        "isUpgraded": true,
+        "number": 8423069,
+        "traits": "model:nail_bracelet/crypto-gem:2,pattern:nail_bracelet/crusader:3,backdrop:burgundy:2,attr:original:0",
+        "fromName": "𝑗𝑢𝑠𝑡 𝑎 𝑡𝑒𝑐ℎ",
+        "fromUsername": "frasick_ebemwts"
       }
     ],
     "8515541872": [
