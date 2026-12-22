@@ -1,5 +1,5 @@
 {
-  "updated": 1797909364341,
+  "updated": 1797909372535,
   "premium": [],
   "owners": {
     "8028880492": [
@@ -1028,12 +1028,18 @@
       },
       {
         "kind": "nail_bracelet",
-        "backdrop": "midnight",
-        "pattern": "plain",
-        "model": "classic",
+        "backdrop": "amber",
+        "pattern": "nail_bracelet/piggy-bank",
+        "model": "nail_bracelet/pearl-glam",
         "attr": "original",
         "from": 7875903815,
-        "ts": 1797442079890
+        "ts": 1797442079890,
+        "level": 1,
+        "isUpgraded": true,
+        "number": 6983508,
+        "traits": "model:nail_bracelet/pearl-glam:2,pattern:nail_bracelet/piggy-bank:3,backdrop:amber:2,attr:original:0",
+        "fromName": "100% НЕ СЕМЕ4КА",
+        "fromUsername": "CEMKA_VIP"
       },
       {
         "kind": "durovs_cap",
