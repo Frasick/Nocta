@@ -1,5 +1,5 @@
 {
-  "updated": 1797922681524,
+  "updated": 1797922683666,
   "premium": [],
   "owners": {
     "8028880492": [
@@ -937,21 +937,6 @@
     ],
     "7303820395": [
       {
-        "kind": "poolfloat",
-        "backdrop": "ranger-green",
-        "pattern": "poolfloat/elf-hat",
-        "model": "poolfloat/pelican-decoy",
-        "attr": "original",
-        "from": 7875903815,
-        "ts": 1797911084306,
-        "level": 1,
-        "isUpgraded": true,
-        "number": 3985427,
-        "traits": "model:poolfloat/pelican-decoy:1,pattern:poolfloat/elf-hat:3,backdrop:ranger-green:2,attr:original:0",
-        "fromName": "100% НЕ СЕМЕ4КА",
-        "fromUsername": "No_Cemka"
-      },
-      {
         "kind": "tophat",
         "backdrop": "pistachio",
         "pattern": "tophat/aztec-totem",
@@ -1782,6 +1767,18 @@
         "from": 7875903815,
         "ts": 1797910710752,
         "number": 6868536,
+        "fromName": "100% НЕ СЕМЕ4КА",
+        "fromUsername": "No_Cemka"
+      },
+      {
+        "kind": "kissed_frog",
+        "backdrop": "dark-lilac",
+        "pattern": "kissed_frog/alkonost",
+        "model": "kissed_frog/brewtoad",
+        "attr": "original",
+        "from": 7875903815,
+        "ts": 1797910724261,
+        "number": 5726187,
         "fromName": "100% НЕ СЕМЕ4КА",
         "fromUsername": "No_Cemka"
       }
