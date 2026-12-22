@@ -1,5 +1,5 @@
 {
-  "updated": 1797922591522,
+  "updated": 1797922593505,
   "premium": [],
   "owners": {
     "8028880492": [
@@ -937,18 +937,6 @@
     ],
     "7303820395": [
       {
-        "kind": "scaredcat",
-        "backdrop": "cappuccino",
-        "pattern": "scaredcat/alarm",
-        "model": "scaredcat/azuki-siam",
-        "attr": "original",
-        "from": 7875903815,
-        "ts": 1797911526344,
-        "number": 5552620,
-        "fromName": "100% НЕ СЕМЕ4КА",
-        "fromUsername": "No_Cemka"
-      },
-      {
         "kind": "moneypot",
         "backdrop": "amber",
         "pattern": "moneypot/cactus",
@@ -1719,6 +1707,21 @@
         "isUpgraded": true,
         "number": 7954125,
         "traits": "model:eternal_candle/red-melter:2,pattern:eternal_candle/nice-ghost:1,backdrop:pine-green:2,attr:original:0",
+        "fromName": "100% НЕ СЕМЕ4КА",
+        "fromUsername": "CEMKA_VIP"
+      },
+      {
+        "kind": "plush_pepe",
+        "backdrop": "chestnut",
+        "pattern": "plush_pepe/dessert",
+        "model": "plush_pepe/pink-latex",
+        "attr": "original",
+        "from": 7875903815,
+        "ts": 1797695712017,
+        "level": 1,
+        "isUpgraded": true,
+        "number": 1634102,
+        "traits": "model:plush_pepe/pink-latex:1,pattern:plush_pepe/dessert:3,backdrop:chestnut:2,attr:original:0",
         "fromName": "100% НЕ СЕМЕ4КА",
         "fromUsername": "CEMKA_VIP"
       }
