@@ -1,5 +1,5 @@
 {
-  "updated": 1797950958925,
+  "updated": 1797950960710,
   "premium": [],
   "owners": {
     "8028880492": [
@@ -946,18 +946,6 @@
     ],
     "7303820395": [
       {
-        "kind": "sakuraflower",
-        "backdrop": "black",
-        "pattern": "sakuraflower/beer",
-        "model": "sakuraflower/flowey",
-        "attr": "original",
-        "from": 7875903815,
-        "ts": 1797911556914,
-        "number": 9178748,
-        "fromName": "100% НЕ СЕМЕ4КА",
-        "fromUsername": "No_Cemka"
-      },
-      {
         "kind": "gemsignet",
         "backdrop": "black",
         "pattern": "gemsignet/acorn",
@@ -1737,6 +1725,21 @@
         "isUpgraded": true,
         "number": 7813838,
         "traits": "model:snow_globe/baobab:2,pattern:snow_globe/snowflake:2,backdrop:lavender:2,attr:original:0",
+        "fromName": "100% НЕ СЕМЕ4КА",
+        "fromUsername": "CEMKA_VIP"
+      },
+      {
+        "kind": "eternal_candle",
+        "backdrop": "pine-green",
+        "pattern": "eternal_candle/nice-ghost",
+        "model": "eternal_candle/red-melter",
+        "attr": "original",
+        "from": 7875903815,
+        "ts": 1797695718126,
+        "level": 1,
+        "isUpgraded": true,
+        "number": 7954125,
+        "traits": "model:eternal_candle/red-melter:2,pattern:eternal_candle/nice-ghost:1,backdrop:pine-green:2,attr:original:0",
         "fromName": "100% НЕ СЕМЕ4КА",
         "fromUsername": "CEMKA_VIP"
       }
