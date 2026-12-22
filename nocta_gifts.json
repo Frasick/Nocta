@@ -1,5 +1,5 @@
 {
-  "updated": 1797910909210,
+  "updated": 1797910917875,
   "premium": [],
   "owners": {
     "8028880492": [
@@ -937,21 +937,6 @@
     ],
     "7303820395": [
       {
-        "kind": "plush_pepe",
-        "backdrop": "emerald",
-        "pattern": "plush_pepe/mask",
-        "model": "plush_pepe/yellow-hug",
-        "attr": "original",
-        "from": 8028880492,
-        "ts": 1797455695222,
-        "level": 1,
-        "isUpgraded": true,
-        "number": 9261378,
-        "traits": "model:plush_pepe/yellow-hug:1,pattern:plush_pepe/mask:3,backdrop:emerald:1,attr:original:0",
-        "fromName": "𝑗𝑢𝑠𝑡 𝑎 𝑡𝑒𝑐ℎ",
-        "fromUsername": "frasick_ebemwts"
-      },
-      {
         "kind": "witch_hat",
         "backdrop": "midnight-blue",
         "pattern": "witch_hat/crystal-ball",
@@ -1743,6 +1728,18 @@
         "from": 7875903815,
         "ts": 1797910908238,
         "number": 6344089,
+        "fromName": "100% НЕ СЕМЕ4КА",
+        "fromUsername": "No_Cemka"
+      },
+      {
+        "kind": "luckylocket",
+        "backdrop": "aquamarine",
+        "pattern": "luckylocket/angelic-heart",
+        "model": "luckylocket/alien",
+        "attr": "original",
+        "from": 7875903815,
+        "ts": 1797910916732,
+        "number": 3952759,
         "fromName": "100% НЕ СЕМЕ4КА",
         "fromUsername": "No_Cemka"
       }
