@@ -1,5 +1,5 @@
 {
-  "updated": 1797922898749,
+  "updated": 1797922900496,
   "premium": [],
   "owners": {
     "8028880492": [
@@ -1619,13 +1619,16 @@
       },
       {
         "kind": "diamond_ring",
-        "backdrop": "amber",
-        "pattern": "diamond_ring/acorn",
-        "model": "diamond_ring/black-hole",
+        "backdrop": "caramel",
+        "pattern": "diamond_ring/diamond",
+        "model": "diamond_ring/amethyst",
         "attr": "original",
         "from": 8515541872,
         "ts": 1797909154174,
-        "number": 5588003,
+        "level": 1,
+        "isUpgraded": true,
+        "number": 4673888,
+        "traits": "model:diamond_ring/amethyst:2,pattern:diamond_ring/diamond:3,backdrop:caramel:2,attr:original:0",
         "fromName": "Маэстро",
         "fromUsername": "VIDENEEVA_ANYA"
       },
