@@ -1,5 +1,5 @@
 {
-  "updated": 1797922979211,
+  "updated": 1797922980996,
   "premium": [],
   "owners": {
     "8028880492": [
@@ -943,18 +943,6 @@
         "model": "homemadecake/birthday",
         "attr": "original",
         "from": 7875903815,
-        "ts": 1797911614996,
-        "number": 6720982,
-        "fromName": "100% НЕ СЕМЕ4КА",
-        "fromUsername": "No_Cemka"
-      },
-      {
-        "kind": "homemadecake",
-        "backdrop": "copper",
-        "pattern": "homemadecake/axe",
-        "model": "homemadecake/birthday",
-        "attr": "original",
-        "from": 7875903815,
         "ts": 1797911625738,
         "number": 2747196,
         "fromName": "100% НЕ СЕМЕ4КА",
@@ -1776,6 +1764,18 @@
         "isUpgraded": true,
         "number": 5923636,
         "traits": "model:mad_pumpkins/silver-surfer:1,pattern:mad_pumpkins/autumn-leaves:1,backdrop:lavender:1,attr:original:0",
+        "fromName": "100% НЕ СЕМЕ4КА",
+        "fromUsername": "No_Cemka"
+      },
+      {
+        "kind": "ionicdryer",
+        "backdrop": "battleship-grey",
+        "pattern": "ionicdryer/baphomet",
+        "model": "ionicdryer/air-force-one",
+        "attr": "original",
+        "from": 7875903815,
+        "ts": 1797910524910,
+        "number": 1278044,
         "fromName": "100% НЕ СЕМЕ4КА",
         "fromUsername": "No_Cemka"
       }
