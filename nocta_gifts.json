@@ -1,5 +1,5 @@
 {
-  "updated": 1797922576956,
+  "updated": 1797922578852,
   "premium": [],
   "owners": {
     "8028880492": [
@@ -937,21 +937,6 @@
     ],
     "7303820395": [
       {
-        "kind": "rarebird",
-        "backdrop": "english-violet",
-        "pattern": "rarebird/morgenstern",
-        "model": "rarebird/pelican",
-        "attr": "original",
-        "from": 7875903815,
-        "ts": 1797911419809,
-        "level": 1,
-        "isUpgraded": true,
-        "number": 6670543,
-        "traits": "model:rarebird/pelican:0,pattern:rarebird/morgenstern:2,backdrop:english-violet:2,attr:original:0",
-        "fromName": "100% НЕ СЕМЕ4КА",
-        "fromUsername": "No_Cemka"
-      },
-      {
         "kind": "snoopdogg",
         "backdrop": "indigo-dye",
         "pattern": "snoopdogg/tooth",
@@ -1710,6 +1695,21 @@
         "isUpgraded": true,
         "number": 4515340,
         "traits": "model:heart_locket/rebellion:2,pattern:heart_locket/sunflower:3,backdrop:pure-gold:2,attr:original:0",
+        "fromName": "𝑗𝑢𝑠𝑡 𝑎 𝑡𝑒𝑐ℎ",
+        "fromUsername": "frasick_ebemwts"
+      },
+      {
+        "kind": "diamond_ring",
+        "backdrop": "chocolate",
+        "pattern": "diamond_ring/pyramid",
+        "model": "diamond_ring/topaz",
+        "attr": "original",
+        "from": 8028880492,
+        "ts": 1797438043861,
+        "level": 1,
+        "isUpgraded": true,
+        "number": 3926006,
+        "traits": "model:diamond_ring/topaz:2,pattern:diamond_ring/pyramid:4,backdrop:chocolate:2,attr:original:0",
         "fromName": "𝑗𝑢𝑠𝑡 𝑎 𝑡𝑒𝑐ℎ",
         "fromUsername": "frasick_ebemwts"
       }
