@@ -1,5 +1,5 @@
 {
-  "updated": 1797922557844,
+  "updated": 1797922559560,
   "premium": [],
   "owners": {
     "8028880492": [
@@ -937,21 +937,6 @@
     ],
     "7303820395": [
       {
-        "kind": "joyfulbundle",
-        "backdrop": "camo-green",
-        "pattern": "joyfulbundle/spider",
-        "model": "joyfulbundle/dalmatian",
-        "attr": "original",
-        "from": 7875903815,
-        "ts": 1797911305712,
-        "level": 1,
-        "isUpgraded": true,
-        "number": 7768089,
-        "traits": "model:joyfulbundle/dalmatian:1,pattern:joyfulbundle/spider:2,backdrop:camo-green:2,attr:original:0",
-        "fromName": "100% НЕ СЕМЕ4КА",
-        "fromUsername": "No_Cemka"
-      },
-      {
         "kind": "whipcupcake",
         "backdrop": "fandango",
         "pattern": "whipcupcake/sun-lion",
@@ -1706,6 +1691,21 @@
         "number": 5588003,
         "fromName": "Маэстро",
         "fromUsername": "VIDENEEVA_ANYA"
+      },
+      {
+        "kind": "nail_bracelet",
+        "backdrop": "burgundy",
+        "pattern": "nail_bracelet/crusader",
+        "model": "nail_bracelet/crypto-gem",
+        "attr": "original",
+        "from": 8028880492,
+        "ts": 1797403892657,
+        "level": 1,
+        "isUpgraded": true,
+        "number": 8423069,
+        "traits": "model:nail_bracelet/crypto-gem:2,pattern:nail_bracelet/crusader:3,backdrop:burgundy:2,attr:original:0",
+        "fromName": "𝑗𝑢𝑠𝑡 𝑎 𝑡𝑒𝑐ℎ",
+        "fromUsername": "frasick_ebemwts"
       }
     ],
     "8515541872": [
