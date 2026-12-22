@@ -1,5 +1,5 @@
 {
-  "updated": 1797909642442,
+  "updated": 1797909739711,
   "premium": [],
   "owners": {
     "8028880492": [
@@ -1422,6 +1422,18 @@
         "from": 7875903815,
         "ts": 1797909641660,
         "number": 5288526,
+        "fromName": "100% НЕ СЕМЕ4КА",
+        "fromUsername": "No_Cemka"
+      },
+      {
+        "kind": "scaredcat",
+        "backdrop": "cappuccino",
+        "pattern": "scaredcat/alarm",
+        "model": "scaredcat/azuki-siam",
+        "attr": "original",
+        "from": 7875903815,
+        "ts": 1797909738781,
+        "number": 9905386,
         "fromName": "100% НЕ СЕМЕ4КА",
         "fromUsername": "No_Cemka"
       }
