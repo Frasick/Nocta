@@ -1,5 +1,5 @@
 {
-  "updated": 1797923194640,
+  "updated": 1797923196438,
   "premium": [],
   "owners": {
     "8028880492": [
@@ -937,18 +937,6 @@
     ],
     "7303820395": [
       {
-        "kind": "bondedring",
-        "backdrop": "battleship-grey",
-        "pattern": "bondedring/alarm",
-        "model": "bondedring/ring-of-roots",
-        "attr": "original",
-        "from": 7875903815,
-        "ts": 1797911176490,
-        "number": 3320329,
-        "fromName": "100% НЕ СЕМЕ4КА",
-        "fromUsername": "No_Cemka"
-      },
-      {
         "kind": "inputkey",
         "backdrop": "azure-blue",
         "pattern": "inputkey/lotus-flower",
@@ -1653,6 +1641,18 @@
         "from": 7875903815,
         "ts": 1797911889993,
         "number": 2583630,
+        "fromName": "100% НЕ СЕМЕ4КА",
+        "fromUsername": "No_Cemka"
+      },
+      {
+        "kind": "hoarsehorse",
+        "backdrop": "cappuccino",
+        "pattern": "hoarsehorse/crusader-cross",
+        "model": "hoarsehorse/amber-sunstone",
+        "attr": "original",
+        "from": 7875903815,
+        "ts": 1797911898020,
+        "number": 9201047,
         "fromName": "100% НЕ СЕМЕ4КА",
         "fromUsername": "No_Cemka"
       }
