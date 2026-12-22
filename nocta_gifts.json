@@ -1,5 +1,5 @@
 {
-  "updated": 1797950941477,
+  "updated": 1797950943159,
   "premium": [],
   "owners": {
     "8028880492": [
@@ -946,21 +946,6 @@
     ],
     "7303820395": [
       {
-        "kind": "snoopdogg",
-        "backdrop": "indigo-dye",
-        "pattern": "snoopdogg/tooth",
-        "model": "snoopdogg/black-gold",
-        "attr": "original",
-        "from": 7875903815,
-        "ts": 1797911432930,
-        "level": 1,
-        "isUpgraded": true,
-        "number": 2038732,
-        "traits": "model:snoopdogg/black-gold:2,pattern:snoopdogg/tooth:3,backdrop:indigo-dye:2,attr:original:0",
-        "fromName": "100% НЕ СЕМЕ4КА",
-        "fromUsername": "No_Cemka"
-      },
-      {
         "kind": "valentinebox",
         "backdrop": "emerald",
         "pattern": "valentinebox/shuriken",
@@ -1721,6 +1706,21 @@
         "traits": "model:voodoodoll/toxicity:2,pattern:voodoodoll/blood-drop:1,backdrop:desert-sand:1,attr:original:0",
         "fromName": "𝑗𝑢𝑠𝑡 𝑎 𝑡𝑒𝑐ℎ",
         "fromUsername": "frasick_ebemwts"
+      },
+      {
+        "kind": "heart_locket",
+        "backdrop": "pure-gold",
+        "pattern": "heart_locket/balloon",
+        "model": "heart_locket/satoru",
+        "attr": "original",
+        "from": 7875903815,
+        "ts": 1797695754314,
+        "level": 1,
+        "isUpgraded": true,
+        "number": 3515930,
+        "traits": "model:heart_locket/satoru:1,pattern:heart_locket/balloon:2,backdrop:pure-gold:2,attr:original:0",
+        "fromName": "100% НЕ СЕМЕ4КА",
+        "fromUsername": "CEMKA_VIP"
       }
     ],
     "8515541872": [
