@@ -1,5 +1,5 @@
 {
-  "updated": 1797910954771,
+  "updated": 1797910960029,
   "premium": [],
   "owners": {
     "8028880492": [
@@ -937,21 +937,6 @@
     ],
     "7303820395": [
       {
-        "kind": "heart_locket",
-        "backdrop": "gunmetal",
-        "pattern": "heart_locket/crusader-cross",
-        "model": "heart_locket/ocean-star",
-        "attr": "original",
-        "from": 1310059076,
-        "ts": 1797529537960,
-        "level": 1,
-        "isUpgraded": true,
-        "number": 4101111,
-        "traits": "model:heart_locket/ocean-star:2,pattern:heart_locket/crusader-cross:3,backdrop:gunmetal:2,attr:original:0",
-        "fromName": "Мой любимый друг",
-        "fromUsername": "DirdaSJ"
-      },
-      {
         "kind": "signet_ring",
         "backdrop": "khaki-green",
         "pattern": "signet_ring/car",
@@ -1725,6 +1710,18 @@
         "from": 7875903815,
         "ts": 1797910953837,
         "number": 8913890,
+        "fromName": "100% НЕ СЕМЕ4КА",
+        "fromUsername": "No_Cemka"
+      },
+      {
+        "kind": "khabibspapakha",
+        "backdrop": "amber",
+        "pattern": "khabibspapakha/bread",
+        "model": "khabibspapakha/legendary-item",
+        "attr": "original",
+        "from": 7875903815,
+        "ts": 1797910959085,
+        "number": 6617333,
         "fromName": "100% НЕ СЕМЕ4КА",
         "fromUsername": "No_Cemka"
       }
