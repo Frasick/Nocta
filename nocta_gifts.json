@@ -1,5 +1,5 @@
 {
-  "updated": 1797922886137,
+  "updated": 1797922887980,
   "premium": [],
   "owners": {
     "8028880492": [
@@ -937,18 +937,6 @@
     ],
     "7303820395": [
       {
-        "kind": "chillflame",
-        "backdrop": "battleship-grey",
-        "pattern": "chillflame/aztec-falcon",
-        "model": "chillflame/eye-of-sauron",
-        "attr": "original",
-        "from": 7875903815,
-        "ts": 1797911105275,
-        "number": 3767968,
-        "fromName": "100% НЕ СЕМЕ4КА",
-        "fromUsername": "No_Cemka"
-      },
-      {
         "kind": "lushbouquet",
         "backdrop": "aquamarine",
         "pattern": "lushbouquet/alarm",
@@ -1655,6 +1643,21 @@
         "number": 3563075,
         "fromName": "Маэстро",
         "fromUsername": "VIDENEEVA_ANYA"
+      },
+      {
+        "kind": "plush_pepe",
+        "backdrop": "black",
+        "pattern": "plush_pepe/anchor",
+        "model": "plush_pepe/pumpkin",
+        "attr": "original",
+        "from": 8028880492,
+        "ts": 1797403452567,
+        "level": 1,
+        "isUpgraded": true,
+        "number": 5724606,
+        "traits": "model:plush_pepe/pumpkin:1,pattern:plush_pepe/anchor:3,backdrop:black:1,attr:original:0",
+        "fromName": "𝑗𝑢𝑠𝑡 𝑎 𝑡𝑒𝑐ℎ",
+        "fromUsername": "frasick_ebemwts"
       }
     ],
     "8515541872": [
