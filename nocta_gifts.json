@@ -1,5 +1,5 @@
 {
-  "updated": 1797951317396,
+  "updated": 1797951319435,
   "premium": [],
   "owners": {
     "8028880492": [
@@ -946,21 +946,6 @@
     ],
     "7303820395": [
       {
-        "kind": "mightyarm",
-        "backdrop": "indigo-dye",
-        "pattern": "mightyarm/heater-shield",
-        "model": "mightyarm/popeye",
-        "attr": "original",
-        "from": 7875903815,
-        "ts": 1797911295086,
-        "level": 1,
-        "isUpgraded": true,
-        "number": 4797290,
-        "traits": "model:mightyarm/popeye:1,pattern:mightyarm/heater-shield:3,backdrop:indigo-dye:2,attr:original:0",
-        "fromName": "100% НЕ СЕМЕ4КА",
-        "fromUsername": "No_Cemka"
-      },
-      {
         "kind": "joyfulbundle",
         "backdrop": "camo-green",
         "pattern": "joyfulbundle/spider",
@@ -1721,6 +1706,18 @@
         "traits": "model:ionicdryer/barbiecore:1,pattern:ionicdryer/cavalier-hat:3,backdrop:dark-green:2,attr:original:0",
         "fromName": "Маэстро",
         "fromUsername": "VIDENEEVA_ANYA"
+      },
+      {
+        "kind": "ionicdryer",
+        "backdrop": "battleship-grey",
+        "pattern": "ionicdryer/baphomet",
+        "model": "ionicdryer/air-force-one",
+        "attr": "original",
+        "from": 7875903815,
+        "ts": 1797935383789,
+        "number": 5154448,
+        "fromName": "100% НЕ СЕМЕ4КА",
+        "fromUsername": "No_Cemka"
       }
     ],
     "8515541872": [
