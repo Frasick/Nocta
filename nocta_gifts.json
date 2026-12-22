@@ -1,5 +1,5 @@
 {
-  "updated": 1797910998966,
+  "updated": 1797911004505,
   "premium": [],
   "owners": {
     "8028880492": [
@@ -937,21 +937,6 @@
     ],
     "7303820395": [
       {
-        "kind": "snow_globe",
-        "backdrop": "lavender",
-        "pattern": "snow_globe/snowflake",
-        "model": "snow_globe/baobab",
-        "attr": "original",
-        "from": 7875903815,
-        "ts": 1797695744697,
-        "level": 1,
-        "isUpgraded": true,
-        "number": 7813838,
-        "traits": "model:snow_globe/baobab:2,pattern:snow_globe/snowflake:2,backdrop:lavender:2,attr:original:0",
-        "fromName": "100% НЕ СЕМЕ4КА",
-        "fromUsername": "CEMKA_VIP"
-      },
-      {
         "kind": "heart_locket",
         "backdrop": "pure-gold",
         "pattern": "heart_locket/balloon",
@@ -1707,6 +1692,18 @@
         "from": 7875903815,
         "ts": 1797910998009,
         "number": 2116475,
+        "fromName": "100% НЕ СЕМЕ4КА",
+        "fromUsername": "No_Cemka"
+      },
+      {
+        "kind": "xmasstocking",
+        "backdrop": "amber",
+        "pattern": "xmasstocking/alert-serpent",
+        "model": "xmasstocking/abandoned",
+        "attr": "original",
+        "from": 7875903815,
+        "ts": 1797911003455,
+        "number": 6376951,
         "fromName": "100% НЕ СЕМЕ4КА",
         "fromUsername": "No_Cemka"
       }
