@@ -1,5 +1,5 @@
 {
-  "updated": 1797950926326,
+  "updated": 1797950928278,
   "premium": [],
   "owners": {
     "8028880492": [
@@ -946,21 +946,6 @@
     ],
     "7303820395": [
       {
-        "kind": "holidaydrink",
-        "backdrop": "old-gold",
-        "pattern": "holidaydrink/new-year-s-eve",
-        "model": "holidaydrink/apple-mousse",
-        "attr": "original",
-        "from": 7875903815,
-        "ts": 1797911338586,
-        "level": 1,
-        "isUpgraded": true,
-        "number": 6567350,
-        "traits": "model:holidaydrink/apple-mousse:0,pattern:holidaydrink/new-year-s-eve:2,backdrop:old-gold:2,attr:original:0",
-        "fromName": "100% НЕ СЕМЕ4КА",
-        "fromUsername": "No_Cemka"
-      },
-      {
         "kind": "moonpendant",
         "backdrop": "gunship-green",
         "pattern": "moonpendant/bonsai",
@@ -1718,6 +1703,18 @@
         "traits": "model:durovs_cap/redrum:2,pattern:durovs_cap/cicada:2,backdrop:platinum:2,attr:original:0",
         "fromName": "𝑗𝑢𝑠𝑡 𝑎 𝑡𝑒𝑐ℎ",
         "fromUsername": "frasick_ebemwts"
+      },
+      {
+        "kind": "diamond_ring",
+        "backdrop": "amber",
+        "pattern": "diamond_ring/acorn",
+        "model": "diamond_ring/black-hole",
+        "attr": "original",
+        "from": 8515541872,
+        "ts": 1797909154174,
+        "number": 5588003,
+        "fromName": "Маэстро",
+        "fromUsername": "VIDENEEVA_ANYA"
       }
     ],
     "8515541872": [
