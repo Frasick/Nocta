@@ -1,5 +1,5 @@
 {
-  "updated": 1797951284017,
+  "updated": 1797951285682,
   "premium": [],
   "owners": {
     "8028880492": [
@@ -1172,13 +1172,16 @@
       },
       {
         "kind": "libertyfigure",
-        "backdrop": "aquamarine",
-        "pattern": "libertyfigure/birthday-cake",
-        "model": "libertyfigure/baywatch",
+        "backdrop": "platinum",
+        "pattern": "libertyfigure/ribeye-steak",
+        "model": "libertyfigure/deputy",
         "attr": "original",
         "from": 7875903815,
         "ts": 1797911452385,
+        "level": 1,
+        "isUpgraded": true,
         "number": 8013194,
+        "traits": "model:libertyfigure/deputy:1,pattern:libertyfigure/ribeye-steak:4,backdrop:platinum:2,attr:original:0",
         "fromName": "100% НЕ СЕМЕ4КА",
         "fromUsername": "No_Cemka"
       },
