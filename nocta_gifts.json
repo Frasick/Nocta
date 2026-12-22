@@ -1,5 +1,5 @@
 {
-  "updated": 1797951207318,
+  "updated": 1797951209284,
   "premium": [],
   "owners": {
     "8028880492": [
@@ -946,18 +946,6 @@
     ],
     "7303820395": [
       {
-        "kind": "miragelamp",
-        "backdrop": "battleship-grey",
-        "pattern": "miragelamp/anchor",
-        "model": "miragelamp/crimson-shrine",
-        "attr": "original",
-        "from": 7875903815,
-        "ts": 1797910973830,
-        "number": 5130141,
-        "fromName": "100% НЕ СЕМЕ4КА",
-        "fromUsername": "No_Cemka"
-      },
-      {
         "kind": "snakebox",
         "backdrop": "black",
         "pattern": "snakebox/christmas-tree",
@@ -1662,6 +1650,18 @@
         "from": 7875903815,
         "ts": 1797911655449,
         "number": 3731304,
+        "fromName": "100% НЕ СЕМЕ4КА",
+        "fromUsername": "No_Cemka"
+      },
+      {
+        "kind": "instantramen",
+        "backdrop": "aquamarine",
+        "pattern": "instantramen/candle",
+        "model": "instantramen/bitcoins",
+        "attr": "original",
+        "from": 7875903815,
+        "ts": 1797911666193,
+        "number": 4386714,
         "fromName": "100% НЕ СЕМЕ4КА",
         "fromUsername": "No_Cemka"
       }
