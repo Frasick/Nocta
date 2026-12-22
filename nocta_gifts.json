@@ -1,5 +1,5 @@
 {
-  "updated": 1797951013251,
+  "updated": 1797951015262,
   "premium": [],
   "owners": {
     "8028880492": [
@@ -1778,13 +1778,16 @@
       },
       {
         "kind": "star_notepad",
-        "backdrop": "burgundy",
-        "pattern": "star_notepad/eagle",
-        "model": "star_notepad/alien-script",
+        "backdrop": "moonstone",
+        "pattern": "star_notepad/illuminati",
+        "model": "star_notepad/neon-grid",
         "attr": "original",
         "from": 7875903815,
         "ts": 1797909995052,
+        "level": 1,
+        "isUpgraded": true,
         "number": 8063553,
+        "traits": "model:star_notepad/neon-grid:2,pattern:star_notepad/illuminati:3,backdrop:moonstone:2,attr:original:0",
         "fromName": "100% НЕ СЕМЕ4КА",
         "fromUsername": "No_Cemka"
       },
