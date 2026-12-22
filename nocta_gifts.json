@@ -1,5 +1,5 @@
 {
-  "updated": 1797922936433,
+  "updated": 1797922938191,
   "premium": [],
   "owners": {
     "8028880492": [
@@ -937,18 +937,6 @@
     ],
     "7303820395": [
       {
-        "kind": "mythmask",
-        "backdrop": "chocolate",
-        "pattern": "mythmask/bunny",
-        "model": "mythmask/bitcoinicle",
-        "attr": "original",
-        "from": 7875903815,
-        "ts": 1797911462381,
-        "number": 7611442,
-        "fromName": "100% НЕ СЕМЕ4КА",
-        "fromUsername": "No_Cemka"
-      },
-      {
         "kind": "spyagaric",
         "backdrop": "caramel",
         "pattern": "spyagaric/bishop",
@@ -1736,6 +1724,21 @@
         "traits": "model:swiss_watch/salvador:2,pattern:swiss_watch/shooting-star:4,backdrop:sapphire:1,attr:original:0",
         "fromName": "100% НЕ СЕМЕ4КА",
         "fromUsername": "CEMKA_VIP"
+      },
+      {
+        "kind": "plush_pepe",
+        "backdrop": "emerald",
+        "pattern": "plush_pepe/mask",
+        "model": "plush_pepe/yellow-hug",
+        "attr": "original",
+        "from": 8028880492,
+        "ts": 1797455695222,
+        "level": 1,
+        "isUpgraded": true,
+        "number": 9261378,
+        "traits": "model:plush_pepe/yellow-hug:1,pattern:plush_pepe/mask:3,backdrop:emerald:1,attr:original:0",
+        "fromName": "𝑗𝑢𝑠𝑡 𝑎 𝑡𝑒𝑐ℎ",
+        "fromUsername": "frasick_ebemwts"
       }
     ],
     "8515541872": [
