@@ -1,5 +1,5 @@
 {
-  "updated": 1797923227919,
+  "updated": 1797923229679,
   "premium": [],
   "owners": {
     "8028880492": [
@@ -1118,13 +1118,16 @@
       },
       {
         "kind": "rarebird",
-        "backdrop": "cappuccino",
-        "pattern": "rarebird/ball",
-        "model": "rarebird/fiscal-hawk",
+        "backdrop": "english-violet",
+        "pattern": "rarebird/morgenstern",
+        "model": "rarebird/pelican",
         "attr": "original",
         "from": 7875903815,
         "ts": 1797911419809,
+        "level": 1,
+        "isUpgraded": true,
         "number": 6670543,
+        "traits": "model:rarebird/pelican:0,pattern:rarebird/morgenstern:2,backdrop:english-violet:2,attr:original:0",
         "fromName": "100% НЕ СЕМЕ4КА",
         "fromUsername": "No_Cemka"
       },
