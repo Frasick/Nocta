@@ -1,5 +1,5 @@
 {
-  "updated": 1797922928011,
+  "updated": 1797922929852,
   "premium": [],
   "owners": {
     "8028880492": [
@@ -937,18 +937,6 @@
     ],
     "7303820395": [
       {
-        "kind": "minioscar",
-        "backdrop": "caramel",
-        "pattern": "minioscar/alert-serpent",
-        "model": "minioscar/banana",
-        "attr": "original",
-        "from": 7875903815,
-        "ts": 1797911410317,
-        "number": 4970496,
-        "fromName": "100% НЕ СЕМЕ4КА",
-        "fromUsername": "No_Cemka"
-      },
-      {
         "kind": "rarebird",
         "backdrop": "cappuccino",
         "pattern": "rarebird/ball",
@@ -1721,6 +1709,21 @@
         "traits": "model:signet_ring/candy-cane:1,pattern:signet_ring/car:2,backdrop:khaki-green:1,attr:original:0",
         "fromName": "Лиза",
         "fromUsername": "Tyapa42"
+      },
+      {
+        "kind": "heart_locket",
+        "backdrop": "gunmetal",
+        "pattern": "heart_locket/crusader-cross",
+        "model": "heart_locket/ocean-star",
+        "attr": "original",
+        "from": 1310059076,
+        "ts": 1797529537960,
+        "level": 1,
+        "isUpgraded": true,
+        "number": 4101111,
+        "traits": "model:heart_locket/ocean-star:2,pattern:heart_locket/crusader-cross:3,backdrop:gunmetal:2,attr:original:0",
+        "fromName": "Мой любимый друг",
+        "fromUsername": "DirdaSJ"
       }
     ],
     "8515541872": [
