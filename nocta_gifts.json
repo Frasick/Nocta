@@ -1,5 +1,5 @@
 {
-  "updated": 1797951100218,
+  "updated": 1797951102038,
   "premium": [],
   "owners": {
     "8028880492": [
@@ -946,21 +946,6 @@
     ],
     "7303820395": [
       {
-        "kind": "plush_pepe",
-        "backdrop": "lavender",
-        "pattern": "plush_pepe/royal-crown",
-        "model": "plush_pepe/gummy-frog",
-        "attr": "original",
-        "from": 1310059076,
-        "ts": 1797529533978,
-        "level": 1,
-        "isUpgraded": true,
-        "number": 9442912,
-        "traits": "model:plush_pepe/gummy-frog:1,pattern:plush_pepe/royal-crown:3,backdrop:lavender:1,attr:original:0",
-        "fromName": "Мой любимый друг",
-        "fromUsername": "DirdaSJ"
-      },
-      {
         "kind": "durovs_cap",
         "backdrop": "sky-blue",
         "pattern": "durovs_cap/venetian-mask",
@@ -1716,6 +1701,18 @@
         "from": 7875903815,
         "ts": 1797910998009,
         "number": 2116475,
+        "fromName": "100% НЕ СЕМЕ4КА",
+        "fromUsername": "No_Cemka"
+      },
+      {
+        "kind": "xmasstocking",
+        "backdrop": "amber",
+        "pattern": "xmasstocking/alert-serpent",
+        "model": "xmasstocking/abandoned",
+        "attr": "original",
+        "from": 7875903815,
+        "ts": 1797911003455,
+        "number": 6376951,
         "fromName": "100% НЕ СЕМЕ4КА",
         "fromUsername": "No_Cemka"
       }
