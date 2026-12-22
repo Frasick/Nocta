@@ -1,5 +1,5 @@
 {
-  "updated": 1797922699817,
+  "updated": 1797922701463,
   "premium": [],
   "owners": {
     "8028880492": [
@@ -937,21 +937,6 @@
     ],
     "7303820395": [
       {
-        "kind": "heart_locket",
-        "backdrop": "rosewood",
-        "pattern": "heart_locket/dragonfly",
-        "model": "heart_locket/mercury",
-        "attr": "original",
-        "from": 8515541872,
-        "ts": 1797873016898,
-        "level": 1,
-        "isUpgraded": true,
-        "number": 6084462,
-        "traits": "model:heart_locket/mercury:2,pattern:heart_locket/dragonfly:3,backdrop:rosewood:2,attr:original:0",
-        "fromName": "Маэстро",
-        "fromUsername": "VIDENEEVA_ANYA"
-      },
-      {
         "kind": "voodoodoll",
         "backdrop": "desert-sand",
         "pattern": "voodoodoll/blood-drop",
@@ -1755,6 +1740,18 @@
         "from": 7875903815,
         "ts": 1797910859757,
         "number": 8068874,
+        "fromName": "100% НЕ СЕМЕ4КА",
+        "fromUsername": "No_Cemka"
+      },
+      {
+        "kind": "snowmittens",
+        "backdrop": "caramel",
+        "pattern": "snowmittens/acorn",
+        "model": "snowmittens/astronaut",
+        "attr": "original",
+        "from": 7875903815,
+        "ts": 1797910869905,
+        "number": 5237936,
         "fromName": "100% НЕ СЕМЕ4КА",
         "fromUsername": "No_Cemka"
       }
