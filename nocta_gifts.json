@@ -1,5 +1,5 @@
 {
-  "updated": 1797923031694,
+  "updated": 1797923033341,
   "premium": [],
   "owners": {
     "8028880492": [
@@ -937,21 +937,6 @@
     ],
     "7303820395": [
       {
-        "kind": "heart_locket",
-        "backdrop": "pure-gold",
-        "pattern": "heart_locket/balloon",
-        "model": "heart_locket/satoru",
-        "attr": "original",
-        "from": 7875903815,
-        "ts": 1797695754314,
-        "level": 1,
-        "isUpgraded": true,
-        "number": 3515930,
-        "traits": "model:heart_locket/satoru:1,pattern:heart_locket/balloon:2,backdrop:pure-gold:2,attr:original:0",
-        "fromName": "100% НЕ СЕМЕ4КА",
-        "fromUsername": "CEMKA_VIP"
-      },
-      {
         "kind": "candy_cane",
         "backdrop": "navy-blue",
         "pattern": "candy_cane/jingle-bell",
@@ -1749,6 +1734,18 @@
         "from": 7875903815,
         "ts": 1797910893990,
         "number": 8294653,
+        "fromName": "100% НЕ СЕМЕ4КА",
+        "fromUsername": "No_Cemka"
+      },
+      {
+        "kind": "moussecake",
+        "backdrop": "azure-blue",
+        "pattern": "moussecake/jumbo-pencil",
+        "model": "moussecake/still-alive",
+        "attr": "original",
+        "from": 7875903815,
+        "ts": 1797910899396,
+        "number": 9022489,
         "fromName": "100% НЕ СЕМЕ4КА",
         "fromUsername": "No_Cemka"
       }
