@@ -1,5 +1,5 @@
 {
-  "updated": 1797910941492,
+  "updated": 1797910948927,
   "premium": [],
   "owners": {
     "8028880492": [
@@ -937,21 +937,6 @@
     ],
     "7303820395": [
       {
-        "kind": "durovs_cap",
-        "backdrop": "sky-blue",
-        "pattern": "durovs_cap/venetian-mask",
-        "model": "durovs_cap/ashen",
-        "attr": "original",
-        "from": 1310059076,
-        "ts": 1797529528889,
-        "level": 1,
-        "isUpgraded": true,
-        "number": 9285149,
-        "traits": "model:durovs_cap/ashen:1,pattern:durovs_cap/venetian-mask:2,backdrop:sky-blue:2,attr:original:0",
-        "fromName": "Мой любимый друг",
-        "fromUsername": "DirdaSJ"
-      },
-      {
         "kind": "plush_pepe",
         "backdrop": "lavender",
         "pattern": "plush_pepe/royal-crown",
@@ -1731,6 +1716,18 @@
         "from": 7875903815,
         "ts": 1797910938617,
         "number": 9976357,
+        "fromName": "100% НЕ СЕМЕ4КА",
+        "fromUsername": "No_Cemka"
+      },
+      {
+        "kind": "flyingbroom",
+        "backdrop": "chestnut",
+        "pattern": "flyingbroom/alarm",
+        "model": "flyingbroom/bunsen-burner",
+        "attr": "original",
+        "from": 7875903815,
+        "ts": 1797910947998,
+        "number": 9817237,
         "fromName": "100% НЕ СЕМЕ4КА",
         "fromUsername": "No_Cemka"
       }
