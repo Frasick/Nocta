@@ -1,5 +1,5 @@
 {
-  "updated": 1797922934739,
+  "updated": 1797922936433,
   "premium": [],
   "owners": {
     "8028880492": [
@@ -937,18 +937,6 @@
     ],
     "7303820395": [
       {
-        "kind": "libertyfigure",
-        "backdrop": "aquamarine",
-        "pattern": "libertyfigure/birthday-cake",
-        "model": "libertyfigure/baywatch",
-        "attr": "original",
-        "from": 7875903815,
-        "ts": 1797911452385,
-        "number": 8013194,
-        "fromName": "100% НЕ СЕМЕ4КА",
-        "fromUsername": "No_Cemka"
-      },
-      {
         "kind": "mythmask",
         "backdrop": "chocolate",
         "pattern": "mythmask/bunny",
@@ -1731,6 +1719,21 @@
         "isUpgraded": true,
         "number": 9474344,
         "traits": "model:plush_pepe/poison-dart:1,pattern:plush_pepe/padlock:3,backdrop:dark-lilac:2,attr:original:0",
+        "fromName": "100% НЕ СЕМЕ4КА",
+        "fromUsername": "CEMKA_VIP"
+      },
+      {
+        "kind": "swiss_watch",
+        "backdrop": "sapphire",
+        "pattern": "swiss_watch/shooting-star",
+        "model": "swiss_watch/salvador",
+        "attr": "original",
+        "from": 7875903815,
+        "ts": 1797442118990,
+        "level": 1,
+        "isUpgraded": true,
+        "number": 1341788,
+        "traits": "model:swiss_watch/salvador:2,pattern:swiss_watch/shooting-star:4,backdrop:sapphire:1,attr:original:0",
         "fromName": "100% НЕ СЕМЕ4КА",
         "fromUsername": "CEMKA_VIP"
       }
