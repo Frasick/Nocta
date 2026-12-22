@@ -1,5 +1,5 @@
 {
-  "updated": 1797910655499,
+  "updated": 1797910671772,
   "premium": [],
   "owners": {
     "8028880492": [
@@ -1692,6 +1692,18 @@
         "from": 7875903815,
         "ts": 1797910654577,
         "number": 1411328,
+        "fromName": "100% НЕ СЕМЕ4КА",
+        "fromUsername": "No_Cemka"
+      },
+      {
+        "kind": "jack_in_the_box",
+        "backdrop": "black",
+        "pattern": "jack_in_the_box/arcane-mirror",
+        "model": "jack_in_the_box/haunted-house",
+        "attr": "original",
+        "from": 7875903815,
+        "ts": 1797910670031,
+        "number": 5708505,
         "fromName": "100% НЕ СЕМЕ4КА",
         "fromUsername": "No_Cemka"
       }
