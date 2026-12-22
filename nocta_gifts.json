@@ -1,5 +1,5 @@
 {
-  "updated": 1797951112943,
+  "updated": 1797951114597,
   "premium": [],
   "owners": {
     "8028880492": [
@@ -946,21 +946,6 @@
     ],
     "7303820395": [
       {
-        "kind": "toy_bear",
-        "backdrop": "purple",
-        "pattern": "toy_bear/candy",
-        "model": "toy_bear/circus-bear",
-        "attr": "original",
-        "from": 1310059076,
-        "ts": 1797529520883,
-        "level": 1,
-        "isUpgraded": true,
-        "number": 6872812,
-        "traits": "model:toy_bear/circus-bear:1,pattern:toy_bear/candy:3,backdrop:purple:1,attr:original:0",
-        "fromName": "Мой любимый друг",
-        "fromUsername": "DirdaSJ"
-      },
-      {
         "kind": "chillflame",
         "backdrop": "shamrock-green",
         "pattern": "chillflame/maple",
@@ -1695,6 +1680,18 @@
         "from": 7875903815,
         "ts": 1797911063723,
         "number": 5000484,
+        "fromName": "100% НЕ СЕМЕ4КА",
+        "fromUsername": "No_Cemka"
+      },
+      {
+        "kind": "lovecandle",
+        "backdrop": "battleship-grey",
+        "pattern": "lovecandle/avocado",
+        "model": "lovecandle/blood-burner",
+        "attr": "original",
+        "from": 7875903815,
+        "ts": 1797911071300,
+        "number": 4687166,
         "fromName": "100% НЕ СЕМЕ4КА",
         "fromUsername": "No_Cemka"
       }
