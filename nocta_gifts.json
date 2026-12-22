@@ -1,5 +1,5 @@
 {
-  "updated": 1797957040279,
+  "updated": 1797957312638,
   "premium": [],
   "owners": {
     "8028880492": [
@@ -946,21 +946,6 @@
     ],
     "7303820395": [
       {
-        "kind": "joyfulbundle",
-        "backdrop": "camo-green",
-        "pattern": "joyfulbundle/spider",
-        "model": "joyfulbundle/dalmatian",
-        "attr": "original",
-        "from": 7875903815,
-        "ts": 1797911305712,
-        "level": 1,
-        "isUpgraded": true,
-        "number": 7768089,
-        "traits": "model:joyfulbundle/dalmatian:1,pattern:joyfulbundle/spider:2,backdrop:camo-green:2,attr:original:0",
-        "fromName": "100% НЕ СЕМЕ4КА",
-        "fromUsername": "No_Cemka"
-      },
-      {
         "kind": "whipcupcake",
         "backdrop": "fandango",
         "pattern": "whipcupcake/sun-lion",
@@ -1721,6 +1706,21 @@
         "traits": "model:ionicdryer/saguaro:1,pattern:ionicdryer/eikthyrnir:3,backdrop:fandango:2,attr:original:0",
         "fromName": "100% НЕ СЕМЕ4КА",
         "fromUsername": "No_Cemka"
+      },
+      {
+        "kind": "jack_in_the_box",
+        "backdrop": "ranger-green",
+        "pattern": "jack_in_the_box/puzzle",
+        "model": "jack_in_the_box/teddy-bear",
+        "attr": "original",
+        "from": 7303820395,
+        "ts": 1797957039215,
+        "level": 1,
+        "isUpgraded": true,
+        "number": 3205208,
+        "traits": "model:jack_in_the_box/teddy-bear:1,pattern:jack_in_the_box/puzzle:3,backdrop:ranger-green:2,attr:original:0",
+        "fromName": "СЕМЕ4КА †",
+        "fromUsername": "CEMKA_VIP"
       }
     ],
     "8515541872": [
