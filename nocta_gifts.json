@@ -1,5 +1,5 @@
 {
-  "updated": 1797909387387,
+  "updated": 1797909398432,
   "premium": [],
   "owners": {
     "8028880492": [
@@ -1187,12 +1187,18 @@
       },
       {
         "kind": "candy_cane",
-        "backdrop": "midnight",
-        "pattern": "plain",
-        "model": "classic",
+        "backdrop": "burgundy",
+        "pattern": "candy_cane/cupcake",
+        "model": "candy_cane/joker",
         "attr": "original",
         "from": 7875903815,
-        "ts": 1797695722985
+        "ts": 1797695722985,
+        "level": 1,
+        "isUpgraded": true,
+        "number": 2153307,
+        "traits": "model:candy_cane/joker:1,pattern:candy_cane/cupcake:1,backdrop:burgundy:2,attr:original:0",
+        "fromName": "100% НЕ СЕМЕ4КА",
+        "fromUsername": "CEMKA_VIP"
       },
       {
         "kind": "kissed_frog",
