@@ -1,5 +1,5 @@
 {
-  "updated": 1797934276251,
+  "updated": 1797934313167,
   "premium": [],
   "owners": {
     "8028880492": [
@@ -940,21 +940,6 @@
     ],
     "7303820395": [
       {
-        "kind": "surgeboard",
-        "backdrop": "steel-grey",
-        "pattern": "surgeboard/dice",
-        "model": "surgeboard/blahaj",
-        "attr": "original",
-        "from": 7875903815,
-        "ts": 1797911283001,
-        "level": 1,
-        "isUpgraded": true,
-        "number": 5579359,
-        "traits": "model:surgeboard/blahaj:0,pattern:surgeboard/dice:3,backdrop:steel-grey:2,attr:original:0",
-        "fromName": "100% НЕ СЕМЕ4КА",
-        "fromUsername": "No_Cemka"
-      },
-      {
         "kind": "mightyarm",
         "backdrop": "indigo-dye",
         "pattern": "mightyarm/heater-shield",
@@ -1709,6 +1694,18 @@
         "number": 3502290,
         "fromName": "100% НЕ СЕМЕ4КА",
         "fromUsername": "No_Cemka"
+      },
+      {
+        "kind": "ionicdryer",
+        "backdrop": "battleship-grey",
+        "pattern": "ionicdryer/baphomet",
+        "model": "ionicdryer/air-force-one",
+        "attr": "original",
+        "from": 8515541872,
+        "ts": 1797934295387,
+        "number": 5400879,
+        "fromName": "Маэстро",
+        "fromUsername": "VIDENEEVA_ANYA"
       }
     ],
     "8515541872": [
