@@ -1,5 +1,5 @@
 {
-  "updated": 1797950948420,
+  "updated": 1797950950136,
   "premium": [],
   "owners": {
     "8028880492": [
@@ -946,18 +946,6 @@
     ],
     "7303820395": [
       {
-        "kind": "spyagaric",
-        "backdrop": "caramel",
-        "pattern": "spyagaric/bishop",
-        "model": "spyagaric/amour-touch",
-        "attr": "original",
-        "from": 7875903815,
-        "ts": 1797911492083,
-        "number": 2607996,
-        "fromName": "100% НЕ СЕМЕ4КА",
-        "fromUsername": "No_Cemka"
-      },
-      {
         "kind": "happybrownie",
         "backdrop": "aquamarine",
         "pattern": "happybrownie/ouroboros",
@@ -1721,6 +1709,21 @@
         "traits": "model:diamond_ring/topaz:2,pattern:diamond_ring/pyramid:4,backdrop:chocolate:2,attr:original:0",
         "fromName": "𝑗𝑢𝑠𝑡 𝑎 𝑡𝑒𝑐ℎ",
         "fromUsername": "frasick_ebemwts"
+      },
+      {
+        "kind": "nail_bracelet",
+        "backdrop": "amber",
+        "pattern": "nail_bracelet/piggy-bank",
+        "model": "nail_bracelet/pearl-glam",
+        "attr": "original",
+        "from": 7875903815,
+        "ts": 1797442079890,
+        "level": 1,
+        "isUpgraded": true,
+        "number": 6983508,
+        "traits": "model:nail_bracelet/pearl-glam:2,pattern:nail_bracelet/piggy-bank:3,backdrop:amber:2,attr:original:0",
+        "fromName": "100% НЕ СЕМЕ4КА",
+        "fromUsername": "CEMKA_VIP"
       }
     ],
     "8515541872": [
