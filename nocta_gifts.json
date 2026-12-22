@@ -1,5 +1,5 @@
 {
-  "updated": 1797922679841,
+  "updated": 1797922681524,
   "premium": [],
   "owners": {
     "8028880492": [
@@ -937,18 +937,6 @@
     ],
     "7303820395": [
       {
-        "kind": "vintagecigar",
-        "backdrop": "azure-blue",
-        "pattern": "vintagecigar/acorn",
-        "model": "vintagecigar/el-classico",
-        "attr": "original",
-        "from": 7875903815,
-        "ts": 1797911923810,
-        "number": 8526082,
-        "fromName": "100% НЕ СЕМЕ4КА",
-        "fromUsername": "No_Cemka"
-      },
-      {
         "kind": "poolfloat",
         "backdrop": "ranger-green",
         "pattern": "poolfloat/elf-hat",
@@ -1782,6 +1770,18 @@
         "from": 7875903815,
         "ts": 1797910704991,
         "number": 8146087,
+        "fromName": "100% НЕ СЕМЕ4КА",
+        "fromUsername": "No_Cemka"
+      },
+      {
+        "kind": "cupid_charm",
+        "backdrop": "amber",
+        "pattern": "cupid_charm/alkonost",
+        "model": "cupid_charm/antique",
+        "attr": "original",
+        "from": 7875903815,
+        "ts": 1797910710752,
+        "number": 6868536,
         "fromName": "100% НЕ СЕМЕ4КА",
         "fromUsername": "No_Cemka"
       }
