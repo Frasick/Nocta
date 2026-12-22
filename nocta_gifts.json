@@ -1,5 +1,5 @@
 {
-  "updated": 1797950974500,
+  "updated": 1797950976141,
   "premium": [],
   "owners": {
     "8028880492": [
@@ -946,18 +946,6 @@
     ],
     "7303820395": [
       {
-        "kind": "vicecream",
-        "backdrop": "aquamarine",
-        "pattern": "vicecream/beetle",
-        "model": "vicecream/dark-lord",
-        "attr": "original",
-        "from": 7875903815,
-        "ts": 1797911634583,
-        "number": 6841630,
-        "fromName": "100% НЕ СЕМЕ4КА",
-        "fromUsername": "No_Cemka"
-      },
-      {
         "kind": "lootbag",
         "backdrop": "amber",
         "pattern": "lootbag/alkonost",
@@ -1764,6 +1752,21 @@
         "isUpgraded": true,
         "number": 9261378,
         "traits": "model:plush_pepe/yellow-hug:1,pattern:plush_pepe/mask:3,backdrop:emerald:1,attr:original:0",
+        "fromName": "𝑗𝑢𝑠𝑡 𝑎 𝑡𝑒𝑐ℎ",
+        "fromUsername": "frasick_ebemwts"
+      },
+      {
+        "kind": "witch_hat",
+        "backdrop": "midnight-blue",
+        "pattern": "witch_hat/crystal-ball",
+        "model": "witch_hat/ember-touch",
+        "attr": "original",
+        "from": 8028880492,
+        "ts": 1797496252697,
+        "level": 1,
+        "isUpgraded": true,
+        "number": 4755493,
+        "traits": "model:witch_hat/ember-touch:2,pattern:witch_hat/crystal-ball:1,backdrop:midnight-blue:1,attr:original:0",
         "fromName": "𝑗𝑢𝑠𝑡 𝑎 𝑡𝑒𝑐ℎ",
         "fromUsername": "frasick_ebemwts"
       }
