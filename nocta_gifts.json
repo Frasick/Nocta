@@ -1,5 +1,5 @@
 {
-  "updated": 1797934184645,
+  "updated": 1797934200582,
   "premium": [],
   "owners": {
     "8028880492": [
@@ -1795,12 +1795,18 @@
       },
       {
         "kind": "berries",
-        "backdrop": "midnight",
-        "pattern": "plain",
-        "model": "classic",
+        "backdrop": "dark-lilac",
+        "pattern": "berries/dessert",
+        "model": "berries/atmosphere",
         "attr": "original",
         "from": 7303820395,
-        "ts": 1797693613672
+        "ts": 1797693613672,
+        "level": 1,
+        "isUpgraded": true,
+        "number": 6742274,
+        "traits": "model:berries/atmosphere:2,pattern:berries/dessert:2,backdrop:dark-lilac:2,attr:original:0",
+        "fromName": "Фанатик❤️🫶",
+        "fromUsername": "CEMKA_VIP"
       },
       {
         "kind": "astral_shard",
