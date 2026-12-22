@@ -1,5 +1,5 @@
 {
-  "updated": 1797910705936,
+  "updated": 1797910716468,
   "premium": [],
   "owners": {
     "8028880492": [
@@ -1740,6 +1740,18 @@
         "from": 7875903815,
         "ts": 1797910704991,
         "number": 8146087,
+        "fromName": "100% НЕ СЕМЕ4КА",
+        "fromUsername": "No_Cemka"
+      },
+      {
+        "kind": "cupid_charm",
+        "backdrop": "amber",
+        "pattern": "cupid_charm/alkonost",
+        "model": "cupid_charm/antique",
+        "attr": "original",
+        "from": 7875903815,
+        "ts": 1797910710752,
+        "number": 6868536,
         "fromName": "100% НЕ СЕМЕ4КА",
         "fromUsername": "No_Cemka"
       }
