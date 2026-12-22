@@ -1,5 +1,5 @@
 {
-  "updated": 1797922944935,
+  "updated": 1797922946575,
   "premium": [],
   "owners": {
     "8028880492": [
@@ -937,18 +937,6 @@
     ],
     "7303820395": [
       {
-        "kind": "moneypot",
-        "backdrop": "amber",
-        "pattern": "moneypot/cactus",
-        "model": "moneypot/skibidi-toilet",
-        "attr": "original",
-        "from": 7875903815,
-        "ts": 1797911534391,
-        "number": 6427271,
-        "fromName": "100% НЕ СЕМЕ4КА",
-        "fromUsername": "No_Cemka"
-      },
-      {
         "kind": "winterwreath",
         "backdrop": "aquamarine",
         "pattern": "winterwreath/acorn",
@@ -1746,6 +1734,18 @@
         "from": 7875903815,
         "ts": 1797909628016,
         "number": 4589391,
+        "fromName": "100% НЕ СЕМЕ4КА",
+        "fromUsername": "No_Cemka"
+      },
+      {
+        "kind": "scaredcat",
+        "backdrop": "cappuccino",
+        "pattern": "scaredcat/alarm",
+        "model": "scaredcat/azuki-siam",
+        "attr": "original",
+        "from": 7875903815,
+        "ts": 1797909641660,
+        "number": 5288526,
         "fromName": "100% НЕ СЕМЕ4КА",
         "fromUsername": "No_Cemka"
       }
