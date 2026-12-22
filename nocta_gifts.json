@@ -1,5 +1,5 @@
 {
-  "updated": 1797912138004,
+  "updated": 1797912144776,
   "premium": [],
   "owners": {
     "8028880492": [
@@ -1058,13 +1058,16 @@
       },
       {
         "kind": "moonpendant",
-        "backdrop": "amber",
-        "pattern": "moonpendant/acorn",
-        "model": "moonpendant/jade-vines",
+        "backdrop": "gunship-green",
+        "pattern": "moonpendant/bonsai",
+        "model": "moonpendant/golden-palace",
         "attr": "original",
         "from": 7875903815,
         "ts": 1797911345963,
+        "level": 1,
+        "isUpgraded": true,
         "number": 3444718,
+        "traits": "model:moonpendant/golden-palace:1,pattern:moonpendant/bonsai:2,backdrop:gunship-green:2,attr:original:0",
         "fromName": "100% НЕ СЕМЕ4КА",
         "fromUsername": "No_Cemka"
       },
