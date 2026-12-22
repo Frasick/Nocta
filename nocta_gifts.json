@@ -1,5 +1,5 @@
 {
-  "updated": 1797936158954,
+  "updated": 1797950921790,
   "premium": [],
   "owners": {
     "8028880492": [
@@ -946,21 +946,6 @@
     ],
     "7303820395": [
       {
-        "kind": "joyfulbundle",
-        "backdrop": "camo-green",
-        "pattern": "joyfulbundle/spider",
-        "model": "joyfulbundle/dalmatian",
-        "attr": "original",
-        "from": 7875903815,
-        "ts": 1797911305712,
-        "level": 1,
-        "isUpgraded": true,
-        "number": 7768089,
-        "traits": "model:joyfulbundle/dalmatian:1,pattern:joyfulbundle/spider:2,backdrop:camo-green:2,attr:original:0",
-        "fromName": "100% НЕ СЕМЕ4КА",
-        "fromUsername": "No_Cemka"
-      },
-      {
         "kind": "whipcupcake",
         "backdrop": "fandango",
         "pattern": "whipcupcake/sun-lion",
@@ -1721,6 +1706,18 @@
         "traits": "model:ionicdryer/saguaro:1,pattern:ionicdryer/eikthyrnir:3,backdrop:fandango:2,attr:original:0",
         "fromName": "100% НЕ СЕМЕ4КА",
         "fromUsername": "No_Cemka"
+      },
+      {
+        "kind": "faithamulet",
+        "backdrop": "aquamarine",
+        "pattern": "faithamulet/beetle",
+        "model": "faithamulet/gold-night",
+        "attr": "original",
+        "from": 8515541872,
+        "ts": 1797909020349,
+        "number": 3563075,
+        "fromName": "Маэстро",
+        "fromUsername": "VIDENEEVA_ANYA"
       }
     ],
     "8515541872": [
