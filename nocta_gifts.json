@@ -1,5 +1,5 @@
 {
-  "updated": 1797909434926,
+  "updated": 1797909441859,
   "premium": [],
   "owners": {
     "8028880492": [
@@ -1160,12 +1160,18 @@
       },
       {
         "kind": "signet_ring",
-        "backdrop": "midnight",
-        "pattern": "plain",
-        "model": "classic",
+        "backdrop": "khaki-green",
+        "pattern": "signet_ring/car",
+        "model": "signet_ring/candy-cane",
         "attr": "original",
         "from": 7852827123,
-        "ts": 1797679541489
+        "ts": 1797679541489,
+        "level": 1,
+        "isUpgraded": true,
+        "number": 3887841,
+        "traits": "model:signet_ring/candy-cane:1,pattern:signet_ring/car:2,backdrop:khaki-green:1,attr:original:0",
+        "fromName": "Лиза",
+        "fromUsername": "Tyapa42"
       },
       {
         "kind": "plush_pepe",
