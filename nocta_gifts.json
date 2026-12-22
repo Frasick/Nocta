@@ -1,5 +1,5 @@
 {
-  "updated": 1797923023917,
+  "updated": 1797923025933,
   "premium": [],
   "owners": {
     "8028880492": [
@@ -937,21 +937,6 @@
     ],
     "7303820395": [
       {
-        "kind": "toy_bear",
-        "backdrop": "pacific-cyan",
-        "pattern": "toy_bear/bunny-ears",
-        "model": "toy_bear/wizard",
-        "attr": "original",
-        "from": 8515541872,
-        "ts": 1797849688859,
-        "level": 1,
-        "isUpgraded": true,
-        "number": 7452335,
-        "traits": "model:toy_bear/wizard:2,pattern:toy_bear/bunny-ears:3,backdrop:pacific-cyan:2,attr:original:0",
-        "fromName": "Маэстро",
-        "fromUsername": "VIDENEEVA_ANYA"
-      },
-      {
         "kind": "plush_pepe",
         "backdrop": "moonstone",
         "pattern": "plush_pepe/pineapple",
@@ -1761,6 +1746,18 @@
         "from": 7875903815,
         "ts": 1797910830701,
         "number": 3516489,
+        "fromName": "100% НЕ СЕМЕ4КА",
+        "fromUsername": "No_Cemka"
+      },
+      {
+        "kind": "eternal_candle",
+        "backdrop": "cobalt-blue",
+        "pattern": "eternal_candle/axe",
+        "model": "eternal_candle/bubble-bath",
+        "attr": "original",
+        "from": 7875903815,
+        "ts": 1797910845987,
+        "number": 9993134,
         "fromName": "100% НЕ СЕМЕ4КА",
         "fromUsername": "No_Cemka"
       }
