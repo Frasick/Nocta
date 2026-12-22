@@ -1,5 +1,5 @@
 {
-  "updated": 1797912051829,
+  "updated": 1797912059642,
   "premium": [],
   "owners": {
     "8028880492": [
@@ -938,13 +938,16 @@
     "7303820395": [
       {
         "kind": "faithamulet",
-        "backdrop": "aquamarine",
-        "pattern": "faithamulet/beetle",
-        "model": "faithamulet/gold-night",
+        "backdrop": "ranger-green",
+        "pattern": "faithamulet/moon",
+        "model": "faithamulet/sunset-gem",
         "attr": "original",
         "from": 7875903815,
         "ts": 1797911252666,
+        "level": 1,
+        "isUpgraded": true,
         "number": 7219202,
+        "traits": "model:faithamulet/sunset-gem:2,pattern:faithamulet/moon:2,backdrop:ranger-green:2,attr:original:0",
         "fromName": "100% НЕ СЕМЕ4КА",
         "fromUsername": "No_Cemka"
       },
