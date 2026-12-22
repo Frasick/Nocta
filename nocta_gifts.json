@@ -1,5 +1,5 @@
 {
-  "updated": 1797922556105,
+  "updated": 1797922557844,
   "premium": [],
   "owners": {
     "8028880492": [
@@ -937,21 +937,6 @@
     ],
     "7303820395": [
       {
-        "kind": "mightyarm",
-        "backdrop": "indigo-dye",
-        "pattern": "mightyarm/heater-shield",
-        "model": "mightyarm/popeye",
-        "attr": "original",
-        "from": 7875903815,
-        "ts": 1797911295086,
-        "level": 1,
-        "isUpgraded": true,
-        "number": 4797290,
-        "traits": "model:mightyarm/popeye:1,pattern:mightyarm/heater-shield:3,backdrop:indigo-dye:2,attr:original:0",
-        "fromName": "100% НЕ СЕМЕ4КА",
-        "fromUsername": "No_Cemka"
-      },
-      {
         "kind": "joyfulbundle",
         "backdrop": "camo-green",
         "pattern": "joyfulbundle/spider",
@@ -1709,6 +1694,18 @@
         "traits": "model:durovs_cap/redrum:2,pattern:durovs_cap/cicada:2,backdrop:platinum:2,attr:original:0",
         "fromName": "𝑗𝑢𝑠𝑡 𝑎 𝑡𝑒𝑐ℎ",
         "fromUsername": "frasick_ebemwts"
+      },
+      {
+        "kind": "diamond_ring",
+        "backdrop": "amber",
+        "pattern": "diamond_ring/acorn",
+        "model": "diamond_ring/black-hole",
+        "attr": "original",
+        "from": 8515541872,
+        "ts": 1797909154174,
+        "number": 5588003,
+        "fromName": "Маэстро",
+        "fromUsername": "VIDENEEVA_ANYA"
       }
     ],
     "8515541872": [
