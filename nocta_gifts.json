@@ -1,5 +1,5 @@
 {
-  "updated": 1797909312747,
+  "updated": 1797909329435,
   "premium": [],
   "owners": {
     "8028880492": [
@@ -1184,12 +1184,18 @@
       },
       {
         "kind": "heart_locket",
-        "backdrop": "midnight",
-        "pattern": "plain",
-        "model": "classic",
+        "backdrop": "pure-gold",
+        "pattern": "heart_locket/balloon",
+        "model": "heart_locket/satoru",
         "attr": "original",
         "from": 7875903815,
-        "ts": 1797695754314
+        "ts": 1797695754314,
+        "level": 1,
+        "isUpgraded": true,
+        "number": 3515930,
+        "traits": "model:heart_locket/satoru:1,pattern:heart_locket/balloon:2,backdrop:pure-gold:2,attr:original:0",
+        "fromName": "100% НЕ СЕМЕ4КА",
+        "fromUsername": "CEMKA_VIP"
       },
       {
         "kind": "voodoodoll",
