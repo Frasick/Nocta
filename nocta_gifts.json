@@ -1,5 +1,5 @@
 {
-  "updated": 1797934219447,
+  "updated": 1797934231389,
   "premium": [],
   "owners": {
     "8028880492": [
@@ -1783,12 +1783,18 @@
       },
       {
         "kind": "diamond_ring",
-        "backdrop": "midnight",
-        "pattern": "plain",
-        "model": "classic",
+        "backdrop": "french-blue",
+        "pattern": "diamond_ring/gem",
+        "model": "diamond_ring/emerald",
         "attr": "original",
         "from": 7303820395,
-        "ts": 1797679704519
+        "ts": 1797679704519,
+        "level": 1,
+        "isUpgraded": true,
+        "number": 4948796,
+        "traits": "model:diamond_ring/emerald:2,pattern:diamond_ring/gem:3,backdrop:french-blue:1,attr:original:0",
+        "fromName": "Фанатик❤️🫶",
+        "fromUsername": "CEMKA_VIP"
       },
       {
         "kind": "star_notepad",
