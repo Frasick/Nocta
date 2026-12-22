@@ -1,5 +1,5 @@
 {
-  "updated": 1797910759252,
+  "updated": 1797910777098,
   "premium": [],
   "owners": {
     "8028880492": [
@@ -937,21 +937,6 @@
     ],
     "7303820395": [
       {
-        "kind": "durovs_cap",
-        "backdrop": "platinum",
-        "pattern": "durovs_cap/cicada",
-        "model": "durovs_cap/redrum",
-        "attr": "original",
-        "from": 8028880492,
-        "ts": 1797403874697,
-        "level": 1,
-        "isUpgraded": true,
-        "number": 6650854,
-        "traits": "model:durovs_cap/redrum:2,pattern:durovs_cap/cicada:2,backdrop:platinum:2,attr:original:0",
-        "fromName": "𝑗𝑢𝑠𝑡 𝑎 𝑡𝑒𝑐ℎ",
-        "fromUsername": "frasick_ebemwts"
-      },
-      {
         "kind": "nail_bracelet",
         "backdrop": "burgundy",
         "pattern": "nail_bracelet/crusader",
@@ -1773,6 +1758,18 @@
         "from": 7875903815,
         "ts": 1797910746106,
         "number": 9836336,
+        "fromName": "100% НЕ СЕМЕ4КА",
+        "fromUsername": "No_Cemka"
+      },
+      {
+        "kind": "snow_globe",
+        "backdrop": "burgundy",
+        "pattern": "snow_globe/bobby-helmet",
+        "model": "snow_globe/cherry-duck",
+        "attr": "original",
+        "from": 7875903815,
+        "ts": 1797910774054,
+        "number": 9777825,
         "fromName": "100% НЕ СЕМЕ4КА",
         "fromUsername": "No_Cemka"
       }
