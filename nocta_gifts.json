@@ -1,5 +1,5 @@
 {
-  "updated": 1797910423564,
+  "updated": 1797910430889,
   "premium": [],
   "owners": {
     "8028880492": [
@@ -1508,13 +1508,16 @@
       },
       {
         "kind": "snoopcigar",
-        "backdrop": "azure-blue",
-        "pattern": "snoopcigar/acorn",
-        "model": "snoopcigar/cartoon-roll",
+        "backdrop": "pacific-green",
+        "pattern": "snoopcigar/smartphone",
+        "model": "snoopcigar/hot-rod",
         "attr": "original",
         "from": 7875903815,
         "ts": 1797909989024,
-        "number": 1987890,
+        "level": 1,
+        "isUpgraded": true,
+        "number": 3201650,
+        "traits": "model:snoopcigar/hot-rod:1,pattern:snoopcigar/smartphone:3,backdrop:pacific-green:2,attr:original:0",
         "fromName": "100% НЕ СЕМЕ4КА",
         "fromUsername": "No_Cemka"
       },
