@@ -1,5 +1,5 @@
 {
-  "updated": 1797950996820,
+  "updated": 1797950999770,
   "premium": [],
   "owners": {
     "8028880492": [
@@ -946,18 +946,6 @@
     ],
     "7303820395": [
       {
-        "kind": "cloverpin",
-        "backdrop": "battleship-grey",
-        "pattern": "cloverpin/tetsubin",
-        "model": "cloverpin/emo-pin",
-        "attr": "original",
-        "from": 7875903815,
-        "ts": 1797911739325,
-        "number": 3970709,
-        "fromName": "100% НЕ СЕМЕ4КА",
-        "fromUsername": "No_Cemka"
-      },
-      {
         "kind": "tamagadget",
         "backdrop": "aquamarine",
         "pattern": "tamagadget/car",
@@ -1785,6 +1773,18 @@
         "from": 7875903815,
         "ts": 1797909958468,
         "number": 6568802,
+        "fromName": "100% НЕ СЕМЕ4КА",
+        "fromUsername": "No_Cemka"
+      },
+      {
+        "kind": "freshsocks",
+        "backdrop": "amber",
+        "pattern": "freshsocks/viking",
+        "model": "freshsocks/billie-jean",
+        "attr": "original",
+        "from": 7875903815,
+        "ts": 1797909969423,
+        "number": 9829947,
         "fromName": "100% НЕ СЕМЕ4КА",
         "fromUsername": "No_Cemka"
       }
