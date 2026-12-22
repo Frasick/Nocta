@@ -1,5 +1,5 @@
 {
-  "updated": 1797912075648,
+  "updated": 1797912082572,
   "premium": [],
   "owners": {
     "8028880492": [
@@ -953,13 +953,16 @@
       },
       {
         "kind": "hexpot",
-        "backdrop": "cobalt-blue",
-        "pattern": "hexpot/alkonost",
-        "model": "hexpot/amortentia",
+        "backdrop": "cappuccino",
+        "pattern": "hexpot/gravestone",
+        "model": "hexpot/witchy",
         "attr": "original",
         "from": 7875903815,
         "ts": 1797911272706,
+        "level": 1,
+        "isUpgraded": true,
         "number": 9368060,
+        "traits": "model:hexpot/witchy:1,pattern:hexpot/gravestone:1,backdrop:cappuccino:2,attr:original:0",
         "fromName": "100% НЕ СЕМЕ4КА",
         "fromUsername": "No_Cemka"
       },
