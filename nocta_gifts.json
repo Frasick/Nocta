@@ -1,5 +1,5 @@
 {
-  "updated": 1797922929852,
+  "updated": 1797922931528,
   "premium": [],
   "owners": {
     "8028880492": [
@@ -937,18 +937,6 @@
     ],
     "7303820395": [
       {
-        "kind": "rarebird",
-        "backdrop": "cappuccino",
-        "pattern": "rarebird/ball",
-        "model": "rarebird/fiscal-hawk",
-        "attr": "original",
-        "from": 7875903815,
-        "ts": 1797911419809,
-        "number": 6670543,
-        "fromName": "100% НЕ СЕМЕ4КА",
-        "fromUsername": "No_Cemka"
-      },
-      {
         "kind": "snoopdogg",
         "backdrop": "aquamarine",
         "pattern": "snoopdogg/cone",
@@ -1722,6 +1710,21 @@
         "isUpgraded": true,
         "number": 4101111,
         "traits": "model:heart_locket/ocean-star:2,pattern:heart_locket/crusader-cross:3,backdrop:gunmetal:2,attr:original:0",
+        "fromName": "Мой любимый друг",
+        "fromUsername": "DirdaSJ"
+      },
+      {
+        "kind": "plush_pepe",
+        "backdrop": "lavender",
+        "pattern": "plush_pepe/royal-crown",
+        "model": "plush_pepe/gummy-frog",
+        "attr": "original",
+        "from": 1310059076,
+        "ts": 1797529533978,
+        "level": 1,
+        "isUpgraded": true,
+        "number": 9442912,
+        "traits": "model:plush_pepe/gummy-frog:1,pattern:plush_pepe/royal-crown:3,backdrop:lavender:1,attr:original:0",
         "fromName": "Мой любимый друг",
         "fromUsername": "DirdaSJ"
       }
