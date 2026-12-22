@@ -1,5 +1,5 @@
 {
-  "updated": 1797922761814,
+  "updated": 1797922763987,
   "premium": [],
   "owners": {
     "8028880492": [
@@ -937,21 +937,6 @@
     ],
     "7303820395": [
       {
-        "kind": "freshsocks",
-        "backdrop": "onyx-black",
-        "pattern": "freshsocks/doghouse",
-        "model": "freshsocks/leopard",
-        "attr": "original",
-        "from": 7875903815,
-        "ts": 1797909969423,
-        "level": 1,
-        "isUpgraded": true,
-        "number": 9829947,
-        "traits": "model:freshsocks/leopard:1,pattern:freshsocks/doghouse:3,backdrop:onyx-black:2,attr:original:0",
-        "fromName": "100% НЕ СЕМЕ4КА",
-        "fromUsername": "No_Cemka"
-      },
-      {
         "kind": "snoopcigar",
         "backdrop": "pacific-green",
         "pattern": "snoopcigar/smartphone",
@@ -1665,6 +1650,18 @@
         "from": 7875903815,
         "ts": 1797911153891,
         "number": 9782291,
+        "fromName": "100% НЕ СЕМЕ4КА",
+        "fromUsername": "No_Cemka"
+      },
+      {
+        "kind": "lunarsnake",
+        "backdrop": "cappuccino",
+        "pattern": "lunarsnake/acorn",
+        "model": "lunarsnake/dragon-ball",
+        "attr": "original",
+        "from": 7875903815,
+        "ts": 1797911165616,
+        "number": 1314137,
         "fromName": "100% НЕ СЕМЕ4КА",
         "fromUsername": "No_Cemka"
       }
