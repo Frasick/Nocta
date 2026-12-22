@@ -1,5 +1,5 @@
 {
-  "updated": 1797951098175,
+  "updated": 1797951100218,
   "premium": [],
   "owners": {
     "8028880492": [
@@ -946,21 +946,6 @@
     ],
     "7303820395": [
       {
-        "kind": "heart_locket",
-        "backdrop": "gunmetal",
-        "pattern": "heart_locket/crusader-cross",
-        "model": "heart_locket/ocean-star",
-        "attr": "original",
-        "from": 1310059076,
-        "ts": 1797529537960,
-        "level": 1,
-        "isUpgraded": true,
-        "number": 4101111,
-        "traits": "model:heart_locket/ocean-star:2,pattern:heart_locket/crusader-cross:3,backdrop:gunmetal:2,attr:original:0",
-        "fromName": "Мой любимый друг",
-        "fromUsername": "DirdaSJ"
-      },
-      {
         "kind": "plush_pepe",
         "backdrop": "lavender",
         "pattern": "plush_pepe/royal-crown",
@@ -1719,6 +1704,18 @@
         "from": 7875903815,
         "ts": 1797910985648,
         "number": 8597587,
+        "fromName": "100% НЕ СЕМЕ4КА",
+        "fromUsername": "No_Cemka"
+      },
+      {
+        "kind": "nekohelmet",
+        "backdrop": "aquamarine",
+        "pattern": "nekohelmet/anthurium",
+        "model": "nekohelmet/bulldog-bob",
+        "attr": "original",
+        "from": 7875903815,
+        "ts": 1797910998009,
+        "number": 2116475,
         "fromName": "100% НЕ СЕМЕ4КА",
         "fromUsername": "No_Cemka"
       }
