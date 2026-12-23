@@ -1,19 +1,8 @@
 {
-  "updated": 1798057351660,
+  "updated": 1798057354739,
   "premium": [],
   "owners": {
     "8028880492": [
-      {
-        "kind": "plush_pepe",
-        "backdrop": "midnight",
-        "pattern": "plain",
-        "model": "classic",
-        "attr": "original",
-        "from": 1797390297,
-        "ts": 1797792213478,
-        "level": 1,
-        "traits": "backdrop:steel-grey:1"
-      },
       {
         "kind": "plush_pepe",
         "backdrop": "midnight",
@@ -791,6 +780,18 @@
         "isUpgraded": true,
         "number": 6262523,
         "traits": "model:sleighbell/raspberry:1,pattern:sleighbell/astronaut:3,backdrop:electric-indigo:2,attr:original:0",
+        "fromName": "𝑗𝑢𝑠𝑡 𝑎 𝑡𝑒𝑐ℎ",
+        "fromUsername": "vooidly"
+      },
+      {
+        "kind": "chillflame",
+        "backdrop": "midnight-blue",
+        "pattern": "chillflame/aztec-falcon",
+        "model": "chillflame/eye-of-sauron",
+        "attr": "original",
+        "from": 8028880492,
+        "ts": 1798057352490,
+        "number": 4134917,
         "fromName": "𝑗𝑢𝑠𝑡 𝑎 𝑡𝑒𝑐ℎ",
         "fromUsername": "vooidly"
       }
