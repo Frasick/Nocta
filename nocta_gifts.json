@@ -1,19 +1,8 @@
 {
-  "updated": 1798057361750,
+  "updated": 1798057363852,
   "premium": [],
   "owners": {
     "8028880492": [
-      {
-        "kind": "toy_bear",
-        "backdrop": "midnight",
-        "pattern": "plain",
-        "model": "classic",
-        "attr": "original",
-        "from": 1797438100,
-        "ts": 1797792222135,
-        "level": 1,
-        "traits": "pattern:toy_bear/white-deer:3"
-      },
       {
         "kind": "ginger_cookie",
         "backdrop": "fandango",
@@ -793,6 +782,18 @@
         "from": 8028880492,
         "ts": 1798057359731,
         "number": 8171331,
+        "fromName": "𝑗𝑢𝑠𝑡 𝑎 𝑡𝑒𝑐ℎ",
+        "fromUsername": "vooidly"
+      },
+      {
+        "kind": "poolfloat",
+        "backdrop": "midnight-blue",
+        "pattern": "poolfloat/paw-print",
+        "model": "poolfloat/baywatch",
+        "attr": "original",
+        "from": 8028880492,
+        "ts": 1798057361442,
+        "number": 1491671,
         "fromName": "𝑗𝑢𝑠𝑡 𝑎 𝑡𝑒𝑐ℎ",
         "fromUsername": "vooidly"
       }
