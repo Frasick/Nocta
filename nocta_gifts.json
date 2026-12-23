@@ -1,5 +1,5 @@
 {
-  "updated": 1798039843784,
+  "updated": 1798039846242,
   "premium": [],
   "owners": {
     "8028880492": [
@@ -946,21 +946,6 @@
     ],
     "7303820395": [
       {
-        "kind": "holidaydrink",
-        "backdrop": "old-gold",
-        "pattern": "holidaydrink/new-year-s-eve",
-        "model": "holidaydrink/apple-mousse",
-        "attr": "original",
-        "from": 7875903815,
-        "ts": 1797911338586,
-        "level": 1,
-        "isUpgraded": true,
-        "number": 6567350,
-        "traits": "model:holidaydrink/apple-mousse:0,pattern:holidaydrink/new-year-s-eve:2,backdrop:old-gold:2,attr:original:0",
-        "fromName": "100% НЕ СЕМЕ4КА",
-        "fromUsername": "No_Cemka"
-      },
-      {
         "kind": "moonpendant",
         "backdrop": "gunship-green",
         "pattern": "moonpendant/bonsai",
@@ -1713,6 +1698,18 @@
         "from": 7875903815,
         "ts": 1798038812256,
         "number": 9566337,
+        "fromName": "100% НЕ СЕМЕ4КА",
+        "fromUsername": "No_Cemka"
+      },
+      {
+        "kind": "ionicdryer",
+        "backdrop": "battleship-grey",
+        "pattern": "ionicdryer/baphomet",
+        "model": "ionicdryer/air-force-one",
+        "attr": "original",
+        "from": 7875903815,
+        "ts": 1798038817132,
+        "number": 1548476,
         "fromName": "100% НЕ СЕМЕ4КА",
         "fromUsername": "No_Cemka"
       }
