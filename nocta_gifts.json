@@ -1,5 +1,5 @@
 {
-  "updated": 1798057342000,
+  "updated": 1798057345435,
   "premium": [],
   "owners": {
     "8028880492": [
@@ -730,13 +730,16 @@
       },
       {
         "kind": "valentinebox",
-        "backdrop": "midnight-blue",
-        "pattern": "valentinebox/all-seeing-eye",
-        "model": "valentinebox/hitman",
+        "backdrop": "roman-silver",
+        "pattern": "valentinebox/straw-hat",
+        "model": "valentinebox/froggie",
         "attr": "original",
         "from": 8028880492,
         "ts": 1798057318855,
+        "level": 1,
+        "isUpgraded": true,
         "number": 4385193,
+        "traits": "model:valentinebox/froggie:2,pattern:valentinebox/straw-hat:2,backdrop:roman-silver:2,attr:original:0",
         "fromName": "𝑗𝑢𝑠𝑡 𝑎 𝑡𝑒𝑐ℎ",
         "fromUsername": "vooidly"
       },
