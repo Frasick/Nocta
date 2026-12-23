@@ -1,23 +1,8 @@
 {
-  "updated": 1798057363852,
+  "updated": 1798057368503,
   "premium": [],
   "owners": {
     "8028880492": [
-      {
-        "kind": "ginger_cookie",
-        "backdrop": "fandango",
-        "pattern": "ginger_cookie/brain",
-        "model": "ginger_cookie/universe",
-        "attr": "original",
-        "from": 8028880492,
-        "ts": 1797792392529,
-        "level": 1,
-        "isUpgraded": true,
-        "number": 7929479,
-        "traits": "model:ginger_cookie/universe:4,pattern:ginger_cookie/brain:4,backdrop:fandango:1,attr:original:0",
-        "fromName": "𝑗𝑢𝑠𝑡 𝑎 𝑡𝑒𝑐ℎ",
-        "fromUsername": "frasick_ebemwts"
-      },
       {
         "kind": "plush_pepe",
         "backdrop": "midnight",
@@ -794,6 +779,18 @@
         "from": 8028880492,
         "ts": 1798057361442,
         "number": 1491671,
+        "fromName": "𝑗𝑢𝑠𝑡 𝑎 𝑡𝑒𝑐ℎ",
+        "fromUsername": "vooidly"
+      },
+      {
+        "kind": "chillflame",
+        "backdrop": "midnight-blue",
+        "pattern": "chillflame/aztec-falcon",
+        "model": "chillflame/eye-of-sauron",
+        "attr": "original",
+        "from": 8028880492,
+        "ts": 1798057354453,
+        "number": 7757546,
         "fromName": "𝑗𝑢𝑠𝑡 𝑎 𝑡𝑒𝑐ℎ",
         "fromUsername": "vooidly"
       }
