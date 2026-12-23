@@ -1,19 +1,8 @@
 {
-  "updated": 1798057315885,
+  "updated": 1798057318924,
   "premium": [],
   "owners": {
     "8028880492": [
-      {
-        "kind": "plush_pepe",
-        "backdrop": "midnight",
-        "pattern": "plain",
-        "model": "classic",
-        "attr": "original",
-        "from": 1797390297,
-        "ts": 1797792195654,
-        "level": 1,
-        "traits": "model:classic:0"
-      },
       {
         "kind": "plush_pepe",
         "backdrop": "midnight",
@@ -781,6 +770,18 @@
         "from": 8028880492,
         "ts": 1798057313895,
         "number": 4728883,
+        "fromName": "𝑗𝑢𝑠𝑡 𝑎 𝑡𝑒𝑐ℎ",
+        "fromUsername": "vooidly"
+      },
+      {
+        "kind": "moonpendant",
+        "backdrop": "midnight-blue",
+        "pattern": "moonpendant/acorn",
+        "model": "moonpendant/jade-vines",
+        "attr": "original",
+        "from": 8028880492,
+        "ts": 1798057315030,
+        "number": 9961542,
         "fromName": "𝑗𝑢𝑠𝑡 𝑎 𝑡𝑒𝑐ℎ",
         "fromUsername": "vooidly"
       }
