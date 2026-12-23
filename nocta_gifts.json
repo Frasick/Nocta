@@ -1,5 +1,5 @@
 {
-  "updated": 1798057450584,
+  "updated": 1798057457440,
   "premium": [],
   "owners": {
     "8028880492": [
@@ -625,13 +625,16 @@
       },
       {
         "kind": "moonpendant",
-        "backdrop": "midnight-blue",
-        "pattern": "moonpendant/acorn",
-        "model": "moonpendant/jade-vines",
+        "backdrop": "pine-green",
+        "pattern": "moonpendant/bubbles",
+        "model": "moonpendant/silver-moon",
         "attr": "original",
         "from": 8028880492,
         "ts": 1798057315030,
+        "level": 1,
+        "isUpgraded": true,
         "number": 9961542,
+        "traits": "model:moonpendant/silver-moon:1,pattern:moonpendant/bubbles:2,backdrop:pine-green:2,attr:original:0",
         "fromName": "𝑗𝑢𝑠𝑡 𝑎 𝑡𝑒𝑐ℎ",
         "fromUsername": "vooidly"
       },
