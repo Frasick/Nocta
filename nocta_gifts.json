@@ -1,19 +1,8 @@
 {
-  "updated": 1798057328519,
+  "updated": 1798057332416,
   "premium": [],
   "owners": {
     "8028880492": [
-      {
-        "kind": "plush_pepe",
-        "backdrop": "candy",
-        "pattern": "plain",
-        "model": "rare",
-        "attr": "original",
-        "from": 1797390297,
-        "ts": 1797792204485,
-        "level": 5,
-        "traits": "model:classic:0,model:epic:1,model:rare:2,backdrop:candy:3,backdrop:candy:3"
-      },
       {
         "kind": "plush_pepe",
         "backdrop": "midnight",
@@ -785,6 +774,18 @@
         "from": 8028880492,
         "ts": 1798057318855,
         "number": 4385193,
+        "fromName": "𝑗𝑢𝑠𝑡 𝑎 𝑡𝑒𝑐ℎ",
+        "fromUsername": "vooidly"
+      },
+      {
+        "kind": "sleighbell",
+        "backdrop": "midnight-blue",
+        "pattern": "sleighbell/galaxy",
+        "model": "sleighbell/darth-vader",
+        "attr": "original",
+        "from": 8028880492,
+        "ts": 1798057321537,
+        "number": 4434040,
         "fromName": "𝑗𝑢𝑠𝑡 𝑎 𝑡𝑒𝑐ℎ",
         "fromUsername": "vooidly"
       }
