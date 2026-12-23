@@ -1,19 +1,8 @@
 {
-  "updated": 1798057332416,
+  "updated": 1798057335920,
   "premium": [],
   "owners": {
     "8028880492": [
-      {
-        "kind": "plush_pepe",
-        "backdrop": "midnight",
-        "pattern": "plain",
-        "model": "classic",
-        "attr": "original",
-        "from": 1797427795,
-        "ts": 1797792206997,
-        "level": 1,
-        "traits": "backdrop:aquamarine:2"
-      },
       {
         "kind": "durovs_cap",
         "backdrop": "midnight",
@@ -786,6 +775,18 @@
         "from": 8028880492,
         "ts": 1798057321537,
         "number": 4434040,
+        "fromName": "𝑗𝑢𝑠𝑡 𝑎 𝑡𝑒𝑐ℎ",
+        "fromUsername": "vooidly"
+      },
+      {
+        "kind": "valentinebox",
+        "backdrop": "midnight-blue",
+        "pattern": "valentinebox/all-seeing-eye",
+        "model": "valentinebox/hitman",
+        "attr": "original",
+        "from": 8028880492,
+        "ts": 1798057318020,
+        "number": 8935473,
         "fromName": "𝑗𝑢𝑠𝑡 𝑎 𝑡𝑒𝑐ℎ",
         "fromUsername": "vooidly"
       }
