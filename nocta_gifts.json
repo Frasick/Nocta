@@ -1,5 +1,5 @@
 {
-  "updated": 1798057345435,
+  "updated": 1798057351660,
   "premium": [],
   "owners": {
     "8028880492": [
@@ -781,13 +781,16 @@
       },
       {
         "kind": "sleighbell",
-        "backdrop": "midnight-blue",
-        "pattern": "sleighbell/galaxy",
-        "model": "sleighbell/darth-vader",
+        "backdrop": "electric-indigo",
+        "pattern": "sleighbell/astronaut",
+        "model": "sleighbell/raspberry",
         "attr": "original",
         "from": 8028880492,
         "ts": 1798057322803,
+        "level": 1,
+        "isUpgraded": true,
         "number": 6262523,
+        "traits": "model:sleighbell/raspberry:1,pattern:sleighbell/astronaut:3,backdrop:electric-indigo:2,attr:original:0",
         "fromName": "𝑗𝑢𝑠𝑡 𝑎 𝑡𝑒𝑐ℎ",
         "fromUsername": "vooidly"
       }
