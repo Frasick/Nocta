@@ -1,19 +1,8 @@
 {
-  "updated": 1798057357393,
+  "updated": 1798057359577,
   "premium": [],
   "owners": {
     "8028880492": [
-      {
-        "kind": "plush_pepe",
-        "backdrop": "midnight",
-        "pattern": "plain",
-        "model": "classic",
-        "attr": "original",
-        "from": 1797772276,
-        "ts": 1797792217947,
-        "level": 2,
-        "traits": "backdrop:steel-grey:1,pattern:plush_pepe/heartbeat:3"
-      },
       {
         "kind": "spiced_wine",
         "backdrop": "midnight",
@@ -793,6 +782,18 @@
         "from": 8028880492,
         "ts": 1798057355466,
         "number": 8698221,
+        "fromName": "𝑗𝑢𝑠𝑡 𝑎 𝑡𝑒𝑐ℎ",
+        "fromUsername": "vooidly"
+      },
+      {
+        "kind": "moodpack",
+        "backdrop": "midnight-blue",
+        "pattern": "moodpack/anubis",
+        "model": "moodpack/battle-royale",
+        "attr": "original",
+        "from": 8028880492,
+        "ts": 1798057357262,
+        "number": 7845650,
         "fromName": "𝑗𝑢𝑠𝑡 𝑎 𝑡𝑒𝑐ℎ",
         "fromUsername": "vooidly"
       }
