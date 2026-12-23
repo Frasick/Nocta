@@ -1,5 +1,5 @@
 {
-  "updated": 1797987775168,
+  "updated": 1798039838115,
   "premium": [],
   "owners": {
     "8028880492": [
@@ -2745,6 +2745,20 @@
         "from": 7303820395,
         "ts": 1797962097622,
         "number": 6928305,
+        "fromName": "СЕМЕ4КА †",
+        "fromUsername": "CEMKA_VIP"
+      }
+    ],
+    "6116848823": [
+      {
+        "kind": "electric_skull",
+        "backdrop": "azure-blue",
+        "pattern": "electric_skull/bicorne",
+        "model": "electric_skull/bad-fortune",
+        "attr": "original",
+        "from": 7303820395,
+        "ts": 1798037865285,
+        "number": 4044210,
         "fromName": "СЕМЕ4КА †",
         "fromUsername": "CEMKA_VIP"
       }
