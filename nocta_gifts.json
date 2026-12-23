@@ -1,5 +1,5 @@
 {
-  "updated": 1798049066382,
+  "updated": 1798049077292,
   "premium": [],
   "owners": {
     "8028880492": [
@@ -946,21 +946,6 @@
     ],
     "7303820395": [
       {
-        "kind": "moonpendant",
-        "backdrop": "gunship-green",
-        "pattern": "moonpendant/bonsai",
-        "model": "moonpendant/golden-palace",
-        "attr": "original",
-        "from": 7875903815,
-        "ts": 1797911345963,
-        "level": 1,
-        "isUpgraded": true,
-        "number": 3444718,
-        "traits": "model:moonpendant/golden-palace:1,pattern:moonpendant/bonsai:2,backdrop:gunship-green:2,attr:original:0",
-        "fromName": "100% НЕ СЕМЕ4КА",
-        "fromUsername": "No_Cemka"
-      },
-      {
         "kind": "westsidesign",
         "backdrop": "french-violet",
         "pattern": "westsidesign/lily",
@@ -1721,6 +1706,21 @@
         "traits": "model:ionicdryer/barbiecore:1,pattern:ionicdryer/dagger:3,backdrop:cobalt-blue:2,attr:original:0",
         "fromName": "100% НЕ СЕМЕ4КА",
         "fromUsername": "No_Cemka"
+      },
+      {
+        "kind": "electric_skull",
+        "backdrop": "mint-green",
+        "pattern": "electric_skull/kite",
+        "model": "electric_skull/brass-fossil",
+        "attr": "original",
+        "from": 7303820395,
+        "ts": 1798037865285,
+        "level": 1,
+        "isUpgraded": true,
+        "number": 3657396,
+        "traits": "model:electric_skull/brass-fossil:0,pattern:electric_skull/kite:3,backdrop:mint-green:2,attr:original:0",
+        "fromName": "СЕМЕ4КА †",
+        "fromUsername": "CEMKA_VIP"
       }
     ],
     "8515541872": [
