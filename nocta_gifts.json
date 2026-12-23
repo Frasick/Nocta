@@ -1,5 +1,5 @@
 {
-  "updated": 1798039846242,
+  "updated": 1798043272908,
   "premium": [],
   "owners": {
     "8028880492": [
@@ -1679,13 +1679,16 @@
       },
       {
         "kind": "ionicdryer",
-        "backdrop": "battleship-grey",
-        "pattern": "ionicdryer/baphomet",
-        "model": "ionicdryer/air-force-one",
+        "backdrop": "lemongrass",
+        "pattern": "ionicdryer/wepwawet",
+        "model": "ionicdryer/scorchwing",
         "attr": "original",
         "from": 7875903815,
         "ts": 1798038807112,
-        "number": 9673251,
+        "level": 1,
+        "isUpgraded": true,
+        "number": 6678528,
+        "traits": "model:ionicdryer/scorchwing:2,pattern:ionicdryer/wepwawet:3,backdrop:lemongrass:2,attr:original:0",
         "fromName": "100% НЕ СЕМЕ4КА",
         "fromUsername": "No_Cemka"
       },
