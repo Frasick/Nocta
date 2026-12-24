@@ -1,5 +1,5 @@
 {
-  "updated": 1798133643237,
+  "updated": 1798133647531,
   "premium": [],
   "owners": {
     "8028880492": [
@@ -2903,6 +2903,18 @@
         "from": 7303820395,
         "ts": 1798133641663,
         "number": 3097087,
+        "fromName": "СЕМЕ4КА †",
+        "fromUsername": "CEMKA_VIP"
+      },
+      {
+        "kind": "astral_shard",
+        "backdrop": "azure-blue",
+        "pattern": "astral_shard/acorn",
+        "model": "astral_shard/dark-soul",
+        "attr": "original",
+        "from": 7303820395,
+        "ts": 1798133646080,
+        "number": 8761280,
         "fromName": "СЕМЕ4КА †",
         "fromUsername": "CEMKA_VIP"
       }
