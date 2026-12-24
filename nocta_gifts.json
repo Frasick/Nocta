@@ -1,5 +1,5 @@
 {
-  "updated": 1798141888797,
+  "updated": 1798144867398,
   "premium": [],
   "owners": {
     "8028880492": [
@@ -972,21 +972,6 @@
     ],
     "7303820395": [
       {
-        "kind": "minioscar",
-        "backdrop": "indigo-dye",
-        "pattern": "minioscar/winged-helm",
-        "model": "minioscar/the-deep",
-        "attr": "original",
-        "from": 7875903815,
-        "ts": 1797911410317,
-        "level": 1,
-        "isUpgraded": true,
-        "number": 4970496,
-        "traits": "model:minioscar/the-deep:2,pattern:minioscar/winged-helm:3,backdrop:indigo-dye:2,attr:original:0",
-        "fromName": "100% НЕ СЕМЕ4КА",
-        "fromUsername": "No_Cemka"
-      },
-      {
         "kind": "rarebird",
         "backdrop": "english-violet",
         "pattern": "rarebird/morgenstern",
@@ -1744,6 +1729,18 @@
         "number": 8871774,
         "fromName": "𝑗𝑢𝑠𝑡 𝑎 𝑡𝑒𝑐ℎ",
         "fromUsername": "vooidly"
+      },
+      {
+        "kind": "petsnake",
+        "backdrop": "amber",
+        "pattern": "petsnake/candy",
+        "model": "petsnake/portal",
+        "attr": "original",
+        "from": 8515541872,
+        "ts": 1798144865217,
+        "number": 1930573,
+        "fromName": "Маэстро",
+        "fromUsername": "VIDENEEVA_ANYA"
       }
     ],
     "8515541872": [
