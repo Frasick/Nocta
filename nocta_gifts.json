@@ -1,5 +1,5 @@
 {
-  "updated": 1798144908475,
+  "updated": 1798144917155,
   "premium": [],
   "owners": {
     "8028880492": [
@@ -1896,13 +1896,16 @@
       },
       {
         "kind": "berries",
-        "backdrop": "azure-blue",
-        "pattern": "berries/acorn",
-        "model": "berries/berrific",
+        "backdrop": "electric-purple",
+        "pattern": "berries/coconut",
+        "model": "berries/kawaii",
         "attr": "original",
         "from": 7303820395,
         "ts": 1797861260636,
+        "level": 1,
+        "isUpgraded": true,
         "number": 6206752,
+        "traits": "model:berries/kawaii:2,pattern:berries/coconut:4,backdrop:electric-purple:1,attr:original:0",
         "fromName": "СЕМЕ4КА †",
         "fromUsername": "CEMKA_VIP"
       },
