@@ -1,5 +1,5 @@
 {
-  "updated": 1798133435916,
+  "updated": 1798133638085,
   "premium": [],
   "owners": {
     "8028880492": [
@@ -2879,6 +2879,18 @@
         "from": 7303820395,
         "ts": 1798133434422,
         "number": 5252167,
+        "fromName": "СЕМЕ4КА †",
+        "fromUsername": "CEMKA_VIP"
+      },
+      {
+        "kind": "nail_bracelet",
+        "backdrop": "aquamarine",
+        "pattern": "nail_bracelet/all-seeing-eye",
+        "model": "nail_bracelet/diamond",
+        "attr": "original",
+        "from": 7303820395,
+        "ts": 1798133636410,
+        "number": 2053999,
         "fromName": "СЕМЕ4КА †",
         "fromUsername": "CEMKA_VIP"
       }
