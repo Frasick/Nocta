@@ -1,5 +1,5 @@
 {
-  "updated": 1798133647531,
+  "updated": 1798133652418,
   "premium": [],
   "owners": {
     "8028880492": [
@@ -2915,6 +2915,18 @@
         "from": 7303820395,
         "ts": 1798133646080,
         "number": 8761280,
+        "fromName": "СЕМЕ4КА †",
+        "fromUsername": "CEMKA_VIP"
+      },
+      {
+        "kind": "finepen",
+        "backdrop": "amber",
+        "pattern": "finepen/baphomet",
+        "model": "finepen/coin-mint",
+        "attr": "original",
+        "from": 7303820395,
+        "ts": 1798133650896,
+        "number": 1851431,
         "fromName": "СЕМЕ4КА †",
         "fromUsername": "CEMKA_VIP"
       }
