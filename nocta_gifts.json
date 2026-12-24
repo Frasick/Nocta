@@ -1,19 +1,8 @@
 {
-  "updated": 1798127407413,
+  "updated": 1798132472528,
   "premium": [],
   "owners": {
     "8028880492": [
-      {
-        "kind": "plush_pepe",
-        "backdrop": "midnight",
-        "pattern": "plain",
-        "model": "classic",
-        "attr": "original",
-        "from": 1797390297,
-        "ts": 1797804489258,
-        "level": 1,
-        "traits": "model:classic:0"
-      },
       {
         "kind": "spiced_wine",
         "backdrop": "midnight",
@@ -808,6 +797,18 @@
         "number": 7757546,
         "fromName": "𝑗𝑢𝑠𝑡 𝑎 𝑡𝑒𝑐ℎ",
         "fromUsername": "vooidly"
+      },
+      {
+        "kind": "toy_bear",
+        "backdrop": "amber",
+        "pattern": "toy_bear/ace-of-hearts",
+        "model": "toy_bear/golden-cub",
+        "attr": "original",
+        "from": 7303820395,
+        "ts": 1798132470954,
+        "number": 2527559,
+        "fromName": "СЕМЕ4КА †",
+        "fromUsername": "CEMKA_VIP"
       }
     ],
     "8456357925": [
