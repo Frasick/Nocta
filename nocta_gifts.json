@@ -1,5 +1,5 @@
 {
-  "updated": 1798133652418,
+  "updated": 1798133656859,
   "premium": [],
   "owners": {
     "8028880492": [
@@ -2927,6 +2927,18 @@
         "from": 7303820395,
         "ts": 1798133650896,
         "number": 1851431,
+        "fromName": "СЕМЕ4КА †",
+        "fromUsername": "CEMKA_VIP"
+      },
+      {
+        "kind": "lunarsnake",
+        "backdrop": "cappuccino",
+        "pattern": "lunarsnake/acorn",
+        "model": "lunarsnake/dragon-ball",
+        "attr": "original",
+        "from": 7303820395,
+        "ts": 1798133655426,
+        "number": 2447422,
         "fromName": "СЕМЕ4КА †",
         "fromUsername": "CEMKA_VIP"
       }
