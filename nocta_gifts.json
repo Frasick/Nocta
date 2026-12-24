@@ -1,5 +1,5 @@
 {
-  "updated": 1798133677467,
+  "updated": 1798133682234,
   "premium": [],
   "owners": {
     "8028880492": [
@@ -2963,6 +2963,18 @@
         "from": 7303820395,
         "ts": 1798133675324,
         "number": 5677915,
+        "fromName": "СЕМЕ4КА †",
+        "fromUsername": "CEMKA_VIP"
+      },
+      {
+        "kind": "durovs_cap",
+        "backdrop": "electric-purple",
+        "pattern": "durovs_cap/acorn",
+        "model": "durovs_cap/asterix",
+        "attr": "original",
+        "from": 7303820395,
+        "ts": 1798133680788,
+        "number": 6920427,
         "fromName": "СЕМЕ4КА †",
         "fromUsername": "CEMKA_VIP"
       }
