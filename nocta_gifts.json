@@ -1,5 +1,5 @@
 {
-  "updated": 1798144896608,
+  "updated": 1798144908475,
   "premium": [],
   "owners": {
     "8028880492": [
@@ -1881,12 +1881,18 @@
       },
       {
         "kind": "snow_globe",
-        "backdrop": "midnight",
-        "pattern": "plain",
-        "model": "classic",
+        "backdrop": "navy-blue",
+        "pattern": "snow_globe/cookie",
+        "model": "snow_globe/baobab",
         "attr": "original",
         "from": 7303820395,
-        "ts": 1797693672336
+        "ts": 1797693672336,
+        "level": 1,
+        "isUpgraded": true,
+        "number": 6873135,
+        "traits": "model:snow_globe/baobab:2,pattern:snow_globe/cookie:1,backdrop:navy-blue:2,attr:original:0",
+        "fromName": "Фанатик❤️🫶",
+        "fromUsername": "CEMKA_VIP"
       },
       {
         "kind": "berries",
