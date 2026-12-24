@@ -1,5 +1,5 @@
 {
-  "updated": 1798132717873,
+  "updated": 1798132844545,
   "premium": [],
   "owners": {
     "8028880492": [
@@ -2232,6 +2232,18 @@
         "attr": "original",
         "from": 7303820395,
         "ts": 1797654294106
+      },
+      {
+        "kind": "bunny_muffin",
+        "backdrop": "amber",
+        "pattern": "bunny_muffin/bandage",
+        "model": "bunny_muffin/diamond",
+        "attr": "original",
+        "from": 7303820395,
+        "ts": 1798132843016,
+        "number": 1121728,
+        "fromName": "СЕМЕ4КА †",
+        "fromUsername": "CEMKA_VIP"
       }
     ],
     "8122835289": [
