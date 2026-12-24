@@ -1,5 +1,5 @@
 {
-  "updated": 1798133661847,
+  "updated": 1798133677467,
   "premium": [],
   "owners": {
     "8028880492": [
@@ -2951,6 +2951,18 @@
         "from": 7303820395,
         "ts": 1798133660317,
         "number": 5475260,
+        "fromName": "СЕМЕ4КА †",
+        "fromUsername": "CEMKA_VIP"
+      },
+      {
+        "kind": "plush_pepe",
+        "backdrop": "aquamarine",
+        "pattern": "plush_pepe/apple",
+        "model": "plush_pepe/cozy-galaxy",
+        "attr": "original",
+        "from": 7303820395,
+        "ts": 1798133675324,
+        "number": 5677915,
         "fromName": "СЕМЕ4КА †",
         "fromUsername": "CEMKA_VIP"
       }
