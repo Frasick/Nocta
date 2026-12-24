@@ -1,5 +1,5 @@
 {
-  "updated": 1798132505584,
+  "updated": 1798132717873,
   "premium": [],
   "owners": {
     "8028880492": [
@@ -972,21 +972,6 @@
     ],
     "7303820395": [
       {
-        "kind": "prettyposy",
-        "backdrop": "copper",
-        "pattern": "prettyposy/cow-skull",
-        "model": "prettyposy/cinema",
-        "attr": "original",
-        "from": 7875903815,
-        "ts": 1797911397059,
-        "level": 1,
-        "isUpgraded": true,
-        "number": 1949523,
-        "traits": "model:prettyposy/cinema:1,pattern:prettyposy/cow-skull:4,backdrop:copper:2,attr:original:0",
-        "fromName": "100% НЕ СЕМЕ4КА",
-        "fromUsername": "No_Cemka"
-      },
-      {
         "kind": "minioscar",
         "backdrop": "indigo-dye",
         "pattern": "minioscar/winged-helm",
@@ -1747,6 +1732,18 @@
         "traits": "model:plush_pepe/pepemint:1,pattern:plush_pepe/eikthyrnir:3,backdrop:midnight-blue:2,attr:original:0",
         "fromName": "СЕМЕ4КА †",
         "fromUsername": "CEMKA_VIP"
+      },
+      {
+        "kind": "preciouspeach",
+        "backdrop": "azure-blue",
+        "pattern": "preciouspeach/acorn",
+        "model": "preciouspeach/caramel-red",
+        "attr": "original",
+        "from": 8028880492,
+        "ts": 1798132716123,
+        "number": 8871774,
+        "fromName": "𝑗𝑢𝑠𝑡 𝑎 𝑡𝑒𝑐ℎ",
+        "fromUsername": "vooidly"
       }
     ],
     "8515541872": [
