@@ -1,5 +1,5 @@
 {
-  "updated": 1798117995379,
+  "updated": 1798120792277,
   "premium": [],
   "owners": {
     "8028880492": [
@@ -2809,6 +2809,19 @@
         "number": 8493284,
         "fromName": "СЕМЕ4КА †",
         "fromUsername": "CEMKA_VIP"
+      }
+    ],
+    "8322271411": [
+      {
+        "kind": "plush_pepe",
+        "backdrop": "midnight",
+        "pattern": "plain",
+        "model": "classic",
+        "attr": "original",
+        "from": 8594323426,
+        "ts": 1798120791268,
+        "fromName": "SIRGIVE Tik Tok",
+        "fromUsername": "sirgive"
       }
     ]
   },
