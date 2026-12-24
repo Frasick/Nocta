@@ -1,5 +1,5 @@
 {
-  "updated": 1798144867398,
+  "updated": 1798144887374,
   "premium": [],
   "owners": {
     "8028880492": [
@@ -1836,12 +1836,18 @@
       },
       {
         "kind": "star_notepad",
-        "backdrop": "midnight",
-        "pattern": "plain",
-        "model": "classic",
+        "backdrop": "rosewood",
+        "pattern": "star_notepad/bubbles",
+        "model": "star_notepad/telegram",
         "attr": "original",
         "from": 7303820395,
-        "ts": 1797693524422
+        "ts": 1797693524422,
+        "level": 1,
+        "isUpgraded": true,
+        "number": 8886086,
+        "traits": "model:star_notepad/telegram:2,pattern:star_notepad/bubbles:3,backdrop:rosewood:1,attr:original:0",
+        "fromName": "Фанатик❤️🫶",
+        "fromUsername": "CEMKA_VIP"
       },
       {
         "kind": "berries",
