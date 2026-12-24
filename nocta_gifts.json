@@ -1,5 +1,5 @@
 {
-  "updated": 1798144917155,
+  "updated": 1798144926207,
   "premium": [],
   "owners": {
     "8028880492": [
@@ -1911,13 +1911,16 @@
       },
       {
         "kind": "swiss_watch",
-        "backdrop": "aquamarine",
-        "pattern": "swiss_watch/avocado",
-        "model": "swiss_watch/asteroid",
+        "backdrop": "strawberry",
+        "pattern": "swiss_watch/mountain-goat",
+        "model": "swiss_watch/patriot",
         "attr": "original",
         "from": 7303820395,
         "ts": 1797880723479,
+        "level": 1,
+        "isUpgraded": true,
         "number": 2570436,
+        "traits": "model:swiss_watch/patriot:1,pattern:swiss_watch/mountain-goat:2,backdrop:strawberry:1,attr:original:0",
         "fromName": "СЕМЕ4КА †",
         "fromUsername": "CEMKA_VIP"
       },
