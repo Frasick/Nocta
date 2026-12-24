@@ -1,5 +1,5 @@
 {
-  "updated": 1798120792277,
+  "updated": 1798120804036,
   "premium": [],
   "owners": {
     "8028880492": [
@@ -2820,6 +2820,17 @@
         "attr": "original",
         "from": 8594323426,
         "ts": 1798120791268,
+        "fromName": "SIRGIVE Tik Tok",
+        "fromUsername": "sirgive"
+      },
+      {
+        "kind": "plush_pepe",
+        "backdrop": "midnight",
+        "pattern": "plain",
+        "model": "classic",
+        "attr": "original",
+        "from": 8594323426,
+        "ts": 1798120802986,
         "fromName": "SIRGIVE Tik Tok",
         "fromUsername": "sirgive"
       }
