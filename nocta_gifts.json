@@ -1,5 +1,5 @@
 {
-  "updated": 1798144887374,
+  "updated": 1798144896608,
   "premium": [],
   "owners": {
     "8028880492": [
@@ -1866,12 +1866,18 @@
       },
       {
         "kind": "astral_shard",
-        "backdrop": "midnight",
-        "pattern": "plain",
-        "model": "classic",
+        "backdrop": "pistachio",
+        "pattern": "astral_shard/sword",
+        "model": "astral_shard/white-opal",
         "attr": "original",
         "from": 7303820395,
-        "ts": 1797693634153
+        "ts": 1797693634153,
+        "level": 1,
+        "isUpgraded": true,
+        "number": 8569663,
+        "traits": "model:astral_shard/white-opal:1,pattern:astral_shard/sword:4,backdrop:pistachio:2,attr:original:0",
+        "fromName": "Фанатик❤️🫶",
+        "fromUsername": "CEMKA_VIP"
       },
       {
         "kind": "snow_globe",
