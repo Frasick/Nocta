@@ -1,5 +1,5 @@
 {
-  "updated": 1798146141324,
+  "updated": 1798155549603,
   "premium": [],
   "owners": {
     "8028880492": [
@@ -972,21 +972,6 @@
     ],
     "7303820395": [
       {
-        "kind": "rarebird",
-        "backdrop": "english-violet",
-        "pattern": "rarebird/morgenstern",
-        "model": "rarebird/pelican",
-        "attr": "original",
-        "from": 7875903815,
-        "ts": 1797911419809,
-        "level": 1,
-        "isUpgraded": true,
-        "number": 6670543,
-        "traits": "model:rarebird/pelican:0,pattern:rarebird/morgenstern:2,backdrop:english-violet:2,attr:original:0",
-        "fromName": "100% НЕ СЕМЕ4КА",
-        "fromUsername": "No_Cemka"
-      },
-      {
         "kind": "snoopdogg",
         "backdrop": "indigo-dye",
         "pattern": "snoopdogg/tooth",
@@ -1739,6 +1724,18 @@
         "from": 8515541872,
         "ts": 1798144865217,
         "number": 1930573,
+        "fromName": "Маэстро",
+        "fromUsername": "VIDENEEVA_ANYA"
+      },
+      {
+        "kind": "khabibspapakha",
+        "backdrop": "amber",
+        "pattern": "khabibspapakha/bread",
+        "model": "khabibspapakha/legendary-item",
+        "attr": "original",
+        "from": 8515541872,
+        "ts": 1798155547275,
+        "number": 8192699,
         "fromName": "Маэстро",
         "fromUsername": "VIDENEEVA_ANYA"
       }
