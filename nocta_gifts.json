@@ -1,19 +1,8 @@
 {
-  "updated": 1798132472528,
+  "updated": 1798132505584,
   "premium": [],
   "owners": {
     "8028880492": [
-      {
-        "kind": "spiced_wine",
-        "backdrop": "midnight",
-        "pattern": "plain",
-        "model": "classic",
-        "attr": "original",
-        "from": 1797498597,
-        "ts": 1797804491247,
-        "level": 1,
-        "traits": "model:classic:0"
-      },
       {
         "kind": "durovs_cap",
         "backdrop": "ocean",
@@ -807,6 +796,18 @@
         "from": 7303820395,
         "ts": 1798132470954,
         "number": 2527559,
+        "fromName": "СЕМЕ4КА †",
+        "fromUsername": "CEMKA_VIP"
+      },
+      {
+        "kind": "swagbag",
+        "backdrop": "cappuccino",
+        "pattern": "swagbag/213",
+        "model": "swagbag/cashback",
+        "attr": "original",
+        "from": 7303820395,
+        "ts": 1798132504202,
+        "number": 1356634,
         "fromName": "СЕМЕ4КА †",
         "fromUsername": "CEMKA_VIP"
       }
