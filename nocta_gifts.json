@@ -1,5 +1,5 @@
 {
-  "updated": 1798144934015,
+  "updated": 1798144943762,
   "premium": [],
   "owners": {
     "8028880492": [
@@ -1971,13 +1971,16 @@
       },
       {
         "kind": "moodpack",
-        "backdrop": "amber",
-        "pattern": "moodpack/anubis",
-        "model": "moodpack/battle-royale",
+        "backdrop": "mustard",
+        "pattern": "moodpack/corn",
+        "model": "moodpack/croc-sack",
         "attr": "original",
         "from": 7303820395,
         "ts": 1797908894820,
+        "level": 1,
+        "isUpgraded": true,
         "number": 3242601,
+        "traits": "model:moodpack/croc-sack:1,pattern:moodpack/corn:2,backdrop:mustard:2,attr:original:0",
         "fromName": "СЕМЕ4КА †",
         "fromUsername": "CEMKA_VIP"
       }
