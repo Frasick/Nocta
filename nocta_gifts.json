@@ -1,5 +1,5 @@
 {
-  "updated": 1798132866379,
+  "updated": 1798133435916,
   "premium": [],
   "owners": {
     "8028880492": [
@@ -2867,6 +2867,20 @@
         "ts": 1798120820324,
         "fromName": "SIRGIVE Tik Tok",
         "fromUsername": "sirgive"
+      }
+    ],
+    "8455193533": [
+      {
+        "kind": "kissed_frog",
+        "backdrop": "dark-lilac",
+        "pattern": "kissed_frog/alkonost",
+        "model": "kissed_frog/brewtoad",
+        "attr": "original",
+        "from": 7303820395,
+        "ts": 1798133434422,
+        "number": 5252167,
+        "fromName": "СЕМЕ4КА †",
+        "fromUsername": "CEMKA_VIP"
       }
     ]
   },
