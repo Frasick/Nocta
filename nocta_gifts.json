@@ -1,5 +1,5 @@
 {
-  "updated": 1798100334442,
+  "updated": 1798117995379,
   "premium": [],
   "owners": {
     "8028880492": [
@@ -970,21 +970,6 @@
     ],
     "7303820395": [
       {
-        "kind": "westsidesign",
-        "backdrop": "french-violet",
-        "pattern": "westsidesign/lily",
-        "model": "westsidesign/most-wanted",
-        "attr": "original",
-        "from": 7875903815,
-        "ts": 1797911374979,
-        "level": 1,
-        "isUpgraded": true,
-        "number": 9452003,
-        "traits": "model:westsidesign/most-wanted:2,pattern:westsidesign/lily:3,backdrop:french-violet:2,attr:original:0",
-        "fromName": "100% НЕ СЕМЕ4КА",
-        "fromUsername": "No_Cemka"
-      },
-      {
         "kind": "prettyposy",
         "backdrop": "copper",
         "pattern": "prettyposy/cow-skull",
@@ -1743,6 +1728,21 @@
         "isUpgraded": true,
         "number": 3657396,
         "traits": "model:electric_skull/brass-fossil:0,pattern:electric_skull/kite:3,backdrop:mint-green:2,attr:original:0",
+        "fromName": "СЕМЕ4КА †",
+        "fromUsername": "CEMKA_VIP"
+      },
+      {
+        "kind": "plush_pepe",
+        "backdrop": "midnight-blue",
+        "pattern": "plush_pepe/eikthyrnir",
+        "model": "plush_pepe/pepemint",
+        "attr": "original",
+        "from": 7303820395,
+        "ts": 1798049065075,
+        "level": 1,
+        "isUpgraded": true,
+        "number": 3531031,
+        "traits": "model:plush_pepe/pepemint:1,pattern:plush_pepe/eikthyrnir:3,backdrop:midnight-blue:2,attr:original:0",
         "fromName": "СЕМЕ4КА †",
         "fromUsername": "CEMKA_VIP"
       }
