@@ -1,5 +1,5 @@
 {
-  "updated": 1798167586383,
+  "updated": 1798167594224,
   "premium": [],
   "owners": {
     "8028880492": [
@@ -1735,13 +1735,16 @@
       },
       {
         "kind": "joyfulbundle",
-        "backdrop": "aquamarine",
-        "pattern": "joyfulbundle/bandage",
-        "model": "joyfulbundle/bull-run",
+        "backdrop": "lemongrass",
+        "pattern": "joyfulbundle/dragonfly",
+        "model": "joyfulbundle/cinema-night",
         "attr": "original",
         "from": 8515541872,
         "ts": 1798155574509,
-        "number": 8865842,
+        "level": 1,
+        "isUpgraded": true,
+        "number": 8972303,
+        "traits": "model:joyfulbundle/cinema-night:1,pattern:joyfulbundle/dragonfly:3,backdrop:lemongrass:2,attr:original:0",
         "fromName": "Маэстро",
         "fromUsername": "VIDENEEVA_ANYA"
       }
