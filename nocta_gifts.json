@@ -1,5 +1,5 @@
 {
-  "updated": 1798187748738,
+  "updated": 1798198551907,
   "premium": [],
   "owners": {
     "8028880492": [
@@ -972,21 +972,6 @@
     ],
     "7303820395": [
       {
-        "kind": "valentinebox",
-        "backdrop": "emerald",
-        "pattern": "valentinebox/shuriken",
-        "model": "valentinebox/blue-suede",
-        "attr": "original",
-        "from": 7875903815,
-        "ts": 1797911442742,
-        "level": 1,
-        "isUpgraded": true,
-        "number": 2469868,
-        "traits": "model:valentinebox/blue-suede:1,pattern:valentinebox/shuriken:2,backdrop:emerald:2,attr:original:0",
-        "fromName": "100% НЕ СЕМЕ4КА",
-        "fromUsername": "No_Cemka"
-      },
-      {
         "kind": "libertyfigure",
         "backdrop": "platinum",
         "pattern": "libertyfigure/ribeye-steak",
@@ -1747,6 +1732,18 @@
         "traits": "model:joyfulbundle/cinema-night:1,pattern:joyfulbundle/dragonfly:3,backdrop:lemongrass:2,attr:original:0",
         "fromName": "Маэстро",
         "fromUsername": "VIDENEEVA_ANYA"
+      },
+      {
+        "kind": "heart_locket",
+        "backdrop": "aquamarine",
+        "pattern": "heart_locket/astronaut",
+        "model": "heart_locket/cirque",
+        "attr": "original",
+        "from": 8455193533,
+        "ts": 1798198552362,
+        "number": 5628034,
+        "fromName": "⛧°. ⋆༺♱༻⋆. °⛧ ⁺‧₊˚ ཐི⋆♱⋆ཋྀ ˚₊‧⁺",
+        "fromUsername": "vipfkfjfkf"
       }
     ],
     "8515541872": [
