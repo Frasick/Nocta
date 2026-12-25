@@ -1,5 +1,5 @@
 {
-  "updated": 1798167570272,
+  "updated": 1798167578520,
   "premium": [],
   "owners": {
     "8028880492": [
@@ -1705,13 +1705,16 @@
       },
       {
         "kind": "petsnake",
-        "backdrop": "amber",
-        "pattern": "petsnake/candy",
-        "model": "petsnake/portal",
+        "backdrop": "gunmetal",
+        "pattern": "petsnake/star",
+        "model": "petsnake/wiggly",
         "attr": "original",
         "from": 8515541872,
         "ts": 1798144865217,
-        "number": 1930573,
+        "level": 1,
+        "isUpgraded": true,
+        "number": 3791649,
+        "traits": "model:petsnake/wiggly:1,pattern:petsnake/star:2,backdrop:gunmetal:2,attr:original:0",
         "fromName": "Маэстро",
         "fromUsername": "VIDENEEVA_ANYA"
       },
