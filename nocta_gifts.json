@@ -1,5 +1,5 @@
 {
-  "updated": 1798198551907,
+  "updated": 1798198567783,
   "premium": [],
   "owners": {
     "8028880492": [
@@ -972,21 +972,6 @@
     ],
     "7303820395": [
       {
-        "kind": "libertyfigure",
-        "backdrop": "platinum",
-        "pattern": "libertyfigure/ribeye-steak",
-        "model": "libertyfigure/deputy",
-        "attr": "original",
-        "from": 7875903815,
-        "ts": 1797911452385,
-        "level": 1,
-        "isUpgraded": true,
-        "number": 8013194,
-        "traits": "model:libertyfigure/deputy:1,pattern:libertyfigure/ribeye-steak:4,backdrop:platinum:2,attr:original:0",
-        "fromName": "100% НЕ СЕМЕ4КА",
-        "fromUsername": "No_Cemka"
-      },
-      {
         "kind": "mythmask",
         "backdrop": "neon-blue",
         "pattern": "mythmask/bloody-axe",
@@ -1742,6 +1727,18 @@
         "from": 8455193533,
         "ts": 1798198552362,
         "number": 5628034,
+        "fromName": "⛧°. ⋆༺♱༻⋆. °⛧ ⁺‧₊˚ ཐི⋆♱⋆ཋྀ ˚₊‧⁺",
+        "fromUsername": "vipfkfjfkf"
+      },
+      {
+        "kind": "swiss_watch",
+        "backdrop": "aquamarine",
+        "pattern": "swiss_watch/avocado",
+        "model": "swiss_watch/asteroid",
+        "attr": "original",
+        "from": 8455193533,
+        "ts": 1798198568304,
+        "number": 1304787,
         "fromName": "⛧°. ⋆༺♱༻⋆. °⛧ ⁺‧₊˚ ཐི⋆♱⋆ཋྀ ˚₊‧⁺",
         "fromUsername": "vipfkfjfkf"
       }
