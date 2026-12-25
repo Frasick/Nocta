@@ -1,5 +1,5 @@
 {
-  "updated": 1798167578520,
+  "updated": 1798167586383,
   "premium": [],
   "owners": {
     "8028880492": [
@@ -1720,13 +1720,16 @@
       },
       {
         "kind": "khabibspapakha",
-        "backdrop": "amber",
-        "pattern": "khabibspapakha/bread",
-        "model": "khabibspapakha/legendary-item",
+        "backdrop": "sky-blue",
+        "pattern": "khabibspapakha/turtle",
+        "model": "khabibspapakha/long-curls",
         "attr": "original",
         "from": 8515541872,
         "ts": 1798155547275,
-        "number": 8192699,
+        "level": 1,
+        "isUpgraded": true,
+        "number": 6331623,
+        "traits": "model:khabibspapakha/long-curls:0,pattern:khabibspapakha/turtle:2,backdrop:sky-blue:2,attr:original:0",
         "fromName": "Маэстро",
         "fromUsername": "VIDENEEVA_ANYA"
       },
