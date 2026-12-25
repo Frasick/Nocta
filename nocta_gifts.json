@@ -1,5 +1,5 @@
 {
-  "updated": 1798198567783,
+  "updated": 1798198578301,
   "premium": [],
   "owners": {
     "8028880492": [
@@ -972,21 +972,6 @@
     ],
     "7303820395": [
       {
-        "kind": "mythmask",
-        "backdrop": "neon-blue",
-        "pattern": "mythmask/bloody-axe",
-        "model": "mythmask/golden-moth",
-        "attr": "original",
-        "from": 7875903815,
-        "ts": 1797911462381,
-        "level": 1,
-        "isUpgraded": true,
-        "number": 7611442,
-        "traits": "model:mythmask/golden-moth:1,pattern:mythmask/bloody-axe:4,backdrop:neon-blue:2,attr:original:0",
-        "fromName": "100% НЕ СЕМЕ4КА",
-        "fromUsername": "No_Cemka"
-      },
-      {
         "kind": "spyagaric",
         "backdrop": "caramel",
         "pattern": "spyagaric/bishop",
@@ -1739,6 +1724,18 @@
         "from": 8455193533,
         "ts": 1798198568304,
         "number": 1304787,
+        "fromName": "⛧°. ⋆༺♱༻⋆. °⛧ ⁺‧₊˚ ཐི⋆♱⋆ཋྀ ˚₊‧⁺",
+        "fromUsername": "vipfkfjfkf"
+      },
+      {
+        "kind": "heart_locket",
+        "backdrop": "aquamarine",
+        "pattern": "heart_locket/astronaut",
+        "model": "heart_locket/cirque",
+        "attr": "original",
+        "from": 8455193533,
+        "ts": 1798198578807,
+        "number": 4637134,
         "fromName": "⛧°. ⋆༺♱༻⋆. °⛧ ⁺‧₊˚ ཐི⋆♱⋆ཋྀ ˚₊‧⁺",
         "fromUsername": "vipfkfjfkf"
       }
