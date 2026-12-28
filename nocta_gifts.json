@@ -1,5 +1,5 @@
 {
-  "updated": 1798198773034,
+  "updated": 1798482831266,
   "premium": [],
   "owners": {
     "8028880492": [
@@ -3025,6 +3025,17 @@
         "from": 6388348527,
         "ts": 1798141869952,
         "number": 6718105,
+        "fromName": "Dipxii"
+      },
+      {
+        "kind": "toy_bear",
+        "backdrop": "amber",
+        "pattern": "toy_bear/ace-of-hearts",
+        "model": "toy_bear/golden-cub",
+        "attr": "original",
+        "from": 6388348527,
+        "ts": 1798464874977,
+        "number": 1408201,
         "fromName": "Dipxii"
       }
     ],
