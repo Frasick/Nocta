@@ -124,6 +124,7 @@ class NoctaStudioActivity : BasePreferencesActivity() {
         items.add(UItem.asShadow(getString(R.string.NoctaFontInfo)))
         if (customFontName() != null) {
             items.add(uButton(StudioItem.FONT_RESET, getString(R.string.NoctaFontReset), linkAlias = "noctaFontReset"))
+        }
 
         items.add(UItem.asHeader("Встроенные темы Nocta"))
         items.add(uButton(StudioItem.PRESET_MIDNIGHT, "Midnight", value = if (NoctaTheme.isBuiltInPresetSelected(0)) "✓" else "", linkAlias = "noctaPresetMidnight"))
@@ -276,6 +277,31 @@ class NoctaStudioActivity : BasePreferencesActivity() {
         }
         setBubbleRadius(value)
         refreshChats()
+    }
+
+    private fun applyBuiltInTheme(index: Int) {
+        NoctaTheme.applyBuiltInPreset(index)
+        refreshChats()
+    }
+
+    private fun showStudioPicker(
+        title: String,
+        labels: Array<String>,
+        current: Int,
+        onPick: (Int) -> Unit
+    ) {
+        val currentContext = context ?: return
+        val builder = AlertDialog.Builder(currentContext, resourceProvider)
+        builder.setTitle(title)
+        val marked = Array(labels.size) { i ->
+            if (i == current) "✓ " + labels[i] else labels[i]
+        }
+        builder.setItems(marked) { dialog, which ->
+            onPick(which)
+            dialog.dismiss()
+        }
+        builder.setNegativeButton(getString(R.string.Cancel), null)
+        showDialog(builder.create())
     }
 
     private fun showRadiusDialog() {
