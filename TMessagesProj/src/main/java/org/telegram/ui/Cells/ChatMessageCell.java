@@ -8,6 +8,8 @@
 
 package org.telegram.ui.Cells;
 
+import com.exteragram.messenger.nocta.NoctaTheme;
+
 import static org.telegram.messenger.AndroidUtilities.dp;
 import static org.telegram.messenger.AndroidUtilities.dpf2;
 import static org.telegram.messenger.AndroidUtilities.find;
@@ -1979,6 +1981,28 @@ public class ChatMessageCell extends BaseCell implements SeekBar.SeekBarDelegate
     private final Path sPath = new Path();
     public boolean isBlurred;
     public BotForumHelper.BotDraftAnimationsPool draftAnimationsPool;
+
+    private final android.graphics.Paint noctaBubbleGradientPaint = new android.graphics.Paint(android.graphics.Paint.ANTI_ALIAS_FLAG);
+
+    private void drawNoctaBubbleGradient(android.graphics.Canvas canvas) {
+        if (canvas == null || currentMessageObject == null || currentBackgroundDrawable == null) return;
+        if (currentMessageObject.shouldDrawWithoutBackground()) return;
+        if (currentMessageObject.type != MessageObject.TYPE_TEXT && currentMessageObject.type != MessageObject.TYPE_ARTICLE) return;
+        final int[] colors = currentMessageObject.isOutOwner() ? NoctaTheme.outgoingGradientColors() : NoctaTheme.incomingGradientColors();
+        if (colors == null || colors.length < 2) return;
+        final android.graphics.Rect bounds = currentBackgroundDrawable.getBounds();
+        if (bounds == null || bounds.isEmpty()) return;
+        final android.graphics.Path bubblePath = currentBackgroundDrawable.makePath();
+        if (bubblePath == null) return;
+        noctaBubbleGradientPaint.setShader(new android.graphics.LinearGradient(bounds.left, bounds.top, bounds.right, bounds.bottom, colors[0], colors[1], android.graphics.Shader.TileMode.CLAMP));
+        noctaBubbleGradientPaint.setAlpha(220);
+        canvas.save();
+        canvas.clipPath(bubblePath);
+        canvas.drawRect(bounds, noctaBubbleGradientPaint);
+        canvas.restore();
+        noctaBubbleGradientPaint.setShader(null);
+        noctaBubbleGradientPaint.setAlpha(255);
+    }
 
     public ChatMessageCell(Context context, int currentAccount) {
         this(context, currentAccount, false, null, null);

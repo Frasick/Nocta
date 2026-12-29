@@ -253,6 +253,72 @@
                 <data android:mimeType="vnd.android.cursor.item/vnd.org.telegram.messenger.android.call.video"/>
             </intent-filter>
         </activity-alias>
+
+        <activity-alias
+            android:name="com.exteragram.messenger.NoctaStudioObsidianNeonIcon"
+            android:targetActivity="org.telegram.ui.LaunchActivity"
+            android:enabled="false"
+            android:exported="true"
+            android:icon="@drawable/nocta_launcher_obsidian_neon"
+            android:label="Nocta Obsidian Neon">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity-alias>
+
+        <activity-alias
+            android:name="com.exteragram.messenger.NoctaStudioMoonlightGlassIcon"
+            android:targetActivity="org.telegram.ui.LaunchActivity"
+            android:enabled="false"
+            android:exported="true"
+            android:icon="@drawable/nocta_launcher_moonlight_glass"
+            android:label="Nocta Moonlight Glass">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity-alias>
+
+        <activity-alias
+            android:name="com.exteragram.messenger.NoctaStudioAmoledIcon"
+            android:targetActivity="org.telegram.ui.LaunchActivity"
+            android:enabled="false"
+            android:exported="true"
+            android:icon="@drawable/nocta_launcher_amoled_pure"
+            android:label="Nocta AMOLED Pure">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity-alias>
+
+        <activity-alias
+            android:name="com.exteragram.messenger.NoctaStudioCyberPurpleIcon"
+            android:targetActivity="org.telegram.ui.LaunchActivity"
+            android:enabled="false"
+            android:exported="true"
+            android:icon="@drawable/nocta_launcher_cyber_purple"
+            android:label="Nocta Cyber Purple">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity-alias>
+
+        <activity-alias
+            android:name="com.exteragram.messenger.NoctaStudioLunarOrbitIcon"
+            android:targetActivity="org.telegram.ui.LaunchActivity"
+            android:enabled="false"
+            android:exported="true"
+            android:icon="@drawable/nocta_launcher_lunar_orbit"
+            android:label="Nocta Lunar Orbit">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity-alias>
+
         <activity
             android:name="org.telegram.ui.BubbleActivity"
             android:configChanges="keyboard|keyboardHidden|orientation|screenSize|uiMode|smallestScreenSize|screenLayout"

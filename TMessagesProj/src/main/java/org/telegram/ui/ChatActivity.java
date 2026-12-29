@@ -137,6 +137,8 @@ import com.exteragram.messenger.ExteraConfig;
 import org.telegram.messenger.NoctaDeletedStore;
 import org.telegram.messenger.NoctaGiftMessages;
 import com.exteragram.messenger.nocta.NoctaGifts;
+import com.exteragram.messenger.nocta.NoctaMessageInspector;
+import com.exteragram.messenger.nocta.NoctaTheme;
 import com.exteragram.messenger.search.NoctaSearchHistory;
 import com.exteragram.messenger.reactions.NoctaReactionsUi;
 import com.exteragram.messenger.export.ui.ExportActivity;
@@ -1491,6 +1493,7 @@ public class ChatActivity extends BaseFragment implements
     public final static int OPTION_WELCOME_REVERT = 116;
     public final static int OPTION_SEND_MONEY = 117;
     public final static int OPTION_STOP_LIVE_LOCATION = 118;
+    public final static int OPTION_NOCTA_INSPECT = 119;
 
     public final static int OPTION_SAVE_MESSAGE = 200;
     private final static int OPTION_REPEAT = 201;
@@ -8190,6 +8193,7 @@ public class ChatActivity extends BaseFragment implements
         contentView.addView(topPanelLayout, LayoutHelper.createFrame(LayoutHelper.MATCH_PARENT, LayoutHelper.WRAP_CONTENT, Gravity.TOP));
 
         contentView.addView(actionBar);
+        NoctaTheme.applyGlassSurface(actionBar, NoctaTheme.background().start, NoctaTheme.headerOpacity(), 0f);
 
         overlayView = new View(context);
         overlayView.setOnTouchListener((v, event) -> {
@@ -36861,6 +36865,12 @@ public class ChatActivity extends BaseFragment implements
                 }
                 break;
             }
+            case OPTION_NOCTA_INSPECT: {
+                if (selectedObject != null && getParentActivity() != null) {
+                    NoctaMessageInspector.show(getParentActivity(), selectedObject, getDialogId());
+                }
+                break;
+            }
             case OPTION_COPY: {
                 final TL_iv.RichMessage copyRichMessage = selectedObject.messageOwner != null ? selectedObject.messageOwner.rich_message : null;
                 if (selectedObject.isDice()) {
@@ -50527,6 +50537,11 @@ public class ChatActivity extends BaseFragment implements
                 options.add(OPTION_DELETE);
                 icons.add(deleteIconRes);
             }
+        }
+        if (selectedObject != null && selectedObject.messageOwner != null) {
+            items.add("Инспектор сообщений (ID, Timestamp, DC, JSON)");
+            options.add(OPTION_NOCTA_INSPECT);
+            icons.add(R.drawable.msg_copy);
         }
         if (selectedObject.type != MessageObject.TYPE_POLL || !(MessageObject.getMedia(selectedObject) instanceof TLRPC.TL_messageMediaToDo)) {
             if (selectedObject.isVoice() && selectedObject.messageOwner != null && !TextUtils.isEmpty(selectedObject.messageOwner.voiceTranscription) && selectedObject.messageOwner != null && selectedObject.messageOwner.voiceTranscriptionId != 0 && selectedObject.messageOwner.voiceTranscriptionOpen) {

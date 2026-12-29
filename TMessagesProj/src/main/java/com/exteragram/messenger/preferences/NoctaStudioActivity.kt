@@ -57,7 +57,19 @@ class NoctaStudioActivity : BasePreferencesActivity() {
         SAVE_PRESET,
         PRESETS,
         FONT,
-        FONT_RESET;
+        FONT_RESET,
+        PRESET_MIDNIGHT,
+        PRESET_OBSIDIAN,
+        PRESET_MOONLIGHT,
+        PRESET_AMOLED,
+        PRESET_CYBER,
+        HEADER_OPACITY,
+        HEADER_BLUR,
+        COMPOSER_OPACITY,
+        COMPOSER_BLUR,
+        INCOMING_GRADIENT,
+        OUTGOING_GRADIENT,
+        FAB_STYLE;
 
         val id: Int = ordinal + 1
     }
@@ -110,6 +122,24 @@ class NoctaStudioActivity : BasePreferencesActivity() {
         items.add(UItem.asShadow(getString(R.string.NoctaFontInfo)))
         if (customFontName() != null) {
             items.add(uButton(StudioItem.FONT_RESET, getString(R.string.NoctaFontReset), linkAlias = "noctaFontReset"))
+
+        items.add(UItem.asHeader("Встроенные темы Nocta"))
+        items.add(uButton(StudioItem.PRESET_MIDNIGHT, "Midnight", value = if (NoctaTheme.isBuiltInPresetSelected(0)) "✓" else "", linkAlias = "noctaPresetMidnight"))
+        items.add(uButton(StudioItem.PRESET_OBSIDIAN, "Obsidian Neon", value = if (NoctaTheme.isBuiltInPresetSelected(1)) "✓" else "", linkAlias = "noctaPresetObsidian"))
+        items.add(uButton(StudioItem.PRESET_MOONLIGHT, "Moonlight Glass", value = if (NoctaTheme.isBuiltInPresetSelected(2)) "✓" else "", linkAlias = "noctaPresetMoonlight"))
+        items.add(uButton(StudioItem.PRESET_AMOLED, "AMOLED Pure", value = if (NoctaTheme.isBuiltInPresetSelected(3)) "✓" else "", linkAlias = "noctaPresetAmoled"))
+        items.add(uButton(StudioItem.PRESET_CYBER, "Cyber Purple", value = if (NoctaTheme.isBuiltInPresetSelected(4)) "✓" else "", linkAlias = "noctaPresetCyber"))
+        items.add(UItem.asShadow("Пресет применяется одним нажатием."))
+        items.add(UItem.asHeader("Прозрачность и стекло"))
+        items.add(uButton(StudioItem.HEADER_OPACITY, "Прозрачность шапки", value = "${NoctaTheme.headerOpacity()}%", linkAlias = "noctaHeaderOpacity"))
+        items.add(uButton(StudioItem.HEADER_BLUR, "Размытие шапки", value = "${NoctaTheme.headerBlur()} dp", linkAlias = "noctaHeaderBlur"))
+        items.add(uButton(StudioItem.COMPOSER_OPACITY, "Прозрачность панели ввода", value = "${NoctaTheme.composerOpacity()}%", linkAlias = "noctaComposerOpacity"))
+        items.add(uButton(StudioItem.COMPOSER_BLUR, "Размытие панели ввода", value = "${NoctaTheme.composerBlur()} dp", linkAlias = "noctaComposerBlur"))
+        items.add(UItem.asHeader("Пузыри сообщений"))
+        items.add(uButton(StudioItem.INCOMING_GRADIENT, "Градиент входящих", value = NoctaTheme.INCOMING_GRADIENT_NAMES[NoctaTheme.incomingGradientIndex()], linkAlias = "noctaIncomingGradient"))
+        items.add(uButton(StudioItem.OUTGOING_GRADIENT, "Градиент исходящих", value = NoctaTheme.OUTGOING_GRADIENT_NAMES[NoctaTheme.outgoingGradientIndex()], linkAlias = "noctaOutgoingGradient"))
+        items.add(uButton(StudioItem.FAB_STYLE, "Стиль плавающей кнопки", value = NoctaTheme.FAB_STYLE_NAMES[NoctaTheme.fabStyle()], linkAlias = "noctaFabStyle"))
+
         }
     }
 
