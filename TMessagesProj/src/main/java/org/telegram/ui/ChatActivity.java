@@ -28980,33 +28980,57 @@ public class ChatActivity extends BaseFragment implements
         return dateObject;
     }
 
-    /** Index 0 of {@link #messages} is the newest message or the oldest one, depending on layout. */
+    /** Determine list direction by message dates, not message IDs. */
     private boolean noctaNewestFirst() {
-        int firstId = 0, lastId = 0;
+        MessageObject first = null;
+        MessageObject last = null;
         for (int a = 0; a < messages.size(); a++) {
             MessageObject m = messages.get(a);
-            if (m != null && !m.isDateObject && m.getId() > 0) {
-                firstId = m.getId();
+            if (m != null && !m.isDateObject && m.messageOwner != null) {
+                first = m;
                 break;
             }
         }
         for (int a = messages.size() - 1; a >= 0; a--) {
             MessageObject m = messages.get(a);
-            if (m != null && !m.isDateObject && m.getId() > 0) {
-                lastId = m.getId();
+            if (m != null && !m.isDateObject && m.messageOwner != null) {
+                last = m;
                 break;
             }
         }
-        return firstId >= lastId;
+        if (first == null || last == null) {
+            return true;
+        }
+        return noctaCompareChronology(first, last) >= 0;
     }
 
-    private int noctaInsertIndex(int mid, boolean newestFirst) {
+    private int noctaCompareChronology(MessageObject left, MessageObject right) {
+        if (left == null || right == null || left.messageOwner == null || right.messageOwner == null) {
+            return 0;
+        }
+        int dateCompare = Integer.compare(left.messageOwner.date, right.messageOwner.date);
+        if (dateCompare != 0) {
+            return dateCompare;
+        }
+        int leftId = left.getId();
+        int rightId = right.getId();
+        if (leftId > 0 && rightId > 0) {
+            return Integer.compare(leftId, rightId);
+        }
+        return 0;
+    }
+
+    private int noctaInsertIndex(MessageObject incoming, boolean newestFirst) {
+        if (incoming == null || incoming.messageOwner == null) {
+            return messages.size();
+        }
         for (int b = 0; b < messages.size(); b++) {
-            MessageObject m = messages.get(b);
-            if (m == null || m.isDateObject || m.getId() <= 0) {
+            MessageObject existing = messages.get(b);
+            if (existing == null || existing.isDateObject || existing.messageOwner == null) {
                 continue;
             }
-            if (newestFirst ? m.getId() < mid : m.getId() > mid) {
+            int comparison = noctaCompareChronology(existing, incoming);
+            if (newestFirst ? comparison < 0 : comparison > 0) {
                 return b;
             }
         }
@@ -29085,7 +29109,7 @@ public class ChatActivity extends BaseFragment implements
             object.deleted = true;
             object.stableId = lastStableId++;
 
-            final int index = noctaInsertIndex(mid, newestFirst);
+            final int index = noctaInsertIndex(object, newestFirst);
             messagesDict[0].put(mid, object);
             messages.add(index, object);
             if (!noctaDayHasHeader(object)) {
@@ -29104,10 +29128,11 @@ public class ChatActivity extends BaseFragment implements
             int dayIndex = dayArray.size();
             for (int b = 0; b < dayArray.size(); b++) {
                 MessageObject m = dayArray.get(b);
-                if (m == null || m.isDateObject || m.getId() <= 0) {
+                if (m == null || m.isDateObject || m.messageOwner == null) {
                     continue;
                 }
-                if (newestFirst ? m.getId() < mid : m.getId() > mid) {
+                int comparison = noctaCompareChronology(m, object);
+                if (newestFirst ? comparison < 0 : comparison > 0) {
                     dayIndex = b;
                     break;
                 }
@@ -29149,18 +29174,7 @@ public class ChatActivity extends BaseFragment implements
         });
     }
 
-    private int noctaGiftInsertIndex(int date, boolean newestFirst) {
-        for (int b = 0; b < messages.size(); b++) {
-            final MessageObject m = messages.get(b);
-            if (m == null || m.isDateObject || m.messageOwner == null) {
-                continue;
-            }
-            if (newestFirst ? m.messageOwner.date < date : m.messageOwner.date > date) {
-                return b;
-            }
-        }
-        return messages.size();
-    }
+
 
     private void noctaApplyGiftMessages() {
         if (noctaGiftStored.isEmpty()) {
@@ -29196,7 +29210,7 @@ public class ChatActivity extends BaseFragment implements
             object.messageOwner.mentioned = false;
             object.messageOwner.media_unread = false;
             object.stableId = lastStableId++;
-            final int index = noctaGiftInsertIndex(object.messageOwner.date, newestFirst);
+            final int index = noctaInsertIndex(object, newestFirst);
             messagesDict[0].put(mid, object);
             messages.add(index, object);
             if (!noctaDayHasHeader(object)) {
@@ -29211,7 +29225,19 @@ public class ChatActivity extends BaseFragment implements
                 messagesByDays.put(object.dateKey, dayArray);
                 messagesByDaysSorted.put(object.dateKeyInt, dayArray);
             }
-            dayArray.add(object);
+            int dayIndex = dayArray.size();
+            for (int b = 0; b < dayArray.size(); b++) {
+                MessageObject m = dayArray.get(b);
+                if (m == null || m.isDateObject || m.messageOwner == null) {
+                    continue;
+                }
+                int comparison = noctaCompareChronology(m, object);
+                if (newestFirst ? comparison < 0 : comparison > 0) {
+                    dayIndex = b;
+                    break;
+                }
+            }
+            dayArray.add(dayIndex, object);
             added++;
         }
         if (added > 0) {
