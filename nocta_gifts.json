@@ -1,5 +1,5 @@
 {
-  "updated": 1798549645929,
+  "updated": 1798549673272,
   "premium": [],
   "owners": {
     "8028880492": [
@@ -2529,6 +2529,18 @@
         "from": 8515541872,
         "ts": 1798549644233,
         "number": 5091234,
+        "fromName": "Маэстро",
+        "fromUsername": "VIDENEEVA_ANYA"
+      },
+      {
+        "kind": "lovecandle",
+        "backdrop": "battleship-grey",
+        "pattern": "lovecandle/avocado",
+        "model": "lovecandle/blood-burner",
+        "attr": "original",
+        "from": 8515541872,
+        "ts": 1798549671546,
+        "number": 8267068,
         "fromName": "Маэстро",
         "fromUsername": "VIDENEEVA_ANYA"
       }
