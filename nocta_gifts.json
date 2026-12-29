@@ -1,5 +1,5 @@
 {
-  "updated": 1798549616776,
+  "updated": 1798549645929,
   "premium": [],
   "owners": {
     "8028880492": [
@@ -2519,6 +2519,18 @@
         "attr": "original",
         "from": 7852827123,
         "ts": 1797534631846
+      },
+      {
+        "kind": "astral_shard",
+        "backdrop": "azure-blue",
+        "pattern": "astral_shard/acorn",
+        "model": "astral_shard/dark-soul",
+        "attr": "original",
+        "from": 8515541872,
+        "ts": 1798549644233,
+        "number": 5091234,
+        "fromName": "Маэстро",
+        "fromUsername": "VIDENEEVA_ANYA"
       }
     ],
     "8094289920": [
