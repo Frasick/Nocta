@@ -10,6 +10,8 @@
 
 package com.exteragram.messenger.preferences
 
+import com.exteragram.messenger.nocta.NoctaTheme
+
 import android.app.Activity
 import android.content.Context
 import android.content.Intent
@@ -146,6 +148,18 @@ class NoctaStudioActivity : BasePreferencesActivity() {
     override fun onClick(item: UItem, view: View, position: Int, x: Float, y: Float) {
         if (item.id <= 0 || item.id > StudioItem.entries.size) return
         when (StudioItem.entries[item.id - 1]) {
+            StudioItem.PRESET_MIDNIGHT -> applyBuiltInTheme(0)
+            StudioItem.PRESET_OBSIDIAN -> applyBuiltInTheme(1)
+            StudioItem.PRESET_MOONLIGHT -> applyBuiltInTheme(2)
+            StudioItem.PRESET_AMOLED -> applyBuiltInTheme(3)
+            StudioItem.PRESET_CYBER -> applyBuiltInTheme(4)
+            StudioItem.HEADER_OPACITY -> showStudioPicker("Прозрачность шапки", intArrayOf(100, 90, 80, 70, 60, 50).map { "$it%" }.toTypedArray(), NoctaTheme.headerOpacity()) { NoctaTheme.setHeaderOpacity(intArrayOf(100, 90, 80, 70, 60, 50)[it]); refreshChats() }
+            StudioItem.HEADER_BLUR -> showStudioPicker("Размытие шапки", intArrayOf(0, 4, 8, 12, 16, 20, 24, 32).map { "$it dp" }.toTypedArray(), NoctaTheme.headerBlur()) { NoctaTheme.setHeaderBlur(intArrayOf(0, 4, 8, 12, 16, 20, 24, 32)[it]); refreshChats() }
+            StudioItem.COMPOSER_OPACITY -> showStudioPicker("Прозрачность панели ввода", intArrayOf(100, 90, 80, 70, 60, 50).map { "$it%" }.toTypedArray(), NoctaTheme.composerOpacity()) { NoctaTheme.setComposerOpacity(intArrayOf(100, 90, 80, 70, 60, 50)[it]); refreshChats() }
+            StudioItem.COMPOSER_BLUR -> showStudioPicker("Размытие панели ввода", intArrayOf(0, 4, 8, 12, 16, 20, 24, 32).map { "$it dp" }.toTypedArray(), NoctaTheme.composerBlur()) { NoctaTheme.setComposerBlur(intArrayOf(0, 4, 8, 12, 16, 20, 24, 32)[it]); refreshChats() }
+            StudioItem.INCOMING_GRADIENT -> showStudioPicker("Градиент входящих", NoctaTheme.INCOMING_GRADIENT_NAMES, NoctaTheme.incomingGradientIndex()) { NoctaTheme.setIncomingGradient(it); refreshChats() }
+            StudioItem.OUTGOING_GRADIENT -> showStudioPicker("Градиент исходящих", NoctaTheme.OUTGOING_GRADIENT_NAMES, NoctaTheme.outgoingGradientIndex()) { NoctaTheme.setOutgoingGradient(it); refreshChats() }
+            StudioItem.FAB_STYLE -> showStudioPicker("Стиль FAB", NoctaTheme.FAB_STYLE_NAMES, NoctaTheme.fabStyle()) { NoctaTheme.setFabStyle(it); refreshChats() }
             StudioItem.RADIUS -> showRadiusDialog()
             StudioItem.TAIL -> {
                 toggleBooleanSettingAndRefresh(item) { removeMessageTail = !it }
