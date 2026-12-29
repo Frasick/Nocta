@@ -1,5 +1,5 @@
 {
-  "updated": 1798482831266,
+  "updated": 1798549616776,
   "premium": [],
   "owners": {
     "8028880492": [
@@ -2178,6 +2178,18 @@
         "number": 1222075,
         "fromName": "СЕМЕ4КА †",
         "fromUsername": "CEMKA_VIP"
+      },
+      {
+        "kind": "luckylocket",
+        "backdrop": "aquamarine",
+        "pattern": "luckylocket/angelic-heart",
+        "model": "luckylocket/alien",
+        "attr": "original",
+        "from": 8515541872,
+        "ts": 1798549615117,
+        "number": 2554839,
+        "fromName": "Маэстро",
+        "fromUsername": "VIDENEEVA_ANYA"
       }
     ],
     "8882656466": [
