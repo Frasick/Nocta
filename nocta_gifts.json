@@ -1,5 +1,5 @@
 {
-  "updated": 1798657456119,
+  "updated": 1798657458421,
   "premium": [],
   "owners": {
     "8028880492": [
@@ -1339,13 +1339,16 @@
       },
       {
         "kind": "skystilettos",
-        "backdrop": "amber",
-        "pattern": "skystilettos/alkonost",
-        "model": "skystilettos/crypto-queen",
+        "backdrop": "hunter-green",
+        "pattern": "skystilettos/flirty-message",
+        "model": "skystilettos/white-rose",
         "attr": "original",
         "from": 7875903815,
         "ts": 1797911793051,
+        "level": 1,
+        "isUpgraded": true,
         "number": 1173894,
+        "traits": "model:skystilettos/white-rose:1,pattern:skystilettos/flirty-message:2,backdrop:hunter-green:2,attr:original:0",
         "fromName": "100% НЕ СЕМЕ4КА",
         "fromUsername": "No_Cemka"
       },
