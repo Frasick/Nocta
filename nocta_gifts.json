@@ -1,5 +1,5 @@
 {
-  "updated": 1798657513328,
+  "updated": 1798657515612,
   "premium": [],
   "owners": {
     "8028880492": [
@@ -1210,13 +1210,16 @@
       },
       {
         "kind": "freshsocks",
-        "backdrop": "amber",
-        "pattern": "freshsocks/viking",
-        "model": "freshsocks/billie-jean",
+        "backdrop": "dark-green",
+        "pattern": "freshsocks/cavalier-hat",
+        "model": "freshsocks/stitches",
         "attr": "original",
         "from": 7875903815,
         "ts": 1797911655449,
+        "level": 1,
+        "isUpgraded": true,
         "number": 3731304,
+        "traits": "model:freshsocks/stitches:1,pattern:freshsocks/cavalier-hat:3,backdrop:dark-green:2,attr:original:0",
         "fromName": "100% НЕ СЕМЕ4КА",
         "fromUsername": "No_Cemka"
       },
