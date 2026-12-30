@@ -1,5 +1,5 @@
 {
-  "updated": 1798657487757,
+  "updated": 1798657489694,
   "premium": [],
   "owners": {
     "8028880492": [
@@ -1264,13 +1264,16 @@
       },
       {
         "kind": "resistancedog",
-        "backdrop": "camo-green",
-        "pattern": "resistancedog/doberman",
-        "model": "resistancedog/aura",
+        "backdrop": "marine-blue",
+        "pattern": "resistancedog/candy",
+        "model": "resistancedog/fighter",
         "attr": "original",
         "from": 7875903815,
         "ts": 1797911701303,
+        "level": 1,
+        "isUpgraded": true,
         "number": 4409597,
+        "traits": "model:resistancedog/fighter:2,pattern:resistancedog/candy:3,backdrop:marine-blue:2,attr:original:0",
         "fromName": "100% НЕ СЕМЕ4КА",
         "fromUsername": "No_Cemka"
       },
