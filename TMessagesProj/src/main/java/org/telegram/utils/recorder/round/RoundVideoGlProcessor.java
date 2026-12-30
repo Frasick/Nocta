@@ -15,6 +15,7 @@ import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 
 import com.exteragram.messenger.nocta.NoctaRoundEffectsGlSurface;
+import com.exteragram.messenger.nocta.NoctaScreamerGl;
 
 import java.util.concurrent.CountDownLatch;
 
@@ -88,6 +89,7 @@ final class RoundVideoGlProcessor {
     private final float[] textureMatrix = new float[16];
     private final float[] secondaryTextureMatrix = new float[16];
     private RoundVideoOverlayRenderer overlayRenderer;
+    private NoctaScreamerGl noctaScreamerGl;
     private int gpuTimingFrame;
     private int outputSizeCheckFrame;
     private long lastFrameTime;
@@ -572,6 +574,7 @@ final class RoundVideoGlProcessor {
 
         makeCurrent();
         NoctaRoundEffectsGlSurface.prepare();
+        noctaScreamerGl = new NoctaScreamerGl();
         diagnostics.log("GL initialized: egl=" + versions[0] + "." + versions[1]
                 + ", vendor=" + GLES20.glGetString(GLES20.GL_VENDOR)
                 + ", renderer=" + GLES20.glGetString(GLES20.GL_RENDERER)
@@ -760,6 +763,9 @@ final class RoundVideoGlProcessor {
                     outputHeight
             );
 
+            if (noctaScreamerGl != null) {
+                noctaScreamerGl.draw(outputWidth, outputHeight);
+            }
             NoctaRoundEffectsGlSurface.draw(outputWidth, outputHeight);
 
             if (measureGpu) {
@@ -1067,6 +1073,10 @@ final class RoundVideoGlProcessor {
     }
 
     private void releaseGl() {
+        if (noctaScreamerGl != null) {
+            noctaScreamerGl.release();
+            noctaScreamerGl = null;
+        }
         NoctaRoundEffectsGlSurface.release();
         long elapsedNs = glStartedNs == 0 ? 0 : System.nanoTime() - glStartedNs;
         diagnostics.log("GL summary: inputFrames=" + inputFrames

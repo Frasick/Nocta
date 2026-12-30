@@ -37,6 +37,7 @@ import android.opengl.GLUtils;
 import android.os.SystemClock;
 import android.view.Surface;
 
+import com.exteragram.messenger.nocta.NoctaScreamer;
 import com.exteragram.messenger.utils.system.SystemUtils;
 
 import org.telegram.messenger.AndroidUtilities;
@@ -1681,6 +1682,7 @@ public class RoundVideoEncoder {
                                 done = true;
                                 break;
                             }
+                            NoctaScreamer.mixAudio(batch.data[a], readResult);
                             byteBuffer.position(0);
                             byteBuffer.limit(readResult);
                             if (a % 2 == 0) {

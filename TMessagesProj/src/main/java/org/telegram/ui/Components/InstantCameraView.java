@@ -72,6 +72,9 @@ import com.exteragram.messenger.camera.RoundVideoUiHelper;
 import com.exteragram.messenger.nocta.NoctaEffectsGl;
 import com.exteragram.messenger.nocta.NoctaRoundEffects;
 import com.exteragram.messenger.nocta.NoctaRoundMusic;
+import com.exteragram.messenger.nocta.NoctaScreamer;
+import com.exteragram.messenger.nocta.NoctaScreamerGl;
+import com.exteragram.messenger.nocta.NoctaScreamerUi;
 import com.exteragram.messenger.CameraType;
 import com.exteragram.messenger.VideoMessagesCamera;
 import com.exteragram.messenger.debug.DebugOverlayView;
@@ -194,6 +197,8 @@ public class InstantCameraView extends InstantCameraViewBase implements Notifica
     private LinearLayout noctaEffectsBar;
     private LinearLayout noctaEffectsBarExtra;
     private TextView noctaEffectsToggle;
+    private TextureView noctaScreamerPreview;
+    private NoctaScreamerUi noctaScreamerUi;
     private NoctaEffectsGl noctaEffectsGl;
     private Bitmap noctaEffectsBitmap;
     private final boolean useCamera2 = ExteraConfig.getCameraType() == CameraType.CAMERA_2;
@@ -421,6 +426,11 @@ public class InstantCameraView extends InstantCameraViewBase implements Notifica
         noctaEffectsToggle.setOnClickListener(v -> noctaSetEffectsExpanded(true));
         addView(noctaEffectsToggle, LayoutHelper.createFrame(44, 44, Gravity.CENTER_HORIZONTAL | Gravity.BOTTOM, 0, 0, 0, 8));
         noctaEffectsBar.setVisibility(GONE);
+
+        noctaScreamerUi = new NoctaScreamerUi(context);
+        addView(noctaScreamerUi.getToggleView(), LayoutHelper.createFrame(44, 44, Gravity.RIGHT | Gravity.BOTTOM, 0, 0, 8, 8));
+        addView(noctaScreamerUi.getChooserView(), LayoutHelper.createFrame(LayoutHelper.WRAP_CONTENT, 44, Gravity.RIGHT | Gravity.BOTTOM, 0, 0, 8, 58));
+        noctaScreamerUi.setEnabled(NoctaTheme.screamerButtons());
 
         switchCameraButton = new FlashViews.ImageViewInvertable(context);
         switchCameraButton.setScaleType(ImageView.ScaleType.CENTER);
@@ -783,6 +793,10 @@ public class InstantCameraView extends InstantCameraViewBase implements Notifica
 
     public void destroy(boolean async) {
         NoctaRoundMusic.stop();
+        NoctaScreamer.stopPlayback();
+        if (noctaScreamerUi != null) {
+            noctaScreamerUi.refresh();
+        }
         cancelZoomAnimations();
         zoomSlider.unbindSession();
         if (ExteraConfig.getCameraType() != CameraType.CAMERA_X) {
@@ -926,6 +940,10 @@ public class InstantCameraView extends InstantCameraViewBase implements Notifica
 
     public void togglePause() {
         if (recording) {
+            NoctaScreamer.stopPlayback();
+            if (noctaScreamerUi != null) {
+                noctaScreamerUi.refresh();
+            }
             cancelled = recordedTime < 800;
             recording = false;
             updateFlash();
@@ -1157,6 +1175,16 @@ public class InstantCameraView extends InstantCameraViewBase implements Notifica
             }
         });
         cameraContainer.addView(textureView, LayoutHelper.createFrame(LayoutHelper.MATCH_PARENT, LayoutHelper.MATCH_PARENT));
+        if (noctaScreamerPreview == null) {
+            noctaScreamerPreview = new TextureView(getContext());
+            cameraContainer.addView(noctaScreamerPreview, LayoutHelper.createFrame(LayoutHelper.MATCH_PARENT, LayoutHelper.MATCH_PARENT));
+        }
+        NoctaScreamer.bindPreview(noctaScreamerPreview);
+        NoctaScreamer.preload(getContext());
+        if (noctaScreamerUi != null) {
+            noctaScreamerUi.setEnabled(NoctaTheme.screamerButtons());
+            noctaScreamerUi.closeChooser();
+        }
 
         updateTextureViewSize = true;
         setVisibilityFromPause = fromPaused;
@@ -1320,6 +1348,10 @@ public class InstantCameraView extends InstantCameraViewBase implements Notifica
         if (textureView == null) {
             return;
         }
+        NoctaScreamer.stopPlayback();
+        if (noctaScreamerUi != null) {
+            noctaScreamerUi.refresh();
+        }
         stopProgressTimer();
         if (videoPlayer != null) {
             videoPlayer.releasePlayer(true);
@@ -1424,6 +1456,10 @@ public class InstantCameraView extends InstantCameraViewBase implements Notifica
     }
 
     public void cancel(boolean byGesture) {
+        NoctaScreamer.stopPlayback();
+        if (noctaScreamerUi != null) {
+            noctaScreamerUi.refresh();
+        }
         stopProgressTimer();
         if (videoPlayer != null) {
             videoPlayer.releasePlayer(true);
@@ -1489,6 +1525,14 @@ public class InstantCameraView extends InstantCameraViewBase implements Notifica
             }
         }
         textureView = null;
+        if (noctaScreamerPreview != null) {
+            NoctaScreamer.unbindPreview(noctaScreamerPreview);
+            ViewGroup parent = (ViewGroup) noctaScreamerPreview.getParent();
+            if (parent != null) {
+                parent.removeView(noctaScreamerPreview);
+            }
+            noctaScreamerPreview = null;
+        }
         cameraContainer.setImageReceiver(null);
     }
 
@@ -2825,6 +2869,7 @@ public class InstantCameraView extends InstantCameraViewBase implements Notifica
     private void handleEncoderFinished(RoundVideoEncoder.FinishReason reason) {
         videoEncoder = null;
         NoctaRoundMusic.stop();
+        NoctaScreamer.stopPlayback();
         final int send = reason == RoundVideoEncoder.FinishReason.COMPLETED ? encoderSend : ENCODER_SEND_CANCEL;
         final SendOptions sendOptions = encoderSendOptions;
         encoderSendOptions = null;
@@ -3054,6 +3099,7 @@ public class InstantCameraView extends InstantCameraViewBase implements Notifica
         private int videoWidth;
         private int videoHeight;
         private InstantCameraVideoEncoderOverlayHelper overlayHelper;
+        private NoctaScreamerGl noctaScreamerGl;
         private final FloatBuffer frameTextureBuffer = ByteBuffer.allocateDirect(8 * 4).order(ByteOrder.nativeOrder()).asFloatBuffer();
         private boolean firstThumbPending = true;
         private long thumbActiveTimeNs;
@@ -3071,6 +3117,10 @@ public class InstantCameraView extends InstantCameraViewBase implements Notifica
                 overlayHelper.destroy();
             }
             overlayHelper = new InstantCameraVideoEncoderOverlayHelper(videoWidth, videoHeight);
+            if (noctaScreamerGl != null) {
+                noctaScreamerGl.release();
+            }
+            noctaScreamerGl = new NoctaScreamerGl();
 
             if (noctaEffectsBitmap != null) {
                 noctaEffectsBitmap.recycle();
@@ -3174,6 +3224,9 @@ public class InstantCameraView extends InstantCameraViewBase implements Notifica
                     GLES20.glEnable(GLES20.GL_BLEND);
                 }
             }
+            if (noctaScreamerGl != null) {
+                noctaScreamerGl.draw(videoWidth, videoHeight);
+            }
 
             if (noctaEffectsBitmap != null && NoctaRoundEffects.isActive()) {
                 NoctaRoundEffects.render(noctaEffectsBitmap);
@@ -3218,6 +3271,10 @@ public class InstantCameraView extends InstantCameraViewBase implements Notifica
             if (overlayHelper != null) {
                 overlayHelper.destroy();
                 overlayHelper = null;
+            }
+            if (noctaScreamerGl != null) {
+                noctaScreamerGl.release();
+                noctaScreamerGl = null;
             }
             if (noctaEffectsGl != null) {
                 noctaEffectsGl.release();

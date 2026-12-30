@@ -17752,6 +17752,14 @@ public class ProfileActivity extends BaseFragment implements NotificationCenter.
                 presentFragment(new UserInfoActivity());
             });
         } else if (position == phoneRow) {
+            final long phoneUserId = user.id;
+            final boolean phoneHidden = NoctaTheme.isPhoneHidden(phoneUserId);
+            itemOptions.add(R.drawable.msg_secret, phoneHidden ? "Показать номер" : "Скрыть номер", () -> {
+                NoctaTheme.setPhoneHidden(phoneUserId, !phoneHidden);
+                if (listView != null && listAdapter != null) {
+                    listAdapter.notifyItemChanged(position);
+                }
+            });
             itemOptions.add(R.drawable.menu_storage_path, getString(R.string.ProfilePhoneEdit), () -> {
                 presentFragment(new ActionIntroActivity(ActionIntroActivity.ACTION_TYPE_CHANGE_PHONE_NUMBER));
             });

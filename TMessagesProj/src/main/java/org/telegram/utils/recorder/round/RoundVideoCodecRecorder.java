@@ -14,6 +14,8 @@ import android.view.Surface;
 
 import androidx.annotation.NonNull;
 
+import com.exteragram.messenger.nocta.NoctaScreamer;
+
 import java.io.IOException;
 import java.nio.ByteBuffer;
 import java.util.ArrayList;
@@ -428,6 +430,7 @@ final class RoundVideoCodecRecorder implements RoundVideoGlProcessor.FrameTiming
                     audioCodec.queueInputBuffer(index, 0, 0, ptsUs, 0);
                     continue;
                 }
+                NoctaScreamer.mixAudio(buffer, bytesRead);
                 if ((audioReads++ & 1) == 0) {
                     amplitudeListener.onAudioAmplitude(computeAmplitude(buffer, bytesRead));
                 }

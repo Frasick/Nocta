@@ -99,7 +99,6 @@ class NoctaStudioActivity : BasePreferencesActivity() {
         CAR_SPEED,
         CAR_INTENSITY,
         HIDE_SPONSORED,
-        SCREAMER,
         HIDE_FEED_ADS,
         FIX_ICONS;
 
@@ -218,10 +217,6 @@ class NoctaStudioActivity : BasePreferencesActivity() {
         items.add(uCheck(StudioItem.HIDE_FEED_ADS, "Скрыть рекламу в ленте", NoctaTheme.hideFeedAds(), linkAlias = "noctaHideFeedAds"))
         items.add(UItem.asShadow("Прячет рекламные блоки Telegram в каналах, ботах и ленте."))
 
-        items.add(UItem.asHeader("Кружки и скримеры"))
-        items.add(uCheck(StudioItem.SCREAMER, "Кнопки скримеров у кружков", NoctaTheme.screamerButtons(), linkAlias = "noctaScreamer"))
-        items.add(UItem.asShadow("Рядом с каждым кружком появляются кнопки «Скрим», «Скрим 2» и «Скрим 3». Нажатие запускает видео со звуком в кружке."))
-
         items.add(UItem.asHeader("Иконки"))
         items.add(uCheck(StudioItem.FIX_ICONS, "Исправлять размер и позицию иконок", NoctaTheme.fixIcons(), linkAlias = "noctaFixIcons"))
         items.add(UItem.asShadow("Дополнительно выравнивает иконки вкладок при изменении размера."))
@@ -318,7 +313,6 @@ class NoctaStudioActivity : BasePreferencesActivity() {
             }
             StudioItem.HIDE_SPONSORED -> toggleBooleanSettingAndRefresh(item) { NoctaTheme.setHideSponsored(it); refreshChats() }
             StudioItem.HIDE_FEED_ADS -> toggleBooleanSettingAndRefresh(item) { NoctaTheme.setHideFeedAds(it); refreshChats() }
-            StudioItem.SCREAMER -> toggleBooleanSettingAndRefresh(item) { NoctaTheme.setScreamerButtons(it); refreshChats() }
             StudioItem.FIX_ICONS -> toggleBooleanSettingAndRefresh(item) { NoctaTheme.setFixIcons(it); refreshChats() }
         }
     }

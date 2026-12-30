@@ -39,6 +39,9 @@ import com.exteragram.messenger.camera.InstantCameraZoomSlider;
 import com.exteragram.messenger.camera.RoundVideoUiHelper;
 import com.exteragram.messenger.nocta.NoctaRoundEffects;
 import com.exteragram.messenger.nocta.NoctaRoundMusic;
+import com.exteragram.messenger.nocta.NoctaScreamer;
+import com.exteragram.messenger.nocta.NoctaScreamerUi;
+import com.exteragram.messenger.nocta.NoctaTheme;
 
 import org.telegram.messenger.AndroidUtilities;
 import org.telegram.messenger.ApplicationLoader;
@@ -85,6 +88,8 @@ public final class InstantCameraView2 extends InstantCameraViewBase {
     private final FrameLayout previewContainer;
     private final TextureView textureView;
     private final BackupImageView textureOverlayView;
+    private final TextureView noctaScreamerPreview;
+    private final NoctaScreamerUi noctaScreamerUi;
     private final LinearLayout buttonsLayout;
     private final FlashViews.ImageViewInvertable switchCameraButton;
     private final FlashViews.ImageViewInvertable flashButton;
@@ -225,6 +230,20 @@ public final class InstantCameraView2 extends InstantCameraViewBase {
                 LayoutHelper.MATCH_PARENT,
                 Gravity.FILL
         ));
+        noctaScreamerPreview = new TextureView(context);
+        noctaScreamerPreview.setOutlineProvider(new ViewOutlineProvider() {
+            @Override
+            public void getOutline(View target, Outline outline) {
+                outline.setOval(0, 0, target.getWidth(), target.getHeight());
+            }
+        });
+        noctaScreamerPreview.setClipToOutline(true);
+        noctaScreamerPreview.setVisibility(View.GONE);
+        previewContainer.addView(noctaScreamerPreview, LayoutHelper.createFrame(
+                LayoutHelper.MATCH_PARENT,
+                LayoutHelper.MATCH_PARENT,
+                Gravity.FILL
+        ));
         progressView.addView(previewContainer, LayoutHelper.createFrame(
                 LayoutHelper.MATCH_PARENT,
                 LayoutHelper.MATCH_PARENT,
@@ -354,6 +373,27 @@ public final class InstantCameraView2 extends InstantCameraViewBase {
                 8
         ));
         noctaEffectsBar.setVisibility(GONE);
+
+        noctaScreamerUi = new NoctaScreamerUi(context);
+        addView(noctaScreamerUi.getToggleView(), LayoutHelper.createFrame(
+                44,
+                44,
+                Gravity.RIGHT | Gravity.BOTTOM,
+                0,
+                0,
+                8,
+                8
+        ));
+        addView(noctaScreamerUi.getChooserView(), LayoutHelper.createFrame(
+                LayoutHelper.WRAP_CONTENT,
+                44,
+                Gravity.RIGHT | Gravity.BOTTOM,
+                0,
+                0,
+                8,
+                58
+        ));
+        noctaScreamerUi.setEnabled(NoctaTheme.screamerButtons());
 
         switchCameraButton = new FlashViews.ImageViewInvertable(context);
         switchCameraButton.setScaleType(ImageView.ScaleType.CENTER);
@@ -501,6 +541,10 @@ public final class InstantCameraView2 extends InstantCameraViewBase {
         setRecordingUiFrameClockActive(false);
         cancelCameraFlipAnimation();
         zoomSlider.unbindSession();
+        NoctaScreamer.stopPlayback();
+        if (noctaScreamerUi != null) {
+            noctaScreamerUi.refresh();
+        }
         if (session != null && isSendFinishing()) {
             // The output is still being produced: the session keeps finishing on its own and
             // the message is sent from onCompleted, so neither the session nor the upload goes.
@@ -524,6 +568,10 @@ public final class InstantCameraView2 extends InstantCameraViewBase {
     public void togglePause() {
         if (session == null || stateInfo == null) return;
         if (stateInfo.getState() == RoundVideoSession.State.RECORDING) {
+            NoctaScreamer.stopPlayback();
+            if (noctaScreamerUi != null) {
+                noctaScreamerUi.refresh();
+            }
             pauseForPreview();
         } else if (stateInfo.getState() == RoundVideoSession.State.PREVIEWING) {
             // Refused at the duration limit: the host keeps showing the paused preview.
@@ -558,6 +606,12 @@ public final class InstantCameraView2 extends InstantCameraViewBase {
         lastVisibleDurationMs = 0L;
         progressView.setProgress(0f);
         showInitialPlaceholder();
+        NoctaScreamer.bindPreview(noctaScreamerPreview);
+        NoctaScreamer.preload(getContext());
+        if (noctaScreamerUi != null) {
+            noctaScreamerUi.setEnabled(NoctaTheme.screamerButtons());
+            noctaScreamerUi.closeChooser();
+        }
         upload = new TelegramRoundVideoUpload(currentAccount, secretChat);
         activeOutputResolution = SharedSettings.roundVideoOutputResolution.get();
         RoundVideoSession.Builder builder = new RoundVideoSession.Builder(getContext(), textureView)
@@ -677,6 +731,10 @@ public final class InstantCameraView2 extends InstantCameraViewBase {
             long stars
     ) {
         if (session == null || stateInfo == null) return;
+        NoctaScreamer.stopPlayback();
+        if (noctaScreamerUi != null) {
+            noctaScreamerUi.refresh();
+        }
         if (state == 3) {
             pauseForPreview();
             return;
@@ -732,6 +790,10 @@ public final class InstantCameraView2 extends InstantCameraViewBase {
     public void cancel(boolean byGesture) {
         // A send that is already finishing is not cancelled by a late back press or gesture.
         if (isSendFinishing()) return;
+        NoctaScreamer.stopPlayback();
+        if (noctaScreamerUi != null) {
+            noctaScreamerUi.refresh();
+        }
         // Refused once the result was delivered: the recording is being sent.
         if (session == null || !session.cancel()) return;
         pendingSend = null;
@@ -824,6 +886,10 @@ public final class InstantCameraView2 extends InstantCameraViewBase {
      * is kept as a paused preview, and preview playback stops.
      */
     private void pauseForHiddenWindow() {
+        NoctaScreamer.stopPlayback();
+        if (noctaScreamerUi != null) {
+            noctaScreamerUi.refresh();
+        }
         if (session == null || stateInfo == null) return;
         if (stateInfo.getState() == RoundVideoSession.State.RECORDING) {
             pauseForPreview();

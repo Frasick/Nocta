@@ -59,6 +59,7 @@ class NoctaPreferencesActivity : BasePreferencesActivity() {
         SEARCH_HISTORY_REMEMBER,
         SOUNDPAD,
         SOUNDPAD_FOLDER,
+        SCREAMER,
         LOGS,
         LOGS_EXPORT,
         STUDIO,
@@ -158,6 +159,10 @@ class NoctaPreferencesActivity : BasePreferencesActivity() {
         items.add(uButton(NoctaItem.SOUNDPAD_FOLDER, getString(R.string.NoctaSoundpadFolder), linkAlias = "noctaSoundpadFolder"))
         items.add(UItem.asShadow(getString(R.string.NoctaSoundpadInfo)))
 
+        items.add(UItem.asHeader("Кружки"))
+        items.add(uCheck(NoctaItem.SCREAMER, "Скримеры в кружках", NoctaTheme.screamerButtons(), linkAlias = "noctaScreamer"))
+        items.add(UItem.asShadow("Включает кнопку «😱» на экране записи кружка. Там же выбирается скример, который проигрывается прямо внутри кружка вместе со звуком."))
+
         items.add(UItem.asHeader(getString(R.string.NoctaDeveloper)))
         items.add(uCheck(NoctaItem.LOGS, getString(R.string.NoctaLogs), getLogging(), icon = R.drawable.msg_bot, linkAlias = "noctaLogs"))
         items.add(uButton(NoctaItem.LOGS_EXPORT, getString(R.string.NoctaLogsExport), linkAlias = "noctaLogsExport"))
@@ -231,6 +236,7 @@ class NoctaPreferencesActivity : BasePreferencesActivity() {
                 }
             }
             NoctaItem.SOUNDPAD_FOLDER -> openSoundpadFolder()
+            NoctaItem.SCREAMER -> toggleBooleanSettingAndRefresh(item) { NoctaTheme.setScreamerButtons(it) }
             NoctaItem.LOGS -> toggleBooleanSettingAndRefresh(item) { setLogging(it) }
             NoctaItem.LOGS_EXPORT -> exportLogs()
             NoctaItem.STUDIO -> presentFragment(NoctaStudioActivity())

@@ -107,7 +107,6 @@ import com.exteragram.messenger.DividerStyle;
 import com.exteragram.messenger.ExteraConfig;
 import com.exteragram.messenger.nocta.NoctaMarks;
 import com.exteragram.messenger.nocta.NoctaRanks;
-import com.exteragram.messenger.nocta.NoctaScreamer;
 import com.exteragram.messenger.api.dto.BadgeDTO;
 import com.exteragram.messenger.badges.BadgesController;
 import com.exteragram.messenger.components.BlendedReplyFileText;
@@ -1745,12 +1744,6 @@ public class ChatMessageCell extends BaseCell implements SeekBar.SeekBarDelegate
     private static final int SIDE_BUTTON_SPONSORED_MORE = 5;
     float sideStartX, sideStartY;
     private float summarizeButtonX, summarizeButtonY;
-
-    private static final String[] NOCTA_SCREAMER_LABELS = {"Скрим", "Скрим 2", "Скрим 3"};
-    private final RectF noctaScreamerRect = new RectF();
-    private TextPaint noctaScreamerTextPaint;
-    private int noctaScreamerPressed = -1;
-    private boolean noctaScreamerTracking;
 
     StaticLayout nameLayout;
     private float nameStatusOffsetX;
@@ -4797,12 +4790,6 @@ public class ChatMessageCell extends BaseCell implements SeekBar.SeekBarDelegate
                 boolean r_text = r_reply || checkTextSelection(event);
                 return r_reply || super.onTouchEvent(event);
             }
-        }
-
-        if (checkNoctaScreamerMotionEvent(event)) {
-            disallowLongPress = true;
-            cancelCheckLongPress();
-            return true;
         }
 
         if (checkWidePostsProfileAvatarMotionEvent(event)) {
@@ -20321,135 +20308,6 @@ public class ChatMessageCell extends BaseCell implements SeekBar.SeekBarDelegate
 
         drawSideButton(canvas);
         drawSummarizeButton(canvas);
-        drawNoctaScreamerButtons(canvas);
-    }
-
-    private boolean noctaScreamerButtonVisible() {
-        return NoctaTheme.screamerButtons()
-                && currentMessageObject != null
-                && currentMessageObject.type == MessageObject.TYPE_ROUND_VIDEO
-                && currentMessageObject.messageOwner != null
-                && photoImage != null
-                && photoImage.getImageWidth() > 0
-                && !currentMessageObject.isSponsored();
-    }
-
-    private boolean getNoctaScreamerButtonRect(int index, RectF out) {
-        if (!noctaScreamerButtonVisible()) {
-            return false;
-        }
-        final float buttonWidth = dp(56);
-        final float buttonHeight = dp(22);
-        final float gap = dp(4);
-        final float totalHeight = buttonHeight * 3 + gap * 2;
-        final float circleX = photoImage.getImageX();
-        final float circleY = photoImage.getImageY();
-        final float circleW = photoImage.getImageWidth();
-        final float circleH = photoImage.getImageHeight();
-        float x;
-        if (currentMessageObject.isOutOwner()) {
-            x = circleX - gap - buttonWidth;
-            if (x < dp(2)) {
-                x = circleX + circleW + gap;
-            }
-        } else {
-            x = circleX + circleW + gap;
-            if (x + buttonWidth > getWidth() - dp(2)) {
-                x = circleX - gap - buttonWidth;
-            }
-        }
-        x = Math.max(dp(2), Math.min(x, getWidth() - buttonWidth - dp(2)));
-        float y = circleY + Math.max(0, (circleH - totalHeight) / 2f);
-        if (y < dp(2)) {
-            y = dp(2);
-        }
-        y += index * (buttonHeight + gap);
-        out.set(x, y, x + buttonWidth, y + buttonHeight);
-        return true;
-    }
-
-    private void drawNoctaScreamerButtons(Canvas canvas) {
-        if (!noctaScreamerButtonVisible()) {
-            noctaScreamerPressed = -1;
-            noctaScreamerTracking = false;
-            return;
-        }
-        if (noctaScreamerTextPaint == null) {
-            noctaScreamerTextPaint = new TextPaint(Paint.ANTI_ALIAS_FLAG);
-            noctaScreamerTextPaint.setTypeface(AndroidUtilities.bold());
-            noctaScreamerTextPaint.setTextAlign(Paint.Align.CENTER);
-            noctaScreamerTextPaint.setTextSize(dp(10));
-        }
-        noctaScreamerTextPaint.setColor(getThemedColor(Theme.key_chat_serviceText));
-        applyServiceShaderMatrix();
-        for (int i = 0; i < 3; i++) {
-            if (!getNoctaScreamerButtonRect(i, noctaScreamerRect)) {
-                continue;
-            }
-            canvas.drawRoundRect(noctaScreamerRect, dp(11), dp(11),
-                    getThemedPaint(noctaScreamerPressed == i
-                            ? Theme.key_paint_chatActionBackgroundSelected
-                            : Theme.key_paint_chatActionBackground));
-            final float baseline = noctaScreamerRect.centerY()
-                    - (noctaScreamerTextPaint.descent() + noctaScreamerTextPaint.ascent()) / 2f;
-            canvas.drawText(NOCTA_SCREAMER_LABELS[i], noctaScreamerRect.centerX(), baseline, noctaScreamerTextPaint);
-        }
-    }
-
-    private boolean checkNoctaScreamerMotionEvent(MotionEvent event) {
-        if (!noctaScreamerButtonVisible()) {
-            noctaScreamerPressed = -1;
-            noctaScreamerTracking = false;
-            return false;
-        }
-        final int action = event.getActionMasked();
-        final float x = getEventX(event);
-        final float y = getEventY(event);
-        if (action == MotionEvent.ACTION_DOWN) {
-            for (int i = 0; i < 3; i++) {
-                if (getNoctaScreamerButtonRect(i, noctaScreamerRect) && noctaScreamerRect.contains(x, y)) {
-                    noctaScreamerPressed = i;
-                    noctaScreamerTracking = true;
-                    invalidate();
-                    return true;
-                }
-            }
-            return false;
-        }
-        if (!noctaScreamerTracking) {
-            return false;
-        }
-        if (action == MotionEvent.ACTION_MOVE) {
-            if (noctaScreamerPressed >= 0) {
-                if (!getNoctaScreamerButtonRect(noctaScreamerPressed, noctaScreamerRect)
-                        || !noctaScreamerRect.contains(x, y)) {
-                    noctaScreamerPressed = -1;
-                    invalidate();
-                }
-            }
-            return true;
-        }
-        if (action == MotionEvent.ACTION_UP) {
-            final int pressed = noctaScreamerPressed;
-            if (pressed >= 0 && getNoctaScreamerButtonRect(pressed, noctaScreamerRect)
-                    && noctaScreamerRect.contains(x, y) && currentMessageObject != null) {
-                playSoundEffect(SoundEffectConstants.CLICK);
-                NoctaScreamer.play(getContext(), this, pressed, currentMessageObject,
-                        (int) photoImage.getImageX(), (int) photoImage.getImageY(),
-                        (int) photoImage.getImageWidth());
-            }
-            noctaScreamerPressed = -1;
-            noctaScreamerTracking = false;
-            invalidate();
-            return true;
-        }
-        if (action == MotionEvent.ACTION_CANCEL) {
-            noctaScreamerPressed = -1;
-            noctaScreamerTracking = false;
-            invalidate();
-            return true;
-        }
-        return true;
     }
 
     public void drawAnimatedEmojis(Canvas canvas, float alpha) {
