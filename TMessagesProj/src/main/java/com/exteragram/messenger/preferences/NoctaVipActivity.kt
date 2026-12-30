@@ -18,7 +18,12 @@ import android.view.Gravity
 import android.view.View
 import android.widget.LinearLayout
 import android.widget.TextView
+import com.exteragram.messenger.nocta.NoctaAvatarShapes
+import com.exteragram.messenger.nocta.NoctaGlobal
+import com.exteragram.messenger.nocta.NoctaOverlayView
+import com.exteragram.messenger.nocta.NoctaProxy
 import com.exteragram.messenger.nocta.NoctaRanks
+import com.exteragram.messenger.nocta.NoctaTheme
 import com.exteragram.messenger.vipGithubToken
 import org.telegram.messenger.AndroidUtilities
 import org.telegram.messenger.LocaleController.formatString
@@ -44,7 +49,10 @@ class NoctaVipActivity : BasePreferencesActivity() {
         ADD,
         REFRESH,
         TOKEN,
-        PUBLISH;
+        PUBLISH,
+        GLOBAL_EFFECT,
+        AVATAR_SHAPE,
+        PING_ALL;
 
         val id: Int = ordinal + 1
     }
@@ -56,6 +64,8 @@ class NoctaVipActivity : BasePreferencesActivity() {
 
     override fun fillItems(items: ArrayList<UItem>, adapter: UniversalAdapter) {
         NoctaRanks.refreshRemote(false)
+        NoctaAvatarShapes.refreshRemote(false)
+        NoctaGlobal.refreshRemote(false)
         items.add(UItem.asHeader(getString(R.string.NoctaVip)))
         if (!isOwner) {
             items.add(UItem.asShadow(getString(R.string.NoctaVipOnlyAdmin)))
@@ -88,6 +98,22 @@ class NoctaVipActivity : BasePreferencesActivity() {
         items.add(uButton(Action.TOKEN, getString(R.string.NoctaVipToken), value = tokenPreview(), linkAlias = "noctaVipToken"))
         items.add(uButton(Action.PUBLISH, getString(R.string.NoctaVipPublish), linkAlias = "noctaVipPublish"))
         items.add(UItem.asShadow(getString(R.string.NoctaVipTokenInfo)))
+
+        items.add(UItem.asHeader("Общие настройки Nocta"))
+        items.add(uButton(Action.GLOBAL_EFFECT, "Эффект для всех пользователей", value = globalEffectLabel(), linkAlias = "noctaGlobalEffect"))
+        items.add(uButton(Action.AVATAR_SHAPE, "Форма аватара пользователя", value = "Назначить", linkAlias = "noctaAdminAvatarShape"))
+        items.add(uButton(Action.PING_ALL, "Разослать обновление всем", linkAlias = "noctaPingAll"))
+        items.add(UItem.asShadow("Форм аватаров в сети: " + NoctaAvatarShapes.remoteCount() +
+                " · глобальный эффект: " + globalEffectLabel()))
+    }
+
+    private fun globalEffectLabel(): String {
+        val index = NoctaGlobal.effectMode()
+        return if (index in NoctaTheme.EFFECT_NAMES.indices) {
+            NoctaTheme.EFFECT_NAMES[index]
+        } else {
+            "Не задан"
+        }
     }
 
     override fun onClick(item: UItem, view: View, position: Int, x: Float, y: Float) {
@@ -118,7 +144,92 @@ class NoctaVipActivity : BasePreferencesActivity() {
                 listView.adapter?.update(true)
             }
             Action.PUBLISH -> publish()
+            Action.GLOBAL_EFFECT -> showGlobalEffectDialog()
+            Action.AVATAR_SHAPE -> showAvatarShapeAssignDialog()
+            Action.PING_ALL -> pingAll()
             null -> {}
+        }
+    }
+
+    private fun showGlobalEffectDialog() {
+        val currentContext = context ?: return
+        val current = NoctaGlobal.effectMode().coerceIn(0, NoctaTheme.EFFECT_NAMES.size - 1)
+        val labels = Array(NoctaTheme.EFFECT_NAMES.size) {
+            if (it == current) "✓ " + NoctaTheme.EFFECT_NAMES[it] else NoctaTheme.EFFECT_NAMES[it]
+        }
+        val builder = AlertDialog.Builder(currentContext, resourceProvider)
+        builder.setTitle("Эффект для всех пользователей")
+        builder.setItems(labels) { dialog, which ->
+            val density = NoctaTheme.effectDensity()
+            val speed = NoctaTheme.effectSpeed()
+            val tint = NoctaTheme.effectTintIndex()
+            Thread({
+                val error = NoctaProxy.sendGlobalEffect(which, density, speed, tint)
+                if (error == null) {
+                    NoctaProxy.pingUpdated("global")
+                    NoctaGlobal.refreshRemote(true)
+                }
+                AndroidUtilities.runOnUIThread {
+                    NoctaOverlayView.notifyChanged()
+                    listView.adapter?.update(true)
+                    BulletinFactory.of(this)
+                        .createSimpleBulletin(R.raw.info, if (error == null) "Общий эффект обновлён" else "Не удалось: $error")
+                        .show()
+                }
+            }, "NoctaGlobalEffectPublish").apply {
+                isDaemon = true
+                start()
+            }
+            dialog.dismiss()
+        }
+        builder.setNegativeButton(getString(R.string.Cancel), null)
+        showDialog(builder.create())
+    }
+
+    private fun showAvatarShapeAssignDialog() {
+        showTextDialog("Форма аватара пользователя", "", false) { raw ->
+            val userId = raw.trim().toLongOrNull()
+            if (userId == null || userId <= 0) {
+                BulletinFactory.of(this)
+                    .createSimpleBulletin(R.raw.info, "Неверный ID пользователя")
+                    .show()
+                return@showTextDialog
+            }
+            val currentContext = context ?: return@showTextDialog
+            val builder = AlertDialog.Builder(currentContext, resourceProvider)
+            builder.setTitle("Форма для пользователя " + userId)
+            builder.setItems(NoctaAvatarShapes.SHAPE_NAMES) { dialog, which ->
+                Thread({
+                    NoctaAvatarShapes.publishShape(userId, which)
+                    NoctaProxy.pingUpdated("avatars")
+                    AndroidUtilities.runOnUIThread {
+                        listView.adapter?.update(true)
+                        BulletinFactory.of(this)
+                            .createSimpleBulletin(R.raw.info, "Форма отправлена: " + NoctaAvatarShapes.SHAPE_NAMES[which])
+                            .show()
+                    }
+                }, "NoctaAdminAvatarShape").apply {
+                    isDaemon = true
+                    start()
+                }
+                dialog.dismiss()
+            }
+            builder.setNegativeButton(getString(R.string.Cancel), null)
+            showDialog(builder.create())
+        }
+    }
+
+    private fun pingAll() {
+        Thread({
+            val ok = NoctaProxy.pingUpdated("all")
+            AndroidUtilities.runOnUIThread {
+                BulletinFactory.of(this)
+                    .createSimpleBulletin(R.raw.info, if (ok) "Обновление разослано" else "Не удалось разослать")
+                    .show()
+            }
+        }, "NoctaPingAll").apply {
+            isDaemon = true
+            start()
         }
     }
 
