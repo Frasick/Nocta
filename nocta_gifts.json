@@ -1,5 +1,5 @@
 {
-  "updated": 1798657485562,
+  "updated": 1798657487757,
   "premium": [],
   "owners": {
     "8028880492": [
@@ -1276,13 +1276,16 @@
       },
       {
         "kind": "victorymedal",
-        "backdrop": "burnt-sienna",
-        "pattern": "victorymedal/arabian-horse",
-        "model": "victorymedal/aegis",
+        "backdrop": "strawberry",
+        "pattern": "victorymedal/wise-raven",
+        "model": "victorymedal/queen-bee",
         "attr": "original",
         "from": 7875903815,
         "ts": 1797911709897,
-        "number": 9638298,
+        "level": 1,
+        "isUpgraded": true,
+        "number": 3333751,
+        "traits": "model:victorymedal/queen-bee:2,pattern:victorymedal/wise-raven:2,backdrop:strawberry:2,attr:original:0",
         "fromName": "100% НЕ СЕМЕ4КА",
         "fromUsername": "No_Cemka"
       },
