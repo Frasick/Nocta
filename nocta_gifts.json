@@ -1,5 +1,5 @@
 {
-  "updated": 1798657502681,
+  "updated": 1798657504880,
   "premium": [],
   "owners": {
     "8028880492": [
@@ -1123,13 +1123,16 @@
       },
       {
         "kind": "recordplayer",
-        "backdrop": "black",
-        "pattern": "recordplayer/gua-pi-mao",
-        "model": "recordplayer/barbie-land",
+        "backdrop": "english-violet",
+        "pattern": "recordplayer/bone",
+        "model": "recordplayer/gentle-soul",
         "attr": "original",
         "from": 7875903815,
         "ts": 1797911602157,
+        "level": 1,
+        "isUpgraded": true,
         "number": 1779531,
+        "traits": "model:recordplayer/gentle-soul:1,pattern:recordplayer/bone:3,backdrop:english-violet:2,attr:original:0",
         "fromName": "100% НЕ СЕМЕ4КА",
         "fromUsername": "No_Cemka"
       },
