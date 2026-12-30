@@ -1,5 +1,5 @@
 {
-  "updated": 1798657504880,
+  "updated": 1798657506900,
   "premium": [],
   "owners": {
     "8028880492": [
@@ -1165,13 +1165,16 @@
       },
       {
         "kind": "homemadecake",
-        "backdrop": "copper",
-        "pattern": "homemadecake/axe",
-        "model": "homemadecake/birthday",
+        "backdrop": "feldgrau",
+        "pattern": "homemadecake/sumerian-bird",
+        "model": "homemadecake/jelly-fantasy",
         "attr": "original",
         "from": 7875903815,
         "ts": 1797911625738,
+        "level": 1,
+        "isUpgraded": true,
         "number": 2747196,
+        "traits": "model:homemadecake/jelly-fantasy:3,pattern:homemadecake/sumerian-bird:3,backdrop:feldgrau:2,attr:original:0",
         "fromName": "100% НЕ СЕМЕ4КА",
         "fromUsername": "No_Cemka"
       },
