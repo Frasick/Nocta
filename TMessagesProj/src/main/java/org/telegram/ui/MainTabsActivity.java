@@ -33,6 +33,7 @@ import androidx.core.math.MathUtils;
 import androidx.core.view.WindowInsetsCompat;
 
 import com.exteragram.messenger.ExteraConfig;
+import com.exteragram.messenger.nocta.NoctaBottomBar;
 import com.exteragram.messenger.config.BottomNavigationBar;
 import com.exteragram.messenger.feed.FeedController;
 import com.exteragram.messenger.feed.ui.FeedActivity;
@@ -339,6 +340,7 @@ public class MainTabsActivity extends ViewPagerActivity implements NotificationC
     public void onResume() {
         super.onResume();
         blur3_updateColors();
+        NoctaBottomBar.apply(getContext(), tabsView, tabs);
         checkUi_tabsPosition();
         checkUi_fadeView();
         checkContactsTabBadge();
@@ -539,6 +541,7 @@ public class MainTabsActivity extends ViewPagerActivity implements NotificationC
         tabsViewBackground.setRadius(MainTabsUiHelper.getBackgroundRadius());
         tabsViewBackground.setPadding(MainTabsUiHelper.getBackgroundInset());
         tabsView.setBackground(tabsViewBackground);
+        NoctaBottomBar.apply(context, tabsView, tabs);
 
         BlurredBackgroundDrawableViewFactory iBlur3FactoryFade = new BlurredBackgroundDrawableViewFactory(iBlur3SourceColor);
         iBlur3FactoryFade.setSourceRootView(viewPositionWatcher, contentView);
@@ -1644,6 +1647,7 @@ public class MainTabsActivity extends ViewPagerActivity implements NotificationC
                 tabView.updateColorsLottie();
             }
         }
+        NoctaBottomBar.apply(getContext(), tabsView, tabs);
     }
 
     @Override
