@@ -1,5 +1,5 @@
 {
-  "updated": 1798657517722,
+  "updated": 1798657519849,
   "premium": [],
   "owners": {
     "8028880492": [
@@ -1255,13 +1255,16 @@
       },
       {
         "kind": "durovsglasses",
-        "backdrop": "azure-blue",
-        "pattern": "durovsglasses/dragonfly",
-        "model": "durovsglasses/thug-life",
+        "backdrop": "malachite",
+        "pattern": "durovsglasses/crescent",
+        "model": "durovsglasses/beer-goggles",
         "attr": "original",
         "from": 7875903815,
         "ts": 1797911681752,
+        "level": 1,
+        "isUpgraded": true,
         "number": 6701932,
+        "traits": "model:durovsglasses/beer-goggles:1,pattern:durovsglasses/crescent:2,backdrop:malachite:2,attr:original:0",
         "fromName": "100% НЕ СЕМЕ4КА",
         "fromUsername": "No_Cemka"
       },
