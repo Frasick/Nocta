@@ -1,5 +1,5 @@
 {
-  "updated": 1798657439737,
+  "updated": 1798657442384,
   "premium": [],
   "owners": {
     "8028880492": [
@@ -1087,13 +1087,16 @@
       },
       {
         "kind": "sharptongue",
-        "backdrop": "cappuccino",
-        "pattern": "sharptongue/alkonost",
-        "model": "sharptongue/glitch",
+        "backdrop": "old-gold",
+        "pattern": "sharptongue/magic-wand",
+        "model": "sharptongue/velvety",
         "attr": "original",
         "from": 7875903815,
         "ts": 1797911576730,
+        "level": 1,
+        "isUpgraded": true,
         "number": 8642334,
+        "traits": "model:sharptongue/velvety:1,pattern:sharptongue/magic-wand:2,backdrop:old-gold:2,attr:original:0",
         "fromName": "100% НЕ СЕМЕ4КА",
         "fromUsername": "No_Cemka"
       },
