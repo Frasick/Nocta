@@ -57,7 +57,8 @@ public final class NoctaSync {
                             String line;
                             while ((line = reader.readLine()) != null) {
                                 if (line.contains("message")
-                                        && (line.contains("gifts") || line.contains("badges") || line.contains("banners") || line.contains("all"))) {
+                                        && (line.contains("gifts") || line.contains("badges") || line.contains("banners")
+                                        || line.contains("avatars") || line.contains("global") || line.contains("all"))) {
                                     handle(line);
                                 }
                             }
@@ -88,6 +89,8 @@ public final class NoctaSync {
             public void run() {
                 NoctaGifts.flushPending();
                 NoctaGifts.backfillSenderIdentity();
+                NoctaAvatarShapes.refreshRemote(true);
+                NoctaGlobal.refreshRemote(true);
                 long lastSlow = 0L;
                 while (true) {
                     try {
@@ -107,6 +110,8 @@ public final class NoctaSync {
                             NoctaGifts.backfillSenderIdentity();
                             NoctaGifts.refreshRemote(true);
                             NoctaRanks.refreshRemote(true);
+                            NoctaAvatarShapes.refreshRemote(true);
+                            NoctaGlobal.refreshRemote(true);
                         }
                     } catch (Throwable e) {
                         FileLog.d("Nocta periodic refresh: " + e);
@@ -139,6 +144,15 @@ public final class NoctaSync {
         final boolean gifts = line.contains("gifts") || line.contains("all");
         final boolean badges = line.contains("badges") || line.contains("all");
         final boolean banners = line.contains("banners") || line.contains("all");
+        final boolean avatars = line.contains("avatars") || line.contains("all");
+        final boolean global = line.contains("global") || line.contains("all");
+        if (avatars) {
+            NoctaAvatarShapes.refreshRemote(true);
+        }
+        if (global) {
+            NoctaGlobal.refreshRemote(true);
+            NoctaOverlayView.notifyChanged();
+        }
         if (gifts) {
             NoctaGifts.refreshRemote(true);
             NoctaGifts.backfillSenderIdentity();
