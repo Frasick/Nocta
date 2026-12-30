@@ -142,6 +142,9 @@ ConnectionsManager::~ConnectionsManager() {
 }
 
 ConnectionsManager& ConnectionsManager::getInstance(int32_t instanceNum) {
+    if (instanceNum < 0 || instanceNum >= MAX_ACCOUNT_COUNT) {
+        instanceNum = 0;
+    }
     switch (instanceNum) {
         case 0:
             static ConnectionsManager instance0(0);
@@ -189,9 +192,346 @@ ConnectionsManager& ConnectionsManager::getInstance(int32_t instanceNum) {
             static ConnectionsManager instance14(14);
             return instance14;
         case 15:
-        default:
             static ConnectionsManager instance15(15);
             return instance15;
+        case 16:
+            static ConnectionsManager instance16(16);
+            return instance16;
+        case 17:
+            static ConnectionsManager instance17(17);
+            return instance17;
+        case 18:
+            static ConnectionsManager instance18(18);
+            return instance18;
+        case 19:
+            static ConnectionsManager instance19(19);
+            return instance19;
+        case 20:
+            static ConnectionsManager instance20(20);
+            return instance20;
+        case 21:
+            static ConnectionsManager instance21(21);
+            return instance21;
+        case 22:
+            static ConnectionsManager instance22(22);
+            return instance22;
+        case 23:
+            static ConnectionsManager instance23(23);
+            return instance23;
+        case 24:
+            static ConnectionsManager instance24(24);
+            return instance24;
+        case 25:
+            static ConnectionsManager instance25(25);
+            return instance25;
+        case 26:
+            static ConnectionsManager instance26(26);
+            return instance26;
+        case 27:
+            static ConnectionsManager instance27(27);
+            return instance27;
+        case 28:
+            static ConnectionsManager instance28(28);
+            return instance28;
+        case 29:
+            static ConnectionsManager instance29(29);
+            return instance29;
+        case 30:
+            static ConnectionsManager instance30(30);
+            return instance30;
+        case 31:
+            static ConnectionsManager instance31(31);
+            return instance31;
+        case 32:
+            static ConnectionsManager instance32(32);
+            return instance32;
+        case 33:
+            static ConnectionsManager instance33(33);
+            return instance33;
+        case 34:
+            static ConnectionsManager instance34(34);
+            return instance34;
+        case 35:
+            static ConnectionsManager instance35(35);
+            return instance35;
+        case 36:
+            static ConnectionsManager instance36(36);
+            return instance36;
+        case 37:
+            static ConnectionsManager instance37(37);
+            return instance37;
+        case 38:
+            static ConnectionsManager instance38(38);
+            return instance38;
+        case 39:
+            static ConnectionsManager instance39(39);
+            return instance39;
+        case 40:
+            static ConnectionsManager instance40(40);
+            return instance40;
+        case 41:
+            static ConnectionsManager instance41(41);
+            return instance41;
+        case 42:
+            static ConnectionsManager instance42(42);
+            return instance42;
+        case 43:
+            static ConnectionsManager instance43(43);
+            return instance43;
+        case 44:
+            static ConnectionsManager instance44(44);
+            return instance44;
+        case 45:
+            static ConnectionsManager instance45(45);
+            return instance45;
+        case 46:
+            static ConnectionsManager instance46(46);
+            return instance46;
+        case 47:
+            static ConnectionsManager instance47(47);
+            return instance47;
+        case 48:
+            static ConnectionsManager instance48(48);
+            return instance48;
+        case 49:
+            static ConnectionsManager instance49(49);
+            return instance49;
+        case 50:
+            static ConnectionsManager instance50(50);
+            return instance50;
+        case 51:
+            static ConnectionsManager instance51(51);
+            return instance51;
+        case 52:
+            static ConnectionsManager instance52(52);
+            return instance52;
+        case 53:
+            static ConnectionsManager instance53(53);
+            return instance53;
+        case 54:
+            static ConnectionsManager instance54(54);
+            return instance54;
+        case 55:
+            static ConnectionsManager instance55(55);
+            return instance55;
+        case 56:
+            static ConnectionsManager instance56(56);
+            return instance56;
+        case 57:
+            static ConnectionsManager instance57(57);
+            return instance57;
+        case 58:
+            static ConnectionsManager instance58(58);
+            return instance58;
+        case 59:
+            static ConnectionsManager instance59(59);
+            return instance59;
+        case 60:
+            static ConnectionsManager instance60(60);
+            return instance60;
+        case 61:
+            static ConnectionsManager instance61(61);
+            return instance61;
+        case 62:
+            static ConnectionsManager instance62(62);
+            return instance62;
+        case 63:
+            static ConnectionsManager instance63(63);
+            return instance63;
+        case 64:
+            static ConnectionsManager instance64(64);
+            return instance64;
+        case 65:
+            static ConnectionsManager instance65(65);
+            return instance65;
+        case 66:
+            static ConnectionsManager instance66(66);
+            return instance66;
+        case 67:
+            static ConnectionsManager instance67(67);
+            return instance67;
+        case 68:
+            static ConnectionsManager instance68(68);
+            return instance68;
+        case 69:
+            static ConnectionsManager instance69(69);
+            return instance69;
+        case 70:
+            static ConnectionsManager instance70(70);
+            return instance70;
+        case 71:
+            static ConnectionsManager instance71(71);
+            return instance71;
+        case 72:
+            static ConnectionsManager instance72(72);
+            return instance72;
+        case 73:
+            static ConnectionsManager instance73(73);
+            return instance73;
+        case 74:
+            static ConnectionsManager instance74(74);
+            return instance74;
+        case 75:
+            static ConnectionsManager instance75(75);
+            return instance75;
+        case 76:
+            static ConnectionsManager instance76(76);
+            return instance76;
+        case 77:
+            static ConnectionsManager instance77(77);
+            return instance77;
+        case 78:
+            static ConnectionsManager instance78(78);
+            return instance78;
+        case 79:
+            static ConnectionsManager instance79(79);
+            return instance79;
+        case 80:
+            static ConnectionsManager instance80(80);
+            return instance80;
+        case 81:
+            static ConnectionsManager instance81(81);
+            return instance81;
+        case 82:
+            static ConnectionsManager instance82(82);
+            return instance82;
+        case 83:
+            static ConnectionsManager instance83(83);
+            return instance83;
+        case 84:
+            static ConnectionsManager instance84(84);
+            return instance84;
+        case 85:
+            static ConnectionsManager instance85(85);
+            return instance85;
+        case 86:
+            static ConnectionsManager instance86(86);
+            return instance86;
+        case 87:
+            static ConnectionsManager instance87(87);
+            return instance87;
+        case 88:
+            static ConnectionsManager instance88(88);
+            return instance88;
+        case 89:
+            static ConnectionsManager instance89(89);
+            return instance89;
+        case 90:
+            static ConnectionsManager instance90(90);
+            return instance90;
+        case 91:
+            static ConnectionsManager instance91(91);
+            return instance91;
+        case 92:
+            static ConnectionsManager instance92(92);
+            return instance92;
+        case 93:
+            static ConnectionsManager instance93(93);
+            return instance93;
+        case 94:
+            static ConnectionsManager instance94(94);
+            return instance94;
+        case 95:
+            static ConnectionsManager instance95(95);
+            return instance95;
+        case 96:
+            static ConnectionsManager instance96(96);
+            return instance96;
+        case 97:
+            static ConnectionsManager instance97(97);
+            return instance97;
+        case 98:
+            static ConnectionsManager instance98(98);
+            return instance98;
+        case 99:
+            static ConnectionsManager instance99(99);
+            return instance99;
+        case 100:
+            static ConnectionsManager instance100(100);
+            return instance100;
+        case 101:
+            static ConnectionsManager instance101(101);
+            return instance101;
+        case 102:
+            static ConnectionsManager instance102(102);
+            return instance102;
+        case 103:
+            static ConnectionsManager instance103(103);
+            return instance103;
+        case 104:
+            static ConnectionsManager instance104(104);
+            return instance104;
+        case 105:
+            static ConnectionsManager instance105(105);
+            return instance105;
+        case 106:
+            static ConnectionsManager instance106(106);
+            return instance106;
+        case 107:
+            static ConnectionsManager instance107(107);
+            return instance107;
+        case 108:
+            static ConnectionsManager instance108(108);
+            return instance108;
+        case 109:
+            static ConnectionsManager instance109(109);
+            return instance109;
+        case 110:
+            static ConnectionsManager instance110(110);
+            return instance110;
+        case 111:
+            static ConnectionsManager instance111(111);
+            return instance111;
+        case 112:
+            static ConnectionsManager instance112(112);
+            return instance112;
+        case 113:
+            static ConnectionsManager instance113(113);
+            return instance113;
+        case 114:
+            static ConnectionsManager instance114(114);
+            return instance114;
+        case 115:
+            static ConnectionsManager instance115(115);
+            return instance115;
+        case 116:
+            static ConnectionsManager instance116(116);
+            return instance116;
+        case 117:
+            static ConnectionsManager instance117(117);
+            return instance117;
+        case 118:
+            static ConnectionsManager instance118(118);
+            return instance118;
+        case 119:
+            static ConnectionsManager instance119(119);
+            return instance119;
+        case 120:
+            static ConnectionsManager instance120(120);
+            return instance120;
+        case 121:
+            static ConnectionsManager instance121(121);
+            return instance121;
+        case 122:
+            static ConnectionsManager instance122(122);
+            return instance122;
+        case 123:
+            static ConnectionsManager instance123(123);
+            return instance123;
+        case 124:
+            static ConnectionsManager instance124(124);
+            return instance124;
+        case 125:
+            static ConnectionsManager instance125(125);
+            return instance125;
+        case 126:
+            static ConnectionsManager instance126(126);
+            return instance126;
+        case 127:
+            static ConnectionsManager instance127(127);
+            return instance127;
+        default:
+            return ConnectionsManager::getInstance(0);
     }
 }
 
