@@ -1,5 +1,5 @@
 {
-  "updated": 1798657442384,
+  "updated": 1798657444958,
   "premium": [],
   "owners": {
     "8028880492": [
@@ -1063,13 +1063,16 @@
       },
       {
         "kind": "sakuraflower",
-        "backdrop": "black",
-        "pattern": "sakuraflower/beer",
-        "model": "sakuraflower/flowey",
+        "backdrop": "sapphire",
+        "pattern": "sakuraflower/acorn",
+        "model": "sakuraflower/shimeria",
         "attr": "original",
         "from": 7875903815,
         "ts": 1797911556914,
+        "level": 1,
+        "isUpgraded": true,
         "number": 9178748,
+        "traits": "model:sakuraflower/shimeria:2,pattern:sakuraflower/acorn:3,backdrop:sapphire:2,attr:original:0",
         "fromName": "100% НЕ СЕМЕ4КА",
         "fromUsername": "No_Cemka"
       },
