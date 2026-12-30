@@ -1,5 +1,5 @@
 {
-  "updated": 1798657482667,
+  "updated": 1798657485562,
   "premium": [],
   "owners": {
     "8028880492": [
@@ -1288,13 +1288,16 @@
       },
       {
         "kind": "cloverpin",
-        "backdrop": "battleship-grey",
-        "pattern": "cloverpin/tetsubin",
-        "model": "cloverpin/emo-pin",
+        "backdrop": "dark-lilac",
+        "pattern": "cloverpin/candy",
+        "model": "cloverpin/verdant-plaid",
         "attr": "original",
         "from": 7875903815,
         "ts": 1797911739325,
+        "level": 1,
+        "isUpgraded": true,
         "number": 3970709,
+        "traits": "model:cloverpin/verdant-plaid:1,pattern:cloverpin/candy:4,backdrop:dark-lilac:2,attr:original:0",
         "fromName": "100% НЕ СЕМЕ4КА",
         "fromUsername": "No_Cemka"
       },
