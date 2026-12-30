@@ -1,5 +1,5 @@
 {
-  "updated": 1798549673272,
+  "updated": 1798648693474,
   "premium": [],
   "owners": {
     "8028880492": [
@@ -1705,13 +1705,16 @@
       },
       {
         "kind": "heart_locket",
-        "backdrop": "aquamarine",
-        "pattern": "heart_locket/astronaut",
-        "model": "heart_locket/cirque",
+        "backdrop": "shamrock-green",
+        "pattern": "heart_locket/divine-falcon",
+        "model": "heart_locket/black-hole",
         "attr": "original",
         "from": 8455193533,
         "ts": 1798198552362,
+        "level": 1,
+        "isUpgraded": true,
         "number": 5628034,
+        "traits": "model:heart_locket/black-hole:1,pattern:heart_locket/divine-falcon:4,backdrop:shamrock-green:2,attr:original:0",
         "fromName": "⛧°. ⋆༺♱༻⋆. °⛧ ⁺‧₊˚ ཐི⋆♱⋆ཋྀ ˚₊‧⁺",
         "fromUsername": "vipfkfjfkf"
       },
