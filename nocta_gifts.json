@@ -1,5 +1,5 @@
 {
-  "updated": 1798657465007,
+  "updated": 1798657467389,
   "premium": [],
   "owners": {
     "8028880492": [
@@ -1426,13 +1426,16 @@
       },
       {
         "kind": "jellybunny",
-        "backdrop": "cappuccino",
-        "pattern": "jellybunny/book",
-        "model": "jellybunny/artificial",
+        "backdrop": "cyberpunk",
+        "pattern": "jellybunny/oak-leaf",
+        "model": "jellybunny/burnt-cream",
         "attr": "original",
         "from": 7875903815,
         "ts": 1797911870993,
-        "number": 2611248,
+        "level": 1,
+        "isUpgraded": true,
+        "number": 8574693,
+        "traits": "model:jellybunny/burnt-cream:3,pattern:jellybunny/oak-leaf:3,backdrop:cyberpunk:2,attr:original:0",
         "fromName": "100% НЕ СЕМЕ4КА",
         "fromUsername": "No_Cemka"
       },
