@@ -1,5 +1,5 @@
 {
-  "updated": 1798657496081,
+  "updated": 1798657498066,
   "premium": [],
   "owners": {
     "8028880492": [
@@ -1123,13 +1123,16 @@
       },
       {
         "kind": "eternalrose",
-        "backdrop": "amber",
-        "pattern": "eternalrose/acorn",
-        "model": "eternalrose/quantum",
+        "backdrop": "navy-blue",
+        "pattern": "eternalrose/money-bag",
+        "model": "eternalrose/poison-ivy",
         "attr": "original",
         "from": 7875903815,
         "ts": 1797911594797,
-        "number": 5964884,
+        "level": 1,
+        "isUpgraded": true,
+        "number": 2216009,
+        "traits": "model:eternalrose/poison-ivy:1,pattern:eternalrose/money-bag:4,backdrop:navy-blue:1,attr:original:0",
         "fromName": "100% НЕ СЕМЕ4КА",
         "fromUsername": "No_Cemka"
       },
