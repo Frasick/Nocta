@@ -1,5 +1,5 @@
 {
-  "updated": 1798657506900,
+  "updated": 1798657508919,
   "premium": [],
   "owners": {
     "8028880492": [
@@ -1138,13 +1138,16 @@
       },
       {
         "kind": "icecream",
-        "backdrop": "aquamarine",
-        "pattern": "icecream/arabian-horse",
-        "model": "icecream/cryo-pepe",
+        "backdrop": "gunship-green",
+        "pattern": "icecream/war-bonnet",
+        "model": "icecream/plastic-pop",
         "attr": "original",
         "from": 7875903815,
         "ts": 1797911608373,
+        "level": 1,
+        "isUpgraded": true,
         "number": 5596553,
+        "traits": "model:icecream/plastic-pop:1,pattern:icecream/war-bonnet:2,backdrop:gunship-green:2,attr:original:0",
         "fromName": "100% НЕ СЕМЕ4КА",
         "fromUsername": "No_Cemka"
       },
