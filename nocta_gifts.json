@@ -1,5 +1,5 @@
 {
-  "updated": 1798657458421,
+  "updated": 1798657460918,
   "premium": [],
   "owners": {
     "8028880492": [
@@ -1312,13 +1312,16 @@
       },
       {
         "kind": "springbasket",
-        "backdrop": "amber",
-        "pattern": "springbasket/arabian-horse",
-        "model": "springbasket/meme-god",
+        "backdrop": "sapphire",
+        "pattern": "springbasket/hersir",
+        "model": "springbasket/monkey-boss",
         "attr": "original",
         "from": 7875903815,
         "ts": 1797911768404,
+        "level": 1,
+        "isUpgraded": true,
         "number": 3429329,
+        "traits": "model:springbasket/monkey-boss:1,pattern:springbasket/hersir:4,backdrop:sapphire:2,attr:original:0",
         "fromName": "100% НЕ СЕМЕ4КА",
         "fromUsername": "No_Cemka"
       },
