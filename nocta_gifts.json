@@ -1,5 +1,5 @@
 {
-  "updated": 1798657515612,
+  "updated": 1798657517722,
   "premium": [],
   "owners": {
     "8028880492": [
@@ -1198,13 +1198,16 @@
       },
       {
         "kind": "lootbag",
-        "backdrop": "amber",
-        "pattern": "lootbag/alkonost",
-        "model": "lootbag/ardente",
+        "backdrop": "purple",
+        "pattern": "lootbag/love-lock",
+        "model": "lootbag/cherry-red",
         "attr": "original",
         "from": 7875903815,
         "ts": 1797911642278,
+        "level": 1,
+        "isUpgraded": true,
         "number": 8516537,
+        "traits": "model:lootbag/cherry-red:1,pattern:lootbag/love-lock:3,backdrop:purple:1,attr:original:0",
         "fromName": "100% НЕ СЕМЕ4КА",
         "fromUsername": "No_Cemka"
       },
