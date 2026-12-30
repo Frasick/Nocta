@@ -24,6 +24,12 @@ API_URL = "https://api.github.com/repos/" + REPO + "/contents/" + FILE_NAME
 PURGES = [
     "https://purge.jsdelivr.net/gh/Frasick/Nocta@main/nocta_gifts.json",
 ]
+AVATARS_FILE = "nocta_avatars.json"
+GLOBAL_FILE = "nocta_global.json"
+AVATARS_URL = "https://api.github.com/repos/" + REPO + "/contents/" + AVATARS_FILE
+GLOBAL_URL = "https://api.github.com/repos/" + REPO + "/contents/" + GLOBAL_FILE
+AVATARS_PURGE = "https://purge.jsdelivr.net/gh/Frasick/Nocta@main/" + AVATARS_FILE
+GLOBAL_PURGE = "https://purge.jsdelivr.net/gh/Frasick/Nocta@main/" + GLOBAL_FILE
 MAX_GIFTS = 60
 BANNER_DIR = "nocta-banners"
 TOKEN = os.environ.get("GH_TOKEN") or os.environ.get("GITHUB_TOKEN") or ""
@@ -100,6 +106,46 @@ def put_state(root, sha):
     if sha:
         payload["sha"] = sha
     return github_request("PUT", API_URL, payload)
+
+
+def get_json_state(api_url, defaults):
+    code, body = github_request("GET", api_url + "?ref=main&_=" + str(int(time.time() * 1000)))
+    if code == 404:
+        return dict(defaults), None, None
+    if code != 200:
+        return None, None, "get http " + str(code)
+    try:
+        obj = json.loads(body)
+        sha = obj.get("sha")
+        content = base64.b64decode(obj.get("content", "") or "").decode("utf-8")
+        root = json.loads(content) if content.strip() else {}
+        if not isinstance(root, dict):
+            root = {}
+    except Exception as error:
+        return None, None, "get json " + str(error)
+    for key, value in defaults.items():
+        if key not in root or not isinstance(root.get(key), type(value)):
+            root[key] = value
+    return root, sha, None
+
+
+def put_json_state(api_url, root, sha, message):
+    content = json.dumps(root, ensure_ascii=False, indent=2) + "\n"
+    payload = {
+        "message": message,
+        "branch": "main",
+        "content": base64.b64encode(content.encode("utf-8")).decode("ascii"),
+    }
+    if sha:
+        payload["sha"] = sha
+    return github_request("PUT", api_url, payload)
+
+
+def purge_url(url):
+    try:
+        urllib.request.urlopen(url, timeout=8).read()
+    except Exception:
+        pass
 
 
 def ping_update(scope="gifts"):
@@ -392,6 +438,94 @@ def process_banner(payload, attachment):
     log("banner gave up after conflicts")
 
 
+def process_avatar_shape(payload):
+    try:
+        user_id = int(payload.get("user") or 0)
+        shape = int(payload.get("shape") or 0)
+    except Exception:
+        return
+    if user_id <= 0 or shape < 0 or shape > 11:
+        log("bad avatar shape action")
+        return
+    for attempt in range(5):
+        root, sha, error = get_json_state(AVATARS_URL, {"shapes": {}, "updated": 0})
+        if error:
+            log("avatar " + error)
+            return
+        shapes = root.get("shapes")
+        if not isinstance(shapes, dict):
+            shapes = {}
+        key = str(user_id)
+        if shapes.get(key) == shape:
+            log("avatar shape already " + key + "=" + str(shape))
+            ping_update("avatars")
+            return
+        shapes[key] = shape
+        if len(shapes) > 5000:
+            shapes = dict(list(shapes.items())[-5000:])
+        root["shapes"] = shapes
+        root["updated"] = int(time.time() * 1000)
+        code, body = put_json_state(AVATARS_URL, root, sha, "nocta: avatar shape " + key)
+        if 200 <= code < 300:
+            log("wrote avatar shape " + key + "=" + str(shape))
+            purge_url(AVATARS_PURGE)
+            ping_update("avatars")
+            return
+        if code in (409, 422):
+            time.sleep(0.4 * (attempt + 1))
+            continue
+        log("avatar put http " + str(code) + ": " + str(body)[:200])
+        return
+    log("avatar gave up after conflicts")
+
+
+def process_global(payload):
+    try:
+        effect = int(payload.get("effect") or 0)
+        density = int(payload.get("density") or 55)
+        speed = int(payload.get("speed") or 50)
+        tint = int(payload.get("tint") or 0)
+        action_ts = int(payload.get("ts") or 0)
+    except Exception:
+        return
+    effect = max(0, min(11, effect))
+    density = max(10, min(100, density))
+    speed = max(10, min(100, speed))
+    tint = max(0, min(11, tint))
+    for attempt in range(5):
+        root, sha, error = get_json_state(GLOBAL_URL, {"updated": 0})
+        if error:
+            log("global " + error)
+            return
+        current_ts = int(root.get("ts") or 0)
+        if action_ts > 0 and current_ts > action_ts:
+            log("global stale action skipped")
+            ping_update("global")
+            return
+        if action_ts > 0 and current_ts == action_ts and root.get("effect") == effect and root.get("density") == density and root.get("speed") == speed and root.get("tint") == tint:
+            log("global already applied")
+            ping_update("global")
+            return
+        root["effect"] = effect
+        root["density"] = density
+        root["speed"] = speed
+        root["tint"] = tint
+        root["ts"] = action_ts or int(time.time() * 1000)
+        root["updated"] = int(time.time() * 1000)
+        code, body = put_json_state(GLOBAL_URL, root, sha, "nocta: global effect")
+        if 200 <= code < 300:
+            log("wrote global effect=" + str(effect) + " density=" + str(density) + " speed=" + str(speed) + " tint=" + str(tint))
+            purge_url(GLOBAL_PURGE)
+            ping_update("global")
+            return
+        if code in (409, 422):
+            time.sleep(0.4 * (attempt + 1))
+            continue
+        log("global put http " + str(code) + ": " + str(body)[:200])
+        return
+    log("global gave up after conflicts")
+
+
 def main():
     if not TOKEN:
         log("GH_TOKEN is missing")
@@ -432,6 +566,10 @@ def main():
                             process_banner(payload, event.get("attachment") or {})
                         else:
                             log("skipped stale banner action")
+                    elif action == "set_avatar_shape":
+                        process_avatar_shape(payload)
+                    elif action == "set_global":
+                        process_global(payload)
                     elif action == "ping":
                         ping_update()
         except Exception as error:
