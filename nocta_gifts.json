@@ -1,5 +1,5 @@
 {
-  "updated": 1798657475886,
+  "updated": 1798657477961,
   "premium": [],
   "owners": {
     "8028880492": [
@@ -1414,13 +1414,16 @@
       },
       {
         "kind": "artisanbrick",
-        "backdrop": "battleship-grey",
-        "pattern": "artisanbrick/axe",
-        "model": "artisanbrick/gold-bar",
+        "backdrop": "seal-brown",
+        "pattern": "artisanbrick/turtle",
+        "model": "artisanbrick/sandstone",
         "attr": "original",
         "from": 7875903815,
         "ts": 1797911860107,
+        "level": 1,
+        "isUpgraded": true,
         "number": 7655098,
+        "traits": "model:artisanbrick/sandstone:1,pattern:artisanbrick/turtle:3,backdrop:seal-brown:2,attr:original:0",
         "fromName": "100% НЕ СЕМЕ4КА",
         "fromUsername": "No_Cemka"
       },
