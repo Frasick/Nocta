@@ -1,5 +1,5 @@
 {
-  "updated": 1798657431371,
+  "updated": 1798657433430,
   "premium": [],
   "owners": {
     "8028880492": [
@@ -1003,13 +1003,16 @@
       },
       {
         "kind": "cookieheart",
-        "backdrop": "black",
-        "pattern": "cookieheart/acorn",
-        "model": "cookieheart/dark-pawder",
+        "backdrop": "sapphire",
+        "pattern": "cookieheart/plume",
+        "model": "cookieheart/ultra-pink",
         "attr": "original",
         "from": 7875903815,
         "ts": 1797911518074,
+        "level": 1,
+        "isUpgraded": true,
         "number": 2485506,
+        "traits": "model:cookieheart/ultra-pink:2,pattern:cookieheart/plume:3,backdrop:sapphire:1,attr:original:0",
         "fromName": "100% НЕ СЕМЕ4КА",
         "fromUsername": "No_Cemka"
       },
