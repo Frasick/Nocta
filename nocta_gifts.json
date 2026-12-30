@@ -1,5 +1,5 @@
 {
-  "updated": 1798657519849,
+  "updated": 1798657521964,
   "premium": [],
   "owners": {
     "8028880492": [
@@ -1228,13 +1228,16 @@
       },
       {
         "kind": "instantramen",
-        "backdrop": "aquamarine",
-        "pattern": "instantramen/candle",
-        "model": "instantramen/bitcoins",
+        "backdrop": "fire-engine",
+        "pattern": "instantramen/omusubi",
+        "model": "instantramen/shrimp",
         "attr": "original",
         "from": 7875903815,
         "ts": 1797911666193,
+        "level": 1,
+        "isUpgraded": true,
         "number": 4386714,
+        "traits": "model:instantramen/shrimp:1,pattern:instantramen/omusubi:3,backdrop:fire-engine:2,attr:original:0",
         "fromName": "100% НЕ СЕМЕ4КА",
         "fromUsername": "No_Cemka"
       },
