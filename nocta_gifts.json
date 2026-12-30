@@ -1,5 +1,5 @@
 {
-  "updated": 1798657477961,
+  "updated": 1798657480616,
   "premium": [],
   "owners": {
     "8028880492": [
@@ -1372,13 +1372,16 @@
       },
       {
         "kind": "bdaycandle",
-        "backdrop": "carrot-juice",
-        "pattern": "bdaycandle/crown",
-        "model": "bdaycandle/final-boss",
+        "backdrop": "english-violet",
+        "pattern": "bdaycandle/gear",
+        "model": "bdaycandle/old-cartoon",
         "attr": "original",
         "from": 7875903815,
         "ts": 1797911816088,
+        "level": 1,
+        "isUpgraded": true,
         "number": 3568914,
+        "traits": "model:bdaycandle/old-cartoon:2,pattern:bdaycandle/gear:3,backdrop:english-violet:2,attr:original:0",
         "fromName": "100% НЕ СЕМЕ4КА",
         "fromUsername": "No_Cemka"
       },
