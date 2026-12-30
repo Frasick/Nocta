@@ -28,8 +28,8 @@ jobs:
               "        public float bounceScale = 1f;\n        public long noctaOwnerId;\n\n        private float crossfadeProgress;")
           rep("final int noctaShape = NoctaAvatarShapes.shapeForUser(userId != 0 ? userId : dialogId);",
               "final int noctaShape = NoctaAvatarShapes.shapeForUser(noctaOwnerId);")
-          rep("        avatarImage.createBlurEffect(getActionsExtraHeight());",
-              "        avatarImage.noctaOwnerId = getDialogId();\n        avatarImage.createBlurEffect(getActionsExtraHeight());")
+          rep("        };\n        avatarImage.createBlurEffect(getActionsExtraHeight());\n        avatarImage.getImageReceiver().setAllowDecodeSingleFrame(true);",
+              "        };\n        avatarImage.noctaOwnerId = getDialogId();\n        avatarImage.createBlurEffect(getActionsExtraHeight());\n        avatarImage.getImageReceiver().setAllowDecodeSingleFrame(true);")
           rep("        NoctaAvatarShapes.refreshRemote(false);\n        nowPlayingHandler",
               "        NoctaAvatarShapes.refreshRemote(false);\n        if (avatarImage != null) {\n            avatarImage.noctaOwnerId = getDialogId();\n            avatarImage.invalidate();\n        }\n        nowPlayingHandler")
           p.write_text(s)
