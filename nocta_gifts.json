@@ -1,5 +1,5 @@
 {
-  "updated": 1798657541569,
+  "updated": 1798657543820,
   "premium": [],
   "owners": {
     "8028880492": [
@@ -1858,13 +1858,16 @@
       },
       {
         "kind": "moussecake",
-        "backdrop": "midnight-blue",
-        "pattern": "moussecake/jumbo-pencil",
-        "model": "moussecake/still-alive",
+        "backdrop": "satin-gold",
+        "pattern": "moussecake/fish-skeleton",
+        "model": "moussecake/mad-hatter",
         "attr": "original",
         "from": 7303820395,
         "ts": 1798653396842,
+        "level": 1,
+        "isUpgraded": true,
         "number": 2714424,
+        "traits": "model:moussecake/mad-hatter:2,pattern:moussecake/fish-skeleton:2,backdrop:satin-gold:2,attr:original:0",
         "fromName": "СЕМЕ4КА †",
         "fromUsername": "CEMKA_VIP"
       }
