@@ -1,5 +1,5 @@
 {
-  "updated": 1798657498066,
+  "updated": 1798657500042,
   "premium": [],
   "owners": {
     "8028880492": [
@@ -972,21 +972,6 @@
     ],
     "7303820395": [
       {
-        "kind": "spyagaric",
-        "backdrop": "dark-green",
-        "pattern": "spyagaric/half-moon",
-        "model": "spyagaric/mysctic",
-        "attr": "original",
-        "from": 7875903815,
-        "ts": 1797911492083,
-        "level": 1,
-        "isUpgraded": true,
-        "number": 2607996,
-        "traits": "model:spyagaric/mysctic:1,pattern:spyagaric/half-moon:2,backdrop:dark-green:2,attr:original:0",
-        "fromName": "100% НЕ СЕМЕ4КА",
-        "fromUsername": "No_Cemka"
-      },
-      {
         "kind": "happybrownie",
         "backdrop": "purple",
         "pattern": "happybrownie/thief",
@@ -1843,6 +1828,18 @@
         "traits": "model:heart_locket/acorn-hunter:2,pattern:heart_locket/silver-ibis:3,backdrop:lemongrass:2,attr:original:0",
         "fromName": "⛧°. ⋆༺♱༻⋆. °⛧ ⁺‧₊˚ ཐི⋆♱⋆ཋྀ ˚₊‧⁺",
         "fromUsername": "vipfkfjfkf"
+      },
+      {
+        "kind": "signet_ring",
+        "backdrop": "midnight-blue",
+        "pattern": "signet_ring/acorn",
+        "model": "signet_ring/skibidi",
+        "attr": "original",
+        "from": 7303820395,
+        "ts": 1798653100546,
+        "number": 9497824,
+        "fromName": "СЕМЕ4КА †",
+        "fromUsername": "CEMKA_VIP"
       }
     ],
     "8515541872": [
