@@ -1,5 +1,5 @@
 {
-  "updated": 1798657449317,
+  "updated": 1798657451655,
   "premium": [],
   "owners": {
     "8028880492": [
@@ -1468,13 +1468,16 @@
       },
       {
         "kind": "lowrider",
-        "backdrop": "amber",
-        "pattern": "lowrider/bong",
-        "model": "lowrider/delorean",
+        "backdrop": "rifle-green",
+        "pattern": "lowrider/obon-lantern",
+        "model": "lowrider/deville-1968",
         "attr": "original",
         "from": 7875903815,
         "ts": 1797911915074,
+        "level": 1,
+        "isUpgraded": true,
         "number": 5945010,
+        "traits": "model:lowrider/deville-1968:1,pattern:lowrider/obon-lantern:2,backdrop:rifle-green:2,attr:original:0",
         "fromName": "100% НЕ СЕМЕ4КА",
         "fromUsername": "No_Cemka"
       },
