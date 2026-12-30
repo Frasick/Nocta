@@ -1,5 +1,5 @@
 {
-  "updated": 1798657473675,
+  "updated": 1798657475886,
   "premium": [],
   "owners": {
     "8028880492": [
@@ -1441,13 +1441,16 @@
       },
       {
         "kind": "ufcstrike",
-        "backdrop": "carmine",
-        "pattern": "ufcstrike/anchor",
-        "model": "ufcstrike/gold-adesanya",
+        "backdrop": "amber",
+        "pattern": "ufcstrike/ufc-shorts",
+        "model": "ufcstrike/classic-blue",
         "attr": "original",
         "from": 7875903815,
         "ts": 1797911879001,
+        "level": 1,
+        "isUpgraded": true,
         "number": 7986931,
+        "traits": "model:ufcstrike/classic-blue:0,pattern:ufcstrike/ufc-shorts:2,backdrop:amber:2,attr:original:0",
         "fromName": "100% НЕ СЕМЕ4КА",
         "fromUsername": "No_Cemka"
       },
