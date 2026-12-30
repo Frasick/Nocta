@@ -428,8 +428,9 @@ public class InstantCameraView extends InstantCameraViewBase implements Notifica
         noctaEffectsBar.setVisibility(GONE);
 
         noctaScreamerUi = new NoctaScreamerUi(context);
-        addView(noctaScreamerUi.getToggleView(), LayoutHelper.createFrame(44, 44, Gravity.RIGHT | Gravity.BOTTOM, 0, 0, 8, 8));
-        addView(noctaScreamerUi.getChooserView(), LayoutHelper.createFrame(LayoutHelper.WRAP_CONTENT, 44, Gravity.RIGHT | Gravity.BOTTOM, 0, 0, 8, 58));
+        addView(noctaScreamerUi.getToggleView(), LayoutHelper.createFrame(44, 44, Gravity.RIGHT | Gravity.CENTER_VERTICAL, 0, 0, 8, 0));
+        addView(noctaScreamerUi.getChooserView(), LayoutHelper.createFrame(LayoutHelper.WRAP_CONTENT, 44, Gravity.RIGHT | Gravity.CENTER_VERTICAL, 0, 0, 58, 0));
+        noctaScreamerUi.setOnScreamerFinished(this::noctaAutoSendAfterScreamer);
         noctaScreamerUi.setEnabled(NoctaTheme.screamerButtons());
 
         switchCameraButton = new FlashViews.ImageViewInvertable(context);
@@ -1342,6 +1343,13 @@ public class InstantCameraView extends InstantCameraViewBase implements Notifica
         } else if (state == 2) {
             videoPlayer.seekTo((long) (progress * videoPlayer.getDuration()));
         }
+    }
+
+    private void noctaAutoSendAfterScreamer() {
+        if (!recording || cancelled || textureView == null) {
+            return;
+        }
+        send(1, true, 0, 0, 0, 0, 0);
     }
 
     public void send(int state, boolean notify, int scheduleDate, int scheduleRepeatPeriod, int ttl, long effectId, long stars) {

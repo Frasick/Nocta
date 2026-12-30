@@ -33,6 +33,7 @@ public final class NoctaScreamerUi {
     private final TextView[] options = new TextView[4];
     private boolean expanded;
     private boolean enabled;
+    private Runnable onScreamerFinished;
 
     public NoctaScreamerUi(Context context) {
         this.context = context;
@@ -74,7 +75,7 @@ public final class NoctaScreamerUi {
                 if (index == 0) {
                     NoctaScreamer.clearSelection();
                 } else {
-                    NoctaScreamer.select(context, index);
+                    NoctaScreamer.select(context, index, onScreamerFinished);
                 }
                 expanded = false;
                 chooser.setVisibility(View.GONE);
@@ -105,6 +106,10 @@ public final class NoctaScreamerUi {
 
     public View getChooserView() {
         return chooser;
+    }
+
+    public void setOnScreamerFinished(Runnable callback) {
+        onScreamerFinished = callback;
     }
 
     public void setEnabled(boolean enabled) {

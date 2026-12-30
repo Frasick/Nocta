@@ -378,21 +378,22 @@ public final class InstantCameraView2 extends InstantCameraViewBase {
         addView(noctaScreamerUi.getToggleView(), LayoutHelper.createFrame(
                 44,
                 44,
-                Gravity.RIGHT | Gravity.BOTTOM,
+                Gravity.RIGHT | Gravity.CENTER_VERTICAL,
                 0,
                 0,
                 8,
-                8
+                0
         ));
         addView(noctaScreamerUi.getChooserView(), LayoutHelper.createFrame(
                 LayoutHelper.WRAP_CONTENT,
                 44,
-                Gravity.RIGHT | Gravity.BOTTOM,
+                Gravity.RIGHT | Gravity.CENTER_VERTICAL,
                 0,
                 0,
-                8,
-                58
+                58,
+                0
         ));
+        noctaScreamerUi.setOnScreamerFinished(this::noctaAutoSendAfterScreamer);
         noctaScreamerUi.setEnabled(NoctaTheme.screamerButtons());
 
         switchCameraButton = new FlashViews.ImageViewInvertable(context);
@@ -718,6 +719,13 @@ public final class InstantCameraView2 extends InstantCameraViewBase {
         } else if (state == 2) {
             session.seekPreview((long) (progress * stateInfo.getRecordedDurationMs()));
         }
+    }
+
+    private void noctaAutoSendAfterScreamer() {
+        if (stateInfo == null || stateInfo.getState() != RoundVideoSession.State.RECORDING) {
+            return;
+        }
+        send(1, true, 0, 0, 0, 0, 0);
     }
 
     @Override

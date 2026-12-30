@@ -56,6 +56,7 @@ public final class NoctaScreamer {
     private static volatile int activeIndex = 0;
     private static volatile long token = 0;
     private static volatile boolean playing = false;
+    private static Runnable completionCallback;
 
     private static short[] activeClip;
     private static int mixPos;
@@ -100,6 +101,11 @@ public final class NoctaScreamer {
 
     /** Starts the chosen screamer once; the selection stays for this circle. */
     public static void select(Context context, int index) {
+        select(context, index, null);
+    }
+
+    /** Starts the chosen screamer and runs the callback after it finishes playing. */
+    public static void select(Context context, int index, Runnable onFinished) {
         if (context == null || index < 1 || index > COUNT) {
             return;
         }
@@ -111,6 +117,7 @@ public final class NoctaScreamer {
             token++;
             myToken = token;
             playing = true;
+            completionCallback = onFinished;
             activeClip = audioCache.get(index);
             mixPos = 0;
         }
@@ -132,6 +139,7 @@ public final class NoctaScreamer {
         synchronized (LOCK) {
             playing = false;
             token++;
+            completionCallback = null;
         }
         Runnable stop = () -> {
             releasePreviewResources();
@@ -300,24 +308,24 @@ public final class NoctaScreamer {
                     mp.start();
                 } catch (Throwable e) {
                     FileLog.e(e);
-                    finishPreview(myToken);
+                    finishPreview(myToken, false);
                 }
             });
             player.setOnCompletionListener(mp -> {
                 if (previewPlayer == mp) {
-                    finishPreview(myToken);
+                    finishPreview(myToken, true);
                 }
             });
             player.setOnErrorListener((mp, what, extra) -> {
                 if (previewPlayer == mp) {
-                    finishPreview(myToken);
+                    finishPreview(myToken, false);
                 }
                 return true;
             });
             player.prepareAsync();
         } catch (Throwable e) {
             FileLog.e(e);
-            finishPreview(myToken);
+            finishPreview(myToken, false);
         }
     }
 
@@ -348,15 +356,25 @@ public final class NoctaScreamer {
     }
 
     private static void finishPreview(long myToken) {
+        finishPreview(myToken, false);
+    }
+
+    private static void finishPreview(long myToken, boolean completed) {
+        final Runnable callback;
         synchronized (LOCK) {
             if (token != myToken) {
                 return;
             }
             playing = false;
             token++;
+            callback = completed ? completionCallback : null;
+            completionCallback = null;
         }
         releasePreviewResources();
         hidePreview();
+        if (callback != null) {
+            mainHandler.post(callback);
+        }
     }
 
     private static void releasePreviewResources() {
