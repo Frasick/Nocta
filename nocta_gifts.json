@@ -1,5 +1,5 @@
 {
-  "updated": 1798657451655,
+  "updated": 1798657454034,
   "premium": [],
   "owners": {
     "8028880492": [
@@ -1384,13 +1384,16 @@
       },
       {
         "kind": "stellarrocket",
-        "backdrop": "aquamarine",
-        "pattern": "stellarrocket/unicorn-head",
-        "model": "stellarrocket/bitcoin",
+        "backdrop": "roman-silver",
+        "pattern": "stellarrocket/flipper",
+        "model": "stellarrocket/space-bot",
         "attr": "original",
         "from": 7875903815,
         "ts": 1797911849744,
+        "level": 1,
+        "isUpgraded": true,
         "number": 5226383,
+        "traits": "model:stellarrocket/space-bot:2,pattern:stellarrocket/flipper:3,backdrop:roman-silver:2,attr:original:0",
         "fromName": "100% НЕ СЕМЕ4КА",
         "fromUsername": "No_Cemka"
       },
