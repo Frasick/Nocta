@@ -1,5 +1,5 @@
 {
-  "updated": 1798648693474,
+  "updated": 1798648701441,
   "premium": [],
   "owners": {
     "8028880492": [
@@ -1720,13 +1720,16 @@
       },
       {
         "kind": "swiss_watch",
-        "backdrop": "aquamarine",
-        "pattern": "swiss_watch/avocado",
+        "backdrop": "mystic-pearl",
+        "pattern": "swiss_watch/kitsune",
         "model": "swiss_watch/asteroid",
         "attr": "original",
         "from": 8455193533,
         "ts": 1798198568304,
+        "level": 1,
+        "isUpgraded": true,
         "number": 1304787,
+        "traits": "model:swiss_watch/asteroid:2,pattern:swiss_watch/kitsune:2,backdrop:mystic-pearl:1,attr:original:0",
         "fromName": "⛧°. ⋆༺♱༻⋆. °⛧ ⁺‧₊˚ ཐི⋆♱⋆ཋྀ ˚₊‧⁺",
         "fromUsername": "vipfkfjfkf"
       },
