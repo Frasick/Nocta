@@ -1,5 +1,5 @@
 {
-  "updated": 1798657508919,
+  "updated": 1798657511095,
   "premium": [],
   "owners": {
     "8028880492": [
@@ -1231,13 +1231,16 @@
       },
       {
         "kind": "blingbinky",
-        "backdrop": "black",
-        "pattern": "blingbinky/alarm",
-        "model": "blingbinky/monarch",
+        "backdrop": "azure-blue",
+        "pattern": "blingbinky/double-axe",
+        "model": "blingbinky/adult-toy",
         "attr": "original",
         "from": 7875903815,
         "ts": 1797911673769,
-        "number": 5626429,
+        "level": 1,
+        "isUpgraded": true,
+        "number": 5732890,
+        "traits": "model:blingbinky/adult-toy:2,pattern:blingbinky/double-axe:3,backdrop:azure-blue:2,attr:original:0",
         "fromName": "100% НЕ СЕМЕ4КА",
         "fromUsername": "No_Cemka"
       },
