@@ -1,5 +1,5 @@
 {
-  "updated": 1798648701441,
+  "updated": 1798648709678,
   "premium": [],
   "owners": {
     "8028880492": [
@@ -1735,13 +1735,16 @@
       },
       {
         "kind": "heart_locket",
-        "backdrop": "aquamarine",
-        "pattern": "heart_locket/astronaut",
-        "model": "heart_locket/cirque",
+        "backdrop": "lemongrass",
+        "pattern": "heart_locket/silver-ibis",
+        "model": "heart_locket/acorn-hunter",
         "attr": "original",
         "from": 8455193533,
         "ts": 1798198578807,
+        "level": 1,
+        "isUpgraded": true,
         "number": 4637134,
+        "traits": "model:heart_locket/acorn-hunter:2,pattern:heart_locket/silver-ibis:3,backdrop:lemongrass:2,attr:original:0",
         "fromName": "⛧°. ⋆༺♱༻⋆. °⛧ ⁺‧₊˚ ཐི⋆♱⋆ཋྀ ˚₊‧⁺",
         "fromUsername": "vipfkfjfkf"
       }
