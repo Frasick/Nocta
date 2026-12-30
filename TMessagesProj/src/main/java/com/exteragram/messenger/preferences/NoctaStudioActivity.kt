@@ -142,8 +142,6 @@ class NoctaStudioActivity : BasePreferencesActivity() {
         items.add(uButton(StudioItem.INCOMING_GRADIENT, "Градиент входящих", value = NoctaTheme.INCOMING_GRADIENT_NAMES[NoctaTheme.incomingGradientIndex()], linkAlias = "noctaIncomingGradient"))
         items.add(uButton(StudioItem.OUTGOING_GRADIENT, "Градиент исходящих", value = NoctaTheme.OUTGOING_GRADIENT_NAMES[NoctaTheme.outgoingGradientIndex()], linkAlias = "noctaOutgoingGradient"))
         items.add(uButton(StudioItem.FAB_STYLE, "Стиль плавающей кнопки", value = NoctaTheme.FAB_STYLE_NAMES[NoctaTheme.fabStyle()], linkAlias = "noctaFabStyle"))
-
-        }
     }
 
     override fun onClick(item: UItem, view: View, position: Int, x: Float, y: Float) {
