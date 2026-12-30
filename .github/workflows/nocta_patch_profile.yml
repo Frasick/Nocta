@@ -30,8 +30,8 @@ jobs:
               "final int noctaShape = NoctaAvatarShapes.shapeForUser(noctaOwnerId);")
           rep("        };\n        avatarImage.createBlurEffect(getActionsExtraHeight());\n        avatarImage.getImageReceiver().setAllowDecodeSingleFrame(true);",
               "        };\n        avatarImage.noctaOwnerId = getDialogId();\n        avatarImage.createBlurEffect(getActionsExtraHeight());\n        avatarImage.getImageReceiver().setAllowDecodeSingleFrame(true);")
-          rep("        NoctaAvatarShapes.refreshRemote(false);\n        nowPlayingHandler",
-              "        NoctaAvatarShapes.refreshRemote(false);\n        if (avatarImage != null) {\n            avatarImage.noctaOwnerId = getDialogId();\n            avatarImage.invalidate();\n        }\n        nowPlayingHandler")
+          rep("        NoctaAvatarShapes.refreshRemote(false);\n",
+              "        NoctaAvatarShapes.refreshRemote(false);\n        if (avatarImage != null) {\n            avatarImage.noctaOwnerId = getDialogId();\n            avatarImage.invalidate();\n        }\n")
           p.write_text(s)
           print("patched")
           PY
