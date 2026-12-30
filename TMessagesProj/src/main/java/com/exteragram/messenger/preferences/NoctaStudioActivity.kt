@@ -10,6 +10,8 @@
 
 package com.exteragram.messenger.preferences
 
+import com.exteragram.messenger.nocta.NoctaAvatarShapes
+import com.exteragram.messenger.nocta.NoctaOverlayView
 import com.exteragram.messenger.nocta.NoctaTheme
 
 import android.app.Activity
@@ -71,7 +73,34 @@ class NoctaStudioActivity : BasePreferencesActivity() {
         COMPOSER_BLUR,
         INCOMING_GRADIENT,
         OUTGOING_GRADIENT,
-        FAB_STYLE;
+        FAB_STYLE,
+        BOTTOM_STYLE,
+        BOTTOM_OPACITY,
+        BOTTOM_RADIUS,
+        BOTTOM_TINT,
+        BOTTOM_ICON_TINT,
+        BOTTOM_ICON_SCALE,
+        BOTTOM_ICON_OFFSET,
+        BOTTOM_INDICATOR,
+        BOTTOM_DIVIDER,
+        BACKGROUND_CUSTOM,
+        BG_WASH_MODE,
+        BG_WASH_C1,
+        BG_WASH_C2,
+        BG_WASH_ALPHA,
+        EFFECT_MODE,
+        EFFECT_DENSITY,
+        EFFECT_SPEED,
+        EFFECT_SIZE,
+        EFFECT_TINT,
+        AVATAR_SHAPE,
+        CAR_MODE,
+        CAR_STYLE,
+        CAR_SPEED,
+        CAR_INTENSITY,
+        HIDE_SPONSORED,
+        HIDE_FEED_ADS,
+        FIX_ICONS;
 
         val id: Int = ordinal + 1
     }
@@ -142,6 +171,55 @@ class NoctaStudioActivity : BasePreferencesActivity() {
         items.add(uButton(StudioItem.INCOMING_GRADIENT, "Градиент входящих", value = NoctaTheme.INCOMING_GRADIENT_NAMES[NoctaTheme.incomingGradientIndex()], linkAlias = "noctaIncomingGradient"))
         items.add(uButton(StudioItem.OUTGOING_GRADIENT, "Градиент исходящих", value = NoctaTheme.OUTGOING_GRADIENT_NAMES[NoctaTheme.outgoingGradientIndex()], linkAlias = "noctaOutgoingGradient"))
         items.add(uButton(StudioItem.FAB_STYLE, "Стиль плавающей кнопки", value = NoctaTheme.FAB_STYLE_NAMES[NoctaTheme.fabStyle()], linkAlias = "noctaFabStyle"))
+
+        items.add(UItem.asHeader("Нижняя панель"))
+        items.add(uButton(StudioItem.BOTTOM_STYLE, "Стиль панели", value = NoctaTheme.BOTTOM_STYLE_NAMES[NoctaTheme.bottomStyle()], linkAlias = "noctaBottomStyle"))
+        items.add(uButton(StudioItem.BOTTOM_OPACITY, "Прозрачность панели", value = "${NoctaTheme.bottomOpacity()}%", linkAlias = "noctaBottomOpacity"))
+        items.add(uButton(StudioItem.BOTTOM_RADIUS, "Скругление панели", value = "${NoctaTheme.bottomRadiusDp()} dp", linkAlias = "noctaBottomRadius"))
+        items.add(uButton(StudioItem.BOTTOM_TINT, "Цвет панели", value = NoctaTheme.TINT_NAMES[NoctaTheme.bottomAccentIndex()], linkAlias = "noctaBottomTint"))
+        items.add(uButton(StudioItem.BOTTOM_ICON_TINT, "Цвет иконок вкладок", value = NoctaTheme.BOTTOM_ICON_TINT_NAMES[NoctaTheme.bottomIconTint()], linkAlias = "noctaBottomIconTint"))
+        items.add(uButton(StudioItem.BOTTOM_ICON_SCALE, "Размер иконок", value = "${NoctaTheme.bottomIconScale()}%", linkAlias = "noctaBottomIconScale"))
+        items.add(uButton(StudioItem.BOTTOM_ICON_OFFSET, "Сдвиг иконок по вертикали", value = "${NoctaTheme.bottomIconOffsetY()} dp", linkAlias = "noctaBottomIconOffset"))
+        items.add(uButton(StudioItem.BOTTOM_INDICATOR, "Индикатор выбранной вкладки", value = NoctaTheme.BOTTOM_INDICATOR_NAMES[NoctaTheme.bottomIndicator()], linkAlias = "noctaBottomIndicator"))
+        items.add(uCheck(StudioItem.BOTTOM_DIVIDER, "Скрыть разделитель панели", NoctaTheme.bottomHideDivider(), linkAlias = "noctaBottomDivider"))
+        items.add(UItem.asShadow("Настройки применяются к нижней панели вкладок. Стиль «По умолчанию» возвращает родное стекло."))
+
+        items.add(UItem.asHeader("Фон и оттенок экрана"))
+        val customBg = NoctaTheme.backgroundCustomColor()
+        items.add(uButton(StudioItem.BACKGROUND_CUSTOM, "Свой цвет фона меню", value = if (customBg < 0) "Авто" else NoctaTheme.TINT_NAMES[customBg], linkAlias = "noctaBackgroundCustom"))
+        items.add(uButton(StudioItem.BG_WASH_MODE, "Оттенок поверх экрана", value = NoctaTheme.BG_WASH_NAMES[NoctaTheme.bgWashMode()], linkAlias = "noctaBgWashMode"))
+        items.add(uButton(StudioItem.BG_WASH_C1, "Цвет оттенка 1", value = NoctaTheme.TINT_NAMES[NoctaTheme.bgWashColor1()], linkAlias = "noctaBgWashColor1"))
+        items.add(uButton(StudioItem.BG_WASH_C2, "Цвет оттенка 2", value = NoctaTheme.TINT_NAMES[NoctaTheme.bgWashColor2()], linkAlias = "noctaBgWashColor2"))
+        items.add(uButton(StudioItem.BG_WASH_ALPHA, "Сила оттенка", value = "${NoctaTheme.bgWashAlpha()}%", linkAlias = "noctaBgWashAlpha"))
+        items.add(UItem.asShadow("Фон меню выбирается в настройках Nocta, здесь можно задать свой цвет и цветовой оттенок всего экрана."))
+
+        items.add(UItem.asHeader("Эффекты на экране"))
+        items.add(uButton(StudioItem.EFFECT_MODE, "Эффект", value = effectModeLabel(), linkAlias = "noctaEffectMode"))
+        items.add(uButton(StudioItem.EFFECT_DENSITY, "Плотность", value = "${NoctaTheme.effectDensity()}%", linkAlias = "noctaEffectDensity"))
+        items.add(uButton(StudioItem.EFFECT_SPEED, "Скорость", value = "${NoctaTheme.effectSpeed()}%", linkAlias = "noctaEffectSpeed"))
+        items.add(uButton(StudioItem.EFFECT_SIZE, "Размер частиц", value = "${NoctaTheme.effectSize()}%", linkAlias = "noctaEffectSize"))
+        items.add(uButton(StudioItem.EFFECT_TINT, "Цвет эффекта", value = NoctaTheme.TINT_NAMES[NoctaTheme.effectTintIndex()], linkAlias = "noctaEffectTint"))
+        items.add(UItem.asShadow("Снег, звёзды, гирлянды, лепестки, сакура, пузырьки, светлячки, конфетти, дождь, сердечки и микс. В лёгком режиме эффект рисуется статично."))
+
+        items.add(UItem.asHeader("Аватар в профиле"))
+        items.add(uButton(StudioItem.AVATAR_SHAPE, "Форма аватара", value = NoctaAvatarShapes.shapeName(NoctaAvatarShapes.ownShape()), linkAlias = "noctaAvatarShape"))
+        items.add(UItem.asShadow("Форма профиля публикуется и видна всем пользователям с Nocta. Остальные увидят её в вашем профиле."))
+
+        items.add(UItem.asHeader("Комфорт в машине"))
+        items.add(uCheck(StudioItem.CAR_MODE, "Режим от укачивания", NoctaTheme.carMode(), linkAlias = "noctaCarMode"))
+        items.add(uButton(StudioItem.CAR_STYLE, "Стиль подсказок", value = NoctaTheme.CAR_STYLE_NAMES[NoctaTheme.carStyle()], linkAlias = "noctaCarStyle"))
+        items.add(uButton(StudioItem.CAR_SPEED, "Скорость движения", value = "${NoctaTheme.carSpeed()}%", linkAlias = "noctaCarSpeed"))
+        items.add(uButton(StudioItem.CAR_INTENSITY, "Заметность", value = "${NoctaTheme.carIntensity()}%", linkAlias = "noctaCarIntensity"))
+        items.add(UItem.asShadow("По краям экрана движутся точки-подсказки: они помогают мозгу согласовать картинку с качкой в машине."))
+
+        items.add(UItem.asHeader("Реклама и лишнее"))
+        items.add(uCheck(StudioItem.HIDE_SPONSORED, "Скрыть спонсорские сообщения", NoctaTheme.hideSponsored(), linkAlias = "noctaHideSponsored"))
+        items.add(uCheck(StudioItem.HIDE_FEED_ADS, "Скрыть рекламу в ленте", NoctaTheme.hideFeedAds(), linkAlias = "noctaHideFeedAds"))
+        items.add(UItem.asShadow("Прячет рекламные блоки Telegram в каналах, ботах и ленте."))
+
+        items.add(UItem.asHeader("Иконки"))
+        items.add(uCheck(StudioItem.FIX_ICONS, "Исправлять размер и позицию иконок", NoctaTheme.fixIcons(), linkAlias = "noctaFixIcons"))
+        items.add(UItem.asShadow("Дополнительно выравнивает иконки вкладок при изменении размера."))
     }
 
     override fun onClick(item: UItem, view: View, position: Int, x: Float, y: Float) {
@@ -168,7 +246,83 @@ class NoctaStudioActivity : BasePreferencesActivity() {
             StudioItem.PRESETS -> showPresetsDialog()
             StudioItem.FONT -> pickFont()
             StudioItem.FONT_RESET -> resetFont()
+            StudioItem.BOTTOM_STYLE -> showStudioPicker("Стиль нижней панели", NoctaTheme.BOTTOM_STYLE_NAMES, NoctaTheme.bottomStyle()) { NoctaTheme.setBottomStyle(it); refreshChats() }
+            StudioItem.BOTTOM_OPACITY -> {
+                val values = intArrayOf(100, 90, 80, 70, 60, 50, 40, 25)
+                showStudioPicker("Прозрачность панели", values.map { "$it%" }.toTypedArray(), values.indexOf(NoctaTheme.bottomOpacity()).coerceAtLeast(0)) { NoctaTheme.setBottomOpacity(values[it]); refreshChats() }
+            }
+            StudioItem.BOTTOM_RADIUS -> {
+                val values = intArrayOf(0, 8, 16, 24, 28, 32, 40, 48)
+                showStudioPicker("Скругление панели", values.map { "$it dp" }.toTypedArray(), values.indexOf(NoctaTheme.bottomRadiusDp()).coerceAtLeast(0)) { NoctaTheme.setBottomRadiusDp(values[it]); refreshChats() }
+            }
+            StudioItem.BOTTOM_TINT -> showStudioPicker("Цвет панели", NoctaTheme.TINT_NAMES, NoctaTheme.bottomAccentIndex()) { NoctaTheme.setBottomAccentIndex(it); refreshChats() }
+            StudioItem.BOTTOM_ICON_TINT -> showStudioPicker("Цвет иконок вкладок", NoctaTheme.BOTTOM_ICON_TINT_NAMES, NoctaTheme.bottomIconTint()) { NoctaTheme.setBottomIconTint(it); refreshChats() }
+            StudioItem.BOTTOM_ICON_SCALE -> {
+                val values = intArrayOf(70, 80, 90, 100, 110, 120, 130, 140)
+                showStudioPicker("Размер иконок", values.map { "$it%" }.toTypedArray(), values.indexOf(NoctaTheme.bottomIconScale()).coerceAtLeast(0)) { NoctaTheme.setBottomIconScale(values[it]); refreshChats() }
+            }
+            StudioItem.BOTTOM_ICON_OFFSET -> {
+                val values = intArrayOf(-6, -4, -2, 0, 2, 4, 6)
+                showStudioPicker("Сдвиг иконок", values.map { "$it dp" }.toTypedArray(), values.indexOf(NoctaTheme.bottomIconOffsetY()).coerceAtLeast(0)) { NoctaTheme.setBottomIconOffsetY(values[it]); refreshChats() }
+            }
+            StudioItem.BOTTOM_INDICATOR -> showStudioPicker("Индикатор вкладки", NoctaTheme.BOTTOM_INDICATOR_NAMES, NoctaTheme.bottomIndicator()) { NoctaTheme.setBottomIndicator(it); refreshChats() }
+            StudioItem.BOTTOM_DIVIDER -> toggleBooleanSettingAndRefresh(item) { NoctaTheme.setBottomHideDivider(it); refreshChats() }
+            StudioItem.BACKGROUND_CUSTOM -> {
+                val labels = arrayOf("Авто") + NoctaTheme.TINT_NAMES
+                val cur = NoctaTheme.backgroundCustomColor().let { if (it < 0) 0 else it + 1 }
+                showStudioPicker("Свой цвет фона", labels, cur) { NoctaTheme.setBackgroundCustomColor(if (it == 0) -1 else it - 1); refreshChats() }
+            }
+            StudioItem.BG_WASH_MODE -> showStudioPicker("Оттенок поверх экрана", NoctaTheme.BG_WASH_NAMES, NoctaTheme.bgWashMode()) { NoctaTheme.setBgWashMode(it); refreshChats() }
+            StudioItem.BG_WASH_C1 -> showStudioPicker("Цвет оттенка 1", NoctaTheme.TINT_NAMES, NoctaTheme.bgWashColor1()) { NoctaTheme.setBgWashColor1(it); refreshChats() }
+            StudioItem.BG_WASH_C2 -> showStudioPicker("Цвет оттенка 2", NoctaTheme.TINT_NAMES, NoctaTheme.bgWashColor2()) { NoctaTheme.setBgWashColor2(it); refreshChats() }
+            StudioItem.BG_WASH_ALPHA -> {
+                val values = intArrayOf(0, 4, 8, 12, 16, 20, 28, 36, 45)
+                showStudioPicker("Сила оттенка", values.map { "$it%" }.toTypedArray(), values.indexOf(NoctaTheme.bgWashAlpha()).coerceAtLeast(0)) { NoctaTheme.setBgWashAlpha(values[it]); refreshChats() }
+            }
+            StudioItem.EFFECT_MODE -> {
+                val labels = arrayOf("Глобальный (от админа)") + NoctaTheme.EFFECT_NAMES
+                val cur = if (studioPrefs().contains("effect_mode")) NoctaTheme.effectMode() + 1 else 0
+                showStudioPicker("Эффект на экране", labels, cur) {
+                    if (it == 0) NoctaTheme.clearEffectMode() else NoctaTheme.setEffectMode(it - 1)
+                    refreshChats()
+                }
+            }
+            StudioItem.EFFECT_DENSITY -> {
+                val values = intArrayOf(20, 35, 50, 65, 80, 100)
+                showStudioPicker("Плотность эффекта", values.map { "$it%" }.toTypedArray(), values.indexOf(NoctaTheme.effectDensity()).coerceAtLeast(0)) { NoctaTheme.setEffectDensity(values[it]); refreshChats() }
+            }
+            StudioItem.EFFECT_SPEED -> {
+                val values = intArrayOf(20, 35, 50, 65, 80, 100)
+                showStudioPicker("Скорость эффекта", values.map { "$it%" }.toTypedArray(), values.indexOf(NoctaTheme.effectSpeed()).coerceAtLeast(0)) { NoctaTheme.setEffectSpeed(values[it]); refreshChats() }
+            }
+            StudioItem.EFFECT_SIZE -> {
+                val values = intArrayOf(60, 80, 100, 120, 140, 160)
+                showStudioPicker("Размер частиц", values.map { "$it%" }.toTypedArray(), values.indexOf(NoctaTheme.effectSize()).coerceAtLeast(0)) { NoctaTheme.setEffectSize(values[it]); refreshChats() }
+            }
+            StudioItem.EFFECT_TINT -> showStudioPicker("Цвет эффекта", NoctaTheme.TINT_NAMES, NoctaTheme.effectTintIndex()) { NoctaTheme.setEffectTintIndex(it); refreshChats() }
+            StudioItem.AVATAR_SHAPE -> showStudioPicker("Форма аватара", NoctaAvatarShapes.SHAPE_NAMES, NoctaAvatarShapes.ownShape()) { NoctaAvatarShapes.setOwnShape(it); refreshChats() }
+            StudioItem.CAR_MODE -> toggleBooleanSettingAndRefresh(item) { NoctaTheme.setCarMode(it); refreshChats() }
+            StudioItem.CAR_STYLE -> showStudioPicker("Стиль подсказок", NoctaTheme.CAR_STYLE_NAMES, NoctaTheme.carStyle()) { NoctaTheme.setCarStyle(it); refreshChats() }
+            StudioItem.CAR_SPEED -> {
+                val values = intArrayOf(20, 35, 50, 65, 80, 100)
+                showStudioPicker("Скорость движения", values.map { "$it%" }.toTypedArray(), values.indexOf(NoctaTheme.carSpeed()).coerceAtLeast(0)) { NoctaTheme.setCarSpeed(values[it]); refreshChats() }
+            }
+            StudioItem.CAR_INTENSITY -> {
+                val values = intArrayOf(20, 35, 50, 65, 80, 100)
+                showStudioPicker("Заметность подсказок", values.map { "$it%" }.toTypedArray(), values.indexOf(NoctaTheme.carIntensity()).coerceAtLeast(0)) { NoctaTheme.setCarIntensity(values[it]); refreshChats() }
+            }
+            StudioItem.HIDE_SPONSORED -> toggleBooleanSettingAndRefresh(item) { NoctaTheme.setHideSponsored(it); refreshChats() }
+            StudioItem.HIDE_FEED_ADS -> toggleBooleanSettingAndRefresh(item) { NoctaTheme.setHideFeedAds(it); refreshChats() }
+            StudioItem.FIX_ICONS -> toggleBooleanSettingAndRefresh(item) { NoctaTheme.setFixIcons(it); refreshChats() }
         }
+    }
+
+    private fun effectModeLabel(): String {
+        if (!studioPrefs().contains("effect_mode")) {
+            val g = com.exteragram.messenger.nocta.NoctaGlobal.effectMode()
+            if (g >= 0) return "Глобальный: " + NoctaTheme.EFFECT_NAMES[g.coerceIn(0, NoctaTheme.EFFECT_NAMES.size - 1)]
+        }
+        return NoctaTheme.EFFECT_NAMES[NoctaTheme.effectMode()]
     }
 
     private fun customFontName(): String? = studioPrefs().getString("font_name", null)
@@ -261,6 +415,7 @@ class NoctaStudioActivity : BasePreferencesActivity() {
 
     /** Open chats keep the bubble they drew with, so ask every account to repaint. */
     private fun refreshChats() {
+        NoctaOverlayView.notifyChanged()
         for (account in 0 until UserConfig.MAX_ACCOUNT_COUNT) {
             if (UserConfig.getInstance(account).isClientActivated) {
                 NotificationCenter.getInstance(account).postNotificationName(NotificationCenter.reloadInterface)
