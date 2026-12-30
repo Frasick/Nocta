@@ -1,0 +1,42 @@
+name: Patch profile owner
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  patch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+      - name: Patch ProfileActivity
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          p = Path("TMessagesProj/src/main/java/org/telegram/ui/ProfileActivity.java")
+          s = p.read_text()
+          def rep(old, new):
+              global s
+              if s.count(old) != 1:
+                  raise SystemExit("anchor count %d: %s" % (s.count(old), old[:80]))
+              s = s.replace(old, new)
+          rep("        public float bounceScale = 1f;\n\n        private float crossfadeProgress;",
+              "        public float bounceScale = 1f;\n        public long noctaOwnerId;\n\n        private float crossfadeProgress;")
+          rep("final int noctaShape = NoctaAvatarShapes.shapeForUser(userId != 0 ? userId : dialogId);",
+              "final int noctaShape = NoctaAvatarShapes.shapeForUser(noctaOwnerId);")
+          rep("        avatarImage.createBlurEffect(getActionsExtraHeight());",
+              "        avatarImage.noctaOwnerId = getDialogId();\n        avatarImage.createBlurEffect(getActionsExtraHeight());")
+          rep("        NoctaAvatarShapes.refreshRemote(false);\n        nowPlayingHandler",
+              "        NoctaAvatarShapes.refreshRemote(false);\n        if (avatarImage != null) {\n            avatarImage.noctaOwnerId = getDialogId();\n            avatarImage.invalidate();\n        }\n        nowPlayingHandler")
+          p.write_text(s)
+          print("patched")
+          PY
+          git config user.name "Nocta Bot"
+          git config user.email "nocta-bot@users.noreply.github.com"
+          git add TMessagesProj/src/main/java/org/telegram/ui/ProfileActivity.java
+          git commit -m "nocta: fix profile avatar shape owner"
+          git push
