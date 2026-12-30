@@ -1,5 +1,5 @@
 {
-  "updated": 1798657530663,
+  "updated": 1798657532702,
   "premium": [],
   "owners": {
     "8028880492": [
@@ -972,21 +972,6 @@
     ],
     "7303820395": [
       {
-        "kind": "scaredcat",
-        "backdrop": "carmine",
-        "pattern": "scaredcat/lightning",
-        "model": "scaredcat/esmeralda",
-        "attr": "original",
-        "from": 7875903815,
-        "ts": 1797911526344,
-        "level": 1,
-        "isUpgraded": true,
-        "number": 5552620,
-        "traits": "model:scaredcat/esmeralda:1,pattern:scaredcat/lightning:4,backdrop:carmine:2,attr:original:0",
-        "fromName": "100% НЕ СЕМЕ4КА",
-        "fromUsername": "No_Cemka"
-      },
-      {
         "kind": "moneypot",
         "backdrop": "shamrock-green",
         "pattern": "moneypot/jellyfish",
@@ -1868,6 +1853,18 @@
         "isUpgraded": true,
         "number": 3639786,
         "traits": "model:jollychimp/french-cafe:1,pattern:jollychimp/ice-cream:3,backdrop:caramel:2,attr:original:0",
+        "fromName": "СЕМЕ4КА †",
+        "fromUsername": "CEMKA_VIP"
+      },
+      {
+        "kind": "homemadecake",
+        "backdrop": "midnight-blue",
+        "pattern": "homemadecake/axe",
+        "model": "homemadecake/birthday",
+        "attr": "original",
+        "from": 7303820395,
+        "ts": 1798653346313,
+        "number": 9237830,
         "fromName": "СЕМЕ4КА †",
         "fromUsername": "CEMKA_VIP"
       }
