@@ -7,7 +7,7 @@
 
 ### ⬇️ [Скачать последнюю сборку](https://github.com/Frasick/Nocta/releases/latest)
 
-arm64 · ~88 МБ · Android 8.0+
+arm64 · ~100 МБ · Android 8.0+
 
 ---
 
@@ -18,19 +18,24 @@ arm64 · ~88 МБ · Android 8.0+
 1. **ОБХОД ОГРАНИЧЕНИЙ РФ** — встроенный пул живых MTProxy. Мод сам проверяет прокси, выкидывает мёртвые и переключается на рабочие. Без VPN и без сторонних приложений.
 2. **Ghost mode** — не отправляет «печатает…» и не показывает прочтения.
 3. **Удалённые сообщения** — сохраняются навсегда: видны после перезапуска и без интернета, затемнены и помечены в углу пузыря, чистятся одной кнопкой. Переключатель отвечает только за показ, сохранение идёт всегда.
-4. **Кружки с эффектами** — 10 эффектов в два ряда (💥 🎉 ❤️ 🔥 ✨ / 🖕 😂 💩 ❄️ 🎆). Меню спрятано за кнопкой ✨, эффекты попадают прямо в записанное видео, камера остаётся видимой.
-5. **Музыка к кружку** — свой трек поверх видеосообщения.
-6. **Плашки CREATOR и VIP** — рядом с ником в сообщениях, в списке чатов, в шапке чата и в профиле.
-7. **Бот внутри приложения** — свой токен, команды, ИИ-режим и **свой Python-код** со встроенным интерпретатором.
-8. **Nocta Studio** — свой шрифт для всего приложения, форма пузырей, радиус скругления, пресеты.
-9. **Иконки запуска** — 13 вариантов: Nova, Eclipse, Comet, Galaxy, Phases, Planet, Orbit, Shooting, Clouds, Half, Cat и другие.
-10. **История поиска** — общая по всем чатам, с просмотром и очисткой.
-11. **Один звук на чат** — вместо бесконечного спама уведомлениями.
-12. **GitHub-карточка** — свой ник, вкладки и кошачий аватар в профиле.
-13. **VIP-панель** — раздача VIP-плашек, доступна только создателю.
-14. **Логи** — включаются одной кнопкой, удобно присылать в issues.
-15. **Поддержать автора** — донат звёздами Telegram: 50 / 100 / 500 / 1000 ⭐.
-16. **Всё из exteraGram** — блокировщик рекламы, переводчик, ИИ-функции, фильтры, прокси, темы и прочее.
+4. **Скримеры в кружках** — кнопка «😱» вынесена сбоку от кружка по центру, в ней выбор из трёх скримеров или «Выкл». Звук громкий (BassBoost и усиление громкости) и попадает в запись. После проигрывания кружок автоматически отправляется в чат; если скример не выбирался — автоотправки нет, всё как обычно.
+5. **Кружки с эффектами** — 10 эффектов в два ряда (💥 🎉 ❤️ 🔥 ✨ / 🖕 😂 💩 ❄️ 🎆). Меню спрятано за кнопкой ✨, эффекты попадают прямо в записанное видео, камера остаётся видимой.
+6. **Музыка к кружку** — свой трек поверх видеосообщения.
+7. **Soundpad для голосовых** — звуки из папки Download/Nocta/Soundpad подмешиваются прямо в голосовое: собеседник слышит их, а у тебя в динамике они не играют.
+8. **Nocta Studio** — свой шрифт для всего приложения, форма и радиус пузырей, сохранённые пресеты, 5 встроенных тем (Midnight, Obsidian Neon, Moonlight Glass, AMOLED Pure, Cyber Purple), прозрачность и размытие шапки и панели ввода, градиенты входящих и исходящих пузырей, стиль плавающей кнопки, настройка нижней панели вкладок, свой цвет фона и оттенок экрана, экранные эффекты (снег, звёзды, гирлянды, лепестки, сакура, пузырьки, светлячки, конфетти, дождь, сердечки и микс), форма аватара, режим от укачивания, скрытие рекламы и выравнивание иконок.
+9. **Оформление Nocta** — акцентный цвет, цвет карточек, фоны меню и лёгкий режим для слабых телефонов.
+10. **Иконки запуска** — 13 вариантов: Nova, Eclipse, Comet, Galaxy, Phases, Planet, Orbit, Shooting, Clouds, Half, Cat и другие.
+11. **NFT-подарки и рулетка** — коллекционные подарки за Nocta Stars с кастомизацией и улучшениями в рулетке.
+12. **Номер под спойлером** — номер телефона можно скрыть и в чужом, и в своём профиле.
+13. **До 128 аккаунтов** — больше аккаунтов в одном клиенте.
+14. **Бот внутри приложения** — свой токен, команды, ИИ-режим и **свой Python-код** со встроенным интерпретатором.
+15. **Плашки CREATOR и VIP** — рядом с ником в сообщениях, в списке чатов, в шапке чата и в профиле.
+16. **GitHub-карточка** — свой ник, вкладки и кошачий аватар в профиле.
+17. **История поиска** — общая по всем чатам, с просмотром и очисткой.
+18. **Один звук на чат** — вместо бесконечного спама уведомлениями.
+19. **Логи** — включаются одной кнопкой, удобно присылать в issues.
+20. **Поддержать автора** — донат звёздами Telegram: 50 / 100 / 500 / 1000 ⭐.
+21. **Всё из exteraGram** — блокировщик рекламы, переводчик, ИИ-функции, фильтры, прокси, темы и прочее.
 
 ## ⚠️ Важное: баги и как их лечить
 
@@ -70,19 +75,24 @@ APK подписан приватным ключом, поэтому новые 
 1. **BYPASS OF RUSSIAN RESTRICTIONS** — a built-in pool of live MTProxies. The mod probes proxies itself, drops dead ones and switches to working ones. No VPN, no third-party apps.
 2. **Ghost mode** — no "typing…" and no read receipts.
 3. **Deleted messages** — saved forever: visible after restart and offline, dimmed and marked in the bubble corner, cleared with one button. The switch only controls visibility; saving is always on.
-4. **Video note effects** — 10 effects in two rows (💥 🎉 ❤️ 🔥 ✨ / 🖕 😂 💩 ❄️ 🎆). The menu hides behind a ✨ button, effects are baked into the recorded video and the camera stays visible.
-5. **Music for video notes** — your own track over the recording.
-6. **CREATOR and VIP pills** — next to the name in messages, in the chat list, in the chat header and in profiles.
-7. **Built-in bot** — your token, commands, an AI mode and **your own Python code** with an embedded interpreter.
-8. **Nocta Studio** — a custom app font, bubble shape, corner radius and presets.
-9. **Launcher icons** — 13 variants: Nova, Eclipse, Comet, Galaxy, Phases, Planet, Orbit, Shooting, Clouds, Half, Cat and more.
-10. **Search history** — shared across all chats, with preview and clearing.
-11. **One sound per chat** — no more notification spam.
-12. **GitHub card** — your username, contributions and a cat avatar on the profile.
-13. **VIP panel** — hand out VIP pills, creator only.
-14. **Logs** — one switch, handy for issues.
-15. **Support the author** — Telegram Stars: 50 / 100 / 500 / 1000 ⭐.
-16. **Everything from exteraGram** — ad blocker, translator, AI features, filters, proxies, themes and more.
+4. **Screamers in video notes** — the 😱 button sits at the side of the circle in the middle and opens a choice of three screamers or "Off". Playback is loud (BassBoost + loudness boost) and goes into the recording. When the screamer finishes, the video note is sent to the chat automatically; if no screamer was selected, it is not sent automatically and everything works as usual.
+5. **Video note effects** — 10 effects in two rows (💥 🎉 ❤️ 🔥 ✨ / 🖕 😂 💩 ❄️ 🎆). The menu hides behind a ✨ button, effects are baked into the recorded video and the camera stays visible.
+6. **Music for video notes** — your own track over the recording.
+7. **Soundpad for voice messages** — sounds from Download/Nocta/Soundpad are mixed straight into the voice message: the other side hears them, while nothing plays through your speaker.
+8. **Nocta Studio** — custom app font, bubble shape and radius, saved presets, 5 built-in themes (Midnight, Obsidian Neon, Moonlight Glass, AMOLED Pure, Cyber Purple), header and input bar transparency/blur, incoming and outgoing bubble gradients, floating button style, bottom tab bar setup, custom menu background and screen tint, screen effects (snow, stars, garlands, petals, sakura, bubbles, fireflies, confetti, rain, hearts and mix), avatar shape, motion sickness mode, ad hiding and icon alignment.
+9. **Nocta look** — accent colour, card colour, menu backgrounds and a lite mode for weak phones.
+10. **Launcher icons** — 13 variants: Nova, Eclipse, Comet, Galaxy, Phases, Planet, Orbit, Shooting, Clouds, Half, Cat and more.
+11. **NFT gifts and roulette** — collectible gifts for Nocta Stars with customisation and upgrades from the roulette.
+12. **Phone number spoiler** — hide your phone number in both other people's profiles and your own profile.
+13. **Up to 128 accounts** — more accounts in one client.
+14. **Built-in bot** — your token, commands, an AI mode and **your own Python code** with an embedded interpreter.
+15. **CREATOR and VIP pills** — next to the name in messages, in the chat list, in the chat header and in profiles.
+16. **GitHub card** — your username, contributions and a cat avatar on the profile.
+17. **Search history** — shared across all chats, with preview and clearing.
+18. **One sound per chat** — no more notification spam.
+19. **Logs** — one switch, handy for issues.
+20. **Support the author** — Telegram Stars: 50 / 100 / 500 / 1000 ⭐.
+21. **Everything from exteraGram** — ad blocker, translator, AI features, filters, proxies, themes and more.
 
 ### ⚠️ Known issues and fixes
 
