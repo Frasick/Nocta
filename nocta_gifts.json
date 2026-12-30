@@ -1,5 +1,5 @@
 {
-  "updated": 1798657511095,
+  "updated": 1798657513328,
   "premium": [],
   "owners": {
     "8028880492": [
@@ -1183,13 +1183,16 @@
       },
       {
         "kind": "vicecream",
-        "backdrop": "aquamarine",
-        "pattern": "vicecream/beetle",
-        "model": "vicecream/dark-lord",
+        "backdrop": "purple",
+        "pattern": "vicecream/guitar",
+        "model": "vicecream/birthday",
         "attr": "original",
         "from": 7875903815,
         "ts": 1797911634583,
+        "level": 1,
+        "isUpgraded": true,
         "number": 6841630,
+        "traits": "model:vicecream/birthday:1,pattern:vicecream/guitar:3,backdrop:purple:2,attr:original:0",
         "fromName": "100% НЕ СЕМЕ4КА",
         "fromUsername": "No_Cemka"
       },
