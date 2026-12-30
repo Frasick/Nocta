@@ -65,6 +65,41 @@ public final class NoctaProxy {
         }
     }
 
+    /** Publishes a user's profile avatar shape for all modded clients. */
+    public static String sendAvatarShape(long userId, int shape) {
+        if (userId <= 0) {
+            return "bad user";
+        }
+        try {
+            final JSONObject root = new JSONObject();
+            root.put("v", 1);
+            root.put("action", "set_avatar_shape");
+            root.put("user", userId);
+            root.put("shape", shape);
+            root.put("ts", System.currentTimeMillis());
+            return post(ACTION_TOPIC, root.toString());
+        } catch (Throwable e) {
+            return "json";
+        }
+    }
+
+    /** Owner panel: publishes global effect defaults for all users. */
+    public static String sendGlobalEffect(int effect, int density, int speed, int tint) {
+        try {
+            final JSONObject root = new JSONObject();
+            root.put("v", 1);
+            root.put("action", "set_global");
+            root.put("effect", effect);
+            root.put("density", density);
+            root.put("speed", speed);
+            root.put("tint", tint);
+            root.put("ts", System.currentTimeMillis());
+            return post(ACTION_TOPIC, root.toString());
+        } catch (Throwable e) {
+            return "json";
+        }
+    }
+
     public static boolean pingUpdated(String scope) {
         try {
             final JSONObject root = new JSONObject();
