@@ -1,0 +1,30 @@
+name: Nocta apply uploaded files
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  apply:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Checkout main
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+
+      - name: Checkout upload branch
+        uses: actions/checkout@v4
+        with:
+          ref: nocta-upload
+          path: upload
+          fetch-depth: 1
+
+      - name: Decode and push to main
+        run: |
+          cp -r upload/.nocta_tmp .nocta_tmp
+          rm -f .github/workflows/nocta_apply_run.yml
+          python3 .nocta_tmp/apply.py
