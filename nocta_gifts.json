@@ -1,5 +1,5 @@
 {
-  "updated": 1798657429157,
+  "updated": 1798657431371,
   "premium": [],
   "owners": {
     "8028880492": [
@@ -988,13 +988,16 @@
       },
       {
         "kind": "happybrownie",
-        "backdrop": "aquamarine",
-        "pattern": "happybrownie/ouroboros",
-        "model": "happybrownie/kinky-stinky",
+        "backdrop": "purple",
+        "pattern": "happybrownie/thief",
+        "model": "happybrownie/cookie-monster",
         "attr": "original",
         "from": 7875903815,
         "ts": 1797911505746,
+        "level": 1,
+        "isUpgraded": true,
         "number": 4050851,
+        "traits": "model:happybrownie/cookie-monster:1,pattern:happybrownie/thief:3,backdrop:purple:2,attr:original:0",
         "fromName": "100% НЕ СЕМЕ4КА",
         "fromUsername": "No_Cemka"
       },
