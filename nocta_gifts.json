@@ -1,5 +1,5 @@
 {
-  "updated": 1798657471551,
+  "updated": 1798657473675,
   "premium": [],
   "owners": {
     "8028880492": [
@@ -1453,13 +1453,16 @@
       },
       {
         "kind": "algorithmcup",
-        "backdrop": "feldgrau",
-        "pattern": "algorithmcup/bottle",
-        "model": "algorithmcup/gold",
+        "backdrop": "steel-grey",
+        "pattern": "algorithmcup/war-tiger",
+        "model": "algorithmcup/silver",
         "attr": "original",
         "from": 7875903815,
         "ts": 1797911889993,
+        "level": 1,
+        "isUpgraded": true,
         "number": 2583630,
+        "traits": "model:algorithmcup/silver:0,pattern:algorithmcup/war-tiger:4,backdrop:steel-grey:0,attr:original:0",
         "fromName": "100% НЕ СЕМЕ4КА",
         "fromUsername": "No_Cemka"
       },
