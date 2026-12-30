@@ -1,5 +1,5 @@
 {
-  "updated": 1798657437701,
+  "updated": 1798657439737,
   "premium": [],
   "owners": {
     "8028880492": [
@@ -1048,13 +1048,16 @@
       },
       {
         "kind": "winterwreath",
-        "backdrop": "aquamarine",
-        "pattern": "winterwreath/acorn",
-        "model": "winterwreath/berry-meadow",
+        "backdrop": "ivory-white",
+        "pattern": "winterwreath/snowman",
+        "model": "winterwreath/old-movie",
         "attr": "original",
         "from": 7875903815,
         "ts": 1797911548780,
+        "level": 1,
+        "isUpgraded": true,
         "number": 7953346,
+        "traits": "model:winterwreath/old-movie:1,pattern:winterwreath/snowman:1,backdrop:ivory-white:2,attr:original:0",
         "fromName": "100% НЕ СЕМЕ4КА",
         "fromUsername": "No_Cemka"
       },
