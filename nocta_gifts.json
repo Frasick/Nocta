@@ -1,5 +1,5 @@
 {
-  "updated": 1798657489694,
+  "updated": 1798657491987,
   "premium": [],
   "owners": {
     "8028880492": [
@@ -1252,13 +1252,16 @@
       },
       {
         "kind": "trappedheart",
-        "backdrop": "azure-blue",
-        "pattern": "trappedheart/alarm",
-        "model": "trappedheart/comic-book",
+        "backdrop": "cappuccino",
+        "pattern": "trappedheart/crystal-ball",
+        "model": "trappedheart/cozy-season",
         "attr": "original",
         "from": 7875903815,
         "ts": 1797911689316,
+        "level": 1,
+        "isUpgraded": true,
         "number": 8949716,
+        "traits": "model:trappedheart/cozy-season:2,pattern:trappedheart/crystal-ball:2,backdrop:cappuccino:1,attr:original:0",
         "fromName": "100% НЕ СЕМЕ4КА",
         "fromUsername": "No_Cemka"
       },
