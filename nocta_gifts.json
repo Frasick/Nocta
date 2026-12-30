@@ -1,5 +1,5 @@
 {
-  "updated": 1798657532702,
+  "updated": 1798657534873,
   "premium": [],
   "owners": {
     "8028880492": [
@@ -1858,13 +1858,16 @@
       },
       {
         "kind": "homemadecake",
-        "backdrop": "midnight-blue",
-        "pattern": "homemadecake/axe",
-        "model": "homemadecake/birthday",
+        "backdrop": "mexican-pink",
+        "pattern": "homemadecake/shooting-star",
+        "model": "homemadecake/blue-depth",
         "attr": "original",
         "from": 7303820395,
         "ts": 1798653346313,
+        "level": 1,
+        "isUpgraded": true,
         "number": 9237830,
+        "traits": "model:homemadecake/blue-depth:4,pattern:homemadecake/shooting-star:3,backdrop:mexican-pink:2,attr:original:0",
         "fromName": "СЕМЕ4КА †",
         "fromUsername": "CEMKA_VIP"
       }
