@@ -1,5 +1,5 @@
 {
-  "updated": 1798657538976,
+  "updated": 1798657541569,
   "premium": [],
   "owners": {
     "8028880492": [
@@ -1843,13 +1843,16 @@
       },
       {
         "kind": "bigyear",
-        "backdrop": "midnight-blue",
-        "pattern": "bigyear/hot-matcha",
-        "model": "bigyear/creator",
+        "backdrop": "satin-gold",
+        "pattern": "bigyear/pyramid",
+        "model": "bigyear/night-bat",
         "attr": "original",
         "from": 7303820395,
         "ts": 1798653395559,
+        "level": 1,
+        "isUpgraded": true,
         "number": 6544602,
+        "traits": "model:bigyear/night-bat:1,pattern:bigyear/pyramid:3,backdrop:satin-gold:2,attr:original:0",
         "fromName": "СЕМЕ4КА †",
         "fromUsername": "CEMKA_VIP"
       },
