@@ -1,5 +1,5 @@
 {
-  "updated": 1798657460918,
+  "updated": 1798657462988,
   "premium": [],
   "owners": {
     "8028880492": [
@@ -1381,13 +1381,16 @@
       },
       {
         "kind": "lolpop",
-        "backdrop": "battleship-grey",
-        "pattern": "lolpop/alert-serpent",
-        "model": "lolpop/andromeda",
+        "backdrop": "azure-blue",
+        "pattern": "lolpop/coin-purse",
+        "model": "lolpop/pina-colada",
         "attr": "original",
         "from": 7875903815,
         "ts": 1797911823464,
+        "level": 1,
+        "isUpgraded": true,
         "number": 7660147,
+        "traits": "model:lolpop/pina-colada:2,pattern:lolpop/coin-purse:3,backdrop:azure-blue:1,attr:original:0",
         "fromName": "100% НЕ СЕМЕ4КА",
         "fromUsername": "No_Cemka"
       },
