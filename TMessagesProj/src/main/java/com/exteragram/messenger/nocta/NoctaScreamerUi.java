@@ -29,7 +29,7 @@ public final class NoctaScreamerUi {
 
     private final Context context;
     private final TextView toggle;
-    private final LinearLayout chooser;
+    private LinearLayout chooser;
     private final TextView[] options = new TextView[4];
     private boolean expanded;
     private boolean enabled;
