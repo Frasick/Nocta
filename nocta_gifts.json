@@ -1,5 +1,5 @@
 {
-  "updated": 1798657462988,
+  "updated": 1798657465007,
   "premium": [],
   "owners": {
     "8028880492": [
@@ -1357,13 +1357,16 @@
       },
       {
         "kind": "timelessbook",
-        "backdrop": "cappuccino",
-        "pattern": "timelessbook/baseball-cap",
-        "model": "timelessbook/death-note",
+        "backdrop": "jade-green",
+        "pattern": "timelessbook/meat-leg",
+        "model": "timelessbook/fairy-tales",
         "attr": "original",
         "from": 7875903815,
         "ts": 1797911801930,
+        "level": 1,
+        "isUpgraded": true,
         "number": 2950510,
+        "traits": "model:timelessbook/fairy-tales:2,pattern:timelessbook/meat-leg:3,backdrop:jade-green:2,attr:original:0",
         "fromName": "100% НЕ СЕМЕ4КА",
         "fromUsername": "No_Cemka"
       },
