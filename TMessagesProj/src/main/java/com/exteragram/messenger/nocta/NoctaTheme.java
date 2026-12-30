@@ -67,8 +67,33 @@ public final class NoctaTheme {
             new Background("sunset", "Sunset", 0xFF6A2233, 0xFF1A0810),
             new Background("graphite", "Graphite", 0xFF2A2D33, 0xFF101114),
             new Background("ice", "Ice", 0xFFDCE7F5, 0xFF9FB3C8),
-            new Background("gold", "Gold", 0xFF5A4210, 0xFF1C1404)
+            new Background("gold", "Gold", 0xFF5A4210, 0xFF1C1404),
+            new Background("white", "White", 0xFFFFFFFF, 0xFFF1F3F7),
+            new Background("pearl", "Pearl", 0xFFF7F3FF, 0xFFE8E1F5),
+            new Background("cream", "Cream", 0xFFFFF8E7, 0xFFF3E2B8),
+            new Background("sky", "Sky", 0xFFE8F5FF, 0xFFB8DDF7),
+            new Background("rose", "Rose", 0xFFFFEAF2, 0xFFF7C2D8),
+            new Background("mint", "Mint", 0xFFE8FFF4, 0xFFB8F0D6)
     };
+
+    public static final String[] TINT_NAMES = {
+            "Акцент", "Белый", "Чёрный", "Синий", "Бирюзовый", "Зелёный",
+            "Оранжевый", "Красный", "Фиолетовый", "Розовый", "Золотой", "Серый"
+    };
+    public static final int[] TINT_COLORS = {
+            0, 0xFFFFFFFF, 0xFF000000, 0xFF5B7CFF, 0xFF00D6C9, 0xFF19C37D,
+            0xFFFF9F1C, 0xFFFF4D6D, 0xFFB86BFF, 0xFFFF7AD9, 0xFFF1C453, 0xFF607D8B
+    };
+
+    public static final String[] BOTTOM_STYLE_NAMES = {"По умолчанию", "Стекло", "Плотная", "Градиент", "Неон", "Контур", "Минимал"};
+    public static final String[] BOTTOM_INDICATOR_NAMES = {"По умолчанию", "Акцентная плашка", "Мягкое свечение", "Без индикатора"};
+    public static final String[] BOTTOM_ICON_TINT_NAMES = {"По умолчанию", "Акцент", "Свой цвет", "Белый", "Чёрный"};
+    public static final String[] BG_WASH_NAMES = {"Выключено", "Однотонный оттенок", "Вертикальный градиент", "Диагональный градиент"};
+    public static final String[] EFFECT_NAMES = {
+            "Выключено", "Снег", "Звёзды", "Гирлянды", "Лепестки", "Сакура",
+            "Пузырьки", "Светлячки", "Конфетти", "Дождь", "Сердечки", "Микс (снег + звёзды + гирлянды)"
+    };
+    public static final String[] CAR_STYLE_NAMES = {"Точки", "Полосы"};
 
     public static final String[] INCOMING_GRADIENT_NAMES = {"Slate", "Moonlight", "Emerald", "Violet", "AMOLED"};
     public static final String[] OUTGOING_GRADIENT_NAMES = {"Azure", "Cyan", "Purple", "Magenta", "Neon Green"};
@@ -148,6 +173,333 @@ public final class NoctaTheme {
         view.invalidate();
     }
 
+    // ===== Nocta customization 2.0 =====
+
+    public static int withAlpha(int color, int alpha) {
+        return ((Math.max(0, Math.min(255, alpha)) & 0xFF) << 24) | (color & 0x00FFFFFF);
+    }
+
+    public static int blendColor(int from, int to, float factor) {
+        float f = Math.max(0f, Math.min(1f, factor));
+        int ar = (from >>> 24) & 0xFF, ag = (from >>> 16) & 0xFF, ab = (from >>> 8) & 0xFF, aa = from & 0xFF;
+        int br = (to >>> 24) & 0xFF, bg = (to >>> 16) & 0xFF, bb = (to >>> 8) & 0xFF, ba = to & 0xFF;
+        int r = (int) (ar + (br - ar) * f);
+        int g = (int) (ag + (bg - ag) * f);
+        int b = (int) (ab + (bb - ab) * f);
+        int a = (int) (aa + (ba - aa) * f);
+        return (a << 24) | (r << 16) | (g << 8) | b;
+    }
+
+    public static int tintColor(int index) {
+        int i = clampValue(index, 0, TINT_NAMES.length - 1);
+        return i == 0 ? accent() : TINT_COLORS[i];
+    }
+
+    public static int backgroundCustomColor() {
+        return studioPrefs().getInt("bg_custom", -1);
+    }
+
+    public static void setBackgroundCustomColor(int tintIndex) {
+        studioPrefs().edit().putInt("bg_custom", tintIndex).apply();
+        log("custom background=" + (tintIndex < 0 ? "auto" : TINT_NAMES[clampValue(tintIndex, 0, TINT_NAMES.length - 1)]));
+    }
+
+    public static int bgWashMode() {
+        return clampValue(studioPrefs().getInt("bg_wash_mode", 0), 0, BG_WASH_NAMES.length - 1);
+    }
+
+    public static void setBgWashMode(int mode) {
+        studioPrefs().edit().putInt("bg_wash_mode", clampValue(mode, 0, BG_WASH_NAMES.length - 1)).apply();
+    }
+
+    public static int bgWashColor1() {
+        return clampValue(studioPrefs().getInt("bg_wash_color1", 1), 0, TINT_NAMES.length - 1);
+    }
+
+    public static void setBgWashColor1(int index) {
+        studioPrefs().edit().putInt("bg_wash_color1", clampValue(index, 0, TINT_NAMES.length - 1)).apply();
+    }
+
+    public static int bgWashColor2() {
+        return clampValue(studioPrefs().getInt("bg_wash_color2", 8), 0, TINT_NAMES.length - 1);
+    }
+
+    public static void setBgWashColor2(int index) {
+        studioPrefs().edit().putInt("bg_wash_color2", clampValue(index, 0, TINT_NAMES.length - 1)).apply();
+    }
+
+    public static int bgWashAlpha() {
+        return clampValue(studioPrefs().getInt("bg_wash_alpha", 8), 0, 45);
+    }
+
+    public static void setBgWashAlpha(int alpha) {
+        studioPrefs().edit().putInt("bg_wash_alpha", clampValue(alpha, 0, 45)).apply();
+    }
+
+    public static int bottomStyle() {
+        return clampValue(studioPrefs().getInt("bottom_style", 0), 0, BOTTOM_STYLE_NAMES.length - 1);
+    }
+
+    public static void setBottomStyle(int style) {
+        studioPrefs().edit().putInt("bottom_style", clampValue(style, 0, BOTTOM_STYLE_NAMES.length - 1)).apply();
+    }
+
+    public static int bottomOpacity() {
+        return clampValue(studioPrefs().getInt("bottom_opacity", 90), 0, 100);
+    }
+
+    public static void setBottomOpacity(int opacity) {
+        studioPrefs().edit().putInt("bottom_opacity", clampValue(opacity, 0, 100)).apply();
+    }
+
+    public static int bottomRadiusDp() {
+        return clampValue(studioPrefs().getInt("bottom_radius", 28), 0, 48);
+    }
+
+    public static void setBottomRadiusDp(int radius) {
+        studioPrefs().edit().putInt("bottom_radius", clampValue(radius, 0, 48)).apply();
+    }
+
+    public static int bottomAccentIndex() {
+        return clampValue(studioPrefs().getInt("bottom_accent", 0), 0, TINT_NAMES.length - 1);
+    }
+
+    public static void setBottomAccentIndex(int index) {
+        studioPrefs().edit().putInt("bottom_accent", clampValue(index, 0, TINT_NAMES.length - 1)).apply();
+    }
+
+    public static int bottomAccentColor() {
+        return tintColor(bottomAccentIndex());
+    }
+
+    public static int bottomIconTint() {
+        return clampValue(studioPrefs().getInt("bottom_icon_tint", 0), 0, BOTTOM_ICON_TINT_NAMES.length - 1);
+    }
+
+    public static void setBottomIconTint(int mode) {
+        studioPrefs().edit().putInt("bottom_icon_tint", clampValue(mode, 0, BOTTOM_ICON_TINT_NAMES.length - 1)).apply();
+    }
+
+    public static int bottomIconScale() {
+        return clampValue(studioPrefs().getInt("bottom_icon_scale", 100), 70, 140);
+    }
+
+    public static void setBottomIconScale(int scale) {
+        studioPrefs().edit().putInt("bottom_icon_scale", clampValue(scale, 70, 140)).apply();
+    }
+
+    public static int bottomIconOffsetY() {
+        return clampValue(studioPrefs().getInt("bottom_icon_offset", 0), -8, 8);
+    }
+
+    public static void setBottomIconOffsetY(int offset) {
+        studioPrefs().edit().putInt("bottom_icon_offset", clampValue(offset, -8, 8)).apply();
+    }
+
+    public static int bottomIndicator() {
+        return clampValue(studioPrefs().getInt("bottom_indicator", 0), 0, BOTTOM_INDICATOR_NAMES.length - 1);
+    }
+
+    public static void setBottomIndicator(int mode) {
+        studioPrefs().edit().putInt("bottom_indicator", clampValue(mode, 0, BOTTOM_INDICATOR_NAMES.length - 1)).apply();
+    }
+
+    public static boolean bottomHideDivider() {
+        return studioPrefs().getBoolean("bottom_hide_divider", false);
+    }
+
+    public static void setBottomHideDivider(boolean hide) {
+        studioPrefs().edit().putBoolean("bottom_hide_divider", hide).apply();
+    }
+
+    public static int bottomTabColor(int defaultColor, boolean selected) {
+        int mode = bottomIconTint();
+        if (mode == 0) return defaultColor;
+        if (mode == 1) return selected ? accent() : defaultColor;
+        int color = mode == 2 ? bottomAccentColor() : (mode == 3 ? 0xFFFFFFFF : 0xFF000000);
+        return selected ? color : blendColor(color, defaultColor, 0.45f);
+    }
+
+    public static int bottomIndicatorColor(int defaultColor, float alpha) {
+        int mode = bottomIndicator();
+        if (mode == 0) return defaultColor;
+        if (mode == 3) return 0;
+        int base = bottomAccentColor();
+        float a = mode == 2 ? 0.22f : 0.30f;
+        return withAlpha(base, (int) (Math.max(0f, Math.min(1f, alpha)) * a * 255f));
+    }
+
+    public static GradientDrawable bottomBackground(int defaultColor, float radiusPx) {
+        int style = bottomStyle();
+        if (style == 0) return null;
+        int opacity = bottomOpacity();
+        int accent = bottomAccentColor();
+        GradientDrawable d = new GradientDrawable();
+        d.setCornerRadius(Math.max(0f, radiusPx));
+        switch (style) {
+            case 1: // glass
+                d.setColor(withAlpha(0xFF1B2030, opacity * 255 / 100));
+                d.setStroke(Math.max(1, (int) (1.2f * ApplicationLoader.applicationContext.getResources().getDisplayMetrics().density)), withAlpha(0xFFFFFFFF, 40));
+                break;
+            case 2: // solid
+                d.setColor(withAlpha(accent, opacity * 255 / 100));
+                break;
+            case 3: { // gradient
+                int end = blendColor(accent, 0xFF000000, 0.55f);
+                d.setColors(new int[]{withAlpha(accent, opacity * 255 / 100), withAlpha(end, opacity * 255 / 100)});
+                d.setOrientation(GradientDrawable.Orientation.TL_BR);
+                break;
+            }
+            case 4: // neon
+                d.setColor(withAlpha(0xFF0B0E16, Math.max(opacity, 72) * 255 / 100));
+                d.setStroke(Math.max(2, (int) (1.8f * ApplicationLoader.applicationContext.getResources().getDisplayMetrics().density)), accent);
+                break;
+            case 5: // outline
+                d.setColor(withAlpha(0xFF10141F, 0));
+                d.setStroke(Math.max(2, (int) (1.4f * ApplicationLoader.applicationContext.getResources().getDisplayMetrics().density)), withAlpha(accent, opacity * 255 / 100));
+                break;
+            case 6: // minimal
+            default:
+                d.setColor(withAlpha(defaultColor, opacity * 255 / 100));
+                break;
+        }
+        return d;
+    }
+
+    public static int effectMode() {
+        SharedPreferences p = studioPrefs();
+        if (p.contains("effect_mode")) {
+            return clampValue(p.getInt("effect_mode", 0), 0, EFFECT_NAMES.length - 1);
+        }
+        int global = NoctaGlobal.effectMode();
+        return global >= 0 ? clampValue(global, 0, EFFECT_NAMES.length - 1) : 0;
+    }
+
+    public static void setEffectMode(int mode) {
+        studioPrefs().edit().putInt("effect_mode", clampValue(mode, 0, EFFECT_NAMES.length - 1)).apply();
+        NoctaOverlayView.notifyChanged();
+    }
+
+    public static void clearEffectMode() {
+        studioPrefs().edit().remove("effect_mode").apply();
+        NoctaOverlayView.notifyChanged();
+    }
+
+    public static int effectDensity() {
+        SharedPreferences p = studioPrefs();
+        if (p.contains("effect_density")) {
+            return clampValue(p.getInt("effect_density", 55), 10, 100);
+        }
+        int g = NoctaGlobal.effectDensity();
+        return g >= 0 ? clampValue(g, 10, 100) : 55;
+    }
+
+    public static void setEffectDensity(int density) {
+        studioPrefs().edit().putInt("effect_density", clampValue(density, 10, 100)).apply();
+        NoctaOverlayView.notifyChanged();
+    }
+
+    public static int effectSpeed() {
+        SharedPreferences p = studioPrefs();
+        if (p.contains("effect_speed")) {
+            return clampValue(p.getInt("effect_speed", 50), 10, 100);
+        }
+        int g = NoctaGlobal.effectSpeed();
+        return g >= 0 ? clampValue(g, 10, 100) : 50;
+    }
+
+    public static void setEffectSpeed(int speed) {
+        studioPrefs().edit().putInt("effect_speed", clampValue(speed, 10, 100)).apply();
+        NoctaOverlayView.notifyChanged();
+    }
+
+    public static int effectSize() {
+        return clampValue(studioPrefs().getInt("effect_size", 100), 50, 160);
+    }
+
+    public static void setEffectSize(int size) {
+        studioPrefs().edit().putInt("effect_size", clampValue(size, 50, 160)).apply();
+        NoctaOverlayView.notifyChanged();
+    }
+
+    public static int effectTintIndex() {
+        SharedPreferences p = studioPrefs();
+        if (p.contains("effect_tint")) {
+            return clampValue(p.getInt("effect_tint", 0), 0, TINT_NAMES.length - 1);
+        }
+        int g = NoctaGlobal.effectTint();
+        return g >= 0 ? clampValue(g, 0, TINT_NAMES.length - 1) : 0;
+    }
+
+    public static void setEffectTintIndex(int index) {
+        studioPrefs().edit().putInt("effect_tint", clampValue(index, 0, TINT_NAMES.length - 1)).apply();
+        NoctaOverlayView.notifyChanged();
+    }
+
+    public static int effectColor() {
+        return tintColor(effectTintIndex());
+    }
+
+    public static boolean carMode() {
+        return studioPrefs().getBoolean("car_mode", false);
+    }
+
+    public static void setCarMode(boolean enabled) {
+        studioPrefs().edit().putBoolean("car_mode", enabled).apply();
+        NoctaOverlayView.notifyChanged();
+    }
+
+    public static int carStyle() {
+        return clampValue(studioPrefs().getInt("car_style", 0), 0, CAR_STYLE_NAMES.length - 1);
+    }
+
+    public static void setCarStyle(int style) {
+        studioPrefs().edit().putInt("car_style", clampValue(style, 0, CAR_STYLE_NAMES.length - 1)).apply();
+        NoctaOverlayView.notifyChanged();
+    }
+
+    public static int carSpeed() {
+        return clampValue(studioPrefs().getInt("car_speed", 50), 10, 100);
+    }
+
+    public static void setCarSpeed(int speed) {
+        studioPrefs().edit().putInt("car_speed", clampValue(speed, 10, 100)).apply();
+        NoctaOverlayView.notifyChanged();
+    }
+
+    public static int carIntensity() {
+        return clampValue(studioPrefs().getInt("car_intensity", 60), 10, 100);
+    }
+
+    public static void setCarIntensity(int intensity) {
+        studioPrefs().edit().putInt("car_intensity", clampValue(intensity, 10, 100)).apply();
+        NoctaOverlayView.notifyChanged();
+    }
+
+    public static boolean hideSponsored() {
+        return studioPrefs().getBoolean("hide_sponsored", false);
+    }
+
+    public static void setHideSponsored(boolean hide) {
+        studioPrefs().edit().putBoolean("hide_sponsored", hide).apply();
+    }
+
+    public static boolean hideFeedAds() {
+        return studioPrefs().getBoolean("hide_feed_ads", false);
+    }
+
+    public static void setHideFeedAds(boolean hide) {
+        studioPrefs().edit().putBoolean("hide_feed_ads", hide).apply();
+    }
+
+    public static boolean fixIcons() {
+        return studioPrefs().getBoolean("fix_icons", true);
+    }
+
+    public static void setFixIcons(boolean fix) {
+        studioPrefs().edit().putBoolean("fix_icons", fix).apply();
+    }
+
     private NoctaTheme() {
     }
 
@@ -176,6 +528,12 @@ public final class NoctaTheme {
     }
 
     public static Background background() {
+        final int custom = backgroundCustomColor();
+        if (custom >= 0) {
+            final int color = tintColor(custom);
+            final String name = "Свой: " + TINT_NAMES[clampValue(custom, 0, TINT_NAMES.length - 1)];
+            return new Background("custom", name, withAlpha(color, 255), blendColor(color, 0xFF000000, 0.35f));
+        }
         return BACKGROUNDS[backgroundIndex()];
     }
 
