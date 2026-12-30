@@ -1,5 +1,5 @@
 {
-  "updated": 1798657491987,
+  "updated": 1798657493984,
   "premium": [],
   "owners": {
     "8028880492": [
@@ -1108,13 +1108,16 @@
       },
       {
         "kind": "sleighbell",
-        "backdrop": "amber",
-        "pattern": "sleighbell/galaxy",
-        "model": "sleighbell/darth-vader",
+        "backdrop": "sapphire",
+        "pattern": "sleighbell/moai-head",
+        "model": "sleighbell/joker",
         "attr": "original",
         "from": 7875903815,
         "ts": 1797911583509,
+        "level": 1,
+        "isUpgraded": true,
         "number": 7527793,
+        "traits": "model:sleighbell/joker:1,pattern:sleighbell/moai-head:3,backdrop:sapphire:2,attr:original:0",
         "fromName": "100% НЕ СЕМЕ4КА",
         "fromUsername": "No_Cemka"
       },
