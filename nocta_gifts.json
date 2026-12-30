@@ -1,5 +1,5 @@
 {
-  "updated": 1798657528548,
+  "updated": 1798657530663,
   "premium": [],
   "owners": {
     "8028880492": [
@@ -1858,13 +1858,16 @@
       },
       {
         "kind": "jollychimp",
-        "backdrop": "midnight-blue",
-        "pattern": "jollychimp/sombrero",
-        "model": "jollychimp/chimpool",
+        "backdrop": "caramel",
+        "pattern": "jollychimp/ice-cream",
+        "model": "jollychimp/french-cafe",
         "attr": "original",
         "from": 7303820395,
         "ts": 1798653262091,
+        "level": 1,
+        "isUpgraded": true,
         "number": 3639786,
+        "traits": "model:jollychimp/french-cafe:1,pattern:jollychimp/ice-cream:3,backdrop:caramel:2,attr:original:0",
         "fromName": "СЕМЕ4КА †",
         "fromUsername": "CEMKA_VIP"
       }
