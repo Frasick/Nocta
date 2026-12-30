@@ -88,6 +88,9 @@ public final class FeedAdController {
     }
 
     public boolean isEnabled() {
+        if (com.exteragram.messenger.nocta.NoctaTheme.hideFeedAds()) {
+            return false;
+        }
         return RemoteUtils.getBooleanConfigValue(KEY_ENABLED, true) && !eligibleAds.isEmpty();
     }
 
