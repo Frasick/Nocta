@@ -1,5 +1,5 @@
 {
-  "updated": 1798657444958,
+  "updated": 1798657447101,
   "premium": [],
   "owners": {
     "8028880492": [
@@ -1078,13 +1078,16 @@
       },
       {
         "kind": "gemsignet",
-        "backdrop": "black",
-        "pattern": "gemsignet/acorn",
-        "model": "gemsignet/molten-core",
+        "backdrop": "shamrock-green",
+        "pattern": "gemsignet/twin-peaks",
+        "model": "gemsignet/nuclear-core",
         "attr": "original",
         "from": 7875903815,
         "ts": 1797911566947,
-        "number": 4395693,
+        "level": 1,
+        "isUpgraded": true,
+        "number": 1860248,
+        "traits": "model:gemsignet/nuclear-core:0,pattern:gemsignet/twin-peaks:3,backdrop:shamrock-green:2,attr:original:0",
         "fromName": "100% НЕ СЕМЕ4КА",
         "fromUsername": "No_Cemka"
       },
