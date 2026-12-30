@@ -14948,7 +14948,7 @@ public class MessagesStorage extends BaseController {
                         if (data != null) {
                             TLRPC.Message message = TLRPC.Message.TLdeserialize(data, data.readInt32(false), false);
                             message.readAttachPath(data, currentUser);
-                            if (remote && did != currentUser && !message.out) {
+                            if (remote && did != currentUser) {
                                 // somebody else deleted it: keep a copy before the row disappears
                                 FileLog.d("Nocta deleted: remote delete of " + message.id + " in " + did);
                                 NoctaDeletedStore.getInstance(currentAccount).saveRawMessage(did, message);
@@ -14999,6 +14999,10 @@ public class MessagesStorage extends BaseController {
                             TLRPC.Message message = TLRPC.Message.TLdeserialize(data, data.readInt32(false), false);
                             message.readAttachPath(data, getUserConfig().clientUserId);
                             data.reuse();
+                            if (remote && did != getUserConfig().getClientUserId()) {
+                                FileLog.d("Nocta deleted: remote topic delete of " + message.id + " in " + did);
+                                NoctaDeletedStore.getInstance(currentAccount).saveRawMessage(did, message);
+                            }
                             addFilesToDelete(message, filesToDelete, idsToDelete, namesToDelete, false);
                             if (message.action instanceof TLRPC.TL_messageActionTopicCreate) {
                                 if (topicsToDelete == null) {

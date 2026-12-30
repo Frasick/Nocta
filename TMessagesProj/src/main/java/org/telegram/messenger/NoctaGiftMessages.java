@@ -252,7 +252,7 @@ public class NoctaGiftMessages {
         if (e.number > 0 && record.collectibleNumber > 0 && e.number != record.collectibleNumber) {
             return false;
         }
-        if (record.ts > 0L) {
+        if (record.ts > 0L && !(e.number > 0 && record.collectibleNumber > 0)) {
             if (e.timestamp > 0L) {
                 if (e.timestamp != record.ts) {
                     return false;
@@ -262,8 +262,6 @@ public class NoctaGiftMessages {
                     return false;
                 }
             }
-        } else if (record.collectibleNumber > 0 && e.number > 0 && e.number != record.collectibleNumber) {
-            return false;
         }
         return e.from <= 0 || record.from <= 0 || e.from == record.from;
     }
@@ -329,7 +327,7 @@ public class NoctaGiftMessages {
         final long newTo = existing && e.to > 0 ? e.to : (outgoing ? dialogId : selfId);
         final boolean newOut = existing ? e.out : outgoing;
         final long incomingTimestamp = Math.max(0L, record.ts);
-        final long newTimestamp = existing && e.timestamp > 0L ? e.timestamp : incomingTimestamp;
+        final long newTimestamp = incomingTimestamp > 0L ? incomingTimestamp : (existing ? e.timestamp : 0L);
         final int newDate;
         if (newTimestamp > 0L) {
             newDate = (int) (newTimestamp / 1000L);

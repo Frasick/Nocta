@@ -148,6 +148,7 @@ import com.exteragram.messenger.badges.BadgesController;
 import com.exteragram.messenger.nocta.NoctaAvatarShapes;
 import com.exteragram.messenger.nocta.NoctaBannerPickActivity;
 import com.exteragram.messenger.nocta.NoctaBanners;
+import com.exteragram.messenger.nocta.NoctaTheme;
 import com.exteragram.messenger.export.ui.ExportActivity;
 import com.exteragram.messenger.export.ui.ExportUiHelper;
 import com.exteragram.messenger.github.GithubContributions;
@@ -342,6 +343,7 @@ import org.telegram.ui.Components.SizeNotifierFrameLayout;
 import org.telegram.ui.Components.StarRatingView;
 import org.telegram.ui.Components.StickerEmptyView;
 import org.telegram.ui.Components.TagEditCell;
+import org.telegram.ui.Components.TextStyleSpan;
 import org.telegram.ui.Components.TimerDrawable;
 import org.telegram.ui.Components.TranslateAlert2;
 import org.telegram.ui.Components.TypefaceSpan;
@@ -2850,7 +2852,7 @@ public class ProfileActivity extends BaseFragment implements NotificationCenter.
             flagSecure = null;
         }
         if (layout != null && layout.getParentActivity() != null) {
-            flagSecure = new FlagSecureReason(layout.getParentActivity().getWindow(), () -> currentEncryptedChat != null || isPeerNoForwards());
+            flagSecure = new FlagSecureReason(layout.getParentActivity().getWindow(), () -> currentEncryptedChat != null);
         }
     }
 
@@ -8169,6 +8171,16 @@ public class ProfileActivity extends BaseFragment implements NotificationCenter.
                         o.add(R.drawable.msg_openin, getString(R.string.OpenInExternalApp), () -> o.openSwipeback(swipeback));
                     }
                 }
+            }
+            if (position == phoneRow) {
+                final long phoneUserId = userId != 0 ? userId : user.id;
+                final boolean phoneHidden = NoctaTheme.isPhoneHidden(phoneUserId);
+                o.add(R.drawable.msg_secret, phoneHidden ? "Показать номер" : "Скрыть номер", () -> {
+                    NoctaTheme.setPhoneHidden(phoneUserId, !phoneHidden);
+                    if (listView != null && listAdapter != null) {
+                        listAdapter.notifyItemChanged(position);
+                    }
+                });
             }
             o.add(R.drawable.msg_copy, getString(R.string.Copy), () -> {
                 try {
@@ -14688,7 +14700,7 @@ public class ProfileActivity extends BaseFragment implements NotificationCenter.
                             containsGift = !myProfile && today && !getMessagesController().premiumPurchaseBlocked();
                         }
                     } else if (position == phoneRow) {
-                        String text;
+                        CharSequence text;
                         TLRPC.User user = getMessagesController().getUser(userId);
                         String phoneNumber;
                         if (user != null && !TextUtils.isEmpty(vcardPhone)) {
@@ -14700,6 +14712,13 @@ public class ProfileActivity extends BaseFragment implements NotificationCenter.
                         } else {
                             text = LocaleController.getString(R.string.PhoneHidden);
                             phoneNumber = null;
+                        }
+                        if (phoneNumber != null && NoctaTheme.isPhoneHidden(userId)) {
+                            SpannableStringBuilder spoiler = new SpannableStringBuilder(text);
+                            TextStyleSpan.TextStyleRun run = new TextStyleSpan.TextStyleRun();
+                            run.flags = TextStyleSpan.FLAG_STYLE_SPOILER;
+                            spoiler.setSpan(new TextStyleSpan(run), 0, spoiler.length(), Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
+                            text = spoiler;
                         }
                         isFragmentPhoneNumber = phoneNumber != null && phoneNumber.matches("888\\d{8}");
                         detailCell.setTextAndValue(text, LocaleController.getString(isFragmentPhoneNumber ? R.string.AnonymousNumber : R.string.PhoneMobile), needsDivider);
@@ -18262,9 +18281,7 @@ public class ProfileActivity extends BaseFragment implements NotificationCenter.
     }
 
     public boolean isPeerNoForwards() {
-        return currentChat != null ?
-            getMessagesController().isChatNoForwards(currentChat) :
-            getMessagesController().isUserNoForwards(userInfo);
+        return false;
     }
 
     private void onSavedMusicClick() {

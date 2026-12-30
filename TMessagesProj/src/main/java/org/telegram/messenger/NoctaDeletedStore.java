@@ -8,15 +8,21 @@ import android.database.sqlite.SQLiteDatabase;
 import org.telegram.tgnet.SerializedData;
 import org.telegram.tgnet.TLRPC;
 
+import java.security.SecureRandom;
 import java.util.ArrayList;
 import java.util.HashMap;
+import java.util.concurrent.ConcurrentHashMap;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 
+import javax.crypto.Cipher;
+import javax.crypto.spec.GCMParameterSpec;
+import javax.crypto.spec.SecretKeySpec;
+
 /*
  * Nocta: keeps the messages other people deleted, on this device only.
- * The raw TL message is stored, so the chat can show it again after a restart
- * and without a connection.
+ * The raw TL message is stored encrypted with the user's Nocta key, so the chat
+ * can show it again after a restart and without a connection.
  */
 public class NoctaDeletedStore {
 
@@ -24,18 +30,69 @@ public class NoctaDeletedStore {
         void onLoaded(long dialogId, ArrayList<TLRPC.Message> messages);
     }
 
-    private static final NoctaDeletedStore[] Instance = new NoctaDeletedStore[UserConfig.MAX_ACCOUNT_COUNT];
+    private static final ConcurrentHashMap<Integer, NoctaDeletedStore> Instance = new ConcurrentHashMap<>();
+
+    // 64 hex characters = 256-bit AES key supplied by the user.
+    private static final String KEY_HEX = "321c9f067e84fb50dd8640a905e436baa47bd8c3743eb0d72887d266f09f0afa";
+    private static final byte[] MAGIC = new byte[]{'N', 'O', 'C', 'T', 'A', 'D', '1'};
+    private static final byte[] KEY = buildKey();
+
+    private static byte[] buildKey() {
+        byte[] out = new byte[KEY_HEX.length() / 2];
+        for (int a = 0; a < out.length; a++) {
+            out[a] = (byte) Integer.parseInt(KEY_HEX.substring(a * 2, a * 2 + 2), 16);
+        }
+        return out;
+    }
+
+    private static byte[] encrypt(byte[] plain) throws Exception {
+        byte[] iv = new byte[12];
+        new SecureRandom().nextBytes(iv);
+        Cipher cipher = Cipher.getInstance("AES/GCM/NoPadding");
+        cipher.init(Cipher.ENCRYPT_MODE, new SecretKeySpec(KEY, "AES"), new GCMParameterSpec(128, iv));
+        byte[] encrypted = cipher.doFinal(plain);
+        byte[] result = new byte[MAGIC.length + iv.length + encrypted.length];
+        System.arraycopy(MAGIC, 0, result, 0, MAGIC.length);
+        System.arraycopy(iv, 0, result, MAGIC.length, iv.length);
+        System.arraycopy(encrypted, 0, result, MAGIC.length + iv.length, encrypted.length);
+        return result;
+    }
+
+    private static byte[] decrypt(byte[] stored) throws Exception {
+        if (stored == null) {
+            return null;
+        }
+        boolean encrypted = stored.length > MAGIC.length + 12;
+        if (encrypted) {
+            for (int a = 0; a < MAGIC.length; a++) {
+                if (stored[a] != MAGIC[a]) {
+                    encrypted = false;
+                    break;
+                }
+            }
+        }
+        if (!encrypted) {
+            // Plaintext rows written by an older Nocta build keep working.
+            return stored;
+        }
+        byte[] iv = new byte[12];
+        System.arraycopy(stored, MAGIC.length, iv, 0, iv.length);
+        Cipher cipher = Cipher.getInstance("AES/GCM/NoPadding");
+        cipher.init(Cipher.DECRYPT_MODE, new SecretKeySpec(KEY, "AES"), new GCMParameterSpec(128, iv));
+        return cipher.doFinal(stored, MAGIC.length + iv.length, stored.length - MAGIC.length - iv.length);
+    }
 
     public static NoctaDeletedStore getInstance(int account) {
-        if (account < 0 || account >= Instance.length) {
+        if (account < 0) {
             account = 0;
         }
-        NoctaDeletedStore instance = Instance[account];
+        NoctaDeletedStore instance = Instance.get(account);
         if (instance == null) {
             synchronized (NoctaDeletedStore.class) {
-                instance = Instance[account];
+                instance = Instance.get(account);
                 if (instance == null) {
-                    instance = Instance[account] = new NoctaDeletedStore(account);
+                    instance = new NoctaDeletedStore(account);
+                    Instance.put(account, instance);
                 }
             }
         }
@@ -83,8 +140,9 @@ public class NoctaDeletedStore {
         try {
             SerializedData data = new SerializedData(message.getObjectSize());
             message.serializeToStream(data);
-            bytes = data.toByteArray();
+            byte[] plain = data.toByteArray();
             data.cleanup();
+            bytes = encrypt(plain);
         } catch (Throwable e) {
             FileLog.e(e);
             return;
@@ -127,11 +185,15 @@ public class NoctaDeletedStore {
                 try {
                     Cursor cursor = getDatabase().rawQuery("SELECT data FROM deleted WHERE dialog_id = " + dialogId + " ORDER BY date ASC, mid ASC", null);
                     while (cursor.moveToNext()) {
-                        byte[] bytes = cursor.getBlob(0);
-                        if (bytes == null) {
+                        byte[] stored = cursor.getBlob(0);
+                        if (stored == null) {
                             continue;
                         }
                         try {
+                            byte[] bytes = decrypt(stored);
+                            if (bytes == null) {
+                                continue;
+                            }
                             SerializedData data = new SerializedData(bytes);
                             TLRPC.Message message = TLRPC.Message.TLdeserialize(data, data.readInt32(false), false);
                             data.cleanup();

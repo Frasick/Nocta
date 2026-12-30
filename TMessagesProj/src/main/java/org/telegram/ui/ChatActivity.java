@@ -9150,7 +9150,7 @@ public class ChatActivity extends BaseFragment implements
         });
         chatScrollHelper.setAnimationCallback(chatScrollHelperCallback);
 
-        flagSecure = new FlagSecureReason(getParentActivity().getWindow(), () -> currentEncryptedChat != null || isPeerNoForwards());
+        flagSecure = new FlagSecureReason(getParentActivity().getWindow(), () -> currentEncryptedChat != null);
 
         if (oldMessage != null) {
             chatActivityEnterView.setFieldText(oldMessage);
@@ -24299,6 +24299,8 @@ public class ChatActivity extends BaseFragment implements
                 noctaGiftLoadedDialog = dialog_id;
                 noctaGiftSeenVersion = giftVersion;
                 noctaReloadGiftMessages();
+            } else if (!noctaGiftStored.isEmpty()) {
+                noctaApplyGiftMessages();
             }
         }
     }
@@ -24845,6 +24847,14 @@ public class ChatActivity extends BaseFragment implements
             if (scheduleNowDialog != null && selectedObject != null && markAsDeletedMessages.contains(selectedObject.getId())) {
                 scheduleNowDialog.dismiss();
                 scheduleNowDialog = null;
+            }
+            if (!sent) {
+                for (int a = 0; a < messages.size(); a++) {
+                    MessageObject saved = messages.get(a);
+                    if (saved != null && !saved.scheduled) {
+                        NoctaDeletedStore.getInstance(currentAccount).saveMessage(dialog_id, saved);
+                    }
+                }
             }
             processDeletedMessages(markAsDeletedMessages, channelId, sent, !movedToScheduled);
             if (!messages.isEmpty()) {
@@ -28987,28 +28997,9 @@ public class ChatActivity extends BaseFragment implements
         return dateObject;
     }
 
-    /** Determine list direction by message dates, not message IDs. */
+    /** The chat list is newest-first unless the dialog is shown oldest-first. */
     private boolean noctaNewestFirst() {
-        MessageObject first = null;
-        MessageObject last = null;
-        for (int a = 0; a < messages.size(); a++) {
-            MessageObject m = messages.get(a);
-            if (m != null && !m.isDateObject && m.messageOwner != null) {
-                first = m;
-                break;
-            }
-        }
-        for (int a = messages.size() - 1; a >= 0; a--) {
-            MessageObject m = messages.get(a);
-            if (m != null && !m.isDateObject && m.messageOwner != null) {
-                last = m;
-                break;
-            }
-        }
-        if (first == null || last == null) {
-            return true;
-        }
-        return noctaCompareChronology(first, last) >= 0;
+        return !reversed;
     }
 
     private int noctaCompareChronology(MessageObject left, MessageObject right) {
@@ -29074,7 +29065,7 @@ public class ChatActivity extends BaseFragment implements
                 }
             }
         }
-        return false;
+        return !reversed;
     }
 
     private void noctaApplyDeletedMessages() {
@@ -29183,19 +29174,62 @@ public class ChatActivity extends BaseFragment implements
 
 
 
+    private void noctaRemoveStoredMessage(MessageObject object) {
+        if (object == null) {
+            return;
+        }
+        messages.remove(object);
+        if (messagesDict[0] != null) {
+            messagesDict[0].remove(object.getId());
+        }
+        if (filteredMessagesDict != null) {
+            filteredMessagesDict.remove(object.getId());
+        }
+        if (chatAdapter != null && chatAdapter.isFiltered && chatAdapter.filteredMessages != null) {
+            chatAdapter.filteredMessages.remove(object);
+        }
+        ArrayList<MessageObject> dayArray = messagesByDays.get(object.dateKey);
+        if (dayArray != null) {
+            dayArray.remove(object);
+            if (dayArray.isEmpty()) {
+                messagesByDays.remove(object.dateKey);
+                messagesByDaysSorted.remove(object.dateKeyInt);
+            }
+        }
+    }
+
     private void noctaApplyGiftMessages() {
         if (noctaGiftStored.isEmpty()) {
             return;
         }
-        if (chatAdapter == null || chatMode != MODE_DEFAULT || messages.isEmpty()) {
+        if (chatAdapter == null || chatMode != MODE_DEFAULT) {
             if (noctaApplyRetries < 8) {
                 noctaApplyRetries++;
                 AndroidUtilities.runOnUIThread(this::noctaApplyGiftMessages, 300);
             }
             return;
         }
+        noctaApplyRetries = 0;
         final boolean newestFirst = noctaNewestFirst();
         final boolean headerAfterBlock = noctaHeaderGoesAfterBlock();
+        final java.util.HashSet<Integer> storedIds = new java.util.HashSet<>();
+        for (int a = 0; a < noctaGiftStored.size(); a++) {
+            final TLRPC.Message owner = noctaGiftStored.get(a);
+            if (owner != null) {
+                storedIds.add(owner.id);
+            }
+        }
+        boolean changed = false;
+        // Old synthetic gift messages whose date/id changed upstream must not stay at the wrong place.
+        for (int a = messages.size() - 1; a >= 0; a--) {
+            final MessageObject m = messages.get(a);
+            if (m != null && m.messageOwner != null && m.getId() < 0
+                    && m.messageOwner.action instanceof TLRPC.TL_messageActionStarGift
+                    && !storedIds.contains(m.getId())) {
+                noctaRemoveStoredMessage(m);
+                changed = true;
+            }
+        }
         int added = 0;
         for (int a = 0; a < noctaGiftStored.size(); a++) {
             final TLRPC.Message owner = noctaGiftStored.get(a);
@@ -29203,8 +29237,13 @@ public class ChatActivity extends BaseFragment implements
                 continue;
             }
             final int mid = owner.id;
-            if (messagesDict[0].get(mid) != null) {
-                continue;
+            final MessageObject existing = messagesDict[0] == null ? null : messagesDict[0].get(mid);
+            if (existing != null) {
+                if (existing.messageOwner != null && existing.messageOwner.date == owner.date) {
+                    continue;
+                }
+                noctaRemoveStoredMessage(existing);
+                changed = true;
             }
             MessageObject object;
             try {
@@ -29247,7 +29286,7 @@ public class ChatActivity extends BaseFragment implements
             dayArray.add(dayIndex, object);
             added++;
         }
-        if (added > 0) {
+        if (added > 0 || changed) {
             chatAdapter.notifyDataSetChanged(false);
             updateVisibleRows();
             if (chatListView != null) {
@@ -29273,7 +29312,7 @@ public class ChatActivity extends BaseFragment implements
             } else {
                 return;
             }
-        } else if (channelId != 0) {
+        } else if (channelId != 0 && channelId != -dialog_id) {
             return;
         }
         if (replyingMessageObject != null && markAsDeletedMessages.contains(replyingMessageObject.getId())) {
@@ -51266,9 +51305,7 @@ public class ChatActivity extends BaseFragment implements
     }
 
     public boolean isPeerNoForwards() {
-        return currentChat != null ?
-            getMessagesController().isChatNoForwards(currentChat) :
-            getMessagesController().isUserNoForwards(userInfo);
+        return false;
     }
 
     private PollAddOptionFieldLayout pollAddOptionFieldLayout;

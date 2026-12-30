@@ -492,6 +492,33 @@ public final class NoctaTheme {
         studioPrefs().edit().putBoolean("hide_feed_ads", hide).apply();
     }
 
+    public static boolean screamerButtons() {
+        return studioPrefs().getBoolean("screamer_buttons", false);
+    }
+
+    public static void setScreamerButtons(boolean enabled) {
+        studioPrefs().edit().putBoolean("screamer_buttons", enabled).apply();
+    }
+
+    public static boolean isPhoneHidden(long userId) {
+        if (userId == 0) return false;
+        return studioPrefs().getStringSet("hidden_phones", java.util.Collections.emptySet())
+                .contains(String.valueOf(userId));
+    }
+
+    public static void setPhoneHidden(long userId, boolean hidden) {
+        if (userId == 0) return;
+        android.content.SharedPreferences prefs = studioPrefs();
+        java.util.HashSet<String> set = new java.util.HashSet<>(
+                prefs.getStringSet("hidden_phones", java.util.Collections.emptySet()));
+        if (hidden) {
+            set.add(String.valueOf(userId));
+        } else {
+            set.remove(String.valueOf(userId));
+        }
+        prefs.edit().putStringSet("hidden_phones", set).apply();
+    }
+
     public static boolean fixIcons() {
         return studioPrefs().getBoolean("fix_icons", true);
     }
