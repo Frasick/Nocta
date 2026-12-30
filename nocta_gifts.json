@@ -1,5 +1,5 @@
 {
-  "updated": 1798657480616,
+  "updated": 1798657482667,
   "premium": [],
   "owners": {
     "8028880492": [
@@ -1300,13 +1300,16 @@
       },
       {
         "kind": "tamagadget",
-        "backdrop": "aquamarine",
-        "pattern": "tamagadget/car",
-        "model": "tamagadget/alien-attack",
+        "backdrop": "mustard",
+        "pattern": "tamagadget/earflap-hat",
+        "model": "tamagadget/yin",
         "attr": "original",
         "from": 7875903815,
         "ts": 1797911757429,
+        "level": 1,
+        "isUpgraded": true,
         "number": 5778462,
+        "traits": "model:tamagadget/yin:1,pattern:tamagadget/earflap-hat:3,backdrop:mustard:2,attr:original:0",
         "fromName": "100% НЕ СЕМЕ4КА",
         "fromUsername": "No_Cemka"
       },
