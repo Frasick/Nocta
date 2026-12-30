@@ -1,5 +1,5 @@
 {
-  "updated": 1798657467389,
+  "updated": 1798657469475,
   "premium": [],
   "owners": {
     "8028880492": [
@@ -1465,13 +1465,16 @@
       },
       {
         "kind": "hoarsehorse",
-        "backdrop": "cappuccino",
-        "pattern": "hoarsehorse/crusader-cross",
-        "model": "hoarsehorse/amber-sunstone",
+        "backdrop": "marine-blue",
+        "pattern": "hoarsehorse/breeze",
+        "model": "hoarsehorse/roach",
         "attr": "original",
         "from": 7875903815,
         "ts": 1797911898020,
+        "level": 1,
+        "isUpgraded": true,
         "number": 9201047,
+        "traits": "model:hoarsehorse/roach:2,pattern:hoarsehorse/breeze:3,backdrop:marine-blue:2,attr:original:0",
         "fromName": "100% НЕ СЕМЕ4КА",
         "fromUsername": "No_Cemka"
       },
