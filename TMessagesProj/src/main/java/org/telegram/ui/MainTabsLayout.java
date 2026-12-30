@@ -22,6 +22,7 @@ import androidx.dynamicanimation.animation.SpringForce;
 
 import android.util.Log;
 
+import com.exteragram.messenger.nocta.NoctaTheme;
 import org.telegram.messenger.AndroidUtilities;
 import org.telegram.ui.ActionBar.Theme;
 import org.telegram.ui.Components.AnimatedLinearLayout;
@@ -361,7 +362,9 @@ public class MainTabsLayout extends AnimatedLinearLayout {
     private void setSkipDrawSelector(boolean skipDrawSelector) {
         drawCustomSelector = skipDrawSelector;
         if (drawCustomSelector) {
-            selectorPaint.setColor(Theme.multAlpha(Theme.getColor(Theme.key_glass_tabSelected, resourcesProvider), 0.09f));
+            selectorPaint.setColor(NoctaTheme.bottomIndicator() == 0
+                    ? Theme.multAlpha(Theme.getColor(Theme.key_glass_tabSelected, resourcesProvider), 0.09f)
+                    : NoctaTheme.bottomIndicatorColor(NoctaTheme.bottomAccentColor(), 1f));
         }
         for (int a = 0, N = getChildCount(); a < N; a++) {
             final View child = getChildAt(a);
@@ -384,7 +387,10 @@ public class MainTabsLayout extends AnimatedLinearLayout {
 
     @Override
     protected void dispatchDraw(@NonNull Canvas canvas) {
-        if (drawCustomSelector) {
+        if (drawCustomSelector && NoctaTheme.bottomIndicator() != 3) {
+            if (NoctaTheme.bottomIndicator() != 0) {
+                selectorPaint.setColor(NoctaTheme.bottomIndicatorColor(NoctaTheme.bottomAccentColor(), 1f));
+            }
             final float x = animatedLongSelectedViewCenterX + animatedLongSelectedViewOffsetX;
             final float sWidth = getInterpolatedWidthByX(x, this);
             final float sHeight = getHeight() - getPaddingTop() - getPaddingBottom();
@@ -397,7 +403,7 @@ public class MainTabsLayout extends AnimatedLinearLayout {
 
         super.dispatchDraw(canvas);
 
-        if (drawTopDivider) {
+        if (drawTopDivider && !NoctaTheme.bottomHideDivider() && NoctaTheme.bottomStyle() == 0) {
             dividerPaint.setColor(Theme.getDividerColor(resourcesProvider));
             canvas.drawLine(0, 1, getMeasuredWidth(), 1, dividerPaint);
         }
