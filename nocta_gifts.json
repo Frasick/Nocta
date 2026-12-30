@@ -1,5 +1,5 @@
 {
-  "updated": 1798657534873,
+  "updated": 1798657536960,
   "premium": [],
   "owners": {
     "8028880492": [
@@ -972,21 +972,6 @@
     ],
     "7303820395": [
       {
-        "kind": "moneypot",
-        "backdrop": "shamrock-green",
-        "pattern": "moneypot/jellyfish",
-        "model": "moneypot/elf-cup",
-        "attr": "original",
-        "from": 7875903815,
-        "ts": 1797911534391,
-        "level": 1,
-        "isUpgraded": true,
-        "number": 3731818,
-        "traits": "model:moneypot/elf-cup:1,pattern:moneypot/jellyfish:3,backdrop:shamrock-green:2,attr:original:0",
-        "fromName": "100% НЕ СЕМЕ4КА",
-        "fromUsername": "No_Cemka"
-      },
-      {
         "kind": "winterwreath",
         "backdrop": "ivory-white",
         "pattern": "winterwreath/snowman",
@@ -1868,6 +1853,18 @@
         "isUpgraded": true,
         "number": 9237830,
         "traits": "model:homemadecake/blue-depth:4,pattern:homemadecake/shooting-star:3,backdrop:mexican-pink:2,attr:original:0",
+        "fromName": "СЕМЕ4КА †",
+        "fromUsername": "CEMKA_VIP"
+      },
+      {
+        "kind": "bigyear",
+        "backdrop": "midnight-blue",
+        "pattern": "bigyear/hot-matcha",
+        "model": "bigyear/creator",
+        "attr": "original",
+        "from": 7303820395,
+        "ts": 1798653395559,
+        "number": 6544602,
         "fromName": "СЕМЕ4КА †",
         "fromUsername": "CEMKA_VIP"
       }
