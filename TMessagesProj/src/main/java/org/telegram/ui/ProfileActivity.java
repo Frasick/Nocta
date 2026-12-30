@@ -1015,6 +1015,7 @@ public class ProfileActivity extends BaseFragment implements NotificationCenter.
         private final Paint placeholderPaint;
         public boolean drawAvatar = true;
         public float bounceScale = 1f;
+        public long noctaOwnerId;
 
         private float crossfadeProgress;
         private ImageReceiver animateFromImageReceiver;
@@ -1180,7 +1181,7 @@ public class ProfileActivity extends BaseFragment implements NotificationCenter.
 
             ImageReceiver imageReceiver = animatedEmojiDrawable != null ? animatedEmojiDrawable.getImageReceiver() : this.imageReceiver;
 
-            final int noctaShape = NoctaAvatarShapes.shapeForUser(userId != 0 ? userId : dialogId);
+            final int noctaShape = NoctaAvatarShapes.shapeForUser(noctaOwnerId);
             int r = /*isMetaballWorking && !hasStories ? roundRadiusCollapse : */roundRadiusExpand;
             if (noctaShape > 0) {
                 clipPath.rewind();
@@ -5721,6 +5722,7 @@ public class ProfileActivity extends BaseFragment implements NotificationCenter.
                 }
             }
         };
+        avatarImage.noctaOwnerId = getDialogId();
         avatarImage.createBlurEffect(getActionsExtraHeight());
         avatarImage.getImageReceiver().setAllowDecodeSingleFrame(true);
         avatarImage.setRoundRadiusForExpand(getAvatarBaseRadius());
@@ -10418,6 +10420,10 @@ public class ProfileActivity extends BaseFragment implements NotificationCenter.
         NoctaBanners.setCurrentProfile(getDialogId());
         NoctaBanners.refreshFor(getDialogId(), false, this::updateNoctaBanner);
         NoctaAvatarShapes.refreshRemote(false);
+        if (avatarImage != null) {
+            avatarImage.noctaOwnerId = getDialogId();
+            avatarImage.invalidate();
+        }
 
         nowPlayingHandler.postDelayed(nowPlayingRunnable, NOW_PLAYING_THRESHOLD);
 
