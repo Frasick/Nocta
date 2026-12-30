@@ -32,6 +32,7 @@ import androidx.dynamicanimation.animation.SpringAnimation;
 import com.exteragram.messenger.ExteraConfig;
 import com.exteragram.messenger.IconPackType;
 import com.exteragram.messenger.icons.IconManager;
+import com.exteragram.messenger.nocta.NoctaTheme;
 import com.exteragram.messenger.utils.ui.tabs.MainTabsUiHelper;
 
 import org.telegram.messenger.AndroidUtilities;
@@ -199,21 +200,28 @@ public class GlassTabView extends FrameLayout implements MainTabsLayout.Tab, Fac
         if (indicatorFactor > 0 && !skipDrawSelector) {
             final float scale;
             if (useMainTabSelectedIndicator) {
-                paintCounterBackground.setColor(MainTabsUiHelper.getMainTabSelectedIndicatorColor(colorSelected, MathUtils.clamp(indicatorFactor, 0, 1)));
+                final float indicatorAlpha = MathUtils.clamp(indicatorFactor, 0, 1);
+                paintCounterBackground.setColor(NoctaTheme.bottomIndicator() == 0
+                        ? MainTabsUiHelper.getMainTabSelectedIndicatorColor(colorSelected, indicatorAlpha)
+                        : NoctaTheme.bottomIndicatorColor(colorSelected, indicatorAlpha));
                 MainTabsUiHelper.setMainTabSelectedIndicatorBounds(tmpRectF, viewWidth, getHeight(), indicatorFactor);
                 scale = 1f;
             } else {
                 final float alpha = AnimatorUtils.DECELERATE_INTERPOLATOR.getInterpolation(selectedFactor);
-                paintCounterBackground.setColor(Theme.multAlpha(colorSelected, 0.09f * alpha));
+                paintCounterBackground.setColor(NoctaTheme.bottomIndicator() == 0
+                        ? Theme.multAlpha(colorSelected, 0.09f * alpha)
+                        : NoctaTheme.bottomIndicatorColor(colorSelected, alpha));
                 tmpRectF.set(0, 0, viewWidth, getHeight());
                 scale = MainTabsUiHelper.getSelectedBackgroundScale(selectedFactor);
             }
-            final float r = Math.min(tmpRectF.width(), tmpRectF.height()) / 2f;
-            final float drawScale = scale * MathUtils.clamp(attachScale, 0, 1);
-            canvas.save();
-            canvas.scale(drawScale, drawScale, tmpRectF.centerX(), tmpRectF.centerY());
-            canvas.drawRoundRect(tmpRectF, r, r, paintCounterBackground);
-            canvas.restore();
+            if ((paintCounterBackground.getColor() >>> 24) != 0) {
+                final float r = Math.min(tmpRectF.width(), tmpRectF.height()) / 2f;
+                final float drawScale = scale * MathUtils.clamp(attachScale, 0, 1);
+                canvas.save();
+                canvas.scale(drawScale, drawScale, tmpRectF.centerX(), tmpRectF.centerY());
+                canvas.drawRoundRect(tmpRectF, r, r, paintCounterBackground);
+                canvas.restore();
+            }
         }
 
         final float hasCounter = (usePremiumCounter ? 1f : isHasCounterAnimator.getFloatValue()) * attachScale;
@@ -357,8 +365,16 @@ public class GlassTabView extends FrameLayout implements MainTabsLayout.Tab, Fac
 
     private void applyColors() {
         final float factor = useMainTabSelectedIndicator ? colorProgress : isSelectedAnimator.getFloatValue();
-        final int color = ColorUtils.blendARGB(colorDefault, colorSelected, factor);
-        final int colorText = ColorUtils.blendARGB(colorDefault, colorSelectedText, factor);
+        int color = ColorUtils.blendARGB(colorDefault, colorSelected, factor);
+        int colorText = ColorUtils.blendARGB(colorDefault, colorSelectedText, factor);
+        if (NoctaTheme.bottomIconTint() != 0) {
+            final int unselectedIcon = NoctaTheme.bottomTabColor(colorDefault, false);
+            final int selectedIcon = NoctaTheme.bottomTabColor(colorSelected, true);
+            color = ColorUtils.blendARGB(unselectedIcon, selectedIcon, factor);
+            final int unselectedText = NoctaTheme.bottomTabColor(colorDefault, false);
+            final int selectedText = NoctaTheme.bottomTabColor(colorSelectedText, true);
+            colorText = ColorUtils.blendARGB(unselectedText, selectedText, factor);
+        }
 
         final PorterDuffColorFilter filter = new PorterDuffColorFilter(color, PorterDuff.Mode.SRC_IN);
         if (backupImageView != null && needUpdateBackupViewColor) {
@@ -612,6 +628,26 @@ public class GlassTabView extends FrameLayout implements MainTabsLayout.Tab, Fac
         indicatorSizeSpring = MainTabsUiHelper.createMaterial3IndicatorSizeSpring(this, INDICATOR_SIZE_PROGRESS);
         colorSpring = MainTabsUiHelper.createMaterial3ColorSpring(this, COLOR_PROGRESS);
         MainTabsUiHelper.applyMaterial3MainTabStyle(textView);
+    }
+
+    /** Nocta: icon size/offset fixes and custom colours from Studio. */
+    public void applyNoctaTweaks() {
+        final float scale = NoctaTheme.bottomIconScale() / 100f;
+        imageView.setScaleX(scale);
+        imageView.setScaleY(scale);
+        imageView.setTranslationY(AndroidUtilities.dp((float) NoctaTheme.bottomIconOffsetY()));
+        if (backupImageView != null) {
+            backupImageView.setScaleX(scale);
+            backupImageView.setScaleY(scale);
+            backupImageView.setTranslationY(AndroidUtilities.dp((float) NoctaTheme.bottomIconOffsetY()));
+        }
+        if (NoctaTheme.bottomIconScale() != 100 || NoctaTheme.bottomIconOffsetY() != 0) {
+            if (NoctaTheme.fixIcons()) {
+                imageView.setAdjustViewBounds(false);
+            }
+        }
+        applyColors();
+        invalidate();
     }
 
     public void updateUserAvatar(int currentAccount) {
