@@ -145,6 +145,7 @@ import com.exteragram.messenger.api.ApiController;
 import com.exteragram.messenger.api.db.ExteraDatabase;
 import com.exteragram.messenger.api.dto.BadgeDTO;
 import com.exteragram.messenger.badges.BadgesController;
+import com.exteragram.messenger.nocta.NoctaAvatarShapes;
 import com.exteragram.messenger.nocta.NoctaBannerPickActivity;
 import com.exteragram.messenger.nocta.NoctaBanners;
 import com.exteragram.messenger.export.ui.ExportActivity;
@@ -1179,8 +1180,14 @@ public class ProfileActivity extends BaseFragment implements NotificationCenter.
 
             ImageReceiver imageReceiver = animatedEmojiDrawable != null ? animatedEmojiDrawable.getImageReceiver() : this.imageReceiver;
 
+            final int noctaShape = NoctaAvatarShapes.shapeForUser(userId != 0 ? userId : dialogId);
             int r = /*isMetaballWorking && !hasStories ? roundRadiusCollapse : */roundRadiusExpand;
-            if (r > 0) {
+            if (noctaShape > 0) {
+                clipPath.rewind();
+                AndroidUtilities.rectTmp.set(inset, inset, thisWidth - inset, thisHeight - inset);
+                NoctaAvatarShapes.clip(clipPath, AndroidUtilities.rectTmp, noctaShape);
+                canvas.clipPath(clipPath);
+            } else if (r > 0) {
                 clipPath.rewind();
                 AndroidUtilities.rectTmp.set(inset, inset, thisWidth - inset, thisHeight - inset);
                 clipPath.addRoundRect(AndroidUtilities.rectTmp, r, r, Path.Direction.CW);
@@ -1221,11 +1228,11 @@ public class ProfileActivity extends BaseFragment implements NotificationCenter.
                 imageReceiver.setAlpha(wasAlpha * alpha);
                 if (drawAvatar) {
                     int wasRadius = imageReceiver.getRoundRadius()[0];
-                    if (shouldDrawBlur) {
+                    if (shouldDrawBlur || noctaShape > 0) {
                         imageReceiver.setRoundRadius(0);
                     }
                     imageReceiver.draw(canvas);
-                    if (shouldDrawBlur) {
+                    if (shouldDrawBlur || noctaShape > 0) {
                         imageReceiver.setRoundRadius(wasRadius);
                     }
                 }
@@ -10410,6 +10417,7 @@ public class ProfileActivity extends BaseFragment implements NotificationCenter.
         updateNoctaBanner();
         NoctaBanners.setCurrentProfile(getDialogId());
         NoctaBanners.refreshFor(getDialogId(), false, this::updateNoctaBanner);
+        NoctaAvatarShapes.refreshRemote(false);
 
         nowPlayingHandler.postDelayed(nowPlayingRunnable, NOW_PLAYING_THRESHOLD);
 
