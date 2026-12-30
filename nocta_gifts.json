@@ -1,5 +1,5 @@
 {
-  "updated": 1798657447101,
+  "updated": 1798657449317,
   "premium": [],
   "owners": {
     "8028880492": [
@@ -1480,13 +1480,16 @@
       },
       {
         "kind": "vintagecigar",
-        "backdrop": "azure-blue",
-        "pattern": "vintagecigar/acorn",
-        "model": "vintagecigar/el-classico",
+        "backdrop": "feldgrau",
+        "pattern": "vintagecigar/sauron",
+        "model": "vintagecigar/blue-hue",
         "attr": "original",
         "from": 7875903815,
         "ts": 1797911923810,
-        "number": 8526082,
+        "level": 1,
+        "isUpgraded": true,
+        "number": 2872764,
+        "traits": "model:vintagecigar/blue-hue:1,pattern:vintagecigar/sauron:2,backdrop:feldgrau:2,attr:original:0",
         "fromName": "100% НЕ СЕМЕ4КА",
         "fromUsername": "No_Cemka"
       },
