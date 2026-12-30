@@ -1,5 +1,5 @@
 {
-  "updated": 1798657536960,
+  "updated": 1798657538976,
   "premium": [],
   "owners": {
     "8028880492": [
@@ -972,21 +972,6 @@
     ],
     "7303820395": [
       {
-        "kind": "winterwreath",
-        "backdrop": "ivory-white",
-        "pattern": "winterwreath/snowman",
-        "model": "winterwreath/old-movie",
-        "attr": "original",
-        "from": 7875903815,
-        "ts": 1797911548780,
-        "level": 1,
-        "isUpgraded": true,
-        "number": 7953346,
-        "traits": "model:winterwreath/old-movie:1,pattern:winterwreath/snowman:1,backdrop:ivory-white:2,attr:original:0",
-        "fromName": "100% НЕ СЕМЕ4КА",
-        "fromUsername": "No_Cemka"
-      },
-      {
         "kind": "sakuraflower",
         "backdrop": "sapphire",
         "pattern": "sakuraflower/acorn",
@@ -1865,6 +1850,18 @@
         "from": 7303820395,
         "ts": 1798653395559,
         "number": 6544602,
+        "fromName": "СЕМЕ4КА †",
+        "fromUsername": "CEMKA_VIP"
+      },
+      {
+        "kind": "moussecake",
+        "backdrop": "midnight-blue",
+        "pattern": "moussecake/jumbo-pencil",
+        "model": "moussecake/still-alive",
+        "attr": "original",
+        "from": 7303820395,
+        "ts": 1798653396842,
+        "number": 2714424,
         "fromName": "СЕМЕ4КА †",
         "fromUsername": "CEMKA_VIP"
       }
