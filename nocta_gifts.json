@@ -1,5 +1,5 @@
 {
-  "updated": 1798657500042,
+  "updated": 1798657502681,
   "premium": [],
   "owners": {
     "8028880492": [
@@ -1831,13 +1831,16 @@
       },
       {
         "kind": "signet_ring",
-        "backdrop": "midnight-blue",
-        "pattern": "signet_ring/acorn",
-        "model": "signet_ring/skibidi",
+        "backdrop": "grape",
+        "pattern": "signet_ring/watermelon",
+        "model": "signet_ring/rose-gold",
         "attr": "original",
         "from": 7303820395,
         "ts": 1798653100546,
+        "level": 1,
+        "isUpgraded": true,
         "number": 9497824,
+        "traits": "model:signet_ring/rose-gold:0,pattern:signet_ring/watermelon:4,backdrop:grape:2,attr:original:0",
         "fromName": "СЕМЕ4КА †",
         "fromUsername": "CEMKA_VIP"
       }
