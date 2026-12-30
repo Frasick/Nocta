@@ -1,5 +1,5 @@
 {
-  "updated": 1798657469475,
+  "updated": 1798657471551,
   "premium": [],
   "owners": {
     "8028880492": [
@@ -1480,13 +1480,16 @@
       },
       {
         "kind": "partysparkler",
-        "backdrop": "cappuccino",
-        "pattern": "partysparkler/bishop",
-        "model": "partysparkler/bitcoin",
+        "backdrop": "sky-blue",
+        "pattern": "partysparkler/plum",
+        "model": "partysparkler/molten-core",
         "attr": "original",
         "from": 7875903815,
         "ts": 1797911906952,
+        "level": 1,
+        "isUpgraded": true,
         "number": 5025384,
+        "traits": "model:partysparkler/molten-core:2,pattern:partysparkler/plum:3,backdrop:sky-blue:2,attr:original:0",
         "fromName": "100% НЕ СЕМЕ4КА",
         "fromUsername": "No_Cemka"
       },
