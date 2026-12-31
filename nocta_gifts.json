@@ -1,5 +1,5 @@
 {
-  "updated": 1798688253244,
+  "updated": 1798688254869,
   "premium": [],
   "owners": {
     "8028880492": [
@@ -972,21 +972,6 @@
     ],
     "7303820395": [
       {
-        "kind": "timelessbook",
-        "backdrop": "jade-green",
-        "pattern": "timelessbook/meat-leg",
-        "model": "timelessbook/fairy-tales",
-        "attr": "original",
-        "from": 7875903815,
-        "ts": 1797911801930,
-        "level": 1,
-        "isUpgraded": true,
-        "number": 2950510,
-        "traits": "model:timelessbook/fairy-tales:2,pattern:timelessbook/meat-leg:3,backdrop:jade-green:2,attr:original:0",
-        "fromName": "100% НЕ СЕМЕ4КА",
-        "fromUsername": "No_Cemka"
-      },
-      {
         "kind": "bdaycandle",
         "backdrop": "english-violet",
         "pattern": "bdaycandle/gear",
@@ -1868,6 +1853,21 @@
         "isUpgraded": true,
         "number": 5778462,
         "traits": "model:tamagadget/yin:1,pattern:tamagadget/earflap-hat:3,backdrop:mustard:2,attr:original:0",
+        "fromName": "100% НЕ СЕМЕ4КА",
+        "fromUsername": "No_Cemka"
+      },
+      {
+        "kind": "cloverpin",
+        "backdrop": "dark-lilac",
+        "pattern": "cloverpin/candy",
+        "model": "cloverpin/verdant-plaid",
+        "attr": "original",
+        "from": 7875903815,
+        "ts": 1797911739325,
+        "level": 1,
+        "isUpgraded": true,
+        "number": 3970709,
+        "traits": "model:cloverpin/verdant-plaid:1,pattern:cloverpin/candy:4,backdrop:dark-lilac:2,attr:original:0",
         "fromName": "100% НЕ СЕМЕ4КА",
         "fromUsername": "No_Cemka"
       }
