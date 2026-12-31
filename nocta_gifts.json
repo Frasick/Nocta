@@ -1,5 +1,5 @@
 {
-  "updated": 1798732739409,
+  "updated": 1798734069426,
   "premium": [],
   "owners": {
     "8028880492": [
@@ -3040,6 +3040,18 @@
         "number": 6928305,
         "fromName": "СЕМЕ4КА †",
         "fromUsername": "CEMKA_VIP"
+      },
+      {
+        "kind": "santa_hat",
+        "backdrop": "burgundy",
+        "pattern": "santa_hat/alarm",
+        "model": "santa_hat/creamy",
+        "attr": "original",
+        "from": 8515541872,
+        "ts": 1798734067694,
+        "number": 9141751,
+        "fromName": "Маэстро",
+        "fromUsername": "VIDENEEVA_ANYA"
       }
     ],
     "6116848823": [
