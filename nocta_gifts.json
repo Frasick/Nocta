@@ -1,5 +1,5 @@
 {
-  "updated": 1798677367054,
+  "updated": 1798677368707,
   "premium": [],
   "owners": {
     "8028880492": [
@@ -972,21 +972,6 @@
     ],
     "7303820395": [
       {
-        "kind": "instantramen",
-        "backdrop": "fire-engine",
-        "pattern": "instantramen/omusubi",
-        "model": "instantramen/shrimp",
-        "attr": "original",
-        "from": 7875903815,
-        "ts": 1797911666193,
-        "level": 1,
-        "isUpgraded": true,
-        "number": 4386714,
-        "traits": "model:instantramen/shrimp:1,pattern:instantramen/omusubi:3,backdrop:fire-engine:2,attr:original:0",
-        "fromName": "100% НЕ СЕМЕ4КА",
-        "fromUsername": "No_Cemka"
-      },
-      {
         "kind": "blingbinky",
         "backdrop": "azure-blue",
         "pattern": "blingbinky/double-axe",
@@ -1868,6 +1853,21 @@
         "isUpgraded": true,
         "number": 2216009,
         "traits": "model:eternalrose/poison-ivy:1,pattern:eternalrose/money-bag:4,backdrop:navy-blue:1,attr:original:0",
+        "fromName": "100% НЕ СЕМЕ4КА",
+        "fromUsername": "No_Cemka"
+      },
+      {
+        "kind": "recordplayer",
+        "backdrop": "english-violet",
+        "pattern": "recordplayer/bone",
+        "model": "recordplayer/gentle-soul",
+        "attr": "original",
+        "from": 7875903815,
+        "ts": 1797911602157,
+        "level": 1,
+        "isUpgraded": true,
+        "number": 1779531,
+        "traits": "model:recordplayer/gentle-soul:1,pattern:recordplayer/bone:3,backdrop:english-violet:2,attr:original:0",
         "fromName": "100% НЕ СЕМЕ4КА",
         "fromUsername": "No_Cemka"
       }
