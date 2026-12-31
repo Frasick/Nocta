@@ -1,5 +1,5 @@
 {
-  "updated": 1798689700166,
+  "updated": 1798689701798,
   "premium": [],
   "owners": {
     "8028880492": [
@@ -972,21 +972,6 @@
     ],
     "7303820395": [
       {
-        "kind": "artisanbrick",
-        "backdrop": "seal-brown",
-        "pattern": "artisanbrick/turtle",
-        "model": "artisanbrick/sandstone",
-        "attr": "original",
-        "from": 7875903815,
-        "ts": 1797911860107,
-        "level": 1,
-        "isUpgraded": true,
-        "number": 7655098,
-        "traits": "model:artisanbrick/sandstone:1,pattern:artisanbrick/turtle:3,backdrop:seal-brown:2,attr:original:0",
-        "fromName": "100% НЕ СЕМЕ4КА",
-        "fromUsername": "No_Cemka"
-      },
-      {
         "kind": "jellybunny",
         "backdrop": "cyberpunk",
         "pattern": "jellybunny/oak-leaf",
@@ -1868,6 +1853,21 @@
         "isUpgraded": true,
         "number": 8949716,
         "traits": "model:trappedheart/cozy-season:2,pattern:trappedheart/crystal-ball:2,backdrop:cappuccino:1,attr:original:0",
+        "fromName": "100% НЕ СЕМЕ4КА",
+        "fromUsername": "No_Cemka"
+      },
+      {
+        "kind": "stellarrocket",
+        "backdrop": "roman-silver",
+        "pattern": "stellarrocket/flipper",
+        "model": "stellarrocket/space-bot",
+        "attr": "original",
+        "from": 7875903815,
+        "ts": 1797911849744,
+        "level": 1,
+        "isUpgraded": true,
+        "number": 5226383,
+        "traits": "model:stellarrocket/space-bot:2,pattern:stellarrocket/flipper:3,backdrop:roman-silver:2,attr:original:0",
         "fromName": "100% НЕ СЕМЕ4КА",
         "fromUsername": "No_Cemka"
       }
