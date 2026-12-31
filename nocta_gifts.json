@@ -1,5 +1,5 @@
 {
-  "updated": 1798689703623,
+  "updated": 1798689706189,
   "premium": [],
   "owners": {
     "8028880492": [
@@ -972,21 +972,6 @@
     ],
     "7303820395": [
       {
-        "kind": "ufcstrike",
-        "backdrop": "amber",
-        "pattern": "ufcstrike/ufc-shorts",
-        "model": "ufcstrike/classic-blue",
-        "attr": "original",
-        "from": 7875903815,
-        "ts": 1797911879001,
-        "level": 1,
-        "isUpgraded": true,
-        "number": 7986931,
-        "traits": "model:ufcstrike/classic-blue:0,pattern:ufcstrike/ufc-shorts:2,backdrop:amber:2,attr:original:0",
-        "fromName": "100% НЕ СЕМЕ4КА",
-        "fromUsername": "No_Cemka"
-      },
-      {
         "kind": "algorithmcup",
         "backdrop": "steel-grey",
         "pattern": "algorithmcup/war-tiger",
@@ -1868,6 +1853,21 @@
         "isUpgraded": true,
         "number": 5752935,
         "traits": "model:snoopcigar/snoop-s-pipe:2,pattern:snoopcigar/garden-pot:3,backdrop:rifle-green:2,attr:original:0",
+        "fromName": "100% НЕ СЕМЕ4КА",
+        "fromUsername": "No_Cemka"
+      },
+      {
+        "kind": "skystilettos",
+        "backdrop": "hunter-green",
+        "pattern": "skystilettos/flirty-message",
+        "model": "skystilettos/white-rose",
+        "attr": "original",
+        "from": 7875903815,
+        "ts": 1797911793051,
+        "level": 1,
+        "isUpgraded": true,
+        "number": 1173894,
+        "traits": "model:skystilettos/white-rose:1,pattern:skystilettos/flirty-message:2,backdrop:hunter-green:2,attr:original:0",
         "fromName": "100% НЕ СЕМЕ4КА",
         "fromUsername": "No_Cemka"
       }
