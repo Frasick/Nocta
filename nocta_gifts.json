@@ -1,5 +1,5 @@
 {
-  "updated": 1798677324293,
+  "updated": 1798677325852,
   "premium": [],
   "owners": {
     "8028880492": [
@@ -972,21 +972,6 @@
     ],
     "7303820395": [
       {
-        "kind": "homemadecake",
-        "backdrop": "feldgrau",
-        "pattern": "homemadecake/sumerian-bird",
-        "model": "homemadecake/jelly-fantasy",
-        "attr": "original",
-        "from": 7875903815,
-        "ts": 1797911625738,
-        "level": 1,
-        "isUpgraded": true,
-        "number": 2747196,
-        "traits": "model:homemadecake/jelly-fantasy:3,pattern:homemadecake/sumerian-bird:3,backdrop:feldgrau:2,attr:original:0",
-        "fromName": "100% НЕ СЕМЕ4КА",
-        "fromUsername": "No_Cemka"
-      },
-      {
         "kind": "vicecream",
         "backdrop": "purple",
         "pattern": "vicecream/guitar",
@@ -1868,6 +1853,21 @@
         "isUpgraded": true,
         "number": 9178748,
         "traits": "model:sakuraflower/shimeria:2,pattern:sakuraflower/acorn:3,backdrop:sapphire:2,attr:original:0",
+        "fromName": "100% НЕ СЕМЕ4КА",
+        "fromUsername": "No_Cemka"
+      },
+      {
+        "kind": "gemsignet",
+        "backdrop": "shamrock-green",
+        "pattern": "gemsignet/twin-peaks",
+        "model": "gemsignet/nuclear-core",
+        "attr": "original",
+        "from": 7875903815,
+        "ts": 1797911566947,
+        "level": 1,
+        "isUpgraded": true,
+        "number": 1860248,
+        "traits": "model:gemsignet/nuclear-core:0,pattern:gemsignet/twin-peaks:3,backdrop:shamrock-green:2,attr:original:0",
         "fromName": "100% НЕ СЕМЕ4КА",
         "fromUsername": "No_Cemka"
       }
