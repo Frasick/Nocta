@@ -1,5 +1,5 @@
 {
-  "updated": 1798689711428,
+  "updated": 1798689713017,
   "premium": [],
   "owners": {
     "8028880492": [
@@ -972,21 +972,6 @@
     ],
     "7303820395": [
       {
-        "kind": "partysparkler",
-        "backdrop": "sky-blue",
-        "pattern": "partysparkler/plum",
-        "model": "partysparkler/molten-core",
-        "attr": "original",
-        "from": 7875903815,
-        "ts": 1797911906952,
-        "level": 1,
-        "isUpgraded": true,
-        "number": 5025384,
-        "traits": "model:partysparkler/molten-core:2,pattern:partysparkler/plum:3,backdrop:sky-blue:2,attr:original:0",
-        "fromName": "100% НЕ СЕМЕ4КА",
-        "fromUsername": "No_Cemka"
-      },
-      {
         "kind": "lowrider",
         "backdrop": "rifle-green",
         "pattern": "lowrider/obon-lantern",
@@ -1868,6 +1853,21 @@
         "isUpgraded": true,
         "number": 2950510,
         "traits": "model:timelessbook/fairy-tales:2,pattern:timelessbook/meat-leg:3,backdrop:jade-green:2,attr:original:0",
+        "fromName": "100% НЕ СЕМЕ4КА",
+        "fromUsername": "No_Cemka"
+      },
+      {
+        "kind": "jellybunny",
+        "backdrop": "cyberpunk",
+        "pattern": "jellybunny/oak-leaf",
+        "model": "jellybunny/burnt-cream",
+        "attr": "original",
+        "from": 7875903815,
+        "ts": 1797911870993,
+        "level": 1,
+        "isUpgraded": true,
+        "number": 8574693,
+        "traits": "model:jellybunny/burnt-cream:3,pattern:jellybunny/oak-leaf:3,backdrop:cyberpunk:2,attr:original:0",
         "fromName": "100% НЕ СЕМЕ4КА",
         "fromUsername": "No_Cemka"
       }
