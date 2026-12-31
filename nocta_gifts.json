@@ -1,5 +1,5 @@
 {
-  "updated": 1798677361675,
+  "updated": 1798677363440,
   "premium": [],
   "owners": {
     "8028880492": [
@@ -972,21 +972,6 @@
     ],
     "7303820395": [
       {
-        "kind": "lootbag",
-        "backdrop": "purple",
-        "pattern": "lootbag/love-lock",
-        "model": "lootbag/cherry-red",
-        "attr": "original",
-        "from": 7875903815,
-        "ts": 1797911642278,
-        "level": 1,
-        "isUpgraded": true,
-        "number": 8516537,
-        "traits": "model:lootbag/cherry-red:1,pattern:lootbag/love-lock:3,backdrop:purple:1,attr:original:0",
-        "fromName": "100% НЕ СЕМЕ4КА",
-        "fromUsername": "No_Cemka"
-      },
-      {
         "kind": "freshsocks",
         "backdrop": "dark-green",
         "pattern": "freshsocks/cavalier-hat",
@@ -1868,6 +1853,21 @@
         "isUpgraded": true,
         "number": 7527793,
         "traits": "model:sleighbell/joker:1,pattern:sleighbell/moai-head:3,backdrop:sapphire:2,attr:original:0",
+        "fromName": "100% НЕ СЕМЕ4КА",
+        "fromUsername": "No_Cemka"
+      },
+      {
+        "kind": "homemadecake",
+        "backdrop": "mint-green",
+        "pattern": "homemadecake/ball",
+        "model": "homemadecake/red-layer",
+        "attr": "original",
+        "from": 7875903815,
+        "ts": 1797911614996,
+        "level": 1,
+        "isUpgraded": true,
+        "number": 6720982,
+        "traits": "model:homemadecake/red-layer:2,pattern:homemadecake/ball:3,backdrop:mint-green:1,attr:original:0",
         "fromName": "100% НЕ СЕМЕ4КА",
         "fromUsername": "No_Cemka"
       }
