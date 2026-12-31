@@ -1,5 +1,5 @@
 {
-  "updated": 1798689719901,
+  "updated": 1798689721492,
   "premium": [],
   "owners": {
     "8028880492": [
@@ -972,21 +972,6 @@
     ],
     "7303820395": [
       {
-        "kind": "durovs_cap",
-        "backdrop": "chocolate",
-        "pattern": "durovs_cap/yogi-shaman",
-        "model": "durovs_cap/shadow",
-        "attr": "original",
-        "from": 7875903815,
-        "ts": 1797913245557,
-        "level": 1,
-        "isUpgraded": true,
-        "number": 4672814,
-        "traits": "model:durovs_cap/shadow:1,pattern:durovs_cap/yogi-shaman:2,backdrop:chocolate:1,attr:original:0",
-        "fromName": "100% НЕ СЕМЕ4КА",
-        "fromUsername": "No_Cemka"
-      },
-      {
         "kind": "plush_pepe",
         "backdrop": "jade-green",
         "pattern": "plush_pepe/red-deer",
@@ -1868,6 +1853,21 @@
         "isUpgraded": true,
         "number": 7986931,
         "traits": "model:ufcstrike/classic-blue:0,pattern:ufcstrike/ufc-shorts:2,backdrop:amber:2,attr:original:0",
+        "fromName": "100% НЕ СЕМЕ4КА",
+        "fromUsername": "No_Cemka"
+      },
+      {
+        "kind": "artisanbrick",
+        "backdrop": "seal-brown",
+        "pattern": "artisanbrick/turtle",
+        "model": "artisanbrick/sandstone",
+        "attr": "original",
+        "from": 7875903815,
+        "ts": 1797911860107,
+        "level": 1,
+        "isUpgraded": true,
+        "number": 7655098,
+        "traits": "model:artisanbrick/sandstone:1,pattern:artisanbrick/turtle:3,backdrop:seal-brown:2,attr:original:0",
         "fromName": "100% НЕ СЕМЕ4КА",
         "fromUsername": "No_Cemka"
       }
