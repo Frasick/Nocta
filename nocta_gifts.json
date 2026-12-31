@@ -1,5 +1,5 @@
 {
-  "updated": 1798690393984,
+  "updated": 1798697220566,
   "premium": [],
   "owners": {
     "8028880492": [
@@ -2786,12 +2786,18 @@
       },
       {
         "kind": "durovs_cap",
-        "backdrop": "midnight",
-        "pattern": "plain",
-        "model": "classic",
+        "backdrop": "chestnut",
+        "pattern": "durovs_cap/pegasus",
+        "model": "durovs_cap/toxic-guy",
         "attr": "original",
         "from": 7303820395,
-        "ts": 1797669553168
+        "ts": 1797669553168,
+        "level": 1,
+        "isUpgraded": true,
+        "number": 5999868,
+        "traits": "model:durovs_cap/toxic-guy:2,pattern:durovs_cap/pegasus:2,backdrop:chestnut:2,attr:original:0",
+        "fromName": "Семка",
+        "fromUsername": "CEMKA_VIP"
       },
       {
         "kind": "heart_locket",
