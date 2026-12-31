@@ -1,5 +1,5 @@
 {
-  "updated": 1798688479159,
+  "updated": 1798688481142,
   "premium": [],
   "owners": {
     "8028880492": [
@@ -2334,6 +2334,18 @@
         "number": 2554839,
         "fromName": "Маэстро",
         "fromUsername": "VIDENEEVA_ANYA"
+      },
+      {
+        "kind": "toy_bear",
+        "backdrop": "amber",
+        "pattern": "toy_bear/ace-of-hearts",
+        "model": "toy_bear/golden-cub",
+        "attr": "original",
+        "from": 8560066608,
+        "ts": 1798674978646,
+        "number": 7905725,
+        "fromName": "*•.¸♡𝙨 𝙖 𝙢 𝙤 𝙜 𝙤 𝙣♡¸.•*",
+        "fromUsername": "samogoooooonka"
       }
     ],
     "8882656466": [
