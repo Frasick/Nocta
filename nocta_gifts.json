@@ -1,5 +1,5 @@
 {
-  "updated": 1798689714832,
+  "updated": 1798689716371,
   "premium": [],
   "owners": {
     "8028880492": [
@@ -972,21 +972,6 @@
     ],
     "7303820395": [
       {
-        "kind": "vintagecigar",
-        "backdrop": "feldgrau",
-        "pattern": "vintagecigar/sauron",
-        "model": "vintagecigar/blue-hue",
-        "attr": "original",
-        "from": 7875903815,
-        "ts": 1797911923810,
-        "level": 1,
-        "isUpgraded": true,
-        "number": 2872764,
-        "traits": "model:vintagecigar/blue-hue:1,pattern:vintagecigar/sauron:2,backdrop:feldgrau:2,attr:original:0",
-        "fromName": "100% НЕ СЕМЕ4КА",
-        "fromUsername": "No_Cemka"
-      },
-      {
         "kind": "poolfloat",
         "backdrop": "ranger-green",
         "pattern": "poolfloat/elf-hat",
@@ -1868,6 +1853,21 @@
         "isUpgraded": true,
         "number": 9201047,
         "traits": "model:hoarsehorse/roach:2,pattern:hoarsehorse/breeze:3,backdrop:marine-blue:2,attr:original:0",
+        "fromName": "100% НЕ СЕМЕ4КА",
+        "fromUsername": "No_Cemka"
+      },
+      {
+        "kind": "partysparkler",
+        "backdrop": "sky-blue",
+        "pattern": "partysparkler/plum",
+        "model": "partysparkler/molten-core",
+        "attr": "original",
+        "from": 7875903815,
+        "ts": 1797911906952,
+        "level": 1,
+        "isUpgraded": true,
+        "number": 5025384,
+        "traits": "model:partysparkler/molten-core:2,pattern:partysparkler/plum:3,backdrop:sky-blue:2,attr:original:0",
         "fromName": "100% НЕ СЕМЕ4КА",
         "fromUsername": "No_Cemka"
       }
