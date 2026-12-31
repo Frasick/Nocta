@@ -1,5 +1,5 @@
 {
-  "updated": 1798677370645,
+  "updated": 1798677372351,
   "premium": [],
   "owners": {
     "8028880492": [
@@ -972,21 +972,6 @@
     ],
     "7303820395": [
       {
-        "kind": "durovsglasses",
-        "backdrop": "malachite",
-        "pattern": "durovsglasses/crescent",
-        "model": "durovsglasses/beer-goggles",
-        "attr": "original",
-        "from": 7875903815,
-        "ts": 1797911681752,
-        "level": 1,
-        "isUpgraded": true,
-        "number": 6701932,
-        "traits": "model:durovsglasses/beer-goggles:1,pattern:durovsglasses/crescent:2,backdrop:malachite:2,attr:original:0",
-        "fromName": "100% НЕ СЕМЕ4КА",
-        "fromUsername": "No_Cemka"
-      },
-      {
         "kind": "trappedheart",
         "backdrop": "cappuccino",
         "pattern": "trappedheart/crystal-ball",
@@ -1868,6 +1853,21 @@
         "isUpgraded": true,
         "number": 2747196,
         "traits": "model:homemadecake/jelly-fantasy:3,pattern:homemadecake/sumerian-bird:3,backdrop:feldgrau:2,attr:original:0",
+        "fromName": "100% НЕ СЕМЕ4КА",
+        "fromUsername": "No_Cemka"
+      },
+      {
+        "kind": "icecream",
+        "backdrop": "gunship-green",
+        "pattern": "icecream/war-bonnet",
+        "model": "icecream/plastic-pop",
+        "attr": "original",
+        "from": 7875903815,
+        "ts": 1797911608373,
+        "level": 1,
+        "isUpgraded": true,
+        "number": 5596553,
+        "traits": "model:icecream/plastic-pop:1,pattern:icecream/war-bonnet:2,backdrop:gunship-green:2,attr:original:0",
         "fromName": "100% НЕ СЕМЕ4КА",
         "fromUsername": "No_Cemka"
       }
