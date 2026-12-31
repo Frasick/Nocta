@@ -1,5 +1,5 @@
 {
-  "updated": 1798677322671,
+  "updated": 1798677324293,
   "premium": [],
   "owners": {
     "8028880492": [
@@ -973,21 +973,6 @@
     "7303820395": [
       {
         "kind": "homemadecake",
-        "backdrop": "mint-green",
-        "pattern": "homemadecake/ball",
-        "model": "homemadecake/red-layer",
-        "attr": "original",
-        "from": 7875903815,
-        "ts": 1797911614996,
-        "level": 1,
-        "isUpgraded": true,
-        "number": 6720982,
-        "traits": "model:homemadecake/red-layer:2,pattern:homemadecake/ball:3,backdrop:mint-green:1,attr:original:0",
-        "fromName": "100% НЕ СЕМЕ4КА",
-        "fromUsername": "No_Cemka"
-      },
-      {
-        "kind": "homemadecake",
         "backdrop": "feldgrau",
         "pattern": "homemadecake/sumerian-bird",
         "model": "homemadecake/jelly-fantasy",
@@ -1868,6 +1853,21 @@
         "isUpgraded": true,
         "number": 8642334,
         "traits": "model:sharptongue/velvety:1,pattern:sharptongue/magic-wand:2,backdrop:old-gold:2,attr:original:0",
+        "fromName": "100% НЕ СЕМЕ4КА",
+        "fromUsername": "No_Cemka"
+      },
+      {
+        "kind": "sakuraflower",
+        "backdrop": "sapphire",
+        "pattern": "sakuraflower/acorn",
+        "model": "sakuraflower/shimeria",
+        "attr": "original",
+        "from": 7875903815,
+        "ts": 1797911556914,
+        "level": 1,
+        "isUpgraded": true,
+        "number": 9178748,
+        "traits": "model:sakuraflower/shimeria:2,pattern:sakuraflower/acorn:3,backdrop:sapphire:2,attr:original:0",
         "fromName": "100% НЕ СЕМЕ4КА",
         "fromUsername": "No_Cemka"
       }
