@@ -1,5 +1,5 @@
 {
-  "updated": 1798690125720,
+  "updated": 1798690127369,
   "premium": [],
   "owners": {
     "8028880492": [
@@ -973,21 +973,6 @@
     "7303820395": [
       {
         "kind": "ionicdryer",
-        "backdrop": "dark-green",
-        "pattern": "ionicdryer/cavalier-hat",
-        "model": "ionicdryer/barbiecore",
-        "attr": "original",
-        "from": 8515541872,
-        "ts": 1797934295387,
-        "level": 1,
-        "isUpgraded": true,
-        "number": 1617880,
-        "traits": "model:ionicdryer/barbiecore:1,pattern:ionicdryer/cavalier-hat:3,backdrop:dark-green:2,attr:original:0",
-        "fromName": "Маэстро",
-        "fromUsername": "VIDENEEVA_ANYA"
-      },
-      {
-        "kind": "ionicdryer",
         "backdrop": "fandango",
         "pattern": "ionicdryer/eikthyrnir",
         "model": "ionicdryer/saguaro",
@@ -1868,6 +1853,21 @@
         "isUpgraded": true,
         "number": 3568914,
         "traits": "model:bdaycandle/old-cartoon:2,pattern:bdaycandle/gear:3,backdrop:english-violet:2,attr:original:0",
+        "fromName": "100% НЕ СЕМЕ4КА",
+        "fromUsername": "No_Cemka"
+      },
+      {
+        "kind": "vintagecigar",
+        "backdrop": "feldgrau",
+        "pattern": "vintagecigar/sauron",
+        "model": "vintagecigar/blue-hue",
+        "attr": "original",
+        "from": 7875903815,
+        "ts": 1797911923810,
+        "level": 1,
+        "isUpgraded": true,
+        "number": 2872764,
+        "traits": "model:vintagecigar/blue-hue:1,pattern:vintagecigar/sauron:2,backdrop:feldgrau:2,attr:original:0",
         "fromName": "100% НЕ СЕМЕ4КА",
         "fromUsername": "No_Cemka"
       }
