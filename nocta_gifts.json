@@ -1,5 +1,5 @@
 {
-  "updated": 1798677312376,
+  "updated": 1798677314117,
   "premium": [],
   "owners": {
     "8028880492": [
@@ -972,21 +972,6 @@
     ],
     "7303820395": [
       {
-        "kind": "gemsignet",
-        "backdrop": "shamrock-green",
-        "pattern": "gemsignet/twin-peaks",
-        "model": "gemsignet/nuclear-core",
-        "attr": "original",
-        "from": 7875903815,
-        "ts": 1797911566947,
-        "level": 1,
-        "isUpgraded": true,
-        "number": 1860248,
-        "traits": "model:gemsignet/nuclear-core:0,pattern:gemsignet/twin-peaks:3,backdrop:shamrock-green:2,attr:original:0",
-        "fromName": "100% НЕ СЕМЕ4КА",
-        "fromUsername": "No_Cemka"
-      },
-      {
         "kind": "sharptongue",
         "backdrop": "old-gold",
         "pattern": "sharptongue/magic-wand",
@@ -1868,6 +1853,21 @@
         "isUpgraded": true,
         "number": 2607996,
         "traits": "model:spyagaric/mysctic:1,pattern:spyagaric/half-moon:2,backdrop:dark-green:2,attr:original:0",
+        "fromName": "100% НЕ СЕМЕ4КА",
+        "fromUsername": "No_Cemka"
+      },
+      {
+        "kind": "happybrownie",
+        "backdrop": "purple",
+        "pattern": "happybrownie/thief",
+        "model": "happybrownie/cookie-monster",
+        "attr": "original",
+        "from": 7875903815,
+        "ts": 1797911505746,
+        "level": 1,
+        "isUpgraded": true,
+        "number": 4050851,
+        "traits": "model:happybrownie/cookie-monster:1,pattern:happybrownie/thief:3,backdrop:purple:2,attr:original:0",
         "fromName": "100% НЕ СЕМЕ4КА",
         "fromUsername": "No_Cemka"
       }
