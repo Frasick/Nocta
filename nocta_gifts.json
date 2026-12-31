@@ -1,5 +1,5 @@
 {
-  "updated": 1798677363440,
+  "updated": 1798677365063,
   "premium": [],
   "owners": {
     "8028880492": [
@@ -972,21 +972,6 @@
     ],
     "7303820395": [
       {
-        "kind": "freshsocks",
-        "backdrop": "dark-green",
-        "pattern": "freshsocks/cavalier-hat",
-        "model": "freshsocks/stitches",
-        "attr": "original",
-        "from": 7875903815,
-        "ts": 1797911655449,
-        "level": 1,
-        "isUpgraded": true,
-        "number": 3731304,
-        "traits": "model:freshsocks/stitches:1,pattern:freshsocks/cavalier-hat:3,backdrop:dark-green:2,attr:original:0",
-        "fromName": "100% НЕ СЕМЕ4КА",
-        "fromUsername": "No_Cemka"
-      },
-      {
         "kind": "instantramen",
         "backdrop": "fire-engine",
         "pattern": "instantramen/omusubi",
@@ -1868,6 +1853,21 @@
         "isUpgraded": true,
         "number": 6720982,
         "traits": "model:homemadecake/red-layer:2,pattern:homemadecake/ball:3,backdrop:mint-green:1,attr:original:0",
+        "fromName": "100% НЕ СЕМЕ4КА",
+        "fromUsername": "No_Cemka"
+      },
+      {
+        "kind": "eternalrose",
+        "backdrop": "navy-blue",
+        "pattern": "eternalrose/money-bag",
+        "model": "eternalrose/poison-ivy",
+        "attr": "original",
+        "from": 7875903815,
+        "ts": 1797911594797,
+        "level": 1,
+        "isUpgraded": true,
+        "number": 2216009,
+        "traits": "model:eternalrose/poison-ivy:1,pattern:eternalrose/money-bag:4,backdrop:navy-blue:1,attr:original:0",
         "fromName": "100% НЕ СЕМЕ4КА",
         "fromUsername": "No_Cemka"
       }
