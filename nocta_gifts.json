@@ -1,5 +1,5 @@
 {
-  "updated": 1798689707904,
+  "updated": 1798689709664,
   "premium": [],
   "owners": {
     "8028880492": [
@@ -972,21 +972,6 @@
     ],
     "7303820395": [
       {
-        "kind": "algorithmcup",
-        "backdrop": "steel-grey",
-        "pattern": "algorithmcup/war-tiger",
-        "model": "algorithmcup/silver",
-        "attr": "original",
-        "from": 7875903815,
-        "ts": 1797911889993,
-        "level": 1,
-        "isUpgraded": true,
-        "number": 2583630,
-        "traits": "model:algorithmcup/silver:0,pattern:algorithmcup/war-tiger:4,backdrop:steel-grey:0,attr:original:0",
-        "fromName": "100% НЕ СЕМЕ4КА",
-        "fromUsername": "No_Cemka"
-      },
-      {
         "kind": "hoarsehorse",
         "backdrop": "marine-blue",
         "pattern": "hoarsehorse/breeze",
@@ -1868,6 +1853,21 @@
         "isUpgraded": true,
         "number": 1173894,
         "traits": "model:skystilettos/white-rose:1,pattern:skystilettos/flirty-message:2,backdrop:hunter-green:2,attr:original:0",
+        "fromName": "100% НЕ СЕМЕ4КА",
+        "fromUsername": "No_Cemka"
+      },
+      {
+        "kind": "lolpop",
+        "backdrop": "azure-blue",
+        "pattern": "lolpop/coin-purse",
+        "model": "lolpop/pina-colada",
+        "attr": "original",
+        "from": 7875903815,
+        "ts": 1797911823464,
+        "level": 1,
+        "isUpgraded": true,
+        "number": 7660147,
+        "traits": "model:lolpop/pina-colada:2,pattern:lolpop/coin-purse:3,backdrop:azure-blue:1,attr:original:0",
         "fromName": "100% НЕ СЕМЕ4КА",
         "fromUsername": "No_Cemka"
       }
