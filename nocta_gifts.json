@@ -1,5 +1,5 @@
 {
-  "updated": 1798688254869,
+  "updated": 1798688256701,
   "premium": [],
   "owners": {
     "8028880492": [
@@ -972,21 +972,6 @@
     ],
     "7303820395": [
       {
-        "kind": "bdaycandle",
-        "backdrop": "english-violet",
-        "pattern": "bdaycandle/gear",
-        "model": "bdaycandle/old-cartoon",
-        "attr": "original",
-        "from": 7875903815,
-        "ts": 1797911816088,
-        "level": 1,
-        "isUpgraded": true,
-        "number": 3568914,
-        "traits": "model:bdaycandle/old-cartoon:2,pattern:bdaycandle/gear:3,backdrop:english-violet:2,attr:original:0",
-        "fromName": "100% НЕ СЕМЕ4КА",
-        "fromUsername": "No_Cemka"
-      },
-      {
         "kind": "lolpop",
         "backdrop": "azure-blue",
         "pattern": "lolpop/coin-purse",
@@ -1868,6 +1853,21 @@
         "isUpgraded": true,
         "number": 3970709,
         "traits": "model:cloverpin/verdant-plaid:1,pattern:cloverpin/candy:4,backdrop:dark-lilac:2,attr:original:0",
+        "fromName": "100% НЕ СЕМЕ4КА",
+        "fromUsername": "No_Cemka"
+      },
+      {
+        "kind": "victorymedal",
+        "backdrop": "strawberry",
+        "pattern": "victorymedal/wise-raven",
+        "model": "victorymedal/queen-bee",
+        "attr": "original",
+        "from": 7875903815,
+        "ts": 1797911709897,
+        "level": 1,
+        "isUpgraded": true,
+        "number": 3333751,
+        "traits": "model:victorymedal/queen-bee:2,pattern:victorymedal/wise-raven:2,backdrop:strawberry:2,attr:original:0",
         "fromName": "100% НЕ СЕМЕ4КА",
         "fromUsername": "No_Cemka"
       }
