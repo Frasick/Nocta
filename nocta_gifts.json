@@ -1,5 +1,5 @@
 {
-  "updated": 1798690191169,
+  "updated": 1798690393984,
   "premium": [],
   "owners": {
     "8028880492": [
@@ -3283,6 +3283,20 @@
         "number": 7898626,
         "fromName": "⛧°. ⋆༺♱༻⋆. °⛧ ⁺‧₊˚ ཐི⋆♱⋆ཋྀ ˚₊‧⁺",
         "fromUsername": "vipfkfjfkf"
+      }
+    ],
+    "8601461024": [
+      {
+        "kind": "plush_pepe",
+        "backdrop": "aquamarine",
+        "pattern": "plush_pepe/apple",
+        "model": "plush_pepe/cozy-galaxy",
+        "attr": "original",
+        "from": 8560066608,
+        "ts": 1798690393353,
+        "number": 2922082,
+        "fromName": "*•.¸♡𝙨 𝙖 𝙢 𝙤 𝙜 𝙤 𝙣♡¸.•*",
+        "fromUsername": "samogoooooonka"
       }
     ]
   },
