@@ -1,5 +1,5 @@
 {
-  "updated": 1798677368707,
+  "updated": 1798677370645,
   "premium": [],
   "owners": {
     "8028880492": [
@@ -972,21 +972,6 @@
     ],
     "7303820395": [
       {
-        "kind": "blingbinky",
-        "backdrop": "azure-blue",
-        "pattern": "blingbinky/double-axe",
-        "model": "blingbinky/adult-toy",
-        "attr": "original",
-        "from": 7875903815,
-        "ts": 1797911673769,
-        "level": 1,
-        "isUpgraded": true,
-        "number": 5732890,
-        "traits": "model:blingbinky/adult-toy:2,pattern:blingbinky/double-axe:3,backdrop:azure-blue:2,attr:original:0",
-        "fromName": "100% НЕ СЕМЕ4КА",
-        "fromUsername": "No_Cemka"
-      },
-      {
         "kind": "durovsglasses",
         "backdrop": "malachite",
         "pattern": "durovsglasses/crescent",
@@ -1868,6 +1853,21 @@
         "isUpgraded": true,
         "number": 1779531,
         "traits": "model:recordplayer/gentle-soul:1,pattern:recordplayer/bone:3,backdrop:english-violet:2,attr:original:0",
+        "fromName": "100% НЕ СЕМЕ4КА",
+        "fromUsername": "No_Cemka"
+      },
+      {
+        "kind": "homemadecake",
+        "backdrop": "feldgrau",
+        "pattern": "homemadecake/sumerian-bird",
+        "model": "homemadecake/jelly-fantasy",
+        "attr": "original",
+        "from": 7875903815,
+        "ts": 1797911625738,
+        "level": 1,
+        "isUpgraded": true,
+        "number": 2747196,
+        "traits": "model:homemadecake/jelly-fantasy:3,pattern:homemadecake/sumerian-bird:3,backdrop:feldgrau:2,attr:original:0",
         "fromName": "100% НЕ СЕМЕ4КА",
         "fromUsername": "No_Cemka"
       }
