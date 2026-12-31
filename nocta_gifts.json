@@ -1,5 +1,5 @@
 {
-  "updated": 1798677315843,
+  "updated": 1798677317636,
   "premium": [],
   "owners": {
     "8028880492": [
@@ -972,21 +972,6 @@
     ],
     "7303820395": [
       {
-        "kind": "sleighbell",
-        "backdrop": "sapphire",
-        "pattern": "sleighbell/moai-head",
-        "model": "sleighbell/joker",
-        "attr": "original",
-        "from": 7875903815,
-        "ts": 1797911583509,
-        "level": 1,
-        "isUpgraded": true,
-        "number": 7527793,
-        "traits": "model:sleighbell/joker:1,pattern:sleighbell/moai-head:3,backdrop:sapphire:2,attr:original:0",
-        "fromName": "100% НЕ СЕМЕ4КА",
-        "fromUsername": "No_Cemka"
-      },
-      {
         "kind": "eternalrose",
         "backdrop": "navy-blue",
         "pattern": "eternalrose/money-bag",
@@ -1868,6 +1853,21 @@
         "isUpgraded": true,
         "number": 2485506,
         "traits": "model:cookieheart/ultra-pink:2,pattern:cookieheart/plume:3,backdrop:sapphire:1,attr:original:0",
+        "fromName": "100% НЕ СЕМЕ4КА",
+        "fromUsername": "No_Cemka"
+      },
+      {
+        "kind": "moneypot",
+        "backdrop": "shamrock-green",
+        "pattern": "moneypot/jellyfish",
+        "model": "moneypot/elf-cup",
+        "attr": "original",
+        "from": 7875903815,
+        "ts": 1797911534391,
+        "level": 1,
+        "isUpgraded": true,
+        "number": 3731818,
+        "traits": "model:moneypot/elf-cup:1,pattern:moneypot/jellyfish:3,backdrop:shamrock-green:2,attr:original:0",
         "fromName": "100% НЕ СЕМЕ4КА",
         "fromUsername": "No_Cemka"
       }
