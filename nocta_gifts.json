@@ -1,5 +1,5 @@
 {
-  "updated": 1798688251329,
+  "updated": 1798688253244,
   "premium": [],
   "owners": {
     "8028880492": [
@@ -972,21 +972,6 @@
     ],
     "7303820395": [
       {
-        "kind": "skystilettos",
-        "backdrop": "hunter-green",
-        "pattern": "skystilettos/flirty-message",
-        "model": "skystilettos/white-rose",
-        "attr": "original",
-        "from": 7875903815,
-        "ts": 1797911793051,
-        "level": 1,
-        "isUpgraded": true,
-        "number": 1173894,
-        "traits": "model:skystilettos/white-rose:1,pattern:skystilettos/flirty-message:2,backdrop:hunter-green:2,attr:original:0",
-        "fromName": "100% НЕ СЕМЕ4КА",
-        "fromUsername": "No_Cemka"
-      },
-      {
         "kind": "timelessbook",
         "backdrop": "jade-green",
         "pattern": "timelessbook/meat-leg",
@@ -1868,6 +1853,21 @@
         "isUpgraded": true,
         "number": 3429329,
         "traits": "model:springbasket/monkey-boss:1,pattern:springbasket/hersir:4,backdrop:sapphire:2,attr:original:0",
+        "fromName": "100% НЕ СЕМЕ4КА",
+        "fromUsername": "No_Cemka"
+      },
+      {
+        "kind": "tamagadget",
+        "backdrop": "mustard",
+        "pattern": "tamagadget/earflap-hat",
+        "model": "tamagadget/yin",
+        "attr": "original",
+        "from": 7875903815,
+        "ts": 1797911757429,
+        "level": 1,
+        "isUpgraded": true,
+        "number": 5778462,
+        "traits": "model:tamagadget/yin:1,pattern:tamagadget/earflap-hat:3,backdrop:mustard:2,attr:original:0",
         "fromName": "100% НЕ СЕМЕ4КА",
         "fromUsername": "No_Cemka"
       }
