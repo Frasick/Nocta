@@ -1,5 +1,5 @@
 {
-  "updated": 1798689713017,
+  "updated": 1798689714832,
   "premium": [],
   "owners": {
     "8028880492": [
@@ -972,21 +972,6 @@
     ],
     "7303820395": [
       {
-        "kind": "lowrider",
-        "backdrop": "rifle-green",
-        "pattern": "lowrider/obon-lantern",
-        "model": "lowrider/deville-1968",
-        "attr": "original",
-        "from": 7875903815,
-        "ts": 1797911915074,
-        "level": 1,
-        "isUpgraded": true,
-        "number": 5945010,
-        "traits": "model:lowrider/deville-1968:1,pattern:lowrider/obon-lantern:2,backdrop:rifle-green:2,attr:original:0",
-        "fromName": "100% НЕ СЕМЕ4КА",
-        "fromUsername": "No_Cemka"
-      },
-      {
         "kind": "vintagecigar",
         "backdrop": "feldgrau",
         "pattern": "vintagecigar/sauron",
@@ -1868,6 +1853,21 @@
         "isUpgraded": true,
         "number": 8574693,
         "traits": "model:jellybunny/burnt-cream:3,pattern:jellybunny/oak-leaf:3,backdrop:cyberpunk:2,attr:original:0",
+        "fromName": "100% НЕ СЕМЕ4КА",
+        "fromUsername": "No_Cemka"
+      },
+      {
+        "kind": "hoarsehorse",
+        "backdrop": "marine-blue",
+        "pattern": "hoarsehorse/breeze",
+        "model": "hoarsehorse/roach",
+        "attr": "original",
+        "from": 7875903815,
+        "ts": 1797911898020,
+        "level": 1,
+        "isUpgraded": true,
+        "number": 9201047,
+        "traits": "model:hoarsehorse/roach:2,pattern:hoarsehorse/breeze:3,backdrop:marine-blue:2,attr:original:0",
         "fromName": "100% НЕ СЕМЕ4КА",
         "fromUsername": "No_Cemka"
       }
