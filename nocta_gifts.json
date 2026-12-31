@@ -1,5 +1,5 @@
 {
-  "updated": 1798677320878,
+  "updated": 1798677322671,
   "premium": [],
   "owners": {
     "8028880492": [
@@ -972,21 +972,6 @@
     ],
     "7303820395": [
       {
-        "kind": "icecream",
-        "backdrop": "gunship-green",
-        "pattern": "icecream/war-bonnet",
-        "model": "icecream/plastic-pop",
-        "attr": "original",
-        "from": 7875903815,
-        "ts": 1797911608373,
-        "level": 1,
-        "isUpgraded": true,
-        "number": 5596553,
-        "traits": "model:icecream/plastic-pop:1,pattern:icecream/war-bonnet:2,backdrop:gunship-green:2,attr:original:0",
-        "fromName": "100% НЕ СЕМЕ4КА",
-        "fromUsername": "No_Cemka"
-      },
-      {
         "kind": "homemadecake",
         "backdrop": "mint-green",
         "pattern": "homemadecake/ball",
@@ -1868,6 +1853,21 @@
         "isUpgraded": true,
         "number": 7953346,
         "traits": "model:winterwreath/old-movie:1,pattern:winterwreath/snowman:1,backdrop:ivory-white:2,attr:original:0",
+        "fromName": "100% НЕ СЕМЕ4КА",
+        "fromUsername": "No_Cemka"
+      },
+      {
+        "kind": "sharptongue",
+        "backdrop": "old-gold",
+        "pattern": "sharptongue/magic-wand",
+        "model": "sharptongue/velvety",
+        "attr": "original",
+        "from": 7875903815,
+        "ts": 1797911576730,
+        "level": 1,
+        "isUpgraded": true,
+        "number": 8642334,
+        "traits": "model:sharptongue/velvety:1,pattern:sharptongue/magic-wand:2,backdrop:old-gold:2,attr:original:0",
         "fromName": "100% НЕ СЕМЕ4КА",
         "fromUsername": "No_Cemka"
       }
