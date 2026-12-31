@@ -1,5 +1,5 @@
 {
-  "updated": 1798702915670,
+  "updated": 1798702917879,
   "premium": [],
   "owners": {
     "8028880492": [
@@ -972,21 +972,6 @@
     ],
     "7303820395": [
       {
-        "kind": "jack_in_the_box",
-        "backdrop": "ranger-green",
-        "pattern": "jack_in_the_box/puzzle",
-        "model": "jack_in_the_box/teddy-bear",
-        "attr": "original",
-        "from": 7303820395,
-        "ts": 1797957039215,
-        "level": 1,
-        "isUpgraded": true,
-        "number": 3205208,
-        "traits": "model:jack_in_the_box/teddy-bear:1,pattern:jack_in_the_box/puzzle:3,backdrop:ranger-green:2,attr:original:0",
-        "fromName": "СЕМЕ4КА †",
-        "fromUsername": "CEMKA_VIP"
-      },
-      {
         "kind": "ionicdryer",
         "backdrop": "lemongrass",
         "pattern": "ionicdryer/wepwawet",
@@ -1870,6 +1855,21 @@
         "traits": "model:lowrider/deville-1968:1,pattern:lowrider/obon-lantern:2,backdrop:rifle-green:2,attr:original:0",
         "fromName": "100% НЕ СЕМЕ4КА",
         "fromUsername": "No_Cemka"
+      },
+      {
+        "kind": "plush_pepe",
+        "backdrop": "khaki-green",
+        "pattern": "plush_pepe/champagne",
+        "model": "plush_pepe/christmas",
+        "attr": "original",
+        "from": 7303820395,
+        "ts": 1797669548734,
+        "level": 1,
+        "isUpgraded": true,
+        "number": 4662013,
+        "traits": "model:plush_pepe/christmas:1,pattern:plush_pepe/champagne:3,backdrop:khaki-green:1,attr:original:0",
+        "fromName": "СЕМЕ4КА †",
+        "fromUsername": "CEMKA_VIP"
       }
     ],
     "8515541872": [
