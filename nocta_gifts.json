@@ -1,5 +1,5 @@
 {
-  "updated": 1798689701798,
+  "updated": 1798689703623,
   "premium": [],
   "owners": {
     "8028880492": [
@@ -972,21 +972,6 @@
     ],
     "7303820395": [
       {
-        "kind": "jellybunny",
-        "backdrop": "cyberpunk",
-        "pattern": "jellybunny/oak-leaf",
-        "model": "jellybunny/burnt-cream",
-        "attr": "original",
-        "from": 7875903815,
-        "ts": 1797911870993,
-        "level": 1,
-        "isUpgraded": true,
-        "number": 8574693,
-        "traits": "model:jellybunny/burnt-cream:3,pattern:jellybunny/oak-leaf:3,backdrop:cyberpunk:2,attr:original:0",
-        "fromName": "100% НЕ СЕМЕ4КА",
-        "fromUsername": "No_Cemka"
-      },
-      {
         "kind": "ufcstrike",
         "backdrop": "amber",
         "pattern": "ufcstrike/ufc-shorts",
@@ -1868,6 +1853,21 @@
         "isUpgraded": true,
         "number": 5226383,
         "traits": "model:stellarrocket/space-bot:2,pattern:stellarrocket/flipper:3,backdrop:roman-silver:2,attr:original:0",
+        "fromName": "100% НЕ СЕМЕ4КА",
+        "fromUsername": "No_Cemka"
+      },
+      {
+        "kind": "snoopcigar",
+        "backdrop": "rifle-green",
+        "pattern": "snoopcigar/garden-pot",
+        "model": "snoopcigar/snoop-s-pipe",
+        "attr": "original",
+        "from": 7875903815,
+        "ts": 1797911784887,
+        "level": 1,
+        "isUpgraded": true,
+        "number": 5752935,
+        "traits": "model:snoopcigar/snoop-s-pipe:2,pattern:snoopcigar/garden-pot:3,backdrop:rifle-green:2,attr:original:0",
         "fromName": "100% НЕ СЕМЕ4КА",
         "fromUsername": "No_Cemka"
       }
