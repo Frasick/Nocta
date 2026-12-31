@@ -1,5 +1,5 @@
 {
-  "updated": 1798677314117,
+  "updated": 1798677315843,
   "premium": [],
   "owners": {
     "8028880492": [
@@ -972,21 +972,6 @@
     ],
     "7303820395": [
       {
-        "kind": "sharptongue",
-        "backdrop": "old-gold",
-        "pattern": "sharptongue/magic-wand",
-        "model": "sharptongue/velvety",
-        "attr": "original",
-        "from": 7875903815,
-        "ts": 1797911576730,
-        "level": 1,
-        "isUpgraded": true,
-        "number": 8642334,
-        "traits": "model:sharptongue/velvety:1,pattern:sharptongue/magic-wand:2,backdrop:old-gold:2,attr:original:0",
-        "fromName": "100% НЕ СЕМЕ4КА",
-        "fromUsername": "No_Cemka"
-      },
-      {
         "kind": "sleighbell",
         "backdrop": "sapphire",
         "pattern": "sleighbell/moai-head",
@@ -1868,6 +1853,21 @@
         "isUpgraded": true,
         "number": 4050851,
         "traits": "model:happybrownie/cookie-monster:1,pattern:happybrownie/thief:3,backdrop:purple:2,attr:original:0",
+        "fromName": "100% НЕ СЕМЕ4КА",
+        "fromUsername": "No_Cemka"
+      },
+      {
+        "kind": "cookieheart",
+        "backdrop": "sapphire",
+        "pattern": "cookieheart/plume",
+        "model": "cookieheart/ultra-pink",
+        "attr": "original",
+        "from": 7875903815,
+        "ts": 1797911518074,
+        "level": 1,
+        "isUpgraded": true,
+        "number": 2485506,
+        "traits": "model:cookieheart/ultra-pink:2,pattern:cookieheart/plume:3,backdrop:sapphire:1,attr:original:0",
         "fromName": "100% НЕ СЕМЕ4КА",
         "fromUsername": "No_Cemka"
       }
