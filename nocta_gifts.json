@@ -1,5 +1,5 @@
 {
-  "updated": 1798834374368,
+  "updated": 1798834947515,
   "premium": [],
   "owners": {
     "8028880492": [
@@ -2704,12 +2704,18 @@
     "8094289920": [
       {
         "kind": "durovs_cap",
-        "backdrop": "midnight",
-        "pattern": "plain",
-        "model": "classic",
+        "backdrop": "sapphire",
+        "pattern": "durovs_cap/mountain-goat",
+        "model": "durovs_cap/bog-moss",
         "attr": "original",
         "from": 1310059076,
-        "ts": 1797572729256
+        "ts": 1797572729256,
+        "level": 1,
+        "isUpgraded": true,
+        "number": 6031780,
+        "traits": "model:durovs_cap/bog-moss:1,pattern:durovs_cap/mountain-goat:2,backdrop:sapphire:2,attr:original:0",
+        "fromName": "Данил",
+        "fromUsername": "DirdaSJ"
       },
       {
         "kind": "plush_pepe",
