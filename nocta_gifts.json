@@ -1,5 +1,5 @@
 {
-  "updated": 1798834195385,
+  "updated": 1798834204922,
   "premium": [],
   "owners": {
     "8028880492": [
@@ -3698,6 +3698,21 @@
         "isUpgraded": true,
         "number": 4410716,
         "traits": "model:skull_flower/poinsettia:1,pattern:skull_flower/flying-heart:2,backdrop:ivory-white:1,attr:original:0",
+        "fromName": "❄☃️🎄𝓓𝓻𝓹𝓮𝓻 𝓔𝓶𝓹𝓲𝓻𝓮🎄☃️❄",
+        "fromUsername": "G0045"
+      },
+      {
+        "kind": "crystal_ball",
+        "backdrop": "black",
+        "pattern": "crystal_ball/cauldron",
+        "model": "crystal_ball/opacity",
+        "attr": "original",
+        "from": 6452660765,
+        "ts": 1798834110991,
+        "level": 1,
+        "isUpgraded": true,
+        "number": 9643004,
+        "traits": "model:crystal_ball/opacity:1,pattern:crystal_ball/cauldron:1,backdrop:black:2,attr:original:0",
         "fromName": "❄☃️🎄𝓓𝓻𝓹𝓮𝓻 𝓔𝓶𝓹𝓲𝓻𝓮🎄☃️❄",
         "fromUsername": "G0045"
       }
