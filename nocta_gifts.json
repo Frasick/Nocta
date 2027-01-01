@@ -1,5 +1,5 @@
 {
-  "updated": 1798834186902,
+  "updated": 1798834195385,
   "premium": [],
   "owners": {
     "8028880492": [
@@ -3683,6 +3683,21 @@
         "isUpgraded": true,
         "number": 2499393,
         "traits": "model:chillflame/bull-run:1,pattern:chillflame/obon-lantern:3,backdrop:fire-engine:2,attr:original:0",
+        "fromName": "❄☃️🎄𝓓𝓻𝓹𝓮𝓻 𝓔𝓶𝓹𝓲𝓻𝓮🎄☃️❄",
+        "fromUsername": "G0045"
+      },
+      {
+        "kind": "skull_flower",
+        "backdrop": "ivory-white",
+        "pattern": "skull_flower/flying-heart",
+        "model": "skull_flower/poinsettia",
+        "attr": "original",
+        "from": 6452660765,
+        "ts": 1798834109496,
+        "level": 1,
+        "isUpgraded": true,
+        "number": 4410716,
+        "traits": "model:skull_flower/poinsettia:1,pattern:skull_flower/flying-heart:2,backdrop:ivory-white:1,attr:original:0",
         "fromName": "❄☃️🎄𝓓𝓻𝓹𝓮𝓻 𝓔𝓶𝓹𝓲𝓻𝓮🎄☃️❄",
         "fromUsername": "G0045"
       }
