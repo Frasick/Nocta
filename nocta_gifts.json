@@ -1,5 +1,5 @@
 {
-  "updated": 1798834224342,
+  "updated": 1798834300200,
   "premium": [],
   "owners": {
     "8028880492": [
@@ -3651,6 +3651,18 @@
         "from": 6452660765,
         "ts": 1798831860844,
         "number": 8300811,
+        "fromName": "❄☃️🎄𝓓𝓻𝓹𝓮𝓻 𝓔𝓶𝓹𝓲𝓻𝓮🎄☃️❄",
+        "fromUsername": "G0045"
+      },
+      {
+        "kind": "signet_ring",
+        "backdrop": "amber",
+        "pattern": "signet_ring/acorn",
+        "model": "signet_ring/skibidi",
+        "attr": "original",
+        "from": 6452660765,
+        "ts": 1798834299297,
+        "number": 5553360,
         "fromName": "❄☃️🎄𝓓𝓻𝓹𝓮𝓻 𝓔𝓶𝓹𝓲𝓻𝓮🎄☃️❄",
         "fromUsername": "G0045"
       }
