@@ -1,5 +1,5 @@
 {
-  "updated": 1798834179529,
+  "updated": 1798834186902,
   "premium": [],
   "owners": {
     "8028880492": [
@@ -3668,6 +3668,21 @@
         "isUpgraded": true,
         "number": 3204433,
         "traits": "model:plush_pepe/yellow-hug:1,pattern:plush_pepe/crystal-ball:3,backdrop:carmine:2,attr:original:0",
+        "fromName": "❄☃️🎄𝓓𝓻𝓹𝓮𝓻 𝓔𝓶𝓹𝓲𝓻𝓮🎄☃️❄",
+        "fromUsername": "G0045"
+      },
+      {
+        "kind": "chillflame",
+        "backdrop": "fire-engine",
+        "pattern": "chillflame/obon-lantern",
+        "model": "chillflame/bull-run",
+        "attr": "original",
+        "from": 6452660765,
+        "ts": 1798834102577,
+        "level": 1,
+        "isUpgraded": true,
+        "number": 2499393,
+        "traits": "model:chillflame/bull-run:1,pattern:chillflame/obon-lantern:3,backdrop:fire-engine:2,attr:original:0",
         "fromName": "❄☃️🎄𝓓𝓻𝓹𝓮𝓻 𝓔𝓶𝓹𝓲𝓻𝓮🎄☃️❄",
         "fromUsername": "G0045"
       }
