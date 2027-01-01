@@ -1,5 +1,5 @@
 {
-  "updated": 1798830691949,
+  "updated": 1798830775268,
   "premium": [],
   "owners": {
     "8028880492": [
@@ -3374,6 +3374,18 @@
         "from": 6620907424,
         "ts": 1798826849389,
         "number": 8327851,
+        "fromName": "[^•^]𓂅",
+        "fromUsername": "MNL_12373"
+      },
+      {
+        "kind": "toy_bear",
+        "backdrop": "amber",
+        "pattern": "toy_bear/ace-of-hearts",
+        "model": "toy_bear/golden-cub",
+        "attr": "original",
+        "from": 6620907424,
+        "ts": 1798830757839,
+        "number": 7831432,
         "fromName": "[^•^]𓂅",
         "fromUsername": "MNL_12373"
       }
