@@ -1,5 +1,5 @@
 {
-  "updated": 1798834311131,
+  "updated": 1798834374368,
   "premium": [],
   "owners": {
     "8028880492": [
@@ -3752,6 +3752,20 @@
         "isUpgraded": true,
         "number": 2359044,
         "traits": "model:nail_bracelet/needle:1,pattern:nail_bracelet/rooster:3,backdrop:moonstone:2,attr:original:0",
+        "fromName": "❄☃️🎄𝓓𝓻𝓹𝓮𝓻 𝓔𝓶𝓹𝓲𝓻𝓮🎄☃️❄",
+        "fromUsername": "G0045"
+      }
+    ],
+    "5764571364": [
+      {
+        "kind": "crystal_ball",
+        "backdrop": "aquamarine",
+        "pattern": "crystal_ball/axe",
+        "model": "crystal_ball/broken-heart",
+        "attr": "original",
+        "from": 6452660765,
+        "ts": 1798834373479,
+        "number": 5013965,
         "fromName": "❄☃️🎄𝓓𝓻𝓹𝓮𝓻 𝓔𝓶𝓹𝓲𝓻𝓮🎄☃️❄",
         "fromUsername": "G0045"
       }
