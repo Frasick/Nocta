@@ -1,5 +1,5 @@
 {
-  "updated": 1798830604083,
+  "updated": 1798830612971,
   "premium": [],
   "owners": {
     "8028880492": [
@@ -3460,6 +3460,18 @@
         "from": 9095800176,
         "ts": 1798830589608,
         "number": 3347619,
+        "fromName": "Мила",
+        "fromUsername": "mila_37195"
+      },
+      {
+        "kind": "snow_globe",
+        "backdrop": "burgundy",
+        "pattern": "snow_globe/bobby-helmet",
+        "model": "snow_globe/cherry-duck",
+        "attr": "original",
+        "from": 9095800176,
+        "ts": 1798830598520,
+        "number": 4040711,
         "fromName": "Мила",
         "fromUsername": "mila_37195"
       }
