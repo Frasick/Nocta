@@ -1,5 +1,5 @@
 {
-  "updated": 1798734069426,
+  "updated": 1798797881213,
   "premium": [],
   "owners": {
     "8028880492": [
@@ -3327,6 +3327,17 @@
         "number": 2922082,
         "fromName": "*•.¸♡𝙨 𝙖 𝙢 𝙤 𝙜 𝙤 𝙣♡¸.•*",
         "fromUsername": "samogoooooonka"
+      }
+    ],
+    "258993588": [
+      {
+        "kind": "jack_in_the_box",
+        "backdrop": "midnight",
+        "pattern": "plain",
+        "model": "classic",
+        "attr": "original",
+        "from": 1310059076,
+        "ts": 1798795607809
       }
     ]
   },
