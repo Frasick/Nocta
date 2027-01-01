@@ -1,5 +1,5 @@
 {
-  "updated": 1798834204922,
+  "updated": 1798834224342,
   "premium": [],
   "owners": {
     "8028880492": [
@@ -3713,6 +3713,21 @@
         "isUpgraded": true,
         "number": 9643004,
         "traits": "model:crystal_ball/opacity:1,pattern:crystal_ball/cauldron:1,backdrop:black:2,attr:original:0",
+        "fromName": "❄☃️🎄𝓓𝓻𝓹𝓮𝓻 𝓔𝓶𝓹𝓲𝓻𝓮🎄☃️❄",
+        "fromUsername": "G0045"
+      },
+      {
+        "kind": "nail_bracelet",
+        "backdrop": "moonstone",
+        "pattern": "nail_bracelet/rooster",
+        "model": "nail_bracelet/needle",
+        "attr": "original",
+        "from": 6452660765,
+        "ts": 1798834112771,
+        "level": 1,
+        "isUpgraded": true,
+        "number": 2359044,
+        "traits": "model:nail_bracelet/needle:1,pattern:nail_bracelet/rooster:3,backdrop:moonstone:2,attr:original:0",
         "fromName": "❄☃️🎄𝓓𝓻𝓹𝓮𝓻 𝓔𝓶𝓹𝓲𝓻𝓮🎄☃️❄",
         "fromUsername": "G0045"
       }
