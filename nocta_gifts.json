@@ -1,5 +1,5 @@
 {
-  "updated": 1798827901623,
+  "updated": 1798827903890,
   "premium": [],
   "owners": {
     "8028880492": [
@@ -3388,6 +3388,18 @@
         "from": 9095800176,
         "ts": 1798824729211,
         "number": 9018271,
+        "fromName": "Мила",
+        "fromUsername": "mila_37195"
+      },
+      {
+        "kind": "algorithmcup",
+        "backdrop": "feldgrau",
+        "pattern": "algorithmcup/bottle",
+        "model": "algorithmcup/gold",
+        "attr": "original",
+        "from": 9095800176,
+        "ts": 1798824748408,
+        "number": 3495731,
         "fromName": "Мила",
         "fromUsername": "mila_37195"
       }
