@@ -1,5 +1,5 @@
 {
-  "updated": 1798830863600,
+  "updated": 1798830872338,
   "premium": [],
   "owners": {
     "8028880492": [
@@ -3410,6 +3410,18 @@
         "from": 6620907424,
         "ts": 1798830849370,
         "number": 7398485,
+        "fromName": "[^•^]𓂅",
+        "fromUsername": "MNL_12373"
+      },
+      {
+        "kind": "kissed_frog",
+        "backdrop": "dark-lilac",
+        "pattern": "kissed_frog/alkonost",
+        "model": "kissed_frog/brewtoad",
+        "attr": "original",
+        "from": 6620907424,
+        "ts": 1798830858153,
+        "number": 1296774,
         "fromName": "[^•^]𓂅",
         "fromUsername": "MNL_12373"
       }
