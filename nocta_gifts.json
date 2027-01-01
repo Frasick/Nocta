@@ -1,5 +1,5 @@
 {
-  "updated": 1798827903890,
+  "updated": 1798827906057,
   "premium": [],
   "owners": {
     "8028880492": [
@@ -3400,6 +3400,18 @@
         "from": 9095800176,
         "ts": 1798824748408,
         "number": 3495731,
+        "fromName": "Мила",
+        "fromUsername": "mila_37195"
+      },
+      {
+        "kind": "luckylocket",
+        "backdrop": "aquamarine",
+        "pattern": "luckylocket/angelic-heart",
+        "model": "luckylocket/alien",
+        "attr": "original",
+        "from": 9095800176,
+        "ts": 1798824755806,
+        "number": 6153447,
         "fromName": "Мила",
         "fromUsername": "mila_37195"
       }
