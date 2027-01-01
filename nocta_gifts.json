@@ -1,5 +1,5 @@
 {
-  "updated": 1798797881213,
+  "updated": 1798827894070,
   "premium": [],
   "owners": {
     "8028880492": [
@@ -3338,6 +3338,20 @@
         "attr": "original",
         "from": 1310059076,
         "ts": 1798795607809
+      }
+    ],
+    "1217096211": [
+      {
+        "kind": "plush_pepe",
+        "backdrop": "aquamarine",
+        "pattern": "plush_pepe/apple",
+        "model": "plush_pepe/cozy-galaxy",
+        "attr": "original",
+        "from": 6620907424,
+        "ts": 1798823855211,
+        "number": 9558003,
+        "fromName": "[^•^]𓂅",
+        "fromUsername": "MNL_12373"
       }
     ]
   },
