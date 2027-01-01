@@ -1,5 +1,5 @@
 {
-  "updated": 1798831868170,
+  "updated": 1798834179529,
   "premium": [],
   "owners": {
     "8028880492": [
@@ -3651,6 +3651,23 @@
         "from": 6452660765,
         "ts": 1798831860844,
         "number": 8300811,
+        "fromName": "❄☃️🎄𝓓𝓻𝓹𝓮𝓻 𝓔𝓶𝓹𝓲𝓻𝓮🎄☃️❄",
+        "fromUsername": "G0045"
+      }
+    ],
+    "6452660765": [
+      {
+        "kind": "plush_pepe",
+        "backdrop": "carmine",
+        "pattern": "plush_pepe/crystal-ball",
+        "model": "plush_pepe/yellow-hug",
+        "attr": "original",
+        "from": 6452660765,
+        "ts": 1798833767987,
+        "level": 1,
+        "isUpgraded": true,
+        "number": 3204433,
+        "traits": "model:plush_pepe/yellow-hug:1,pattern:plush_pepe/crystal-ball:3,backdrop:carmine:2,attr:original:0",
         "fromName": "❄☃️🎄𝓓𝓻𝓹𝓮𝓻 𝓔𝓶𝓹𝓲𝓻𝓮🎄☃️❄",
         "fromUsername": "G0045"
       }
