@@ -1,5 +1,5 @@
 {
-  "updated": 1798831199974,
+  "updated": 1798831868170,
   "premium": [],
   "owners": {
     "8028880492": [
@@ -3639,6 +3639,20 @@
         "number": 4351816,
         "fromName": "[^•^]𓂅",
         "fromUsername": "MNL_12373"
+      }
+    ],
+    "6117663028": [
+      {
+        "kind": "durovs_cap",
+        "backdrop": "electric-purple",
+        "pattern": "durovs_cap/acorn",
+        "model": "durovs_cap/asterix",
+        "attr": "original",
+        "from": 6452660765,
+        "ts": 1798831860844,
+        "number": 8300811,
+        "fromName": "❄☃️🎄𝓓𝓻𝓹𝓮𝓻 𝓔𝓶𝓹𝓲𝓻𝓮🎄☃️❄",
+        "fromUsername": "G0045"
       }
     ]
   },
