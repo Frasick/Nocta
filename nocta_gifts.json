@@ -1,5 +1,5 @@
 {
-  "updated": 1798830680800,
+  "updated": 1798830691949,
   "premium": [],
   "owners": {
     "8028880492": [
@@ -3508,6 +3508,18 @@
         "from": 9095800176,
         "ts": 1798830665954,
         "number": 3179576,
+        "fromName": "Мила",
+        "fromUsername": "mila_37195"
+      },
+      {
+        "kind": "santa_hat",
+        "backdrop": "burgundy",
+        "pattern": "santa_hat/alarm",
+        "model": "santa_hat/creamy",
+        "attr": "original",
+        "from": 9095800176,
+        "ts": 1798830677518,
+        "number": 4831375,
         "fromName": "Мила",
         "fromUsername": "mila_37195"
       }
