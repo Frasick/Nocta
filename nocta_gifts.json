@@ -1,5 +1,5 @@
 {
-  "updated": 1798827906057,
+  "updated": 1798827908128,
   "premium": [],
   "owners": {
     "8028880492": [
@@ -3412,6 +3412,18 @@
         "from": 9095800176,
         "ts": 1798824755806,
         "number": 6153447,
+        "fromName": "Мила",
+        "fromUsername": "mila_37195"
+      },
+      {
+        "kind": "ginger_cookie",
+        "backdrop": "azure-blue",
+        "pattern": "ginger_cookie/brain",
+        "model": "ginger_cookie/universe",
+        "attr": "original",
+        "from": 9095800176,
+        "ts": 1798824783832,
+        "number": 5174730,
         "fromName": "Мила",
         "fromUsername": "mila_37195"
       }
