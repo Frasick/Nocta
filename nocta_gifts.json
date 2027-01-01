@@ -1,5 +1,5 @@
 {
-  "updated": 1798827894070,
+  "updated": 1798827896971,
   "premium": [],
   "owners": {
     "8028880492": [
@@ -3352,6 +3352,20 @@
         "number": 9558003,
         "fromName": "[^•^]𓂅",
         "fromUsername": "MNL_12373"
+      }
+    ],
+    "6620907424": [
+      {
+        "kind": "signet_ring",
+        "backdrop": "amber",
+        "pattern": "signet_ring/acorn",
+        "model": "signet_ring/skibidi",
+        "attr": "original",
+        "from": 9095800176,
+        "ts": 1798824247441,
+        "number": 6418514,
+        "fromName": "Мила",
+        "fromUsername": "mila_37195"
       }
     ]
   },
